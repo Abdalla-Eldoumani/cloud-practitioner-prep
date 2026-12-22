@@ -1,24 +1,10 @@
+import type { ReactNode } from "react";
 import DiagramFigure, { type DiagramNode } from "@/components/diagrams/DiagramFigure";
 import type { KnowledgeCheckDatum } from "@/components/diagrams/KnowledgeCheck";
 
-// The VPC-components diagram for the vpc-networking lesson. It supplies the
-// static SVG geometry + the node notes to the shared DiagramFigure (which owns
-// the accessibility contract). The figure shows the containment a learner must
-// be able to read: one VPC boundary holding a PUBLIC subnet and a PRIVATE subnet
-// (each in a single Availability Zone), an internet gateway attached to the VPC
-// that gives the public subnet its internet route, a NAT gateway giving the
-// private subnet outbound-only access, a route table that decides where subnet
-// traffic goes, a security group at the instance level (stateful), and a network
-// ACL at the subnet level (stateless). No JS is needed to read it: every label
-// is in the static SVG.
-//
-// Every label traces to an official AWS source (see the per-node notes and the
-// plan's aws_sources). The public-vs-private subnet distinction is carried by a
-// TEXT label, never color alone. Colors come from currentColor on token-colored
-// <g> wrappers (text-ink-1 / text-blueprint / text-flag / text-ink-2) so both
-// themes resolve and no raw hex appears.
+// One VPC with a public and a private subnet. The NAT gateway is drawn inside the
+// public subnet because that is where a public one has to be created.
 
-// The interactive nodes. Each note is drawn ONLY from verified AWS phrasing.
 const nodes: DiagramNode[] = [
   {
     id: "vpc",
@@ -48,7 +34,7 @@ const nodes: DiagramNode[] = [
   {
     id: "nat-gateway",
     label: "NAT gateway",
-    note: "Lets instances in a private subnet reach the internet for outbound traffic, such as downloading updates, while preventing the internet from starting a connection back to them. It is the outbound-only path for private resources.",
+    note: "Lets instances in a private subnet reach the internet for outbound traffic, such as downloading updates, while preventing the internet from starting a connection back to them. It sits in the public subnet and sends that traffic on through the internet gateway.",
   },
   {
     id: "security-group",
@@ -62,263 +48,69 @@ const nodes: DiagramNode[] = [
   },
 ];
 
-// The static SVG geometry. One VPC frame (the outer rounded rect) holding a
-// public subnet and a private subnet tile, each labelled single-AZ; an internet
-// gateway and a NAT gateway drawn on the VPC boundary; a route table tile; and a
-// security-group / network-ACL pair noting the instance-level-stateful vs
-// subnet-level-stateless distinction in text. Every label lives in the SVG so
-// the figure reads fully without interaction. currentColor inherits from the
-// per-element token text color; stroke widths stay ~1.5 for the design weight.
-function VpcGeometry() {
+interface SubnetProps {
+  name: ReactNode;
+  server: string;
+  guard: ReactNode;
+  route: ReactNode;
+  extra?: ReactNode;
+}
+
+function Subnet({ name, server, guard, route, extra }: SubnetProps) {
   return (
-    <>
-      {/* The internet, outside the VPC, that the gateways connect to. */}
-      <g className="text-ink-2">
-        <text
-          x="160"
-          y="13"
-          textAnchor="middle"
-          className="fill-current font-sans text-[8px]"
-          fill="currentColor"
-        >
-          Internet
-        </text>
-      </g>
-
-      {/* The VPC frame: the labelled isolated-network boundary. */}
-      <g className="text-blueprint">
-        <rect
-          x="10"
-          y="20"
-          width="300"
-          height="148"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="20"
-          y="34"
-          className="fill-current font-sans text-[9px] font-semibold"
-          fill="currentColor"
-        >
-          VPC — isolated virtual network
-        </text>
-      </g>
-
-      {/* The internet gateway and NAT gateway, the internet-facing doors on the
-          top edge of the VPC boundary. They sit above the VPC label so they never
-          overlap it; the IGW is the two-way internet door for public resources and
-          the NAT gateway is the outbound-only door for private ones. */}
-      <g className="text-flag">
-        <rect
-          x="64"
-          y="6"
-          width="44"
-          height="14"
-          rx="3"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="86"
-          y="15"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px] font-semibold"
-          fill="currentColor"
-        >
-          Internet gw
-        </text>
-
-        <rect
-          x="212"
-          y="6"
-          width="44"
-          height="14"
-          rx="3"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="234"
-          y="15"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px] font-semibold"
-          fill="currentColor"
-        >
-          NAT gw
-        </text>
-      </g>
-
-      {/* The public subnet (single AZ), routed to the internet gateway. */}
-      <g className="text-ink-1">
-        <rect
-          x="22"
-          y="52"
-          width="124"
-          height="74"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="84"
-          y="68"
-          textAnchor="middle"
-          className="fill-current font-sans text-[8px] font-semibold"
-          fill="currentColor"
-        >
-          Public subnet
-        </text>
-        <text
-          x="84"
-          y="82"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          Single Availability Zone
-        </text>
-        <text
-          x="84"
-          y="96"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          Route to internet gateway
-        </text>
-      </g>
-
-      {/* The private subnet (single AZ), outbound-only via the NAT gateway. */}
-      <g className="text-ink-1">
-        <rect
-          x="174"
-          y="52"
-          width="124"
-          height="74"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="236"
-          y="68"
-          textAnchor="middle"
-          className="fill-current font-sans text-[8px] font-semibold"
-          fill="currentColor"
-        >
-          Private subnet
-        </text>
-        <text
-          x="236"
-          y="82"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          Single Availability Zone
-        </text>
-        <text
-          x="236"
-          y="96"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          Outbound only via NAT
-        </text>
-      </g>
-
-      {/* The security group (instance level, stateful) inside the public subnet
-          and the network ACL (subnet level, stateless) on the subnet edge, so
-          the two-layer model reads in text, not color. */}
-      <g className="text-ink-2">
-        <rect
-          x="34"
-          y="104"
-          width="100"
-          height="16"
-          rx="3"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="84"
-          y="115"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6px]"
-          fill="currentColor"
-        >
-          Security group: instance, stateful
-        </text>
-
-        <rect
-          x="186"
-          y="104"
-          width="100"
-          height="16"
-          rx="3"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="236"
-          y="115"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6px]"
-          fill="currentColor"
-        >
-          Network ACL: subnet, stateless
-        </text>
-      </g>
-
-      {/* The route table band: it decides where each subnet's traffic goes. */}
-      <g className="text-flag">
-        <rect
-          x="60"
-          y="140"
-          width="200"
-          height="20"
-          rx="4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="160"
-          y="153"
-          textAnchor="middle"
-          className="fill-current font-sans text-[7px] font-semibold"
-          fill="currentColor"
-        >
-          Route table — directs each subnet&apos;s traffic
-        </text>
-      </g>
-    </>
+    <div className="flex flex-col gap-3 rounded-[5px] border-2 border-dashed border-ink-1 bg-paper p-3">
+      <p>{name}</p>
+      <div className="rounded-[14px] border-2 border-ink-1 px-3 pb-3 pt-1.5">
+        <p>{guard}</p>
+        <p className="mt-1.5 rounded-[4px] bg-ink-1 px-3 py-2 text-center text-ink-inverse">{server}</p>
+      </div>
+      {extra}
+      <div className="mt-auto border-t border-line-2 pt-2">{route}</div>
+    </div>
   );
 }
 
 export default function VpcDiagram() {
   return (
-    <DiagramFigure
-      idBase="vpc"
-      title="Inside an Amazon VPC"
-      description="One VPC boundary contains a public subnet and a private subnet, each in a single Availability Zone. An internet gateway attached to the VPC gives the public subnet its internet route; a NAT gateway gives the private subnet outbound-only access. A route table directs each subnet's traffic. A security group controls traffic at the instance level and is stateful; a network ACL filters at the subnet level and is stateless."
-      nodes={nodes}
-      viewBox="0 0 320 180"
-      calloutLabel="Part"
-    >
-      <VpcGeometry />
+    <DiagramFigure title="Inside a VPC" nodes={nodes}>
+      {(part) => (
+        <div>
+          <p className="text-center">The internet</p>
+          <span aria-hidden="true" className="mx-auto block h-5 w-0 border-l-3 border-ink-1" />
+          <div className="rounded-control border-2 border-ink-1 bg-domain-card p-3 pt-0 sm:p-4 sm:pt-0">
+            <p className="-mt-0.5 text-center">
+              <span className="inline-block rounded-b-[6px] border-2 border-ink-1 bg-paper px-2 py-1">
+                {part("internet-gateway")}
+              </span>
+            </p>
+            <p className="mb-3 mt-1 sm:-mt-6">{part("vpc", "Your VPC")}</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Subnet
+                name={part("public-subnet")}
+                server="Web server"
+                guard={part("security-group")}
+                extra={
+                  <p className="rounded-[5px] border-2 border-ink-1 px-2 py-1.5 text-center">{part("nat-gateway")}</p>
+                }
+                route={<>{part("route-table")} sends internet traffic to the internet gateway</>}
+              />
+              <Subnet
+                name={part("private-subnet")}
+                server="Database"
+                guard={<span className="t-label px-1">Security group</span>}
+                route={
+                  <>
+                    <span className="t-label px-1">Route table</span> sends internet traffic to the NAT gateway
+                  </>
+                }
+              />
+            </div>
+            <p className="mt-3">
+              A {part("network-acl", "network ACL")} checks whatever crosses a dashed line.
+            </p>
+          </div>
+        </div>
+      )}
     </DiagramFigure>
   );
 }
