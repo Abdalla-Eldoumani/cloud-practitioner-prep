@@ -336,7 +336,7 @@ export const domain1MigrationCaf: Question[] = [
       d: "Retire decommissions an application. This one is still needed.",
     },
     explanation:
-      "AWS gives moving an Amazon RDS DB instance to another VPC or AWS account as its own example of the relocate strategy, and says relocate does not require purchasing new hardware, rewriting applications, or modifying existing operations, with the application continuing to serve users during the move. Refactor re-architects the application to take full advantage of cloud-native features, repurchase replaces the application with a different product, and retire decommissions an application that is no longer needed.",
+      "Moving an Amazon RDS DB instance to another VPC or AWS account, without rewriting anything or changing how you run it, is AWS's own example of relocate. Refactor re-architects the application to take full advantage of cloud-native features, repurchase replaces the application with a different product, and retire decommissions an application that is no longer needed.",
     reference: {
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
@@ -363,7 +363,7 @@ export const domain1MigrationCaf: Question[] = [
       d: "Replatform also moves the application, adding some optimization on the way.",
     },
     explanation:
-      "Retain is the strategy for applications you want to keep in your source environment or are not ready to migrate, and AWS lists a high-risk application that needs a detailed assessment and plan before migration as a common reason, with migration possible in the future. Retire is for applications you decommission or archive, rehost is the lift and shift that moves an application to AWS without changing it, and replatform moves the application while introducing some optimization, such as a managed database.",
+      "Retain is for applications you keep where they are for now, for example because a high-risk one needs a detailed plan before it can move. Retire is for applications you decommission or archive, rehost is the lift and shift that moves an application to AWS without changing it, and replatform moves the application while introducing some optimization, such as a managed database.",
     reference: {
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
@@ -390,7 +390,7 @@ export const domain1MigrationCaf: Question[] = [
       d: "People handles culture, structure, leadership, and workforce skills.",
     },
     explanation:
-      "AWS says the Business perspective helps ensure that your cloud investments accelerate your digital transformation ambitions and business outcomes, and names the CEO, CFO, COO, CIO, and CTO among its common stakeholders. The Platform perspective builds an enterprise-grade cloud platform and modernizes workloads, the Operations perspective ensures cloud services are delivered at a level that meets the needs of the business, and the People perspective bridges technology and business through culture, organizational structure, leadership, and workforce.",
+      "The Business perspective makes sure that cloud investments serve the business, and its stakeholders include the CEO, CFO, COO, CIO, and CTO. The Platform perspective builds an enterprise-grade cloud platform and modernizes workloads, the Operations perspective ensures cloud services are delivered at a level that meets the needs of the business, and the People perspective bridges technology and business through culture, organizational structure, leadership, and workforce.",
     reference: {
       label: "AWS CAF: Business perspective",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/business-perspective.html",
@@ -418,7 +418,7 @@ export const domain1MigrationCaf: Question[] = [
       e: "Delivering cloud services at the level the business needs is the Operations perspective, not Business.",
     },
     explanation:
-      "AWS describes the Platform perspective as helping you build an enterprise-grade, scalable, hybrid cloud platform, modernize existing workloads, and implement new cloud-native solutions, and the Security perspective as helping you achieve the confidentiality, integrity, and availability of your data and cloud workloads. The other three pairings swap perspectives: orchestrating initiatives while minimizing transformation-related risks belongs to Governance rather than People, accelerating digital transformation ambitions and business outcomes belongs to Business rather than Operations, and ensuring cloud services are delivered at a level that meets the needs of the business belongs to Operations rather than Business.",
+      "The Platform perspective is about building and modernizing the cloud platform, and the Security perspective is about the confidentiality, integrity, and availability of data and workloads. The other three pairings swap perspectives: orchestrating initiatives while minimizing transformation-related risks belongs to Governance rather than People, accelerating digital transformation ambitions and business outcomes belongs to Business rather than Operations, and ensuring cloud services are delivered at a level that meets the needs of the business belongs to Operations rather than Business.",
     reference: {
       label: "AWS CAF: foundational capabilities and the six perspectives",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
@@ -514,7 +514,7 @@ export const domain1MigrationCaf: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS names four outcomes: reduced business risk, improved environmental, social, and governance (ESG) performance, increased revenue, and increased operational efficiency. The framework does not certify anyone against PCI DSS, SOC, or ISO standards, AWS prices still follow usage rather than being fixed, and patching, backup, and security duties stay shared between AWS and the customer.",
+      "Improved environmental, social, and governance (ESG) performance is one of the four outcomes, with reduced business risk, increased revenue, and increased operational efficiency. The framework does not certify anyone against PCI DSS, SOC, or ISO standards, AWS prices still follow usage rather than being fixed, and patching, backup, and security duties stay shared between AWS and the customer.",
     reference: {
       label: "AWS CAF: accelerating business outcomes",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html",
@@ -537,7 +537,7 @@ export const domain1MigrationCaf: Question[] = [
     ],
     correct: ["b", "d"],
     explanation:
-      "The outcomes AWS names are reduced business risk, improved environmental, social, and governance (ESG) performance, increased revenue, and increased operational efficiency. The framework is guidance on how to adopt the cloud, so it brings no free technical support, no change to data transfer prices, and no exemption from software licenses.",
+      "Reduced business risk and increased operational efficiency are two of the four outcomes, with improved ESG performance and increased revenue. The framework is guidance on how to adopt the cloud, so it brings no free technical support, no change to data transfer prices, and no exemption from software licenses.",
     reference: {
       label: "AWS CAF: accelerating business outcomes",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html",
