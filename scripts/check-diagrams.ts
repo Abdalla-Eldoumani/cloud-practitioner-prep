@@ -1,44 +1,25 @@
-// Convention-based, self-discovering gate for the interactive lesson diagrams.
-// It has NO hand-maintained per-diagram list: it globs the diagram modules and
-// reads their exports, so the diagram plans add modules without ever editing
-// this file, and it stays green before any diagram exists (the empty glob is a
-// clean pass). It tightens automatically as each diagram lands.
+// Checks the drawings in the lessons. It finds them by file name, so a new one is checked
+// without being added to a list.
 //
-// The convention each diagram module follows (and which this gate depends on):
-// every `src/components/diagrams/<Name>Diagram.tsx` default-exports the React
-// component AND exports a named `meta` object:
+// Every src/components/diagrams/<Name>Diagram.tsx exports the component and a `meta`:
 //
 //   export const meta = {
-//     lessonSlug: string;          // target lesson basename, e.g. "vpc-networking"
-//     check: KnowledgeCheckDatum;  // the module's inline knowledge-check datum
-//     serviceIds?: string[];       // only on the core-services map (catalog ids)
+//     lessonSlug: string;          // the lesson it belongs to
+//     check: KnowledgeCheckDatum;  // the question under it
+//     serviceIds?: string[];       // only on the map of core services
 //   };
 //
-// Because the gate dynamically imports each module to read `meta`, the modules
-// keep their top-level scope side-effect-free (the component is a function
-// declaration; importing it does not render), so a bare import() needs no DOM —
-// the same way check-mock imports pure data from modules that also export
-// non-pure helpers. `meta` is a plain export for exactly this reason.
+// What fails:
+//   discover              a drawing without a lesson or a question in its meta
+//   embed                 its lesson does not import it, or uses it without a client
+//                         directive
+//   accessible-name       it does not use DiagramFigure, or has no title
+//   no-raw-hex            a hex colour in the source instead of a token
+//   key-consistency       a question whose right answers are not among its options, or
+//                         whose text names an option by letter or position
+//   service-labels-resolve  a service id that is not in the catalog
 //
-// Rules (each a named hard-failure group; collected, grouped-printed, exit 0/1):
-//   discover              every module exports a meta with lessonSlug + check.
-//   embed                 the meta.lessonSlug lesson MDX imports the component
-//                         from "@/components/diagrams/<Name>" AND uses it with a
-//                         client directive.
-//   accessible-name       the module source references DiagramFigure AND carries
-//                         an accessible-name token (a title= prop, aria-label, or
-//                         an svg <title>).
-//   no-raw-hex            no raw hex color literal in the module source.
-//   key-consistency       meta.check: correct non-empty, every correct id in
-//                         options, option ids unique, and no option-letter /
-//                         positional phrasing in any option text or explanation
-//                         (the reused lint-content regex).
-//   service-labels-resolve  when meta.serviceIds is present, every id resolves to
-//                         a real catalog ServiceEntry.
-//
-// Mirrors check-deck.ts / check-mock.ts: a self-contained tsx CLI. Run via
-// `npm run check:diagrams` (sandbox OFF, as a script file — it prints nothing
-// under the default sandbox; it makes no network call, so no --use-system-ca).
+// Run with `npm run check:diagrams`.
 
 import { globby } from "globby";
 import matter from "gray-matter";
@@ -49,8 +30,7 @@ import { OPTION_LETTER_RE } from "./content-lib";
 import { serviceById } from "../src/data/services/index";
 import type { KnowledgeCheckDatum } from "../src/components/diagrams/KnowledgeCheck";
 
-// Resolve a path relative to this module into a glob globby accepts on every
-// platform (the Windows backslash/drive-letter fix mirrored from content-lib.ts).
+// globby wants forward slashes, on Windows too.
 function resolveGlob(relative: string): string {
   return fileURLToPath(new URL(relative, import.meta.url)).replace(/\\/g, "/");
 }
@@ -58,8 +38,6 @@ function resolveGlob(relative: string): string {
 const DIAGRAMS_GLOB = resolveGlob("../src/components/diagrams/*Diagram.tsx");
 const LESSONS_DIR = resolveGlob("../src/content/lessons");
 
-// The shape the gate reads off each module. Only meta is required; the default
-// export (the component) is not needed for these structural assertions.
 interface DiagramMeta {
   lessonSlug?: unknown;
   check?: unknown;
@@ -98,12 +76,9 @@ class Reporter {
   }
 }
 
-// A raw hex color literal: a # followed by exactly 3 or 6 hex digits at a word
-// boundary (so #fff and #2a4fcb match, but an id fragment like #callout-1 does
-// not). Token utilities / currentColor are the only allowed color source.
+// Three or six hex digits after a #, so that an anchor like #callout-1 does not count.
 const RAW_HEX_RE = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/;
 
-// Validate one meta.check as a KnowledgeCheckDatum, collecting every problem.
 function checkKey(report: Reporter, name: string, check: unknown): void {
   if (typeof check !== "object" || check === null) {
     report.fail("key-consistency", `${name}: meta.check is not an object`);
@@ -117,11 +92,9 @@ function checkKey(report: Reporter, name: string, check: unknown): void {
     report.fail("key-consistency", `${name}: meta.check.options is empty`);
   }
   const ids = options.map((o) => o?.id);
-  // Unique option ids.
   if (new Set(ids).size !== ids.length) {
     report.fail("key-consistency", `${name}: duplicate option id in meta.check`);
   }
-  // correct non-empty and a subset of the option ids.
   if (correct.length === 0) {
     report.fail("key-consistency", `${name}: meta.check.correct is empty`);
   }
@@ -134,8 +107,7 @@ function checkKey(report: Reporter, name: string, check: unknown): void {
       );
     }
   }
-  // No option-letter / positional phrasing in any option text or the explanation
-  // (options render shuffled; "option b" / "the second option" desyncs).
+  // Options are shuffled, so "option b" would point at the wrong one.
   for (const o of options) {
     if (typeof o?.text === "string" && OPTION_LETTER_RE.test(o.text)) {
       report.fail(
@@ -160,8 +132,6 @@ async function main(): Promise<void> {
 
   const moduleFiles = await globby(DIAGRAMS_GLOB);
 
-  // No diagram modules yet (the foundation state). Every downstream rule is
-  // vacuous, so the gate announces the empty discovery and exits clean.
   if (moduleFiles.length === 0) {
     console.log(
       "Diagram contract: no diagram modules yet (glob src/components/diagrams/*Diagram.tsx is empty); every rule is vacuous.",
@@ -171,18 +141,16 @@ async function main(): Promise<void> {
   }
 
   for (const file of moduleFiles) {
-    // The component name is the filename without extension (e.g. VpcDiagram),
-    // which is also the import binding and the JSX tag the lesson uses.
     const name = basename(file, ".tsx");
     const source = readFileSync(file, "utf8");
 
-    // ---- no-raw-hex: token utilities / currentColor only ----
+    // ---- no-raw-hex ----
     if (RAW_HEX_RE.test(source)) {
       const hit = source.match(RAW_HEX_RE)?.[0] ?? "(hex)";
       report.fail("no-raw-hex", `${name}: raw hex color literal ${hit}`);
     }
 
-    // ---- accessible-name: inherits the DiagramFigure shell + a name token ----
+    // ---- accessible-name ----
     const usesFigure = /\bDiagramFigure\b/.test(source);
     if (!usesFigure) {
       report.fail(
@@ -190,9 +158,7 @@ async function main(): Promise<void> {
         `${name}: does not reference DiagramFigure (the shared accessibility shell)`,
       );
     }
-    // A name token: a title= prop (literal OR expression), an aria-label, or an
-    // svg <title>. Tolerant by design — the embed passes title={expr}, not only
-    // a string literal — but not so broad that a nameless figure passes.
+    // Any title= counts, an expression as well as a string.
     const hasNameToken =
       /\btitle\s*=\s*[{"']/.test(source) ||
       /\baria-label\s*=/.test(source) ||
@@ -204,7 +170,7 @@ async function main(): Promise<void> {
       );
     }
 
-    // ---- discover: import the module and read its meta export ----
+    // ---- discover ----
     let meta: DiagramMeta | undefined;
     try {
       const mod = await import(pathToFileURL(file).href);
@@ -229,12 +195,12 @@ async function main(): Promise<void> {
       report.fail("discover", `${name}: meta.check is missing`);
     }
 
-    // ---- key-consistency: validate the knowledge-check datum ----
+    // ---- key-consistency ----
     if (meta.check !== undefined) {
       checkKey(report, name, meta.check);
     }
 
-    // ---- embed: the lesson MDX imports + uses the component ----
+    // ---- embed ----
     if (lessonSlug) {
       const lessonPath = `${LESSONS_DIR}/${lessonSlug}.mdx`;
       let body: string;
@@ -249,9 +215,7 @@ async function main(): Promise<void> {
         body = "";
       }
       if (body) {
-        // The import line. Tolerant of a `{ meta as X }` clause: match an import
-        // that binds `name` (the default) from the diagram module path, with any
-        // additional named bindings after it.
+        // The default import, with or without named ones after it.
         const importRe = new RegExp(
           `import\\s+${name}\\b[^;]*from\\s+["']@/components/diagrams/${name}["']`,
         );
@@ -261,8 +225,6 @@ async function main(): Promise<void> {
             `${name}: lesson "${lessonSlug}.mdx" does not import ${name} from "@/components/diagrams/${name}"`,
           );
         }
-        // The JSX usage with a client directive (client:visible / client:load /
-        // client:only etc.). `<Name ... client:` on the same opening tag.
         const usageRe = new RegExp(`<${name}\\b[^>]*\\bclient:`);
         if (!usageRe.test(body)) {
           report.fail(
@@ -273,7 +235,7 @@ async function main(): Promise<void> {
       }
     }
 
-    // ---- service-labels-resolve: catalog ids must resolve (core-services map) ----
+    // ---- service-labels-resolve ----
     if (meta.serviceIds !== undefined) {
       if (!Array.isArray(meta.serviceIds)) {
         report.fail(
