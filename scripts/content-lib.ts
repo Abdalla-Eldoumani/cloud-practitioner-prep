@@ -11,6 +11,7 @@ import matter from "gray-matter";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ALL_QUESTIONS } from "../src/data/questions/index";
+import { ALL_RUNS } from "../src/data/runs/index";
 import { COMPARE_GROUPS } from "../src/data/services/compare";
 import { ALL_SERVICES } from "../src/data/services/index";
 import type { Question, ServiceEntry } from "../src/lib/types";
@@ -99,6 +100,21 @@ export function catalogRefUrls(): string[] {
     g.reference ? [g.reference.url] : [],
   );
   return [...serviceUrls, ...compareUrls];
+}
+
+// Matches any name a lesson, a card or a question would use for a service: the
+// exam name, the exam name without its vendor prefix, or the short form.
+export function serviceNamePattern(s: ServiceEntry): RegExp {
+  const names = [s.name, s.name.replace(/^(AWS|Amazon) /, ""), s.shortName ?? ""]
+    .map((n) => n.replace(/\s*\(.*\)$/, ""))
+    .filter((n) => n !== "")
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
+  return new RegExp(`\\b(?:${names.join("|")})(?![A-Za-z])`);
+}
+
+// The AWS page behind every card front.
+export function runRefUrls(): string[] {
+  return ALL_RUNS.flatMap((r) => r.cards.map((c) => c.source));
 }
 
 // Count questions per domain id, e.g. { 1: 223, 2: 262, 3: 303, 4: 98 }.
