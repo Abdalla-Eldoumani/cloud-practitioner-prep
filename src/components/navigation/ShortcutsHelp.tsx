@@ -19,14 +19,15 @@ interface ShortcutsHelpProps {
   onClose: () => void;
 }
 
-// The shortcuts shown, as plain data so each renders as key + action text. Kept
-// in lockstep with the global trigger in the layout and the palette's own keys.
+// The shortcuts shown. Kept in lockstep with the global trigger in the layout, the
+// palette's own keys, and the run player.
 const SHORTCUTS: { keys: string; action: string }[] = [
-  { keys: "Cmd / Ctrl + K", action: "Open the command palette" },
-  { keys: "?", action: "Open this shortcuts help" },
-  { keys: "Esc", action: "Close the palette or this help" },
-  { keys: "Up / Down", action: "Move the highlighted result" },
-  { keys: "Enter", action: "Open the highlighted result" },
+  { keys: "1 to 5", action: "Pick an answer, or a pile" },
+  { keys: "Enter", action: "Flip the card, check, go on" },
+  { keys: "Left arrow", action: "Back to the card before" },
+  { keys: "Ctrl K", action: "Search" },
+  { keys: "?", action: "This list" },
+  { keys: "Esc", action: "Close" },
 ];
 
 export default function ShortcutsHelp({ open, onClose }: ShortcutsHelpProps) {
@@ -53,14 +54,9 @@ export default function ShortcutsHelp({ open, onClose }: ShortcutsHelpProps) {
   if (!open) return null;
 
   return (
-    // The backdrop is decorative (aria-hidden) and closes on click; the dialog
-    // stops propagation so a click inside it does not close. Any entrance is
-    // opacity only and the global reduced-motion rule collapses it, so the
-    // overlay is fully usable with no motion.
     <div
-      aria-hidden="true"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-scrim p-4 pt-[12vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-scrim p-4 pt-[14vh]"
     >
       <div
         ref={dialogRef}
@@ -68,40 +64,24 @@ export default function ShortcutsHelp({ open, onClose }: ShortcutsHelpProps) {
         aria-modal="true"
         aria-labelledby="shortcuts-help-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-r3 border border-line-2 bg-ground-1 p-5 sm:p-6" style={{ boxShadow: "var(--shadow-float)" }}
+        className="card deal w-full max-w-md"
       >
-        <div className="flex items-start justify-between gap-4">
-          <h2
-            id="shortcuts-help-title"
-            className="t-title text-[19px] text-ink-1"
-          >
-            Keyboard shortcuts
-          </h2>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            className="t-mono-sm rounded-r1 border border-line-1 px-2.5 py-1 uppercase text-ink-3 transition-colors hover:border-line-2 hover:text-ink-1"
-          >
-            Close
-          </button>
-        </div>
-
-        <dl className="mt-4 flex flex-col gap-2">
+        <h2 id="shortcuts-help-title" className="card-title">
+          Keys
+        </h2>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 px-5 pb-2 pt-5 sm:px-8">
           {SHORTCUTS.map((s) => (
-            <div
-              key={s.keys}
-              className="flex items-center justify-between gap-4 border-b border-line-1 pb-2 last:border-0 last:pb-0"
-            >
-              <dt>
-                <kbd className="rounded-r1 border border-line-1 bg-ground-0 px-2 py-0.5 font-mono text-xs text-ink-1">
-                  {s.keys}
-                </kbd>
-              </dt>
-              <dd className="text-right text-sm text-ink-2">{s.action}</dd>
+            <div key={s.keys} className="contents">
+              <dt className="t-label whitespace-nowrap">{s.keys}</dt>
+              <dd className="text-ink-2">{s.action}</dd>
             </div>
           ))}
         </dl>
+        <div className="px-5 pb-5 pt-3 sm:px-8 sm:pb-7">
+          <button ref={closeRef} type="button" onClick={onClose} className="btn btn-primary">
+            Close
+          </button>
+        </div>
       </div>
     </div>
   );
