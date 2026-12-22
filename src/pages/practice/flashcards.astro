@@ -9,22 +9,20 @@ import { ALL_SERVICES } from "@/data/services";
   description={`Free flashcards for the ${ALL_SERVICES.length} AWS services on the Cloud Practitioner exam, fifteen at a time. The ones you don't know come up first.`}
   bare
 >
-  <div class="flex flex-1 flex-col bg-ground-2">
-    <Flashcards
-      client:load
-      services={ALL_SERVICES.map(({ id, name, shortName, purpose, whenToUse, reference }) => ({
-        id,
-        name,
-        shortName,
-        purpose,
-        whenToUse,
-        reference,
-      }))}
-    />
-    <noscript>
-      <p class="wrap pb-10">
-        Turning the cards needs JavaScript. <a class="link" href="/catalog">The list of services</a> does not.
-      </p>
-    </noscript>
-  </div>
+  <Flashcards
+    client:load
+    services={ALL_SERVICES.map(({ id, name, shortName, purpose, whenToUse, reference }) => ({
+      id,
+      name,
+      shortName,
+      purpose,
+      whenToUse,
+      reference,
+    }))}
+  />
+  <noscript>
+    <p class="wrap pb-10">
+      Turning the cards needs JavaScript. <a class="link" href="/catalog">The list of services</a> does not.
+    </p>
+  </noscript>
 </BaseLayout>
