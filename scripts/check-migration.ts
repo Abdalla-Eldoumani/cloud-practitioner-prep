@@ -12,7 +12,7 @@
 //                  incorrectQuestions / attempts upgrades to version 2 with every
 //                  one of those four arrays preserved element-for-element, AND the
 //                  new v2 fields seeded (topicStats an object; flashcards.known /
-//                  flashcards.learning arrays; confidenceByQuestion present). The
+//                  flashcards.learning arrays). The
 //                  input blob is also asserted unmutated (the merge must copy).
 //   v2-roundtrip   a v2 blob (defaultProgress() with a couple of fields populated)
 //                  loads unchanged: version stays 2 and the populated fields are
@@ -151,9 +151,6 @@ function main(): void {
   if (!upgraded.flashcards || !Array.isArray(upgraded.flashcards.known) || !Array.isArray(upgraded.flashcards.learning)) {
     report.fail("v1-no-loss", `flashcards.known / flashcards.learning should be seeded as arrays on upgrade`);
   }
-  if (upgraded.confidenceByQuestion === undefined) {
-    report.fail("v1-no-loss", `confidenceByQuestion should be present (seeded) on upgrade`);
-  }
   // The input blob must be untouched by the upgrade (the merge copies).
   if (!deepEqual(v1Blob, v1Snapshot)) {
     report.fail("v1-no-loss", `migrateProgress must not mutate its input blob (history corrupted in place)`);
@@ -166,7 +163,7 @@ function main(): void {
     incorrectQuestions: ["d4-w-09"],
     topicStats: { pricing: { topic: "Pricing", seen: 4, correct: 1, lastSeen: 2 } },
     flashcards: { known: ["service:amazon-ec2"], learning: ["question:d1-iam-01"] },
-    confidenceByQuestion: { "d1-iam-01": "unsure" },
+    reviewSchedule: { "d4-w-09": { box: 1, due: 5, lastReviewed: 2 } },
   };
   const v2Snapshot = JSON.parse(JSON.stringify(v2Blob));
   const loaded = migrateProgress(v2Blob);
@@ -200,6 +197,32 @@ function main(): void {
     }
     if (!deepEqual(result, defaults)) {
       report.fail("corrupt-default", `migrateProgress(${label}) should deep-equal defaultProgress()`);
+    }
+  }
+
+  // ---- wrong-kind: a file someone edited, with values of the wrong kind ----
+  {
+    const edited = {
+      version: 2,
+      completedLessons: "all of them",
+      incorrectQuestions: ["d3-y-02"],
+      attempts: ["x", { percent: 80, finishedAt: 1 }, { percent: "80" }],
+      flashcards: { known: 3 },
+      runs: { good: { right: 6, total: 7, doneAt: 1 }, bad: 7, half: { open: { steps: 4 } } },
+      topicStats: [],
+    };
+    const loaded = migrateProgress(edited);
+    const expected = {
+      ...defaults,
+      incorrectQuestions: ["d3-y-02"],
+      attempts: [{ percent: 80, finishedAt: 1 }],
+      runs: { good: { right: 6, total: 7, doneAt: 1 }, half: {} },
+    };
+    if (!deepEqual(loaded, expected)) {
+      report.fail("wrong-kind", `values of the wrong kind should give way to defaults, got ${JSON.stringify(loaded)}`);
+    }
+    if (!deepEqual(migrateProgress({ version: 2, runs: 7, attempts: "x" }), defaults)) {
+      report.fail("wrong-kind", "runs and attempts of the wrong kind should load as empty");
     }
   }
 
