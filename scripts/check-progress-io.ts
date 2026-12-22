@@ -1,35 +1,13 @@
-// Round-trip and untrusted-input safety assertion for the progress export/import
-// layer. It exercises the REAL exportProgress / importProgress from
-// src/lib/progress-io.ts and defaultProgress from src/lib/progress.ts (never a
-// reimplementation), so a pass is a guarantee about shipped behavior. Export/
-// import is pure (JSON.stringify out; JSON.parse -> migrateProgress in), so it is
-// testable without a browser or a DOM shim — the download/upload UI is separate.
-// The standing rule is the reason this gate exists: a progress file is untrusted
-// input, so import must round-trip without loss AND validate, never throwing into
-// the UI and never silently wiping good progress.
+// Checks saving progress to a file and loading it again. The file can have been edited or
+// come from anywhere, so loading must never throw and never wipe what is there.
 //
-// Assertions (all hard failures, collected and reported together):
-//   round-trip          for representative populated states (one with completed
-//                       lessons / incorrect / flagged / attempts / topicStats /
-//                       flashcards, one with reviewSchedule + runs
-//                       set), importProgress(exportProgress(s)) is { ok: true } and
-//                       its .state deep-equals s — lossless over the full current
-//                       ProgressState shape, including the additive reviewSchedule.
-//   untrusted-rejected  each of a malformed JSON string, "null", a bare number, a
-//                       bare string, and an unknown version returns { ok: false }
-//                       and does NOT throw (every call is wrapped; a throw is a
-//                       hard failure). This is the don't-crash, don't-trust gate.
-//   foreign-upgrades    a v1-shaped blob imports { ok: true } with state.version
-//                       === 2 (upgraded through the same migrateProgress the app
-//                       loads through) and its carried history is not lost.
-//   safe-default-shape  a rejected import exposes no usable state — the failure
-//                       result has ok === false and carries no `state` field, so a
-//                       caller cannot accidentally read a partial/undefined state
-//                       off a refused file (it keeps current progress instead).
+// What fails:
+//   round-trip          progress that comes back different from what was saved
+//   untrusted-rejected  a file that is not progress and is accepted, or throws
+//   foreign-upgrades    progress from version 1 that loses its history
+//   safe-default-shape  a refused file that still hands back something to load
 //
-// Mirrors check-migration.ts / check-drill.ts: a self-contained tsx CLI that
-// collects every failure, prints a grouped report with counts, then exits 0
-// (clean) or 1 (any failure). Run via `npm run check:progress-io`.
+// Run with `npm run check:progress-io`.
 
 import { exportProgress, importProgress } from "../src/lib/progress-io";
 import { defaultProgress } from "../src/lib/progress";
@@ -63,10 +41,7 @@ class Reporter {
   }
 }
 
-// Structural deep equality over the JSON-shaped progress state (plain objects,
-// arrays, and primitives — no Dates, Maps, or functions live in ProgressState).
-// Copied from check-migration.ts: these checks are self-contained CLIs with no
-// shared import. A stable key sort keeps object comparison order-independent.
+// Compares plain JSON, whatever order the keys are in.
 function deepEqual(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (typeof a !== typeof b) return false;
@@ -91,12 +66,8 @@ function deepEqual(a: unknown, b: unknown): boolean {
 function main(): void {
   const report = new Reporter();
 
-  // ---- round-trip: representative populated states survive a round-trip ----
-  // Two states chosen to cover the full current shape between them: the first
-  // exercises the union lists / attempts / topicStats / flashcards, the second
-  // exercises the additive reviewSchedule and runs. Each is built
-  // from defaultProgress() so every field is present and the equality is a
-  // meaningful "lossless" claim, not vacuously true over a near-empty default.
+  // ---- round-trip ----
+  // Between them the two examples have something in every field.
   const stateA: ProgressState = {
     ...defaultProgress(),
     completedLessons: ["intro", "ec2-fundamentals"],
@@ -133,8 +104,6 @@ function main(): void {
   };
 
   for (const [label, state] of [["populated", stateA], ["review-schedule", stateB]] as const) {
-    // Snapshot the input independently of export so a (hypothetical) export
-    // mutation could not hide a round-trip difference.
     const snapshot = JSON.parse(JSON.stringify(state));
     let result;
     try {
@@ -152,10 +121,7 @@ function main(): void {
     }
   }
 
-  // ---- untrusted-rejected: corrupt / foreign input refused, never throws ----
-  // The kinds of payload a hand-edited, truncated, or foreign file deserializes
-  // to. Each must return { ok: false } and MUST NOT throw — a throw would reach
-  // the UI on import, which is the exact failure this layer exists to prevent.
+  // ---- untrusted-rejected ----
   const rejectCases: Array<{ label: string; raw: string }> = [
     { label: "malformed JSON", raw: "{ not json" },
     { label: "JSON null", raw: "null" },
@@ -177,9 +143,7 @@ function main(): void {
       report.fail("untrusted-rejected", `importProgress(${label}) should be refused with { ok: false }, but it was accepted`);
       continue;
     }
-    // ---- safe-default-shape: a refused import exposes no usable state ----
-    // The failure branch must carry only an error string, never a `state`, so a
-    // caller cannot read a partial/undefined progress off a rejected file.
+    // ---- safe-default-shape ----
     if ("state" in result) {
       report.fail("safe-default-shape", `a rejected import (${label}) must not expose a state field the caller could misuse`);
     }
@@ -188,10 +152,7 @@ function main(): void {
     }
   }
 
-  // ---- foreign-upgrades: a v1 blob imports and upgrades to version 2 ----
-  // A real older export the learner might re-import: a v1-shaped blob with carried
-  // history. It must import { ok: true }, be forced to version 2 through the shared
-  // migrator, and not lose its history.
+  // ---- foreign-upgrades ----
   const v1Raw = JSON.stringify({
     version: 1,
     completedLessons: ["intro"],
