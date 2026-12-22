@@ -6,6 +6,32 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A lesson on developer, business, desktop, and IoT services, and sections on AWS
+  Backup, Elastic Disaster Recovery, Transit Gateway, Directory Service, software
+  licensing, rightsizing, the smaller governance tools, and where AWS publishes
+  security information. The exam guide lists all of these and no lesson covered
+  them.
+- 52 questions on those topics, on the current support plans, and on the free
+  resources, teams, and partner programs the exam guide names.
+- The coverage check now fails when any in-scope service is missing from the
+  lessons or is never the subject of a question. It used to check only that each
+  task statement had something, which let 22 services go untaught.
+
+### Changed
+
+- Content now follows version 1.3 of the exam guide (October 29, 2026). The support
+  plans are Basic, Business Support+, Enterprise Support, and Unified Operations.
+  Amazon QuickSight is now Amazon Quick. AWS Migration Hub and Application Discovery
+  Service carry their March 31, 2027 retirement date.
+
+### Removed
+
+- The AWS Snow Family, Amazon Kendra, AWS AppSync, and AWS Audit Manager, which AWS
+  took off the in-scope list, and the four questions that asked about the Snow
+  Family or DataSync.
+
 ## [2.3.1] - 2026-10-03
 
 ### Fixed
