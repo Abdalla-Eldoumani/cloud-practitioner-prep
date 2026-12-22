@@ -22,6 +22,13 @@
 //   topic-covered     the reverse: every question's topic joins >=1 statement in
 //                     the question's OWN domain, so no question is unreachable
 //                     from the coverage map
+//   service-taught    every in-scope service is named in the prose of >=1 lesson
+//   service-asked     every in-scope service is named in the stem or the correct
+//                     answer of >=1 question, so appearing only as a wrong option
+//                     does not count
+//
+// The two service rules exist because a statement can resolve on one of its topics
+// while the rest of what the guide lists under it is missing.
 //
 // The 19 ids are fixed exam facts authored in one pass, so a missing id is ALWAYS
 // a hard failure: there is no CATALOG_COMPLETE-style escape hatch here (the
@@ -33,8 +40,10 @@ import { readFileSync } from "node:fs";
 import { basename, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TASK_STATEMENTS } from "../src/data/blueprint";
+import { ALL_SERVICES } from "../src/data/services/index";
 import { ALL_QUESTIONS } from "../src/data/questions/index";
 import { normalizeTopic } from "../src/lib/topics";
+import type { ServiceEntry } from "../src/lib/types";
 
 // The 19 official CLF-C02 task statement ids, in guide order. This is the
 // completeness manifest: TASK_STATEMENTS must match it exactly.
@@ -63,12 +72,16 @@ const EXPECTED_IDS: readonly string[] = [
 // The "<statement id>:<lesson slug>" pairs where a lesson deliberately covers a
 // statement outside its own domain. Some lessons teach across the domain line:
 // the cloud-computing primer defines the deployment and operating models
-// statement 3.1 asks for, and the monitoring lesson teaches X-Ray for 3.8 and the
-// AWS Health Dashboard for 4.3. Every other cross-domain pairing is a mis-join
+// statement 3.1 asks for, the governance lesson teaches Systems Manager for 3.1,
+// the migration lesson teaches DMS and SCT for 3.4, and the monitoring lesson
+// teaches X-Ray for 3.8 and the AWS Health Dashboard for 4.3. Every other
+// cross-domain pairing is a mis-join
 // (usually a slug pasted under the wrong statement) and fails, so this list stays
 // short and each entry is a deliberate teaching decision, not a convenience.
 const CROSS_DOMAIN_LESSONS: ReadonlySet<string> = new Set<string>([
   "3.1:what-is-cloud-computing",
+  "3.1:governance-and-compliance",
+  "3.4:migration-and-the-caf",
   "3.8:monitoring-cloudwatch-cloudtrail",
   "4.3:monitoring-cloudwatch-cloudtrail",
 ]);
@@ -119,7 +132,7 @@ class Reporter {
     }
 
     if (this.failures.size === 0) {
-      console.log("\nPASS: every statement resolves to a real lesson and question.");
+      console.log("\nPASS: every statement and every in-scope service has a lesson and a question.");
       return;
     }
 
@@ -151,6 +164,23 @@ async function loadLessons(): Promise<Map<string, number>> {
     lessons.set(basename(file, extname(file)), Number(data.domain));
   }
   return lessons;
+}
+
+// Every lesson body as one string, frontmatter removed: the `services` list there
+// names what a lesson is tagged with, not what it teaches.
+async function loadLessonProse(): Promise<string> {
+  const files = await globby(LESSONS_GLOB);
+  return files.map((f) => matter(readFileSync(f, "utf8")).content).join("\n");
+}
+
+// Matches any name a lesson or question would use for a service: the exam name,
+// the exam name without its vendor prefix, or the short form.
+function serviceNamePattern(s: ServiceEntry): RegExp {
+  const names = [s.name, s.name.replace(/^(AWS|Amazon) /, ""), s.shortName ?? ""]
+    .map((n) => n.replace(/\s*\(.*\)$/, ""))
+    .filter((n) => n !== "")
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
+  return new RegExp(`\\b(?:${names.join("|")})(?![A-Za-z])`);
 }
 
 async function main(): Promise<void> {
@@ -290,6 +320,23 @@ async function main(): Promise<void> {
       "topic-covered",
       `topic "${label}" (domain ${domain}) matches no task statement in domain ${domain}: ${ids.length} question(s), e.g. ${ids[0]}`,
     );
+  }
+
+  // service-taught / service-asked: the catalog is held to the exam's in-scope
+  // list by the catalog lint, so walking it here walks that list.
+  const prose = await loadLessonProse();
+  const asked = ALL_QUESTIONS.map((q) => {
+    const correct = new Set(q.correct);
+    return [q.stem, ...q.options.filter((o) => correct.has(o.id)).map((o) => o.text)].join("\n");
+  });
+  for (const service of ALL_SERVICES) {
+    const pattern = serviceNamePattern(service);
+    if (!pattern.test(prose)) {
+      report.fail("service-taught", `${service.name} is in scope but no lesson names it`);
+    }
+    if (!asked.some((text) => pattern.test(text))) {
+      report.fail("service-asked", `${service.name} is in scope but no question asks about it`);
+    }
   }
 
   // Summary header before the detail report.
