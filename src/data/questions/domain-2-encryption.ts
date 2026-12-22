@@ -1,16 +1,6 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, encryption and data-protection cluster.
-// Original practice questions covering encryption at rest and in transit, AWS
-// KMS, AWS Certificate Manager, AWS Secrets Manager and Systems Manager
-// Parameter Store, AWS CloudHSM, and Amazon S3 security (default private
-// access, S3 Block Public Access, bucket policies, versioning and Object Lock).
-// These are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
-//
-// Ids keep their historical d3-storage- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files and
-// stays put when a question is retagged to another domain.
+// Includes what keeps an S3 bucket safe. The rest of S3 is in domain-3-storage.ts.
 export const domain2Encryption: Question[] = [
   {
     id: "d2-enc-01",
