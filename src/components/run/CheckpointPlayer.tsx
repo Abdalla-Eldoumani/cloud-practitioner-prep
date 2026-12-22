@@ -127,7 +127,7 @@ function Checkpoint({ day, runs, week, loaded }: Props & { loaded: LoadedBank })
       <StageBar title={title} steps={{ marks, at, noun: "Question", canShow: () => true, onShow: show }} />
       <Stage>
         <h1 className="sr-only">{title}</h1>
-        <article key={at} className="card card-outlined deal min-h-96 px-5 py-6 sm:px-8.5 sm:py-8">
+        <article key={at} className="card card-outlined deal min-h-96 px-5 py-6 sm:px-8.5 sm:py-8 short:min-h-0 short:py-4.5">
           <p className="t-small mb-2 text-ink-2">
             {at + 1} of {count}
           </p>
