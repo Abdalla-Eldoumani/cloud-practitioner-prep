@@ -9,8 +9,7 @@ export async function getStaticPaths() {
     (l) => !l.data.draft,
   );
 
-  // Canonical reading order: by domain, then by the order field. Prev/next walk
-  // this sequence so a reader can move straight through the whole library.
+  // Previous and next go through the lessons domain by domain.
   const ordered = entries.sort((a, b) => {
     if (a.data.domain !== b.data.domain) return a.data.domain - b.data.domain;
     return a.data.order - b.data.order;
