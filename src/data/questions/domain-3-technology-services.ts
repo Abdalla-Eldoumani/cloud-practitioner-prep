@@ -86,7 +86,7 @@ export const domain3: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes a cloud-based application as one that is fully deployed in the cloud, with all parts of the application running in the cloud. Hybrid connects cloud and non-cloud resources, on-premises runs in your own data center, and colocation is not one of the AWS deployment models.",
+      "When every part of an application runs in the cloud, it is a cloud-based deployment. Hybrid connects cloud and non-cloud resources, on-premises runs in your own data center, and colocation is not one of the AWS deployment models.",
     reference: {
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
@@ -108,7 +108,7 @@ export const domain3: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes a hybrid deployment as connecting infrastructure and applications between cloud-based resources and existing resources that are not in the cloud, most commonly between the cloud and on-premises infrastructure. A fully-cloud or fully-on-premises model would not span both, and public-only is not an AWS deployment model.",
+      "A hybrid deployment connects cloud resources with resources that are not in the cloud, most often in the company's own data center. A fully-cloud or fully-on-premises model would not span both, and public-only is not an AWS deployment model.",
     reference: {
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
@@ -152,7 +152,7 @@ export const domain3: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes hybrid as the way to extend and grow an organization's infrastructure into the cloud while connecting cloud resources to internal systems, which fits a phased migration. An on-premises private cloud keeps everything in the data center and a cloud-based model runs every application fully in the cloud, so neither connects both environments during the transition, and multi-Region describes spreading workloads across AWS Regions rather than one of the cloud, hybrid, or on-premises deployment models.",
+      "Hybrid connects what a company already has to the cloud and lets it grow there, which fits a move in phases. An on-premises private cloud keeps everything in the data center and a cloud-based model runs every application fully in the cloud, so neither connects both environments during the transition, and multi-Region describes spreading workloads across AWS Regions rather than one of the cloud, hybrid, or on-premises deployment models.",
     reference: {
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
@@ -174,7 +174,7 @@ export const domain3: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that on-premises deployment does not provide many of the benefits of cloud computing but is sometimes sought for its ability to provide dedicated resources. Hybrid is a separate model that connects cloud resources to existing non-cloud resources, on-premises runs on your own infrastructure rather than AWS-managed hardware, and paying only for what you consume instead of investing in data centers and servers up front is a benefit of cloud computing, not of on-premises deployment.",
+      "An on-premises deployment gives up many benefits of the cloud, but some companies choose it for dedicated resources. Hybrid is a separate model that connects cloud resources to existing non-cloud resources, on-premises runs on your own infrastructure rather than AWS-managed hardware, and paying only for what you consume instead of investing in data centers and servers up front is a benefit of cloud computing, not of on-premises deployment.",
     reference: {
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
@@ -202,7 +202,7 @@ export const domain3: Question[] = [
       e: "Elastic describes scaling capacity with demand, not where an application is deployed.",
     },
     explanation:
-      "AWS names cloud, hybrid, and on-premises (private cloud) as deployment models, so cloud and hybrid are both correct. Serverless describes running workloads without managing servers, reserved is a purchase option, and elastic describes scaling, none of which is a deployment model.",
+      "Cloud and hybrid are two of the three deployment models. The third is on-premises, also called private cloud. Serverless describes running workloads without managing servers, reserved is a purchase option, and elastic describes scaling, none of which is a deployment model.",
     reference: {
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
