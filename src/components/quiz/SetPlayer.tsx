@@ -258,7 +258,7 @@ export default function SetPlayer(props: Props) {
       <Stage>
         <h1 className="sr-only">{title}</h1>
         {question && step?.order && (
-          <article key={at} className="card card-outlined deal px-5 py-6 sm:px-8.5 sm:py-8">
+          <article key={at} className="card card-outlined deal px-5 py-6 sm:px-8.5 sm:py-8 short:py-4.5">
             {at === 0 && dealt.about && !answered && <p className="t-small mb-3 text-ink-2">{dealt.about}</p>}
             <Stem question={question} clues={answered ? (bank.clues[question.id] ?? []) : undefined} />
             <Options
@@ -270,7 +270,7 @@ export default function SetPlayer(props: Props) {
             />
             <div aria-live="polite">
               {answered && (
-                <div className="rise mt-5">
+                <div className="rise mt-5 short:mt-3">
                   <p className="t-sub pb-0.5">{right ? "Right." : "Not this one."}</p>
                   <Why
                     key={question.id}
