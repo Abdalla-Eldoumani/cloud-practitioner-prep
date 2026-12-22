@@ -4,6 +4,7 @@ import type {
   Confidence,
   Domain,
   ProgressState,
+  RunSession,
 } from "./types";
 import { loadProgress, saveProgress } from "./progress";
 import { nextEntry } from "./review";
@@ -157,9 +158,61 @@ export function reviewQuestion(questionId: string, correct: boolean): void {
 export function recordMockSeen(questionIds: string[]): void {
   if (questionIds.length === 0) return;
   const cur = $progress.get();
-  const mockSeen = { ...(cur.mockSeen ?? {}) };
-  for (const id of questionIds) mockSeen[id] = (mockSeen[id] ?? 0) + 1;
-  commit({ ...cur, mockSeen });
+  commit({ ...cur, mockSeen: countSeen(cur.mockSeen, questionIds) });
+}
+
+function countSeen(
+  seen: Record<string, number> | undefined,
+  ids: readonly string[],
+): Record<string, number> {
+  const next = { ...(seen ?? {}) };
+  for (const id of ids) next[id] = (next[id] ?? 0) + 1;
+  return next;
+}
+
+// Keep an unfinished run, so closing the tab costs nothing.
+export function saveRun(key: string, open: RunSession): void {
+  const cur = $progress.get();
+  const runs = cur.runs ?? {};
+  commit({ ...cur, runs: { ...runs, [key]: { ...runs[key], open } } });
+}
+
+export function dropRun(key: string): void {
+  const cur = $progress.get();
+  const { open: _open, ...rest } = cur.runs?.[key] ?? {};
+  commit({ ...cur, runs: { ...cur.runs, [key]: rest } });
+}
+
+// Finish a run or a checkpoint. Its questions count as seen, so a mock exam later
+// in the week prefers ones the learner has not met.
+export function finishRun(
+  key: string,
+  score: { right: number; total: number },
+  questionIds: readonly string[],
+): void {
+  const cur = $progress.get();
+  commit({
+    ...cur,
+    runs: { ...cur.runs, [key]: { ...score, doneAt: Date.now() } },
+    mockSeen: countSeen(cur.mockSeen, questionIds),
+  });
+}
+
+// Put misses in the review queue, and move questions already in it along when
+// they are answered. This leaves topicStats alone on purpose: an answer given
+// seconds after reading the card says nothing about exam day, and readiness is
+// computed from topicStats.
+export function noteAnswers(results: readonly { questionId: string; correct: boolean }[]): void {
+  const cur = $progress.get();
+  const missed = new Set(cur.incorrectQuestions);
+  const flagged = new Set(cur.flaggedQuestions);
+  const schedule = { ...(cur.reviewSchedule ?? {}) };
+  for (const { questionId, correct } of results) {
+    if (!correct) missed.add(questionId);
+    else if (!missed.has(questionId) && !flagged.has(questionId)) continue;
+    schedule[questionId] = nextEntry(schedule[questionId], correct);
+  }
+  commit({ ...cur, incorrectQuestions: [...missed], reviewSchedule: schedule });
 }
 
 // Clearing from review removes a question from both lists, because the review
