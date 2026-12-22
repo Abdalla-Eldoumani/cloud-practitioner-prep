@@ -398,7 +398,7 @@ export const domain4SupportMigration: Question[] = [
     type: "multi",
     topic: "AWS resources and help",
     difficulty: "medium",
-    stem: "Which TWO AWS resources are intended to help customers learn and get answers, rather than to purchase software or detect threats? (Choose two.)",
+    stem: "Which TWO AWS resources are meant for learning and finding answers? (Choose two.)",
     options: [
       { id: "a", text: "AWS re:Post" },
       { id: "b", text: "AWS Whitepapers and Guides" },
