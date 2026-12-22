@@ -39,7 +39,7 @@ export const domain4CostTools: Question[] = [
     ],
     correct: ["c"],
     explanation:
-      "AWS documents consolidated billing as offered at no additional cost. There is no per-account fee, no percentage, and no setup charge. The benefit is combining accounts onto one bill and sharing volume discounts, not an added expense.",
+      "Consolidated billing comes with AWS Organizations at no additional cost. There is no per-account fee, no percentage, and no setup charge. The benefit is combining accounts onto one bill and sharing volume discounts, not an added expense.",
     reference: {
       label: "Consolidating billing for AWS Organizations (No extra fee)",
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
@@ -109,7 +109,7 @@ export const domain4CostTools: Question[] = [
     ],
     correct: ["b"],
     explanation:
-      "For billing purposes, consolidated billing treats all accounts in the organization as one account, so all accounts can receive the hourly cost benefit of Reserved Instances purchased by any other account when usage matches. The unused reservation benefit does not simply expire and help no one, it can apply beyond the account that bought it rather than ever being locked to the buyer, and AWS does not bill both accounts at On-Demand and refund the difference later. (A management account can turn off Reserved Instance discount sharing on the Billing Preferences page if it does not want this behavior.)",
+      "Consolidated billing treats the organization as one account, so matching instances in any of its accounts can get the discount. An unused reservation is not wasted, because it can apply beyond the account that bought it rather than ever being locked to the buyer, and AWS does not bill both accounts at On-Demand and refund the difference later. (A management account can turn off Reserved Instance discount sharing on the Billing Preferences page if it does not want this behavior.)",
     reference: {
       label: "Reserved Instances under consolidated billing",
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
@@ -385,7 +385,7 @@ export const domain4CostTools: Question[] = [
     ],
     correct: ["b"],
     explanation:
-      "AWS documents that you cannot disable Cost Explorer after you enable it. There is no self-service or Support path to turn it off, and the question of deleting billing data does not arise because it cannot be disabled.",
+      "Once you enable Cost Explorer, you cannot disable it again. There is no self-service or Support path to turn it off, and the question of deleting billing data does not arise because it cannot be disabled.",
     reference: {
       label: "Analyzing your costs and usage with AWS Cost Explorer",
       url: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
@@ -481,7 +481,7 @@ export const domain4CostTools: Question[] = [
       d: "The Pricing Calculator estimates costs before use and Budgets sends threshold alerts; neither stores raw line items or shows spend trends.",
     },
     explanation:
-      "The Cost and Usage Report delivers the most granular line-item data to an S3 bucket for long-term storage and querying, while Cost Explorer provides an in-console visual view of cost trends with no setup. Budgets alerts on thresholds and the Pricing Calculator estimates future costs, so neither fits these two needs.",
+      "The Cost and Usage Report puts every billing line in an S3 bucket for querying, and Cost Explorer shows the trends in the console with no setup. Budgets alerts on thresholds and the Pricing Calculator estimates future costs, so neither fits these two needs.",
     reference: {
       label: "What are AWS Cost and Usage Reports?",
       url: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
@@ -508,7 +508,7 @@ export const domain4CostTools: Question[] = [
       d: "The Cost and Usage Report exports line items rather than sending alerts, and Budgets alerts rather than exports; the alert and export roles are swapped.",
     },
     explanation:
-      "Cost Explorer visualizes and analyzes historical spend, AWS Budgets sends notifications when costs exceed or are forecasted to exceed a threshold, and the Cost and Usage Report exports the most detailed line-item data to Amazon S3. Each of the other mappings swaps at least one of these roles.",
+      "Cost Explorer draws the chart of past spending, AWS Budgets sends the alert, and the Cost and Usage Report exports every line to Amazon S3. Each of the other mappings swaps at least one of these roles.",
     reference: {
       label: "AWS Cost Explorer; AWS Budgets; AWS Cost and Usage Reports",
       url: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
@@ -665,7 +665,7 @@ export const domain4CostTools: Question[] = [
     ],
     correct: ["b"],
     explanation:
-      "The aws: prefix marks AWS-generated cost allocation tags, which AWS defines, creates, and applies. Tags that your team creates are user-defined and cannot use that prefix. It is not a sign of failed activation, and tags are not inherited from Regions.",
+      "The aws: prefix marks the cost allocation tags that AWS itself creates and applies. Tags that your team creates are user-defined and cannot use that prefix. It is not a sign of failed activation, and tags are not inherited from Regions.",
     reference: {
       label: "Organizing and tracking costs using AWS cost allocation tags",
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
