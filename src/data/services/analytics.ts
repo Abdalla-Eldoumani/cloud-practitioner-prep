@@ -131,24 +131,24 @@ export const analytics: ServiceEntry[] = [
   },
   {
     id: "amazon-quicksight",
-    name: "Amazon QuickSight",
-    shortName: "QuickSight",
+    name: "Amazon Quick",
+    shortName: "Quick",
     domain: 3,
     category: "Analytics",
     purpose:
-      "A business intelligence service, now delivered as Amazon Quick Sight within Amazon Quick, for building interactive dashboards, visualizations, and reports from your data.",
+      "A service for exploring business data and building interactive dashboards and reports. The exam guide called it Amazon QuickSight until October 2026, and the dashboard part is now named Quick Sight.",
     whenToUse:
       "Reach for it when you want to turn your data into dashboards and reports that people across an organization can explore.",
     reference: {
-      label: "Amazon Quick Sight (formerly Amazon QuickSight)",
+      label: "Quick Sight, the dashboard part of Amazon Quick",
       url: "https://docs.aws.amazon.com/quick/latest/userguide/quick-bi.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     aliases: [
+      "Amazon QuickSight",
       "QuickSight",
-      "Amazon Quick Sight",
       "Quick Sight",
-      "Amazon Quick",
+      "AWS Quick",
       "BI dashboards",
       "business intelligence",
       "dashboards",
