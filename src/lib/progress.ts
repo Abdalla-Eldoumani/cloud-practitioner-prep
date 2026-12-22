@@ -14,6 +14,7 @@ export function defaultProgress(): ProgressState {
     confidenceByQuestion: {},
     reviewSchedule: {},
     mockSeen: {},
+    runs: {},
   };
 }
 
