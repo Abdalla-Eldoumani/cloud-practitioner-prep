@@ -89,7 +89,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS names save when you commit as the principle behind Savings Plans: you commit to a consistent amount of usage measured in dollars per hour for a one-year or three-year term and pay less than On-Demand. Pay less by using more describes volume-based tiered discounts that need no commitment, an AWS flat-rate plan bundles several services into one price rather than discounting committed usage, and no AWS pricing principle limits savings to a first free year.",
+      "Save when you commit means you promise a steady amount of usage for one or three years and pay less than On-Demand, as with Savings Plans. Pay less by using more describes volume-based tiered discounts that need no commitment, an AWS flat-rate plan bundles several services into one price rather than discounting committed usage, and no AWS pricing principle limits savings to a first free year.",
     reference: {
       label: "AWS Pricing: save when you commit",
       url: "https://aws.amazon.com/pricing/",
@@ -111,7 +111,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS uses volume-based, tiered pricing where the more you use, the less you pay per unit, which AWS states directly for data transfer out and storage. The per-unit price does not increase with volume and is not fixed and unchanging, and the tiered discount is part of standard pricing, so it does not require buying a Savings Plan.",
+      "Some AWS prices come in tiers, such as those for data transfer out and storage, so the more you use, the less you pay per unit. The per-unit price does not increase with volume and is not fixed and unchanging, and the tiered discount is part of standard pricing, so it does not require buying a Savings Plan.",
     reference: {
       label: "AWS Pricing: pay less by using more",
       url: "https://aws.amazon.com/pricing/",
@@ -225,7 +225,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Compute Savings Plans commit to a consistent amount of usage measured in dollars per hour for a one or three year term and apply automatically across instance family, size, Region, operating system, and tenancy, and to Fargate and Lambda. Standard Reserved Instances lock to an instance configuration, and On-Demand and Spot offer no such committed discount with that flexibility.",
+      "A Compute Savings Plan applies to any instance family, size, Region, operating system, and tenancy, and also to Fargate and Lambda. Standard Reserved Instances lock to an instance configuration, and On-Demand and Spot offer no such committed discount with that flexibility.",
     reference: {
       label: "AWS Savings Plans",
       url: "https://aws.amazon.com/savingsplans/compute-pricing/",
@@ -410,7 +410,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS Pricing Calculator is a free planning tool, and AWS states you need no cloud or AWS experience to use it. It charges no monthly subscription fee, it estimates planned usage rather than only running resources, and threshold alerting is the job of AWS Budgets.",
+      "The AWS Pricing Calculator is a free planning tool, and you need no AWS experience to use it. It charges no monthly subscription fee, it estimates planned usage rather than only running resources, and threshold alerting is the job of AWS Budgets.",
     reference: {
       label: "Getting started with AWS Pricing Calculator",
       url: "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html",
@@ -454,7 +454,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states the Free Plan lasts until the earlier of six months from opening the account or exhausting the Free Tier credits. It is not a fixed twelve-month or thirty-day window, and it cannot be extended beyond six months, so it does not wait for the credits to run out when that takes longer.",
+      "The free plan ends six months after you open the account or when the credits run out, whichever comes first. It is not a fixed twelve-month or thirty-day window, and it cannot be extended beyond six months, so it does not wait for the credits to run out when that takes longer.",
     reference: {
       label: "AWS Free Tier FAQs",
       url: "https://aws.amazon.com/free/free-tier-faqs/",
@@ -543,7 +543,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Paying as you go, saving when you commit, and paying less per unit by using more are ways AWS frames its pricing. Charging a higher per-unit rate as usage grows is the opposite of AWS volume-based pricing, so it is the one that does not belong.",
+      "AWS lowers the price per unit as you use more, so charging a higher rate for more usage is the opposite of how its prices work. The other three are the ideas behind them: paying as you go, saving when you commit, and paying less per unit as you use more.",
     reference: {
       label: "AWS Pricing models",
       url: "https://aws.amazon.com/pricing/",
@@ -659,7 +659,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "A Dedicated Host shows you its sockets and physical cores, supports software licenses that are tied to them, lets you choose which host an instance is placed on, and is billed per host. A Dedicated Instance also runs on hardware that is not shared with other AWS accounts, but it is billed per instance, hides the sockets and cores, supports fewer kinds of license, and gives you no choice of host.",
+      "A Dedicated Host shows its sockets and cores and is billed per host, while a Dedicated Instance hides them and is billed per instance. A Dedicated Instance also runs on hardware that is not shared with other AWS accounts, but it supports fewer kinds of license and does not let you choose the host it is placed on.",
     reference: {
       label: "Amazon EC2 Dedicated Hosts",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
@@ -682,7 +682,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Dedicated Hosts provide comprehensive Bring Your Own License support for per-socket, per-core, or per-VM licenses, expose the number of sockets and physical cores, and support host affinity so instances can run on the same physical host over time. Dedicated Instances give no socket or core visibility and only partial BYOL, and default-tenancy On-Demand and Spot do neither.",
+      "A Dedicated Host shows its sockets and physical cores and can keep an instance on the same server over time, which is what licenses tied to hardware need. Dedicated Instances give no socket or core visibility and only partial BYOL, and default-tenancy On-Demand and Spot do neither.",
     reference: {
       label: "Amazon EC2 Dedicated Hosts",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
@@ -797,7 +797,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Spot Instances can be interrupted by EC2 with only a two-minute notice when capacity is needed, so they are the wrong fit for a database that must not be stopped underneath the application. On-Demand, Reserved Instances, and Savings Plans cover continuously running instances that AWS does not reclaim for capacity.",
+      "AWS can interrupt a Spot Instance with only two minutes' notice, so it is wrong for a database that must not be stopped. On-Demand, Reserved Instances, and Savings Plans cover continuously running instances that AWS does not reclaim for capacity.",
     reference: {
       label: "Spot Instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
@@ -844,7 +844,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Standard Reserved Instances provide a larger discount but cannot be exchanged, while Convertible Reserved Instances can be exchanged during the term for another Convertible with new attributes such as instance family or tenancy. A Standard Reserved Instance cannot be exchanged for a Convertible at any time, Convertible still discounts below On-Demand, and Reserved Instances are not interrupted for capacity the way Spot is.",
+      "Standard Reserved Instances have the larger discount but cannot be exchanged, and Convertible ones can be exchanged for others with new attributes. A Standard Reserved Instance cannot be exchanged for a Convertible at any time, Convertible still discounts below On-Demand, and Reserved Instances are not interrupted for capacity the way Spot is.",
     reference: {
       label: "Types of Reserved Instances (offering classes)",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
@@ -890,7 +890,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "EC2 Instance Savings Plans provide savings up to 72 percent off On-Demand in exchange for a commitment to a specific instance family in a chosen Region, which gives the lowest committed price for that family. Compute Savings Plans trade some of that discount for broader flexibility, and On-Demand and Spot do not provide a committed savings rate.",
+      "An EC2 Instance Savings Plan saves up to 72 percent for a commitment to one instance family in one Region. Compute Savings Plans trade some of that discount for broader flexibility, and On-Demand and Spot do not provide a committed savings rate.",
     reference: {
       label: "Savings Plans types",
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
@@ -913,7 +913,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "A Savings Plan lowers the rate AWS charges for usage that matches the plan, and AWS applies it automatically to that usage each hour up to the committed dollar-per-hour amount, so the team does not stop, tag, modify, or relaunch instances to receive it. Usage above the hourly commitment is charged at On-Demand rates, so the discount covers usage up to the commitment, not above it. There is no separate Savings Plan instance type to launch.",
+      "AWS applies a Savings Plan to matching usage every hour on its own, so nobody has to stop, tag, or relaunch anything. Usage above the hourly commitment is charged at On-Demand rates, so the discount covers usage up to the commitment, not above it. There is no separate Savings Plan instance type to launch.",
     reference: {
       label: "Understanding how Savings Plans apply to your usage",
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html",
@@ -1079,7 +1079,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS lists On-Demand Instances, Savings Plans, Reserved Instances, Spot Instances, Dedicated Hosts, and Capacity Reservations among EC2 pricing and purchase options, so On-Demand and Spot are valid. Prepaid Hardware Instances, Lifetime License Instances, and Trial-Only Instances are not EC2 options.",
+      "On-Demand and Spot are both ways to buy EC2 capacity, along with Savings Plans, Reserved Instances, Dedicated Hosts, and Capacity Reservations. Prepaid Hardware Instances, Lifetime License Instances, and Trial-Only Instances are not EC2 options.",
     reference: {
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
@@ -1147,7 +1147,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a", "b", "c"],
     explanation:
-      "AWS charges for the compute you run, the storage you use, and the data you transfer out: the AWS pricing page prices services such as Amazon S3 and data transfer out of Amazon EC2 in tiers, so the more you use the less you pay per gigabyte. Inbound data transfer from the internet is free of charge, and the number of users in an identity provider is not something AWS bills for.",
+      "AWS charges for the compute you run, the storage you use, and the data you transfer out. Services such as Amazon S3 and data transfer out are priced in tiers, so the more you use, the less you pay per gigabyte. Inbound data transfer from the internet is free of charge, and the number of users in an identity provider is not something AWS bills for.",
     reference: {
       label: "AWS Pricing overview",
       url: "https://aws.amazon.com/pricing/",
