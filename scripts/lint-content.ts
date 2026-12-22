@@ -27,17 +27,6 @@ import {
 import { DOMAIN_QUESTION_FLOORS } from "../src/lib/constants";
 import type { Domain, Question } from "../src/lib/types";
 
-// Justified exceptions to the whole-bank ACC-04 coverage gate, by question id.
-// Starts EMPTY. An id is added only with a written one-line justification when a
-// later content pass confirms the explanation genuinely addresses every
-// distractor in prose the token heuristic cannot detect (for example a purely
-// conceptual true/false distractor with no nameable distinguishing term). A bare
-// warning is never an acceptable substitute for a hard failure here; this list
-// is the only sanctioned escape, and every entry is tracked in the summary.
-const ACC04_COVERAGE_ALLOWLIST: ReadonlySet<string> = new Set<string>([
-  // (empty — populated by later content plans with a justification per id)
-]);
-
 const VALID_DOMAINS: ReadonlySet<number> = new Set([1, 2, 3, 4]);
 const LESSONS_GLOB = resolveGlob("../src/content/lessons/*.mdx");
 const QUESTION_FILES_GLOB = resolveGlob("../src/data/questions/domain-*.ts");
@@ -173,18 +162,16 @@ async function main(): Promise<void> {
 
     // An option whose words are all in the right answer as well cannot be checked this
     // way.
-    if (!ACC04_COVERAGE_ALLOWLIST.has(q.id)) {
-      const explanationLower = q.explanation.toLowerCase();
-      const tokensByOption = incorrectOptionTokens(q);
-      for (const [optionId, tokens] of Object.entries(tokensByOption)) {
-        if (tokens.length === 0) continue;
-        const covered = tokens.some((t) => explanationLower.includes(t));
-        if (!covered) {
-          report.fail(
-            "acc04-coverage",
-            `${q.id}: explanation does not name distractor "${optionId}" (none of: ${tokens.slice(0, 6).join(", ")})`,
-          );
-        }
+    const explanationLower = q.explanation.toLowerCase();
+    const tokensByOption = incorrectOptionTokens(q);
+    for (const [optionId, tokens] of Object.entries(tokensByOption)) {
+      if (tokens.length === 0) continue;
+      const covered = tokens.some((t) => explanationLower.includes(t));
+      if (!covered) {
+        report.fail(
+          "wrong-options",
+          `${q.id}: explanation does not name distractor "${optionId}" (none of: ${tokens.slice(0, 6).join(", ")})`,
+        );
       }
     }
 
@@ -223,9 +210,6 @@ async function main(): Promise<void> {
   );
   console.log(
     `  domain counts: ${JSON.stringify(counts)} (floors ${JSON.stringify(DOMAIN_QUESTION_FLOORS)})`,
-  );
-  console.log(
-    `  ACC-04 coverage allowlist: ${ACC04_COVERAGE_ALLOWLIST.size}${ACC04_COVERAGE_ALLOWLIST.size > 0 ? ` (${[...ACC04_COVERAGE_ALLOWLIST].join(", ")})` : " (empty)"}`,
   );
 
   report.print();
