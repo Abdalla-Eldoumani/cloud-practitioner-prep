@@ -76,9 +76,6 @@ export default function RegionsAzDiagram() {
   );
 }
 
-// The inline knowledge-check datum the lesson embeds after the diagram. Single
-// answer, stable option ids, no option-letter or positional phrasing; the
-// explanation names option CONTENT. Traces to the Regions/AZs AWS page.
 const regionsAzCheck: KnowledgeCheckDatum = {
   prompt:
     "How does AWS organize Regions and Availability Zones, and where do edge locations fit?",
