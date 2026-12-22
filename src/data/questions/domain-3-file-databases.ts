@@ -214,21 +214,21 @@ export const domain3FileDatabases: Question[] = [
     type: "single",
     topic: "Hybrid and transfer services",
     difficulty: "hard",
-    stem: "A retailer keeps an on-premises application running for years and wants ongoing, continuous access from that application to data stored in AWS over its network connection. Which service fits this need better than the Snow Family?",
+    stem: "A retailer will keep an application running in its own building for years. The application needs steady access to files stored in AWS, using the file protocols it already speaks. Which service fits this need?",
     options: [
-      { id: "a", text: "AWS Storage Gateway, for ongoing hybrid access to cloud storage over the network." },
-      { id: "b", text: "AWS Snowball Edge, for ongoing hybrid access to cloud storage over the network." },
-      { id: "c", text: "Amazon Redshift, for ongoing hybrid file access." },
-      { id: "d", text: "Amazon Neptune, for ongoing hybrid file access." },
+      { id: "a", text: "AWS Storage Gateway" },
+      { id: "b", text: "AWS Transit Gateway" },
+      { id: "c", text: "AWS Application Migration Service" },
+      { id: "d", text: "Amazon Redshift" },
     ],
     correct: ["a"],
     explanation:
-      "AWS Storage Gateway provides continuous hybrid access between on-premises applications and AWS storage over the network, which suits a long-running on-premises workload. Snowball Edge in the Snow Family is for one-time or periodic physical data transfer rather than continuous online access, and Redshift and Neptune are databases.",
+      "AWS Storage Gateway gives on-premises applications ongoing access to AWS storage over standard protocols such as NFS and SMB, with a local cache for recent files. AWS Transit Gateway connects networks, AWS Application Migration Service would move the application's server out of the building, and Amazon Redshift is a data warehouse.",
     reference: {
       label: "AWS Storage Gateway",
       url: "https://aws.amazon.com/storagegateway/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["Storage Gateway", "Snow Family"],
   },
   {
@@ -786,16 +786,16 @@ export const domain3FileDatabases: Question[] = [
       { id: "b", text: "A managed in-memory cache to speed up repeated reads: Amazon ElastiCache" },
       { id: "c", text: "A managed relational database for an existing MySQL app: Amazon DynamoDB" },
       { id: "d", text: "A graph database for connected data: Amazon RDS" },
-      { id: "e", text: "Ongoing online access from on-premises apps to cloud storage: AWS Snowball Edge" },
+      { id: "e", text: "Ongoing access to cloud storage for on-premises apps: AWS Backup" },
     ],
     correct: ["a", "b"],
     explanation:
-      "Amazon EFS provides a shared NFS file system for many Linux instances, and Amazon ElastiCache is a managed in-memory cache for repeated reads. A managed relational MySQL app belongs on Amazon RDS rather than NoSQL DynamoDB, a graph database is Amazon Neptune rather than RDS, and ongoing online access from on-premises applications to cloud storage is AWS Storage Gateway, while Snowball Edge is a physical device for moving data.",
+      "Amazon EFS provides a shared NFS file system for many Linux instances, and Amazon ElastiCache is a managed in-memory cache for repeated reads. A managed relational MySQL app belongs on Amazon RDS rather than NoSQL DynamoDB, a graph database is Amazon Neptune rather than RDS, and ongoing access to cloud storage for on-premises apps is AWS Storage Gateway, while AWS Backup makes and keeps copies of data.",
     reference: {
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EFS", "ElastiCache", "RDS", "Neptune", "Snow Family"],
   },
   {
