@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useModalDialog } from "./useModalDialog";
 
 // The list behind "?". CommandPalette opens it, so only one of the two is ever open.
@@ -22,19 +22,7 @@ export default function ShortcutsHelp({ open, onClose }: ShortcutsHelpProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  useModalDialog({ open, dialogRef, initialFocusRef: closeRef });
-
-  useEffect(() => {
-    if (!open) return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
+  useModalDialog({ open, onClose, dialogRef, initialFocusRef: closeRef });
 
   if (!open) return null;
 
