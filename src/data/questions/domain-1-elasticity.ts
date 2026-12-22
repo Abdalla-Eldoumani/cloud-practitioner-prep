@@ -26,10 +26,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "AWS describes elasticity as adding or removing resources automatically so they closely match the current demand, so capacity grows for the spike and shrinks afterward. High availability and fault tolerance keep a workload running through failures rather than matching capacity to demand, and economies of scale is the advantage that lowers pay-as-you-go prices because AWS aggregates usage from many customers.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-02",
@@ -70,10 +70,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "The Well-Architected Framework describes a scalable workload as providing elasticity to add or remove resources automatically so they closely match the current demand, and this system adds capacity by hand and never removes it. A larger instance type is still a fixed size chosen by hand, a load balancer spreads requests across the servers it already has without changing how many there are, and a Multi-AZ deployment improves availability rather than matching capacity to demand.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-04",
@@ -92,10 +92,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Adding more instances to spread the load is horizontal scaling, also called scaling out. Vertical scaling means changing one instance to a larger type, load balancing only distributes traffic across the instances that already exist rather than adding capacity, and scaling in is the opposite direction, removing instances as demand falls.",
     reference: {
-      label: "Reliability Pillar: scale horizontally to increase aggregate workload availability",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EC2"],
   },
   {
@@ -166,10 +166,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "AWS describes a scalable workload as providing elasticity to add or remove resources automatically so that they closely match the current demand, so resources are both added as demand rises and removed as it falls. Moving to a larger instance type by hand is a manual resize, keeping a standby copy in a second Region is a disaster recovery approach, and spreading requests across a fixed fleet is load balancing, none of which changes capacity with demand.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-14",
@@ -211,10 +211,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Elasticity is adding or removing resources automatically so they closely match demand as it rises and falls, exactly what an Auto Scaling group does during and after a surge. Manually resizing a server, buying ahead once a year, and merely being designed to grow show scalability or planning, not the automatic two-way response that defines elasticity.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EC2 Auto Scaling"],
   },
   {
@@ -234,10 +234,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Scaling horizontally to increase aggregate workload availability means replacing one large resource with multiple small resources to reduce the impact of a single failure and to avoid a common point of failure. Automatically recover from failure is about running automation when a KPI threshold is breached, manage change through automation is about making infrastructure changes with automation, and test recovery procedures is about simulating failures to validate recovery; none of them describes swapping one large resource for many small ones.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-17",
@@ -296,16 +296,16 @@ export const domain1Elasticity: Question[] = [
       { id: "b", text: "Stop guessing capacity" },
       { id: "c", text: "Implement a strong identity foundation" },
       { id: "d", text: "Adopt a consumption model" },
-      { id: "e", text: "Use serverless architectures" },
+      { id: "e", text: "Deploy workloads closer to your customers" },
     ],
     correct: ["a", "b"],
     explanation:
-      "Automatically recover from failure and stop guessing capacity are two of the reliability design principles, alongside testing recovery procedures, scaling horizontally, and managing change through automation. Implement a strong identity foundation is a security design principle, adopt a consumption model is a cost optimization design principle, and use serverless architectures is a performance efficiency design principle.",
+      "Automatically recover from failure and stop guessing capacity are two of the reliability design principles, alongside testing recovery procedures, scaling horizontally, and managing change through automation. Implement a strong identity foundation is a security design principle, adopt a consumption model is a cost optimization design principle, and deploy workloads closer to your customers is a performance efficiency design principle.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-21",
@@ -351,10 +351,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Vertical scaling enlarges one resource and leaves it as a single point of failure, while horizontal scaling adds multiple smaller resources, which AWS recommends to reduce the impact of a single failure on the workload. Swapping the two definitions is wrong, horizontal scaling can be automated rather than being a manual-only approach, and spreading requests across multiple resources avoids a common point of failure without the workload needing to span two Regions.",
     reference: {
-      label: "Reliability Pillar: scale horizontally to increase aggregate workload availability",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-24",
@@ -373,10 +373,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Reliability is about a workload recovering from failure and continuing to meet demand, which AWS supports through principles like automatically recovering from failure and scaling horizontally. Meeting a latency target is a performance requirement, the concern of the performance efficiency pillar, a single powerful server is a single point of failure, and being deployed in more than one AWS Region is one possible design choice rather than what reliability means.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "AWS Well-Architected Framework: reliability",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-27",
@@ -395,10 +395,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "The Well-Architected Framework describes elasticity as adding or removing resources automatically so they closely match the current demand, so adding servers by hand through the console is not elastic, and nothing removes them when demand falls. Elasticity is not limited to storage, it does not require running in two AWS Regions, and buying Reserved Instances for the expected peak is a pricing commitment rather than a way to match capacity to demand.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-28",
@@ -439,10 +439,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Monitoring demand and automating the addition or removal of resources keeps capacity at the optimal level, avoiding both over-provisioning and under-provisioning that leads to resource saturation, so neither idle capacity nor saturation remains as a risk. Single points of failure are addressed by a different principle, scaling horizontally, rather than by matching capacity to demand.",
     reference: {
-      label: "Reliability Pillar: stop guessing capacity",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-31",
@@ -461,10 +461,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Frequent, unpredictable bursts need elasticity: adding resources automatically for each burst and removing them afterward so capacity closely matches the current demand, with no manual step. Scalability alone allows growth but not automatic contraction, spreading across Availability Zones improves availability without changing capacity to match each burst, and agility makes resources quick to provision on request but does not add and remove them automatically.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-33",
@@ -484,10 +484,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "AWS describes elasticity as adding or removing resources automatically so they closely match the current demand, so both automatic expansion on rising demand and automatic release on falling demand are required. Spreading requests across existing instances is load balancing, replacing an unhealthy instance is a fault tolerance behavior that keeps the same capacity, and a standby copy in a second Region is a disaster recovery approach; none of them changes capacity with demand.",
     reference: {
-      label: "Well-Architected Framework: REL 7, adapt to changes in demand",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-07.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-34",
@@ -530,10 +530,10 @@ export const domain1Elasticity: Question[] = [
     explanation:
       "Horizontal scaling adds more resources, such as more EC2 instances behind a load balancer or a larger desired count in an Auto Scaling group. Changing one instance to a bigger type, adding memory to one server, and upgrading a single database instance are all vertical scaling.",
     reference: {
-      label: "Reliability Pillar: scale horizontally to increase aggregate workload availability",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EC2", "EC2 Auto Scaling"],
   },
   {
@@ -570,17 +570,17 @@ export const domain1Elasticity: Question[] = [
       { id: "a", text: "You can test how your workload fails and validate recovery procedures." },
       { id: "b", text: "Infrastructure changes should be made using automation." },
       { id: "c", text: "Workloads should apply security at all layers of the architecture." },
-      { id: "d", text: "Teams should analyze and attribute expenditure to workload owners." },
-      { id: "e", text: "Serverless architectures should replace servers you run and maintain." },
+      { id: "d", text: "Teams should trace the cost of each workload to its owner." },
+      { id: "e", text: "Workloads should be deployed closer to the customers who use them." },
     ],
     correct: ["a", "b"],
     explanation:
-      "Testing recovery procedures by simulating failures and managing change through automation are both reliability design principles. Applying security at all layers is a security design principle, analyzing and attributing expenditure is a cost optimization design principle, and using serverless architectures is a performance efficiency design principle, so none of them is a reliability principle.",
+      "Testing recovery procedures by simulating failures and managing change through automation are both reliability design principles. Applying security at all layers is a security design principle, tracing the cost of a workload to its owner is a cost optimization design principle, and deploying closer to customers is a performance efficiency design principle, so none of them is a reliability principle.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-41",
@@ -598,11 +598,11 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS recommends configuring Auto Scaling for resources such as Amazon EC2 instances and Amazon ECS tasks so they scale out and in automatically as needed, which is elasticity. A single larger EC2 instance is a fixed size chosen for the peak, a fixed fleet behind a load balancer with no scaling policy never changes its instance count, and Reserved Instances are a pricing commitment rather than a scaling mechanism.",
+      "An elastic workload adds and removes resources automatically so that capacity follows demand. An EC2 Auto Scaling group with scaling policies does that with instances, and Amazon ECS service auto scaling does it with tasks. A single larger EC2 instance is a fixed size chosen for the peak, a fixed fleet behind a load balancer with no scaling policy never changes its instance count, and Reserved Instances are a pricing commitment rather than a scaling mechanism.",
     reference: {
-      label: "REL07-BP01 Use automation when obtaining or scaling resources",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_adapt_to_changes_autoscale_adapt.html",
+      label: "REL07: design your workload to adapt to changes in demand",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
 ];
