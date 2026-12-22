@@ -11,11 +11,8 @@ import type { CompareGroup } from "../../lib/types";
 // You manage / Best for / Watch out for. Cells are kept to one or two short
 // sentences so the stacked mobile layout stays legible.
 //
-// Security group vs Network ACL is the one comparison NOT modelled here: both
-// are VPC features, not standalone in-scope services, so neither has a
-// ServiceEntry id to key on. It ships as a static, hand-built table in
-// catalog.astro (keyed on plain concept labels) so this array stays fully
-// id-resolved and the lint stays green without a concept-key exception.
+// Security groups and network ACLs are compared too, but both are features of a
+// VPC with no entry in the catalog, so their table is written out in catalog.astro.
 //
 // The RDS vs DynamoDB vs Redshift group's serviceIds is the sole place those
 // three ids are linked: the content files authored amazon-rds/amazon-dynamodb
@@ -28,14 +25,14 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "cloudtrail-vs-cloudwatch-vs-config",
     title: "CloudTrail vs CloudWatch vs Config",
     framing:
-      "three records of your account — who did what, how it is performing, and how it is configured.",
+      "Three records of your account: who did what, how things perform, and how they are set up.",
     serviceIds: ["aws-cloudtrail", "amazon-cloudwatch", "aws-config"],
     rows: [
       {
         axis: "What it is",
         cells: {
           "aws-cloudtrail":
-            "A log of the API calls and account activity — who did what, when, and from where.",
+            "A log of the API calls and account activity: who did what, when, and from where.",
           "amazon-cloudwatch":
             "A monitoring service for metrics, logs, alarms, and dashboards of how resources are performing.",
           "aws-config":
@@ -68,7 +65,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         axis: "Watch out for",
         cells: {
           "aws-cloudtrail":
-            "It records activity, not performance — it will not tell you a server is slow.",
+            "It records activity, not performance. It will not tell you a server is slow.",
           "amazon-cloudwatch":
             "It watches metrics and logs, not the identity behind an API call.",
           "aws-config":
@@ -82,7 +79,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "guardduty-vs-inspector-vs-macie-vs-detective",
     title: "GuardDuty vs Inspector vs Macie vs Detective",
     framing:
-      "four security services that each find — or investigate — a different kind of problem.",
+      "Four security services, each for a different kind of problem.",
     serviceIds: [
       "amazon-guardduty",
       "amazon-inspector",
@@ -149,7 +146,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "sqs-vs-sns-vs-eventbridge",
     title: "SQS vs SNS vs EventBridge",
     framing:
-      "three ways to move messages between parts of a system — a queue, a broadcast, and an event bus.",
+      "Three ways to pass messages between parts of a system: a queue, a broadcast, and an event bus.",
     serviceIds: ["amazon-sqs", "amazon-sns", "amazon-eventbridge"],
     rows: [
       {
@@ -193,7 +190,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "amazon-sns":
             "Subscribers must handle the push; if one is down it can miss the broadcast.",
           "amazon-eventbridge":
-            "It routes by rules, not a simple queue or a plain broadcast — more capable, more to configure.",
+            "It routes by rules, where a queue only stores and a broadcast only repeats, so there is more to configure.",
         },
       },
     ],
@@ -203,7 +200,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "shield-vs-waf",
     title: "Shield vs WAF",
     framing:
-      "two edge protections at different layers — blunt-force DDoS defense vs precise web-request filtering.",
+      "Two protections at the edge: one holds off floods of traffic, the other filters web requests.",
     serviceIds: ["aws-shield", "aws-waf"],
     rows: [
       {
@@ -249,7 +246,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "organizations-vs-control-tower",
     title: "Organizations vs Control Tower",
     framing:
-      "the building block for many accounts vs the guided, governed setup built on top of it.",
+      "The building block for running many accounts, and the ready-made setup that sits on top of it.",
     serviceIds: ["aws-organizations", "aws-control-tower"],
     rows: [
       {
@@ -285,7 +282,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "aws-organizations":
             "It is the toolbox, not a finished setup; you design the governance yourself.",
           "aws-control-tower":
-            "It uses Organizations underneath — it adds automation and guardrails, it does not replace it.",
+            "It uses Organizations underneath. It adds automation and guardrails on top and does not replace it.",
         },
       },
     ],
@@ -295,7 +292,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "trusted-advisor-vs-well-architected-tool",
     title: "Trusted Advisor vs Well-Architected Tool",
     framing:
-      "live automated checks of your account vs a structured, manual review of a workload.",
+      "Automated checks of your live account, and a guided review that people do of one workload.",
     serviceIds: ["aws-trusted-advisor", "aws-well-architected-tool"],
     rows: [
       {
@@ -341,7 +338,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "ec2-vs-lambda-vs-fargate",
     title: "EC2 vs Lambda vs Fargate",
     framing:
-      "three ways to run code, from a full server you manage to no servers at all.",
+      "Three ways to run code, from a server you manage yourself to no servers at all.",
     serviceIds: ["amazon-ec2", "aws-lambda", "aws-fargate"],
     rows: [
       {
@@ -385,7 +382,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "aws-lambda":
             "Built for short tasks with a run-time limit; not for long-running or stateful processes.",
           "aws-fargate":
-            "You still build and run containers — it removes the servers, not the container work.",
+            "You still build and run containers. It takes away the servers, not the container work.",
         },
       },
     ],
@@ -395,7 +392,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "s3-vs-ebs-vs-efs",
     title: "S3 vs EBS vs EFS",
     framing:
-      "object vs block vs file — three storage shapes for three different jobs.",
+      "Three kinds of storage: whole objects, a disk for one server, and a shared file system.",
     serviceIds: ["amazon-s3", "amazon-ebs", "amazon-efs"],
     rows: [
       {
@@ -424,7 +421,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         axis: "Best for",
         cells: {
           "amazon-s3":
-            "Backups, media, data lakes, static assets — anything addressed as whole objects.",
+            "Backups, media, data lakes, static assets: anything you work with as whole objects.",
           "amazon-ebs":
             "A boot disk or database storage for one EC2 instance that needs low-latency block access.",
           "amazon-efs":
@@ -449,7 +446,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "rds-vs-dynamodb-vs-redshift",
     title: "RDS vs DynamoDB vs Redshift",
     framing:
-      "relational vs NoSQL vs data warehouse — three database shapes for three workloads.",
+      "Three kinds of database: relational, NoSQL, and a warehouse for analysis.",
     serviceIds: ["amazon-rds", "amazon-dynamodb", "amazon-redshift"],
     rows: [
       {
