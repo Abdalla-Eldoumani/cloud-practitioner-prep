@@ -17,9 +17,8 @@ export function defaultProgress(): ProgressState {
   };
 }
 
-// localStorage can be absent (SSR), disabled, or throw in private mode. Probe once
-// and fall back to an in-memory store so the app stays usable, warning the user
-// elsewhere that progress will not persist.
+// Storage can be missing, switched off, or throw in a private window. The site then keeps
+// progress in memory and says that it will not last.
 let storageWorks: boolean | null = null;
 let memoryFallback: string | null = null;
 
@@ -87,11 +86,9 @@ export function loadProgress(): ProgressState {
   const raw = canUseStorage() ? safeGet() : memoryFallback;
   if (!raw) return defaultProgress();
   try {
-    // Parse loosely (untrusted input), then hand the unknown to the pure
-    // migrator so the upgrade path the check exercises is identical to shipped.
     return migrateProgress(JSON.parse(raw));
   } catch {
-    // corrupt payload: start clean rather than crash, never throw into the UI.
+    // Unreadable, so start clean.
     return defaultProgress();
   }
 }
@@ -114,7 +111,7 @@ function safeSet(raw: string): void {
   try {
     window.localStorage.setItem(KEY, raw);
   } catch {
-    // storage went away mid-session: degrade to memory
+    // Storage went away while the page was open.
     storageWorks = false;
     memoryFallback = raw;
   }
