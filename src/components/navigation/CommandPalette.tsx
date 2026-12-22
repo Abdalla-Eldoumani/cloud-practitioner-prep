@@ -320,10 +320,7 @@ export default function CommandPalette() {
         </div>
       )}
 
-      {/* The result count, announced politely (lagged with the deferred query,
-          not on every keystroke), without moving focus. Lives outside the
-          conditional so the count change is announced even as the dialog
-          re-renders; it is empty and silent while the palette is closed. */}
+      {/* Always on the page: screen readers only announce changes to text that was already there. */}
       <p role="status" aria-live="polite" className="sr-only">
         {open ? countLabel : ""}
       </p>
