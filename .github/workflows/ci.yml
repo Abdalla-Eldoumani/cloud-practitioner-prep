@@ -8,8 +8,7 @@ jobs:
   build-and-check:
     name: Build and check
     runs-on: ubuntu-latest
-    # The live link check walks ~340 AWS doc URLs sequentially, so the job
-    # needs more than the usual headroom.
+    # The link check opens every AWS page the site cites, one after another.
     timeout-minutes: 30
 
     steps:
@@ -25,8 +24,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Build first: it type-checks and emits dist/, which the PWA build
-      # contract step below asserts over.
+      # Also checks the types. The offline check at the end reads the result.
       - name: Build
         run: npm run build
 
@@ -47,9 +45,8 @@ jobs:
       - name: Coverage lint
         run: npm run lint:coverage
 
-      # Hits every AWS reference live (no proxy on hosted runners). A flagged
-      # URL is a redirect to a new path, which is a content fix; an
-      # intermittent network blip reds the run and is a re-run.
+      # A page that moved needs its new address in the content. A network failure
+      # only needs another run.
       - name: Link check (live)
         run: npm run lint:links:live
         timeout-minutes: 20
@@ -84,7 +81,5 @@ jobs:
       - name: Navigation checks
         run: npm run check:nav
 
-      # Runs last: asserts the manifest, icons, service worker, and precache
-      # over the dist/ produced by the build step above.
       - name: PWA build contract
         run: npm run check:pwa
