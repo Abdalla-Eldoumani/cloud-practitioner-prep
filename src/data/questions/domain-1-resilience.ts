@@ -29,10 +29,10 @@ export const domain1Resilience: Question[] = [
     explanation:
       "Fault tolerance is the ability to keep operating through the failure of a component, which AWS enables by spreading work across redundant resources such as multiple Availability Zones. Adding capacity as demand rises describes elasticity, and restoring from backups or restarting within an agreed recovery time describes recovery after an interruption, whereas a fault-tolerant workload keeps working without that interruption.",
     reference: {
-      label: "Reliability Pillar: deploy the workload to multiple locations",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      label: "REL10-BP01: deploy the workload to multiple locations",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-05",
@@ -40,7 +40,7 @@ export const domain1Resilience: Question[] = [
     type: "single",
     topic: "Resiliency",
     difficulty: "medium",
-    stem: "In the AWS Well-Architected Framework, resiliency is described as the ability of a workload to do which of the following?",
+    stem: "In the AWS Well-Architected Framework, resilience is the ability of a workload to do which of the following?",
     options: [
       { id: "a", text: "Recover from infrastructure or service disruptions and dynamically acquire resources to meet demand." },
       { id: "b", text: "Protect data, systems, and assets by applying cloud security technologies." },
@@ -49,12 +49,12 @@ export const domain1Resilience: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS defines resiliency as the ability of a workload to recover from infrastructure or service disruptions, dynamically acquire computing resources to meet demand, and mitigate disruptions. Protecting data, systems, and assets describes the Security pillar, delivering business value at the lowest price point describes Cost Optimization, and building software correctly while delivering a great customer experience describes Operational Excellence.",
+      "AWS defines resilience as the ability of a workload to recover from infrastructure or service disruptions, acquire computing resources dynamically to meet demand, and mitigate disruptions. Protecting data, systems, and assets describes the Security pillar, delivering business value at the lowest price point describes Cost Optimization, and building software correctly while delivering a great customer experience describes Operational Excellence.",
     reference: {
-      label: "Reliability Pillar: resiliency and the components of reliability",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/resiliency-and-the-components-of-reliability.html",
+      label: "AWS Well-Architected Framework: reliability",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-06",
@@ -95,10 +95,10 @@ export const domain1Resilience: Question[] = [
     explanation:
       "AWS lists automatically recover from failure as a reliability design principle: monitor key indicators and run automation to work around or repair failures, ideally before they affect users. Stop guessing capacity is about matching resources to demand, manage change through automation is about how changes reach the infrastructure, and a strong identity foundation is a Security pillar principle built on least privilege.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-08",
@@ -117,10 +117,10 @@ export const domain1Resilience: Question[] = [
     explanation:
       "AWS calls out test recovery procedures as a design principle: the cloud lets you simulate different failures and validate recovery paths, exposing and fixing problems before a real failure. Stop guessing capacity addresses resource saturation, manage change through automation covers how changes are tracked and reviewed, and automatically recover from failure relies on monitoring to trigger repairs; none of them tells the team to exercise an untested plan.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-09",
@@ -139,10 +139,10 @@ export const domain1Resilience: Question[] = [
     explanation:
       "Scale horizontally to increase aggregate workload availability means replacing one large resource with multiple small ones and distributing requests so they do not share a common point of failure. Automatically recover from failure is about running automation when monitoring detects a problem, while stop guessing capacity and manage change through automation are separate principles addressing right-sizing and deployment.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-10",
@@ -160,12 +160,12 @@ export const domain1Resilience: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Stop guessing capacity and manage change through automation are two of the reliability design principles AWS lists, alongside automatic recovery, testing recovery, and horizontal scaling. Implement a strong identity foundation is a Security principle, adopt a consumption model is a Cost Optimization principle, and go global in minutes is a Performance Efficiency principle.",
+      "Stop guessing capacity and manage change through automation are two of the reliability design principles AWS lists, alongside automatic recovery, testing recovery, and horizontal scaling. Implement a strong identity foundation is a Security principle, adopt a consumption model is a Cost Optimization principle, and go global in minutes is one of the six advantages of cloud computing rather than a design principle of a pillar.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-30",
@@ -184,10 +184,10 @@ export const domain1Resilience: Question[] = [
     explanation:
       "AWS states that loose coupling isolates the behavior of a component from the others that depend on it, so a failure in one is isolated from others and resilience improves. Loose coupling does not by itself encrypt data passed between components, deploying the whole application as one unit describes a monolith, and requiring all components to respond synchronously to every request reintroduces tight coupling and shared failure.",
     reference: {
-      label: "Reliability Pillar: implement loosely coupled dependencies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_loosely_coupled_system.html",
+      label: "REL04-BP02: implement loosely coupled dependencies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-32",
@@ -207,10 +207,10 @@ export const domain1Resilience: Question[] = [
     explanation:
       "AWS describes loose coupling using intermediate durable layers such as an Amazon SQS queue and making interactions asynchronous when an immediate response is not needed, so components are isolated from one another. A shared database schema and synchronous calls that wait on the next tier are tightly coupled patterns, and scaling a component vertically changes its instance size without decoupling anything.",
     reference: {
-      label: "Reliability Pillar: implement loosely coupled dependencies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_loosely_coupled_system.html",
+      label: "REL04-BP02: implement loosely coupled dependencies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["SQS"],
   },
   {
@@ -235,9 +235,9 @@ export const domain1Resilience: Question[] = [
     explanation:
       "AWS states the reliability design principle manage change through automation as: changes to your infrastructure should be made using automation, and the changes that must be managed include changes to the automation, which can then be tracked and reviewed. Test recovery procedures is about simulating failures in the cloud to validate the recovery path before a real event. Scale horizontally replaces one large resource with multiple small resources so a single failure affects less of the workload. Automatically recover from failure is about monitoring key performance indicators and starting automation when a threshold is breached.",
     reference: {
-      label: "Reliability Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-dp.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
 ];
