@@ -1,12 +1,7 @@
 import type { Question } from "../../lib/types";
 
-// Domain 1: Cloud Concepts, the core-concepts cluster. Original practice
-// questions written to test the exam-guide concepts: the definition of cloud
-// computing, the client-server model, and the tradeoffs between the cloud and
-// traditional on-premises infrastructure. The deployment-model questions the
-// exam guide files under Domain 3 live in domain-3-technology-services.ts.
-// These are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
+// The deployment models are in domain-3-technology-services.ts, because the exam guide puts
+// them in that domain.
 export const domain1Concepts: Question[] = [
   {
     id: "d1-concepts-01",
