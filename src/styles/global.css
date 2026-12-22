@@ -3,6 +3,14 @@
 /* Dark mode is class-based: .dark on <html> flips the token values below. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* A phone, or a laptop with the page zoomed in. Question pages close up their gaps
+   there so the question, its answer, and the reason fit on one screen. */
+@custom-variant short {
+  @media (max-height: 40rem), (max-width: 40rem) and (max-height: 48rem) {
+    @slot;
+  }
+}
+
 /*
   The site is a pack of index cards. White ruled fronts teach, blank backs ask.
   The four pack colours stand for the four exam domains and nothing else, so a
@@ -202,9 +210,6 @@ body[data-domain] {
   }
   html:has([aria-modal="true"]:not([hidden])) {
     scrollbar-gutter: auto;
-  }
-  html:has(.stage-foot) {
-    scroll-padding-bottom: 5.25rem;
   }
 
   /* --ground is the colour behind the cards. A page that is one thing to do takes
@@ -450,6 +455,17 @@ body[data-domain] {
   .stage-foot > .btn-quiet:first-child {
     padding-left: 0.75rem;
   }
+  /* On a short screen an answered question keeps the right answer and your pick. The
+     others come back when you ask why they are wrong. */
+  @variant short {
+    .card:has(details:not([open])) .answer-other {
+      display: none;
+    }
+  }
+  /* Whatever scrolls into view inside a card stops above the buttons. */
+  .card :is(a, button, details, summary, p) {
+    scroll-margin-bottom: 5.25rem;
+  }
   @media (min-height: 30rem) {
     .stage-foot {
       position: sticky;
@@ -505,6 +521,15 @@ body[data-domain] {
       --step: 2.25rem;
       padding-inline: 2.125rem;
       font-size: 1.25rem;
+    }
+  }
+  @variant short {
+    .card-title {
+      min-height: 0;
+      padding-top: 1.25rem;
+    }
+    .ruled {
+      min-height: calc(var(--step) * 6 + 0.5rem);
     }
   }
 
