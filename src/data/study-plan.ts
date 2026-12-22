@@ -72,14 +72,15 @@ export const STUDY_PLAN: StudyDay[] = [
     title: "Databases, integration, and the catalog",
     focus: [2, 3],
     summary:
-      "Relational and NoSQL databases, caching, messaging, the AI and analytics services, and monitoring. Finish with your first full mock.",
+      "Relational and NoSQL databases, caching, messaging, the AI and analytics services, monitoring, and the developer, desktop, and IoT services. Finish with your first full mock.",
     lessonSlugs: [
       "databases-on-aws",
       "messaging-and-integration",
       "ai-ml-and-analytics",
       "monitoring-cloudwatch-cloudtrail",
+      "developer-business-and-iot-services",
     ],
-    targetMinutes: 145,
+    targetMinutes: 155,
     milestone: "Take your first full 65-question timed mock exam.",
   },
   {
