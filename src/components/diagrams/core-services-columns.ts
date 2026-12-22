@@ -1,13 +1,10 @@
 import type { KnowledgeCheckDatum } from "@/components/diagrams/KnowledgeCheck";
 
-// The authored core-services grouping + the inline knowledge check, kept in a PURE
-// module (no catalog import) so the client island can read them for its `meta`
-// without bundling the service catalog. Only service IDS are authored here; the
-// service NAMES and the category LABEL are resolved from the verified catalog at
-// build time (see core-services-map.ts), never hand-typed and never shipped to the
-// browser.
+// Which services the drawing shows. Nothing here may import the catalog: this runs in the
+// browser and would bring the whole catalog along. core-services-map.ts looks the names up
+// while the site is built.
 
-// One category column: the flagship service ids that share ONE catalog category.
+// Services from one category of the catalog.
 export type CategoryColumn = string[];
 
 export const CATEGORY_COLUMNS: CategoryColumn[] = [
@@ -18,26 +15,20 @@ export const CATEGORY_COLUMNS: CategoryColumn[] = [
   ["amazon-vpc", "amazon-route-53"], // Networking and Content Delivery
 ];
 
-// Every service id the map names — flat, and what arms the check:diagrams
-// service-labels-resolve rule via the module's exported `meta`.
+// Read by the diagram check.
 export const CORE_SERVICE_IDS = CATEGORY_COLUMNS.flat();
 
-// One service resolved from the catalog (id + verified name + a short note).
 export interface ResolvedService {
   id: string;
   name: string;
   note: string;
 }
 
-// One column resolved to its catalog-derived category label + its services.
 export interface ResolvedCategory {
   category: string;
   services: ResolvedService[];
 }
 
-// The inline knowledge check the lesson embeds after the diagram. No catalog
-// dependency: the option text is real service names, the explanation names option
-// CONTENT (never a letter or position), single answer by id.
 export const coreServicesCheck: KnowledgeCheckDatum = {
   prompt: "Which of these AWS services is in the Compute category?",
   options: [
