@@ -15,6 +15,8 @@ All notable changes to this project are documented here. The format follows
   them.
 - 52 questions on those topics, on the current support plans, and on the free
   resources, teams, and partner programs the exam guide names.
+- Questions on Capacity Reservations and on writing your own IAM policy instead of
+  using an AWS managed one. The exam guide names both and nothing asked about them.
 - The coverage check now fails when any in-scope service is missing from the
   lessons or is never the subject of a question. It used to check only that each
   task statement had something, which let 22 services go untaught.
@@ -29,7 +31,11 @@ All notable changes to this project are documented here. The format follows
   Three cost principles and several others have new names, and 76 questions now
   cite the new pages. The link check rejects the old pillar papers, which AWS kept
   only for reference. Links to the exam guide use its new address.
-
+- An AWS Lambda function can run for 30 minutes at a time, up from 15. The lesson
+  says so and mentions the old number, and the question no longer depends on it.
+- Amazon EBS now has volumes that span two Availability Zones, which one question
+  offered as a wrong answer. The EBS questions and the storage lesson say what
+  happens by default.
 - Reworded 242 questions whose wording gave the answer away: the right option was
   the only one that repeated a word from the question, or the only one with a comma,
   or the wrong ones said always and never. A guesser with no AWS knowledge used to
