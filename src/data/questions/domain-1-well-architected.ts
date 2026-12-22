@@ -38,7 +38,7 @@ export const domain1WellArchitected: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that reviewing an architecture is a constructive conversation about architectural decisions and is not an audit mechanism. It does not grade pass or fail, it is not a mandatory check AWS must approve before launch, and it does not perform penetration testing.",
+      "A review is meant as a constructive conversation about architectural decisions, not as an audit. It does not grade pass or fail, it is not a mandatory check AWS must approve before launch, and it does not perform penetration testing.",
     reference: {
       label: "AWS Well-Architected Framework",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
@@ -726,7 +726,7 @@ export const domain1WellArchitected: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The Well-Architected general design principle Stop guessing your capacity needs says that in the cloud you can use as much or as little capacity as you need and scale in and out automatically, instead of sitting on expensive idle resources or living with limited capacity. Considering evolutionary architectures is about letting the design change as the business changes, implementing Cloud Financial Management is about building cost skills into how teams work, and using managed services and automation is about handing infrastructure work to AWS, so none of them describes scaling capacity with demand.",
+      "This is the general principle Stop guessing your capacity needs: use as much or as little as you need and scale automatically. Considering evolutionary architectures is about letting the design change as the business changes, implementing Cloud Financial Management is about building cost skills into how teams work, and using managed services and automation is about handing infrastructure work to AWS, so none of them describes scaling capacity with demand.",
     reference: {
       label: "AWS Well-Architected Framework: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
@@ -749,7 +749,7 @@ export const domain1WellArchitected: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Thinking parallel means breaking work into pieces that run concurrently across many resources to increase throughput, which the cloud makes easy to provision on demand; AWS Batch array jobs, for example, run related child jobs across multiple hosts at the same time. Scaling vertically to a larger instance type still runs the job on one worker, going global in minutes is about deploying in multiple Regions for lower latency, and stopping guessing capacity is about matching capacity to demand, so none of them splits the work to run at once.",
+      "Thinking parallel means splitting work into pieces that run at the same time on many resources, as AWS Batch array jobs do. Scaling vertically to a larger instance type still runs the job on one worker, going global in minutes is about deploying in multiple Regions for lower latency, and stopping guessing capacity is about matching capacity to demand, so none of them splits the work to run at once.",
     reference: {
       label: "AWS Batch array jobs",
       url: "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html",
@@ -817,7 +817,7 @@ export const domain1WellArchitected: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Test recovery procedures and scale horizontally to increase aggregate workload availability are two of the Reliability pillar's design principles, along with automatically recovering from failure, stopping capacity guessing, and managing change through automation. Lowest price point is a Cost Optimization aim, least privilege is a Security practice, and energy-efficient choices are Sustainability.",
+      "Both are design principles of the Reliability pillar, with automatic recovery, stopping capacity guessing, and managing change through automation. Lowest price point is a Cost Optimization aim, least privilege is a Security practice, and energy-efficient choices are Sustainability.",
     reference: {
       label: "Reliability pillar: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
@@ -967,7 +967,7 @@ export const domain1WellArchitected: Question[] = [
       d: "That is the Sustainability pillar.",
     },
     explanation:
-      "AWS defines operational excellence as a commitment to build software correctly while consistently delivering a great customer experience, and says the pillar holds best practices for organizing your team, designing your workload, operating it at scale, and evolving it over time. Running systems that deliver business value at the lowest price point is Cost Optimization, performing an intended function and recovering from failures is Reliability, and environmental impacts and energy consumption are the concern of Sustainability.",
+      "AWS defines operational excellence as a commitment to build software correctly while consistently delivering a great customer experience. The pillar covers how you organize your team, design the workload, run it at scale, and change it over time. Running systems that deliver business value at the lowest price point is Cost Optimization, performing an intended function and recovering from failures is Reliability, and environmental impacts and energy consumption are the concern of Sustainability.",
     reference: {
       label: "AWS Well-Architected Framework: Operational excellence",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
@@ -994,7 +994,7 @@ export const domain1WellArchitected: Question[] = [
       d: "High availability is an outcome the Reliability pillar supports, not a pillar of its own.",
     },
     explanation:
-      "AWS names six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Sustainability is the one missing from the list, and it is the pillar people most often forget. Scalability, compliance, and high availability all matter in cloud architecture, but none of them is a pillar of the framework.",
+      "Sustainability is the sixth pillar, next to operational excellence, security, reliability, performance efficiency, and cost optimization. It is the one people forget most often. Scalability, compliance, and high availability all matter in cloud architecture, but none of them is a pillar of the framework.",
     reference: {
       label: "AWS Well-Architected Framework: definitions",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
@@ -1021,7 +1021,7 @@ export const domain1WellArchitected: Question[] = [
       d: "Performance Efficiency also cares about resource choices, but that does not make it the only pillar a sizing change touches.",
     },
     explanation:
-      "Cost Optimization is the ability to run systems that deliver business value at the lowest price point, while Sustainability focuses on environmental impacts, especially energy consumption and efficiency, and its design principles call for maximizing utilization and cutting idle resources. One change can therefore serve both pillars at once. Sustainability is architectural guidance rather than renewable energy purchasing, Cost Optimization is about price for value rather than billing tools, and although Performance Efficiency also weighs resource choices, sizing does not belong to it alone.",
+      "Less idle capacity costs less, which is Cost Optimization, and uses less energy, which is Sustainability. One change can therefore serve both pillars at once. Sustainability is architectural guidance rather than renewable energy purchasing, Cost Optimization is about price for value rather than billing tools, and although Performance Efficiency also weighs resource choices, sizing does not belong to it alone.",
     reference: {
       label: "AWS Well-Architected Framework: Cost optimization",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
