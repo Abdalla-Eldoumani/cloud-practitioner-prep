@@ -90,6 +90,8 @@ All notable changes to this project are documented here. The format follows
   loading. Such a value is now left out.
 - The weak-spot practice could name topics you had never missed.
 - Every entry in the service list said "Reach for it when" twice.
+- Escape closes the search from anywhere in it. It used to work only while the cursor
+  was in the text field.
 
 ### Removed
 
