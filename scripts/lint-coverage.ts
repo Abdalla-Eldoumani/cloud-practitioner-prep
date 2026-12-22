@@ -43,7 +43,7 @@ import { TASK_STATEMENTS } from "../src/data/blueprint";
 import { ALL_SERVICES } from "../src/data/services/index";
 import { ALL_QUESTIONS } from "../src/data/questions/index";
 import { normalizeTopic } from "../src/lib/topics";
-import type { ServiceEntry } from "../src/lib/types";
+import { serviceNamePattern } from "./content-lib";
 
 // The 19 official CLF-C02 task statement ids, in guide order. This is the
 // completeness manifest: TASK_STATEMENTS must match it exactly.
@@ -171,16 +171,6 @@ async function loadLessons(): Promise<Map<string, number>> {
 async function loadLessonProse(): Promise<string> {
   const files = await globby(LESSONS_GLOB);
   return files.map((f) => matter(readFileSync(f, "utf8")).content).join("\n");
-}
-
-// Matches any name a lesson or question would use for a service: the exam name,
-// the exam name without its vendor prefix, or the short form.
-function serviceNamePattern(s: ServiceEntry): RegExp {
-  const names = [s.name, s.name.replace(/^(AWS|Amazon) /, ""), s.shortName ?? ""]
-    .map((n) => n.replace(/\s*\(.*\)$/, ""))
-    .filter((n) => n !== "")
-    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
-  return new RegExp(`\\b(?:${names.join("|")})(?![A-Za-z])`);
 }
 
 async function main(): Promise<void> {
