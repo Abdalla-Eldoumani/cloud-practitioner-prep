@@ -16,103 +16,82 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-Moving to the cloud is part planning and part execution. AWS frames the planning
-with the Cloud Adoption Framework and the execution with a set of migration
-strategies and tools. The exam tests whether you can name the framework's
-perspectives and what it is meant to achieve, pick a migration strategy from a
-short description, and match a tool to a job.
+Moving a company to the cloud starts with a plan. For the plan, AWS has the Cloud Adoption
+Framework. For the move itself, it has seven strategies and a set of tools.
 
 ## The AWS Cloud Adoption Framework
 
-The AWS Cloud Adoption Framework (AWS CAF) organizes the work of moving to the
-cloud into six perspectives, each covering one area an organization has to get
-right. AWS presents the six as peers, not as ranked stages.
+The AWS Cloud Adoption Framework (AWS CAF) splits the work into six perspectives. Each covers one
+area a company has to get right. They are equals, not stages.
 
-- Business: makes sure cloud spending serves business goals.
-- People: builds the skills, roles, and culture an organization needs.
-- Governance: manages and measures cloud investments and their risks.
-- Platform: builds the cloud infrastructure and applications.
-- Security: protects information, systems, and assets, and meets compliance
-  requirements.
-- Operations: runs and supports cloud services at the level the business needs.
+- **Business:** makes sure cloud spending serves business goals.
+- **People:** builds the skills, roles, and culture an organization needs.
+- **Governance:** manages and measures cloud investments and their risks.
+- **Platform:** builds the cloud infrastructure and applications.
+- **Security:** protects information, systems, and assets, and meets compliance requirements.
+- **Operations:** runs and supports cloud services at the level the business needs.
 
 <Callout type="key" title="A memory aid, not AWS's own grouping">
-Six names are hard to hold under exam pressure. Business, People, and Governance
-are the money, staffing, and oversight questions. Platform, Security, and
-Operations are building it, protecting it, and running it. AWS does not describe
-them this way, so use the split only to recall all six.
+Business, People, and Governance are about money, staff, and oversight. Platform, Security, and
+Operations are about building it, protecting it, and running it.
 </Callout>
 
-The exam guide also expects you to know what following the framework is supposed to
-get you. AWS names four business outcomes: reduced business risk; improved
-environmental, social, and governance (ESG) performance; increased revenue; and
-increased operational efficiency.
+The exam guide also asks what following the framework gets you. AWS names four business outcomes:
+reduced business risk; improved environmental, social, and governance (ESG) performance; increased
+revenue; and increased operational efficiency.
 
 ## The migration strategies: the 7 Rs
 
-When you move an application, you choose a strategy. AWS describes seven, commonly
-called the 7 Rs, and lists them in this order.
+You choose a strategy for each application you move. AWS describes seven and lists them in this
+order.
 
-- Retire: switch off applications you no longer need instead of moving them.
-- Retain: leave an application where it is for now, often because moving it is not
-  yet justified.
-- Rehost: lift and shift, moving an application to the cloud without changing it.
-- Relocate: move many servers at once from an on-premises platform to a cloud
-  version of that platform, or move instances to a different VPC, Region, or
-  account, without buying hardware, rewriting applications, or changing how you
-  operate them.
-- Repurchase: drop the current product and switch to a different one, often moving
-  from a traditional license to a software-as-a-service product.
-- Replatform: lift and reshape, making a few optimizations on the way, such as
-  moving a self-managed database to a managed one.
-- Refactor: re-architect the application to take full advantage of the cloud. It is
-  the most involved option.
+- **Retire:** switch off applications you no longer need instead of moving them.
+- **Retain:** leave an application where it is for now, often because moving it is not yet
+  justified.
+- **Rehost:** lift and shift, moving an application to the cloud without changing it.
+- **Relocate:** move many servers at once from an on-premises platform to a cloud version of that
+  platform, or move instances to a different VPC, Region, or account, without buying hardware,
+  rewriting applications, or changing how you operate them.
+- **Repurchase:** drop the current product and switch to a different one, often moving from a
+  traditional license to a software-as-a-service product.
+- **Replatform:** lift and reshape, making a few optimizations on the way, such as moving a
+  self-managed database to a managed one.
+- **Refactor:** re-architect the application to take full advantage of the cloud. It is the most
+  involved option.
 
 <Callout type="tip" title="Match the strategy to how much changes">
-No change at all is Rehost. A small optimization on the way is Replatform. A deep
-rewrite is Refactor. Buying a different product is Repurchase. Switching off is
-Retire, and leaving it alone is Retain.
+No change at all is Rehost. A small optimization on the way is Replatform. A deep rewrite is
+Refactor. Buying a different product is Repurchase. Switching off is Retire, and leaving it alone is
+Retain.
 </Callout>
 
 ## Tools for planning a move
 
-- Migration Evaluator looks at what you run today and builds the business case: what
-  it would cost on AWS compared with what you pay now.
-- AWS Application Discovery Service collects configuration and usage data about your
-  on-premises servers, so you know what you have and what depends on what.
-- AWS Migration Hub is one place to plan a migration and track the status of each
-  application as it moves, whichever tools you use.
+- **Migration Evaluator** looks at what you run today and builds the business case: what it would
+  cost on AWS compared with what you pay now.
+- **AWS Application Discovery Service** collects configuration and usage data about your on-premises
+  servers, so you know what you have and what depends on what.
+- **AWS Migration Hub** is one place to plan a migration and track the status of each application as
+  it moves, whichever tools you use.
 
 ## Tools for carrying it out
 
-- AWS Application Migration Service is the lift-and-shift tool. It keeps copying your
-  source servers into AWS and then launches them there with minutes of downtime. AWS
-  now calls it AWS Transform MGN.
-- AWS Database Migration Service (AWS DMS) moves databases to AWS while the source
-  stays in use. It can keep replicating changes until you switch over.
-- AWS Schema Conversion Tool (AWS SCT) converts a database schema from one engine to
-  another, for example Oracle to Aurora PostgreSQL. Use it with DMS when the two
-  engines are different: SCT converts the structure, DMS moves the data.
+- **AWS Application Migration Service** is the lift-and-shift tool. It keeps copying your source
+  servers into AWS and then launches them there with minutes of downtime. AWS now calls it AWS
+  Transform MGN.
+- **AWS Database Migration Service (AWS DMS)** moves databases to AWS while the source stays in use.
+  It can keep replicating changes until you switch over.
+- **AWS Schema Conversion Tool (AWS SCT)** converts a database schema from one engine to another,
+  for example Oracle to Aurora PostgreSQL. Use it with DMS when the two engines are different: SCT
+  converts the structure, DMS moves the data.
 
 <Callout type="tip" title="Same engine or different engine">
-MySQL to MySQL needs only DMS. Oracle to PostgreSQL needs SCT for the schema and DMS
-for the data.
+MySQL to MySQL needs only DMS. Oracle to PostgreSQL needs SCT for the schema and DMS for the data.
 </Callout>
 
-<Callout type="note" title="What AWS has changed">
-AWS Migration Hub and AWS Application Discovery Service retire on March 31, 2027, and
-AWS now points customers to AWS Transform. Both are still on the exam's in-scope
-list, so learn them. The AWS Snow Family, the physical devices you shipped data on,
-was removed from the exam guide on October 29, 2026. Older practice tests still ask
-about it. For moving files over the network, the AWS tool is AWS DataSync.
-</Callout>
+AWS Migration Hub and AWS Application Discovery Service retire on March 31, 2027, and AWS now points
+customers to AWS Transform. Both are still on the exam's list of services.
 
-## What to take away
-
-The AWS Cloud Adoption Framework has six perspectives: Business, People, Governance,
-Platform, Security, and Operations. Its outcomes are lower business risk, better ESG
-performance, more revenue, and better operational efficiency. The 7 Rs are Retire,
-Retain, Rehost, Relocate, Repurchase, Replatform, and Refactor. Migration Evaluator
-builds the business case, Application Discovery Service finds out what you have,
-Migration Hub tracks the move, Application Migration Service rehosts servers, DMS
-moves databases, and SCT converts the schema when the engine changes.
+The AWS Snow Family, the devices you shipped data on, left the exam guide on October 29,
+2026. Older practice tests still ask about it. For moving files over the network, the AWS tool is
+      AWS DataSync.
