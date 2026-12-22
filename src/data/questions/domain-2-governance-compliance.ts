@@ -887,7 +887,7 @@ export const domain2GovernanceCompliance: Question[] = [
       "The exam guide names the AWS Knowledge Center, the AWS Security Center, and the AWS Security Blog as places to find security information. Amazon Macie finds sensitive data in S3, AWS Security Hub collects findings about your own account, and Amazon Inspector scans workloads for vulnerabilities, so those three are services you run rather than places to read.",
     reference: {
       label: "CLF-C02 Exam Guide, Domain 2",
-      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain2.html",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
     },
     lastVerified: "2026-12-22",
   },
