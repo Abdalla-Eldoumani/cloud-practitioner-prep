@@ -236,7 +236,7 @@ export const CHEAT_SHEETS: Record<Domain, CheatSheet> = {
           {
             term: "The line moves with the service",
             detail:
-              "On EC2 you patch the OS and firewall; on S3, Lambda, and managed RDS, AWS patches the host and engine. The simple test: who can change the setting.",
+              "On EC2 you patch the OS and firewall; on S3, Lambda, and managed RDS, AWS patches the host and engine. Ask which layer it is, not who can click it.",
           },
         ],
       },
@@ -246,7 +246,7 @@ export const CHEAT_SHEETS: Record<Domain, CheatSheet> = {
           {
             term: "Root user",
             detail:
-              "Complete access to the account. Secure it, enable MFA, and stop using it for daily work; treat it as break-glass.",
+              "Complete access to the account. Secure it, enable MFA, and stop using it for daily work.",
           },
           {
             term: "User / group / role",
@@ -412,12 +412,12 @@ export const CHEAT_SHEETS: Record<Domain, CheatSheet> = {
       {
         title: "Security group vs network ACL",
         detail:
-          "Stateful, instance level, allow-only vs stateless, subnet level, allow and deny in number order. If a question hinges on return traffic or a deny rule, it tests this.",
+          "Stateful, instance level, allow-only vs stateless, subnet level, allow and deny in number order. Return traffic or a deny rule in the question points here.",
       },
       {
         title: "KMS vs Secrets Manager",
         detail:
-          "KMS manages cryptographic keys; Secrets Manager stores and rotates application credentials. They work together but answer different needs.",
+          "KMS manages encryption keys. Secrets Manager stores and rotates application credentials, and encrypts them with KMS.",
       },
       {
         title: "CloudTrail vs Config vs GuardDuty",
@@ -550,7 +550,7 @@ export const CHEAT_SHEETS: Record<Domain, CheatSheet> = {
           {
             term: "Amazon ElastiCache",
             detail:
-              "Managed in-memory cache (Valkey, Memcached, Redis OSS) that speeds hot reads and offloads a database.",
+              "Managed in-memory cache (Valkey, Memcached, Redis OSS) that speeds up frequent reads and takes load off a database.",
           },
           {
             term: "Amazon Redshift",
@@ -671,7 +671,7 @@ export const CHEAT_SHEETS: Record<Domain, CheatSheet> = {
           {
             term: "EventBridge / Step Functions / API Gateway",
             detail:
-              "EventBridge routes events by rules; Step Functions orchestrates multi-step workflows; API Gateway is the managed front door for APIs.",
+              "EventBridge routes events by rules; Step Functions orchestrates multi-step workflows; API Gateway receives the requests to your APIs.",
           },
           {
             term: "CloudWatch vs CloudTrail",
