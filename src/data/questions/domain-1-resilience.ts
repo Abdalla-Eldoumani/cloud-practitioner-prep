@@ -1,16 +1,7 @@
 import type { Question } from "../../lib/types";
 
-// Domain 1: Cloud Concepts, resilience cluster. Original practice questions that
-// test high availability, fault tolerance, disaster recovery basics, and
-// designing for failure, at the CLF-C02 concepts level. The Multi-AZ database,
-// durability, and decoupling questions the exam guide files under Domain 3 live
-// with their services in the Domain 3 files. These are not real exam items.
-// Every fact is verified against current AWS documentation; each question cites
-// the page backing its answer.
-//
-// Ids keep their historical d1-resil- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files and
-// stays put when a question is retagged to another domain.
+// Only the ideas. Questions about a service that provides them, such as Multi-AZ databases,
+// are with that service in Domain 3.
 export const domain1Resilience: Question[] = [
   {
     id: "d1-resil-03",
