@@ -1,11 +1,7 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, threat detection and security services
-// cluster. Original practice questions written to test the exam-guide concepts.
-// These are not real exam items. Every service purpose is verified against
-// current AWS documentation; each question cites the page that backs its
-// answer. The five services here are commonly confused, so many items ask the
-// reader to pick the right service for a scenario.
+// People mix these services up, so many of the questions give a need and ask which one
+// fits.
 export const domain2ThreatDetection: Question[] = [
   {
     id: "d2-detect-01",
