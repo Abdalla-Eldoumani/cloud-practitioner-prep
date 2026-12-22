@@ -75,7 +75,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- The site never worked offline once it was deployed. The offline worker saves every
+- The deployed site did not work offline. The offline worker saves every
   page when it installs, and the host answers one of them, the "not found" page, with
   an error, which stopped the whole install. Where it did install, choosing a service
   in the search box opened the home page, because it did not recognize an address
