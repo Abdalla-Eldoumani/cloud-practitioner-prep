@@ -219,7 +219,7 @@ export const domain1Resilience: Question[] = [
     type: "single",
     topic: "Reliability design principles",
     difficulty: "hard",
-    stem: "A team stops editing infrastructure by hand and applies every change through automation instead, treating edits to the automation itself as changes to be tracked and reviewed. Which Reliability design principle does this follow?",
+    stem: "A team stops editing servers by hand. Scripts now make every update, and edits to the scripts themselves are tracked and reviewed. Which Reliability design principle does this follow?",
     options: [
       { id: "a", text: "Manage change through automation" },
       { id: "b", text: "Test recovery procedures" },
