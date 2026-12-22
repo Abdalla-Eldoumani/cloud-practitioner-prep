@@ -8,7 +8,7 @@ jobs:
   build-and-check:
     name: Build and check
     runs-on: ubuntu-latest
-    # The live link check walks ~302 AWS doc URLs sequentially, so the job
+    # The live link check walks ~340 AWS doc URLs sequentially, so the job
     # needs more than the usual headroom.
     timeout-minutes: 30
 
@@ -59,6 +59,9 @@ jobs:
 
       - name: Progress migration checks
         run: npm run check:migration
+
+      - name: Run checks
+        run: npm run check:runs
 
       - name: Review schedule checks
         run: npm run check:review
