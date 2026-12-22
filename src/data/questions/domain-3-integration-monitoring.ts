@@ -64,7 +64,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon SNS is a managed publish/subscribe service: a publisher sends a message to a topic and SNS delivers it to all of the topic's subscribers, such as email, SMS, SQS queues, and Lambda functions. SQS is a single-consumer queue rather than a fan-out broadcaster, Kinesis Data Streams collects and processes streams of data records in real time for applications to read rather than delivering email or SMS, and Step Functions orchestrates workflow steps rather than broadcasting one message to many subscribers.",
+      "Amazon SNS is publish/subscribe. A message goes to a topic, and every subscriber gets it, such as email, SMS, SQS queues, and Lambda functions. SQS is a single-consumer queue rather than a fan-out broadcaster, Kinesis Data Streams collects and processes streams of data records in real time for applications to read rather than delivering email or SMS, and Step Functions orchestrates workflow steps rather than broadcasting one message to many subscribers.",
     reference: {
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
@@ -134,7 +134,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The SNS-to-SQS fan-out pattern publishes once to a topic and delivers an identical copy to each subscribed queue, so every pipeline gets the event and each queue buffers and retains work for its consumer. A single shared queue would let one pipeline consume a message before the other sees it, subscribing pipelines directly to SNS removes the buffering and retention a queue provides, and polling S3 on a timer is not an event-delivery design.",
+      "SNS delivers a copy of the event to both queues, and each queue keeps its copy until that pipeline is ready. A single shared queue would let one pipeline consume a message before the other sees it, subscribing pipelines directly to SNS removes the buffering and retention a queue provides, and polling S3 on a timer is not an event-delivery design.",
     reference: {
       label: "Application integration: the Fanout scenario in Amazon SNS",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
@@ -227,7 +227,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Putting a managed queue (Amazon SQS) or a topic (Amazon SNS) between components decouples them, so messages are buffered or fanned out and a brief outage in one component does not directly fail the other. Combining both into a single larger instance, or running both on the same physical server to avoid the network, only tightens coupling and shared failure, and moving the downstream component onto one larger instance adds capacity but leaves it a single point of failure, while AWS reliability guidance favors replacing one large resource with multiple smaller ones.",
+      "A queue (Amazon SQS) or a topic (Amazon SNS) between components decouples them, so a short outage in one does not directly fail the other. Combining both into a single larger instance, or running both on the same physical server to avoid the network, only tightens coupling and shared failure, and moving the downstream component onto one larger instance adds capacity but leaves it a single point of failure, while AWS reliability guidance favors replacing one large resource with multiple smaller ones.",
     reference: {
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
@@ -250,7 +250,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon EventBridge is a serverless event bus that ingests events from your applications, AWS services, and third-party sources and uses rules to route them to targets, making it the building block for event-driven architectures. Amazon RDS is a managed database, Amazon S3 is object storage, and Direct Connect is a dedicated network link, none of which is an event bus.",
+      "Amazon EventBridge is a serverless event bus. Events come in from your applications, AWS services, and third-party sources, and rules route them to targets. Amazon RDS is a managed database, Amazon S3 is object storage, and Direct Connect is a dedicated network link, none of which is an event bus.",
     reference: {
       label: "What Is Amazon EventBridge?",
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
@@ -273,7 +273,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "On a Custom Event Bus - Classic, rules that the bus owner writes match incoming events and route them to the targets you specify, which is how that bus connects sources to consumers. The newer Custom Event Bus, which AWS recommends for new applications, routes events to subscribers that consumers create instead, so rules are not the only routing model. The event source does not name a target, a resource-based policy on the bus grants other accounts permission to send events or manage rules and targets rather than routing events, and a schema only defines the structure of an event, so none of them decide event routing on the bus.",
+      "On a Custom Event Bus - Classic, a rule matches incoming events and routes them to the targets you specify. The newer Custom Event Bus, which AWS recommends for new applications, routes events to subscribers that consumers create instead, so rules are not the only routing model. The event source does not name a target, a resource-based policy on the bus grants other accounts permission to send events or manage rules and targets rather than routing events, and a schema only defines the structure of an event, so none of them decide event routing on the bus.",
     reference: {
       label: "What Is Amazon EventBridge?",
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
@@ -296,7 +296,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS Step Functions is a serverless orchestration service that coordinates multiple steps into a workflow, modeled as a state machine with sequencing, branching, retries, and data passed from one step to the next. Amazon SQS is a message queue rather than an orchestrator, CloudFront is a content delivery network, and Trusted Advisor gives best-practice recommendations.",
+      "Step Functions coordinates several steps as a workflow, with their order, branches, and retries, and passes data from one step to the next. Amazon SQS is a message queue rather than an orchestrator, CloudFront is a content delivery network, and Trusted Advisor gives best-practice recommendations.",
     reference: {
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
@@ -343,7 +343,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon API Gateway is a fully managed service for creating, publishing, maintaining, monitoring, and securing APIs at any scale, and it acts as a front door for applications to reach backend services such as Lambda functions. EventBridge is an event bus, Amazon SNS is publish/subscribe messaging, and Athena queries data in Amazon S3.",
+      "API Gateway creates, publishes, monitors, and secures APIs, and applications reach backend services such as Lambda functions through it. EventBridge is an event bus, Amazon SNS is publish/subscribe messaging, and Athena queries data in Amazon S3.",
     reference: {
       label: "What is Amazon API Gateway?",
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
@@ -367,7 +367,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "API Gateway is a fully managed service for creating, publishing, maintaining, monitoring, and securing APIs at any scale, and AWS describes it as a front door to backend services such as Lambda or EC2 workloads. It is not a database, not a content delivery network (that is Amazon CloudFront), and not the audit-logging service (that is AWS CloudTrail).",
+      "API Gateway creates and publishes APIs, and applications go through it to reach backend services such as Lambda functions or EC2 workloads. It is not a database, not a content delivery network (that is Amazon CloudFront), and not the audit-logging service (that is AWS CloudTrail).",
     reference: {
       label: "What is Amazon API Gateway?",
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
@@ -554,7 +554,7 @@ export const domain3IntegrationMonitoring: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends Amazon SQS to integrate and decouple distributed systems: the queue sits between producer and consumer so a slowdown or failure in one does not directly break the other. Auto Scaling manages instance capacity, Elastic Load Balancing distributes incoming traffic across targets rather than holding messages in a queue, and CloudFront is a content delivery network, none of which is a decoupling queue.",
+      "An Amazon SQS queue sits between the two parts, so a slow or failed consumer does not directly break the producer. Auto Scaling manages instance capacity, Elastic Load Balancing distributes incoming traffic across targets rather than holding messages in a queue, and CloudFront is a content delivery network, none of which is a decoupling queue.",
     reference: {
       label: "REL04-BP02: implement loosely coupled dependencies",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
