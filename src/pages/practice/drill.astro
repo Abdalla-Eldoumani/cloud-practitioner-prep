@@ -1,38 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import QuizEngine from "@/components/quiz/QuizEngine.tsx";
-import { ALL_QUESTIONS } from "@/data/questions";
-
-// The drill builds its set in the browser from the learner's stored weak topics,
-// so the page passes the full pool and lets the engine assemble the run at mount.
-// The chosen weak topics are named inside the running engine (the transparency
-// header), and the empty state shows when there is not enough history yet.
-const available = ALL_QUESTIONS.length;
-const count = Math.min(15, available);
+import SetPlayer from "@/components/quiz/SetPlayer.tsx";
 ---
 
 <BaseLayout
-  title="Weak-area drill"
-  description="An adaptive AWS Cloud Practitioner drill that weights questions toward your weak domains, so each round targets what you most need to review."
+  title="Weak spots"
+  description="AWS Cloud Practitioner questions picked from the topics you get wrong most often."
+  bare
 >
-  <header class="mx-auto max-w-2xl">
-    <a
-      href="/practice"
-      class="t-mono-sm uppercase transition-colors hover:text-ink-1" style="color: var(--kicker-ink)"
-    >
-      Back to practice
-    </a>
-    <h1 class="t-page mt-3 text-ink-1">
-      Weak-area drill
-    </h1>
-    <p class="t-body mt-2 text-ink-2">
-      A focused set built from the topics you miss most, with instant feedback on
-      every question. Answer a few practice sets first and your weakest topics
-      surface here automatically.
-    </p>
-  </header>
-
-  <div class="mx-auto mt-8 max-w-2xl">
-    <QuizEngine client:load pool={ALL_QUESTIONS} mode="drill" count={count} />
+  <div class="flex flex-1 flex-col bg-ground-2">
+    <SetPlayer client:load mode="drill" title="Weak spots" count={15} />
+    <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
   </div>
 </BaseLayout>
