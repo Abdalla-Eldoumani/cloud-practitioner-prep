@@ -1,10 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, shared responsibility cluster. Original
-// practice questions written to test the AWS Shared Responsibility Model and how
-// the responsibility line moves by service type. These are not real exam items.
-// Every fact is verified against current AWS documentation; each question cites
-// the page that backs its answer.
 export const domain2SharedResponsibility: Question[] = [
   {
     id: "d2-srm-01",
