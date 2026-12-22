@@ -502,7 +502,7 @@ export const domain4SupportMigration: Question[] = [
       "The AWS Trust and Safety team handles reports of AWS resources being used for abuse, such as intrusion attempts and spam. AWS Professional Services is the consulting team, AWS Support helps customers with their own accounts and does not take abuse reports, and the AWS Partner Network is a community of companies that work with AWS.",
     reference: {
       label: "CLF-C02 Exam Guide, Domain 4",
-      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     },
     lastVerified: "2026-12-22",
   },
@@ -568,7 +568,7 @@ export const domain4SupportMigration: Question[] = [
       "The AWS Knowledge Center holds AWS's own articles and videos on the questions customers ask most often, and it is now part of AWS re:Post. AWS Marketplace sells third-party software, AWS Prescriptive Guidance covers larger projects such as migrations, and the AWS Health Dashboard shows events affecting your account.",
     reference: {
       label: "CLF-C02 Exam Guide, Domain 4",
-      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     },
     lastVerified: "2026-12-22",
   },
@@ -590,7 +590,7 @@ export const domain4SupportMigration: Question[] = [
       "AWS solutions architects are AWS employees who help customers design workloads on AWS. The Trust and Safety team investigates abuse, and an independent software vendor and an AWS Marketplace seller are outside companies that offer their own products.",
     reference: {
       label: "CLF-C02 Exam Guide, Domain 4",
-      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     },
     lastVerified: "2026-12-22",
   },
@@ -636,7 +636,7 @@ export const domain4SupportMigration: Question[] = [
       "Partners get benefits such as training and certification, partner events, and volume discounts. AWS services are not free of charge for partners, partners have no say in how AWS sets its prices, and the shared responsibility model applies to them as it does to everyone else.",
     reference: {
       label: "CLF-C02 Exam Guide, Domain 4",
-      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     },
     lastVerified: "2026-12-22",
   },
@@ -680,7 +680,7 @@ export const domain4SupportMigration: Question[] = [
       "An ISV is a company that makes software which runs on AWS or works with it. Building environments for clients is what system integrators do, technical support cases are answered by AWS Support, and test centers are run by the exam delivery provider.",
     reference: {
       label: "CLF-C02 Exam Guide, Domain 4",
-      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
     },
     lastVerified: "2026-12-22",
   },
