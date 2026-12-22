@@ -1,6 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 4: Billing, Pricing, and Support. Original practice questions.
 export const domain4: Question[] = [
   {
     id: "d4-pricing-calculator-01",
