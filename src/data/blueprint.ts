@@ -39,6 +39,10 @@
 //      statement it teaches, so a lesson tagged to one domain can cover a
 //      statement in another: the monitoring lesson sits in Domain 2 and still
 //      teaches X-Ray for 3.8 and the AWS Health Dashboard for 4.3.
+//
+// A statement being covered does not mean everything under it is. Statement 3.8
+// once passed on its messaging questions alone while its developer, desktop, and
+// IoT services went untaught, so the lint also checks each in-scope service.
 
 import type { Domain, DocReference } from "../lib/types";
 
@@ -132,7 +136,6 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "AWS Cloud Adoption Framework",
       "Migration strategies (7 Rs)",
       "Migration tooling",
-      "AWS Snow Family",
       "Cloud vs on-premises tradeoffs",
       "Undifferentiated heavy lifting",
     ],
@@ -152,6 +155,7 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "Cost benefit of elasticity",
       "Cost optimization",
       "Right-sizing",
+      "Software licensing",
       "Economies of scale",
     ],
   },
@@ -272,7 +276,11 @@ export const TASK_STATEMENTS: TaskStatement[] = [
     domain: 2,
     title: "Identify components and resources for security.",
     reference: EXAM_GUIDE,
-    lessonSlugs: ["network-and-app-protection", "data-protection-kms-acm"],
+    lessonSlugs: [
+      "network-and-app-protection",
+      "data-protection-kms-acm",
+      "governance-and-compliance",
+    ],
     topics: [
       "Security groups",
       "Network ACLs",
@@ -290,6 +298,7 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "Amazon S3 security",
       "Defense in depth",
       "Choosing the right service",
+      "Security information sources",
     ],
   },
 
@@ -303,10 +312,13 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "serverless-and-containers",
       "ec2-fundamentals",
       "what-is-cloud-computing",
+      "governance-and-compliance",
     ],
     topics: [
       "Ways to access AWS",
       "Infrastructure as code",
+      "AWS Systems Manager",
+      "Service Quotas",
       "AWS Elastic Beanstalk",
       "Cloud deployment models",
       "AWS Outposts",
@@ -412,7 +424,7 @@ export const TASK_STATEMENTS: TaskStatement[] = [
     domain: 3,
     title: "Identify AWS database services.",
     reference: EXAM_GUIDE,
-    lessonSlugs: ["databases-on-aws"],
+    lessonSlugs: ["databases-on-aws", "migration-and-the-caf"],
     topics: [
       "Amazon RDS engines",
       "Amazon Aurora",
@@ -438,6 +450,7 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "RDS Multi-AZ vs read replicas",
       "RDS read replicas",
       "RDS automated backups",
+      "Database migration",
     ],
   },
   {
@@ -461,6 +474,7 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "AWS Client VPN",
       "Hybrid connectivity",
       "AWS PrivateLink and VPC endpoints",
+      "AWS Transit Gateway",
       "Amazon API Gateway",
       "Networking service selection",
     ],
@@ -487,6 +501,8 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "File storage selection",
       "AWS Storage Gateway",
       "Hybrid and transfer services",
+      "AWS Backup",
+      "AWS Elastic Disaster Recovery",
       "Storage types",
       "Database vs file vs object",
       "Durability vs availability",
@@ -532,6 +548,7 @@ export const TASK_STATEMENTS: TaskStatement[] = [
     lessonSlugs: [
       "messaging-and-integration",
       "monitoring-cloudwatch-cloudtrail",
+      "developer-business-and-iot-services",
     ],
     topics: [
       "Amazon SQS",
@@ -543,6 +560,11 @@ export const TASK_STATEMENTS: TaskStatement[] = [
       "Choosing an integration service",
       "Decoupling for resilience",
       "AWS X-Ray",
+      "Developer tools",
+      "Business applications",
+      "End-user computing",
+      "Frontend web and mobile",
+      "IoT services",
     ],
   },
 
