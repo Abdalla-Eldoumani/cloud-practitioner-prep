@@ -1,16 +1,6 @@
 import type { Question } from "../../lib/types";
 
-// Storage cluster. Original practice questions covering block vs object vs
-// file storage, Amazon EBS, EC2 instance store, Amazon S3 fundamentals, S3
-// storage classes, S3 Lifecycle, and object durability. Domain 3, Cloud
-// Technology and Services; the S3 security questions belong to the security
-// domain and live in domain-2-encryption.ts. These are not real exam items.
-// Every fact is verified against current AWS documentation; each question cites
-// the page that backs its answer.
-//
-// Ids keep their historical d1-resil- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files and
-// stays put when a question is retagged to another domain.
+// What keeps an S3 bucket safe is in domain-2-encryption.ts.
 export const domain3Storage: Question[] = [
   {
     id: "d3-storage-01",
