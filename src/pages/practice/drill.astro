@@ -8,8 +8,6 @@ import SetPlayer from "@/components/quiz/SetPlayer.tsx";
   description="AWS Cloud Practitioner questions picked from the topics you get wrong most often."
   bare
 >
-  <div class="flex flex-1 flex-col bg-ground-2">
-    <SetPlayer client:load mode="drill" title="Weak spots" count={15} />
-    <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
-  </div>
+  <SetPlayer client:load mode="drill" title="Weak spots" count={15} />
+  <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
 </BaseLayout>
