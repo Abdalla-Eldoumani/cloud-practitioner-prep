@@ -10,7 +10,7 @@
 // truth. The island maps a chosen entry to a plain navigation; it never receives
 // a function in props.
 
-import type { Domain, ServiceEntry } from "./types";
+import type { Domain, Run, ServiceEntry } from "./types";
 
 // A primary navigation destination. `href` is root-relative and is asserted by
 // the gate to resolve to a real page route. `keywords` are extra search terms so
@@ -51,9 +51,20 @@ export interface ServiceIndexEntry {
   keywords: string;
 }
 
-// The union the matcher ranks/filters over. The `group` discriminant lets the
-// island render grouped sections (Go to / Lessons / Services).
-export type CommandItem = NavTarget | LessonIndexEntry | ServiceIndexEntry;
+// One run of the seven days. `keywords` holds its promise and its card titles, so
+// a search for "fargate" finds the run that teaches it.
+export interface RunIndexEntry {
+  slug: string;
+  title: string;
+  day: number;
+  href: string;
+  group: "run";
+  keywords: string;
+}
+
+// The union the matcher filters over. The `group` discriminant lets the island
+// render grouped sections.
+export type CommandItem = NavTarget | RunIndexEntry | LessonIndexEntry | ServiceIndexEntry;
 
 // The hand-authored primary destinations. A superset of the visible header nav:
 // it also covers the practice modes, the coverage map, the cheat sheets, the
@@ -63,19 +74,19 @@ export type CommandItem = NavTarget | LessonIndexEntry | ServiceIndexEntry;
 // enforces this); /exam-day is the one destination whose page lands in a later
 // change, tracked as the single pending route in the gate.
 export const NAV_TARGETS: NavTarget[] = [
-  { id: "go-home", label: "Home", href: "/", group: "navigate", keywords: ["home", "start"] },
+  { id: "go-home", label: "The week", href: "/", group: "navigate", keywords: ["home", "start", "plan", "days"] },
   { id: "go-learn", label: "Lessons", href: "/learn", group: "navigate", keywords: ["lessons", "study", "learn"] },
-  { id: "go-practice", label: "Practice", href: "/practice", group: "navigate", keywords: ["practice", "quiz"] },
+  { id: "go-practice", label: "Practice", href: "/practice", group: "navigate", keywords: ["practice", "quiz", "questions"] },
   { id: "go-exam", label: "Full mock exam", href: "/practice/exam", group: "navigate", keywords: ["mock", "test", "timed"] },
-  { id: "go-review", label: "Review queue", href: "/practice/review", group: "navigate", keywords: ["review", "missed", "flagged"] },
-  { id: "go-drill", label: "Weak-area drill", href: "/practice/drill", group: "navigate", keywords: ["drill", "weak", "adaptive"] },
+  { id: "go-review", label: "Your mistakes", href: "/practice/review", group: "navigate", keywords: ["review", "missed", "flagged"] },
+  { id: "go-drill", label: "Weak spots", href: "/practice/drill", group: "navigate", keywords: ["drill", "weak", "adaptive"] },
   { id: "go-flashcards", label: "Flashcards", href: "/practice/flashcards", group: "navigate", keywords: ["cards", "recall", "flashcards"] },
-  { id: "go-catalog", label: "Service catalog", href: "/catalog", group: "navigate", keywords: ["services", "glossary", "catalog"] },
-  { id: "go-coverage", label: "Exam coverage map", href: "/coverage", group: "navigate", keywords: ["coverage", "blueprint", "domains"] },
+  { id: "go-catalog", label: "Services", href: "/catalog", group: "navigate", keywords: ["services", "glossary", "catalog"] },
+  { id: "go-coverage", label: "What the exam covers", href: "/coverage", group: "navigate", keywords: ["coverage", "blueprint", "domains"] },
   { id: "go-cheat-sheet", label: "Cheat sheets", href: "/cheat-sheet", group: "navigate", keywords: ["cheatsheet", "summary", "cheat sheet"] },
   { id: "go-progress", label: "Your progress", href: "/progress", group: "navigate", keywords: ["progress", "readiness", "score"] },
-  { id: "go-exam-day", label: "Exam-day checklist", href: "/exam-day", group: "navigate", keywords: ["exam day", "format", "scaled score"] },
-  { id: "go-about", label: "About", href: "/about", group: "navigate", keywords: ["about", "sources"] },
+  { id: "go-exam-day", label: "Exam day", href: "/exam-day", group: "navigate", keywords: ["exam day", "format", "scaled score"] },
+  { id: "go-about", label: "About this site", href: "/about", group: "navigate", keywords: ["about", "sources"] },
 ];
 
 // The getCollection("lessons") entry shape this mapper consumes. Declared
@@ -144,6 +155,19 @@ export function buildServiceIndex(
   }));
 }
 
+export function buildRunIndex(runs: readonly Run[]): RunIndexEntry[] {
+  return runs.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    day: r.day,
+    href: `/run/${r.slug}`,
+    group: "run" as const,
+    keywords: [r.title, r.promise, ...r.cards.map((c) => c.title), ...r.cards.flatMap((c) => (c.rows ?? []).map(([term]) => term))]
+      .join(" ")
+      .toLowerCase(),
+  }));
+}
+
 // The lowercased searchable text for any command item. A service entry already
 // carries its lowercased haystack; a nav target joins its label and keywords; a
 // lesson joins its title and description. The island precomputes this once at
@@ -154,6 +178,7 @@ export function haystack(item: CommandItem): string {
       return [item.label, ...(item.keywords ?? [])].join(" ").toLowerCase();
     case "lesson":
       return [item.title, item.description].join(" ").toLowerCase();
+    case "run":
     case "service":
       return item.keywords;
   }
@@ -185,21 +210,26 @@ export const EXAM_DAY_CITATIONS: { id: string; url: string; label: string }[] = 
   {
     id: "cert-landing",
     url: "https://aws.amazon.com/certification/certified-cloud-practitioner/",
-    label: "AWS Certification — Cloud Practitioner",
+    label: "The certification page",
   },
   {
-    id: "cert-faqs",
-    url: "https://aws.amazon.com/certification/faqs/",
-    label: "AWS Certification — FAQs",
+    id: "before-testing",
+    url: "https://aws.amazon.com/certification/policies/before-testing/",
+    label: "Booking, moving, and extra time",
   },
   {
-    id: "cert-policies",
-    url: "https://aws.amazon.com/certification/policies/",
-    label: "AWS Certification — Policies",
+    id: "during-testing",
+    url: "https://aws.amazon.com/certification/policies/during-testing/",
+    label: "ID, checking in, and breaks",
+  },
+  {
+    id: "after-testing",
+    url: "https://aws.amazon.com/certification/policies/after-testing/",
+    label: "Results and retakes",
   },
   {
     id: "exam-guides",
     url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
-    label: "AWS Certification — Exam Guides",
+    label: "The exam guide",
   },
 ];
