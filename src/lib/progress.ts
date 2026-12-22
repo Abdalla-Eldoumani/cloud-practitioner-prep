@@ -1,4 +1,4 @@
-import type { ProgressState } from "./types";
+import type { ProgressState, RunRecord } from "./types";
 
 const KEY = "ccp-prep:progress:v1";
 
@@ -11,7 +11,6 @@ export function defaultProgress(): ProgressState {
     attempts: [],
     topicStats: {},
     flashcards: { known: [], learning: [] },
-    confidenceByQuestion: {},
     reviewSchedule: {},
     mockSeen: {},
     runs: {},
@@ -45,34 +44,43 @@ export function storageAvailable(): boolean {
   return canUseStorage();
 }
 
-// Upgrade an already-parsed, untrusted blob to a current ProgressState. Kept
-// pure and window-free (it takes the parsed value, not raw storage) so the same
-// shipped logic is exercisable without a DOM: loadProgress parses then delegates
-// here, and the migration check drives this directly. A stored blob may be any
-// version or hand-edited, so the version is read off an unknown shape before it
-// is trusted, and both known versions merge OVER defaultProgress() so a field
-// added in v2 is always present even when the stored blob predates it.
-export function migrateProgress(parsed: unknown): ProgressState {
-  if (parsed && typeof parsed === "object") {
-    const blob = parsed as Omit<Partial<ProgressState>, "version"> & {
-      version?: number;
-    };
-    // v1 -> v2 upgrade. Spread the stored payload over the v2 defaults to
-    // KEEP every existing field (completedLessons, flaggedQuestions,
-    // incorrectQuestions, attempts), then force version: 2 so the next save
-    // persists as v2 and the stale v1 marker never round-trips. A returning
-    // learner must not lose flagged/missed/attempt history on this bump.
-    if (blob.version === 1) {
-      return { ...defaultProgress(), ...blob, version: 2 };
-    }
-    // Native v2 load. Same merge so any field a forward-compatible blob omits
-    // falls back to its default rather than landing undefined.
-    if (blob.version === 2) {
-      return { ...defaultProgress(), ...blob, version: 2 };
-    }
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+// Progress can come from a file someone edited, and one value of the wrong kind
+// would keep every page from drawing. What does not fit gives way to its default.
+function fit(blob: Record<string, unknown>): ProgressState {
+  const defaults = defaultProgress();
+  const kept = Object.fromEntries(
+    Object.entries(blob).filter(([key, value]) => {
+      const fallback = defaults[key as keyof ProgressState];
+      if (Array.isArray(fallback)) return Array.isArray(value);
+      return isObject(fallback) ? isObject(value) : true;
+    }),
+  );
+  const state: ProgressState = { ...defaults, ...kept, version: 2 };
+
+  state.attempts = state.attempts.filter(
+    (a) => isObject(a) && Number.isFinite(a.percent) && Number.isFinite(a.finishedAt),
+  );
+  if (!Array.isArray(state.flashcards.known) || !Array.isArray(state.flashcards.learning)) {
+    state.flashcards = defaults.flashcards;
   }
-  // null, a non-object, or an unrecognized version: safe defaults.
-  return defaultProgress();
+  state.runs = {};
+  for (const [key, run] of Object.entries(kept.runs ?? {})) {
+    if (!isObject(run)) continue;
+    const { open, ...finished } = run as RunRecord;
+    const usable = Array.isArray(open?.steps) && open.steps.every(isObject);
+    state.runs[key] = usable ? run : finished;
+  }
+  return state;
+}
+
+// Turn whatever was saved, by any version of the site, into the current shape.
+// Pure and free of the window, so the checks run the same code the site does.
+export function migrateProgress(parsed: unknown): ProgressState {
+  const known = isObject(parsed) && (parsed.version === 1 || parsed.version === 2);
+  return known ? fit(parsed) : defaultProgress();
 }
 
 export function loadProgress(): ProgressState {
