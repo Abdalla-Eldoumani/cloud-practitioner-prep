@@ -202,7 +202,7 @@ function NextCard({ next, upcoming, progress, mocks }: NextCardProps) {
   }
 
   return (
-    <div className="stack mb-4" style={{ "--under": "var(--domain-stage)" } as React.CSSProperties}>
+    <div className="stack mb-4" style={{ "--ground": "var(--domain-stage)" } as React.CSSProperties}>
       <article className="card">
         <div className="card-title items-end justify-between gap-4 text-[1.5rem] sm:min-h-0 sm:px-7 sm:pt-6 sm:text-[1.75rem]">
           <h2>{title}</h2>
