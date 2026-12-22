@@ -851,10 +851,10 @@ export const domain3Global: Question[] = [
     explanation:
       "AWS states that a DR strategy across multiple Availability Zones in a single Region can mitigate disaster events like fires, floods, and major power outages, because the zones are physically separate. Replication copies data corruption to every zone, so that needs point-in-time backups, and an event that prevents the workload from running anywhere in the Region, let alone an outage affecting several Regions, calls for a multi-Region DR strategy rather than a multi-AZ one.",
     reference: {
-      label: "Reliability Pillar: use defined recovery strategies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+      label: "REL13-BP02: use defined recovery strategies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-19",
@@ -917,10 +917,10 @@ export const domain3Global: Question[] = [
     explanation:
       "RTO is the maximum acceptable delay between the interruption of service and restoration of service, so it captures tolerable downtime. RPO is about acceptable data loss rather than downtime, an SLA credit is a billing remedy, and time to first byte is a performance metric.",
     reference: {
-      label: "Reliability Pillar: define recovery objectives",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html",
+      label: "Reliability pillar: availability and recovery objectives",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-22",
@@ -939,10 +939,10 @@ export const domain3Global: Question[] = [
     explanation:
       "RPO is the maximum acceptable time after the last data recovery point, which translates to how much recent data could be lost. The Recovery Time Objective instead measures the acceptable time to restore service rather than data loss, while mean time between failures and throughput are not recovery objectives.",
     reference: {
-      label: "Reliability Pillar: define recovery objectives",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html",
+      label: "Reliability pillar: availability and recovery objectives",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-23",
@@ -962,10 +962,10 @@ export const domain3Global: Question[] = [
     explanation:
       "RTO is about acceptable downtime and RPO is about acceptable data loss, and AWS frames the choice of DR strategy as a trade-off between tighter RTO and RPO and higher cost and complexity. Backup and restore has the highest RTO and RPO of the strategies rather than the lowest, RTO and RPO do not mean the same thing and cannot be used interchangeably, and RPO is not a per-request latency measure.",
     reference: {
-      label: "Reliability Pillar: use defined recovery strategies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+      label: "REL13-BP02: use defined recovery strategies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-24",
@@ -1011,10 +1011,10 @@ export const domain3Global: Question[] = [
     explanation:
       "AWS lists the four strategies in increasing order of cost and complexity and decreasing order of RTO and RPO: backup and restore, pilot light, warm standby, then multi-site active-active. The other orderings scramble that progression.",
     reference: {
-      label: "Reliability Pillar: use defined recovery strategies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+      label: "REL13-BP02: use defined recovery strategies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-26",
@@ -1055,10 +1055,10 @@ export const domain3Global: Question[] = [
     explanation:
       "AWS explains that both keep copies of primary assets in the recovery Region, but pilot light cannot process requests without first turning on and scaling resources, whereas warm standby is already running at reduced capacity and can take traffic immediately. The claim that pilot light serves full production traffic while warm standby keeps everything switched off inverts the two, the claim that warm standby needs no resources in the recovery Region is wrong, and since both strategies keep an environment in a recovery Region, neither is limited to protecting one Availability Zone.",
     reference: {
-      label: "Reliability Pillar: use defined recovery strategies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+      label: "REL13-BP02: use defined recovery strategies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-28",
@@ -1146,10 +1146,10 @@ export const domain3Global: Question[] = [
     explanation:
       "Backup and restore is the least complex with the longest recovery time, while multi-site active-active reaches near-zero recovery time at the highest cost and complexity. Warm standby keeps a scaled-down copy always running, pilot light keeps non-core resources switched off rather than serving traffic, and that is why warm standby, not pilot light, generally recovers faster.",
     reference: {
-      label: "Reliability Pillar: use defined recovery strategies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+      label: "REL13-BP02: use defined recovery strategies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-resil-38",
@@ -1169,10 +1169,10 @@ export const domain3Global: Question[] = [
     explanation:
       "AWS advises copying backups to another Region for protection and using infrastructure as code so recovery is fast and consistent. You must also back up configuration and application code, not just data; replicas are not a substitute for backups, because replication may copy data corruption or deletion, so AWS says to take point-in-time backups as well; and keeping every backup in the source Region leaves nothing to restore from if that Region is lost.",
     reference: {
-      label: "Reliability Pillar: use defined recovery strategies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+      label: "REL13-BP02: use defined recovery strategies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-elast-10",
