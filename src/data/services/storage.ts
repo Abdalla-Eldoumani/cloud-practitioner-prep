@@ -7,10 +7,9 @@ export const storage: ServiceEntry[] = [
     shortName: "Backup",
     domain: 3,
     category: "Storage",
-    purpose:
-      "A fully managed service that centralizes and automates backups across AWS services from one place.",
+    purpose: "Backs up many AWS services from one place.",
     whenToUse:
-      "Reach for it when you want to define backup policies once and apply them consistently across your AWS resources rather than per service.",
+      "Use it when one backup plan should cover all of them, instead of one per service.",
     reference: {
       label: "What is AWS Backup?",
       url: "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
@@ -26,9 +25,9 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "Block storage volumes you attach to EC2 instances, behaving like a disk for one instance at a time (Multi-Attach io1 and io2 volumes are the exception).",
+      "Block storage: disks for EC2 instances. A volume attaches to one instance at a time, except io1 and io2 volumes with Multi-Attach.",
     whenToUse:
-      "Reach for it when an EC2 instance needs persistent disk storage for a boot volume, a database, or any application that expects a block device.",
+      "Use it for a boot disk, a database, or anything else on an instance that needs a disk of its own.",
     reference: {
       label: "What is Amazon EBS?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
@@ -51,9 +50,9 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "A fully managed, elastic file system that many compute instances can mount and share at the same time.",
+      "A shared file system that many instances can use at the same time.",
     whenToUse:
-      "Reach for it when multiple instances need shared file storage that grows and shrinks automatically as files are added and removed.",
+      "Use it when several Linux instances need the same files. It grows and shrinks by itself.",
     reference: {
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
@@ -76,9 +75,9 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "A service that replicates your servers into AWS so you can recover applications quickly after an outage or disaster.",
+      "Keeps copies of your servers in AWS, so that you can start them there after an outage.",
     whenToUse:
-      "Reach for it when you need a disaster recovery plan that keeps a low-cost standby in AWS and fails over when your primary site goes down.",
+      "Use it when servers have to be running again within minutes of a disaster.",
     reference: {
       label: "What is AWS Elastic Disaster Recovery?",
       url: "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
@@ -100,9 +99,9 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "Fully managed file storage built on widely used file systems such as Windows File Server, Lustre, NetApp ONTAP, and OpenZFS.",
+      "Managed file systems that others built, such as Windows File Server, Lustre, NetApp ONTAP, and OpenZFS.",
     whenToUse:
-      "Reach for it when you need a managed file system with the features and compatibility of a specific third-party file system.",
+      "Use it when an application needs one of those, such as a Windows file share.",
     reference: {
       label: "Amazon FSx",
       url: "https://aws.amazon.com/fsx/",
@@ -124,9 +123,9 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "Object storage that holds any amount of data as objects in buckets, reachable over the web.",
+      "Object storage. It keeps any amount of data as objects in buckets.",
     whenToUse:
-      "Reach for it when you need durable, scalable storage for files, backups, data lakes, static website assets, or any object you retrieve by key.",
+      "Use it for files, backups, data lakes, and the images and pages of a website.",
     reference: {
       label: "What is Amazon S3?",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
@@ -148,10 +147,9 @@ export const storage: ServiceEntry[] = [
     shortName: "S3 Glacier",
     domain: 3,
     category: "Storage",
-    purpose:
-      "Low-cost Amazon S3 storage classes built for long-term data archiving where retrieval can take longer.",
+    purpose: "Low-cost storage classes of Amazon S3 for archives.",
     whenToUse:
-      "Reach for it when you need to keep data for the long term at the lowest storage cost and can accept slower retrieval.",
+      "Use it for data you have to keep for years and rarely open, when it may take a while to come back.",
     reference: {
       label: "Understanding S3 Glacier storage classes for long-term data storage",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
@@ -173,9 +171,9 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "A hybrid service that gives on-premises applications access to cloud storage through a local gateway.",
+      "Lets applications in your own data center use storage on AWS, with a local cache.",
     whenToUse:
-      "Reach for it when on-premises systems need to use AWS storage while keeping a local cache for low-latency access.",
+      "Use it when the data center stays and the data should live in the cloud.",
     reference: {
       label: "What is AWS Storage Gateway?",
       url: "https://aws.amazon.com/storagegateway/",
