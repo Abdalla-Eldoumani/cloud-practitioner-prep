@@ -30,6 +30,15 @@ All notable changes to this project are documented here. The format follows
   cite the new pages. The link check rejects the old pillar papers, which AWS kept
   only for reference. Links to the exam guide use its new address.
 
+- Reworded 242 questions whose wording gave the answer away: the right option was
+  the only one that repeated a word from the question, or the only one with a comma,
+  or the wrong ones said always and never. A guesser with no AWS knowledge used to
+  get 49 percent of the four-option questions right by looking at wording alone. It
+  now gets 33 percent, and chance is 25. On questions with two answers it went from
+  35 percent to 12, and chance is 10.
+- `lint:distractors` now plays those guessing strategies against the bank and fails
+  if one of them works.
+
 ### Removed
 
 - The AWS Snow Family, Amazon Kendra, AWS AppSync, and AWS Audit Manager, which AWS
