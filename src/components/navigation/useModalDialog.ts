@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 interface ModalDialogOptions {
   open: boolean;
-  onClose?: () => void;
+  onClose: () => void;
   dialogRef: React.RefObject<HTMLElement | null>;
   // Without one, focus goes to the first thing in the dialog that can take it.
   initialFocusRef?: React.RefObject<HTMLElement | null>;
@@ -66,7 +66,7 @@ export function useModalDialog({
     if (!open) return;
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && onClose) {
+      if (e.key === "Escape") {
         e.preventDefault();
         onClose();
         return;
