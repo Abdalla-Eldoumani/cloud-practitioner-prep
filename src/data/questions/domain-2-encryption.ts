@@ -136,7 +136,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "An AWS managed key is created, managed, and used on your behalf by an integrated AWS service, with no monthly fee and nothing for you to maintain, which suits teams that value convenience over control. A customer managed key gives more control but carries a monthly fee and management duties, and the CloudHSM and imported-key options add even more operational responsibility.",
+      "An AWS managed key has no monthly fee and nothing to maintain, because an AWS service creates and manages it for you. A customer managed key gives more control but carries a monthly fee and management duties, and the CloudHSM and imported-key options add even more operational responsibility.",
     reference: {
       label: "AWS KMS keys (concepts)",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
@@ -160,7 +160,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "For a customer managed key, rotation is optional and the customer controls it, while AWS rotates AWS managed keys automatically; and a customer managed key has a monthly fee whereas an AWS managed key does not. Customer managed keys can be used in cryptographic operations, customers cannot schedule AWS managed keys for deletion, and the fixed yearly rotation that the customer cannot change applies to AWS managed keys, not to customer managed keys.",
+      "You decide whether a customer managed key rotates, and it has a monthly fee, while AWS rotates an AWS managed key automatically and it has no monthly fee. Customer managed keys can be used in cryptographic operations, customers cannot schedule AWS managed keys for deletion, and the fixed yearly rotation that the customer cannot change applies to AWS managed keys, not to customer managed keys.",
     reference: {
       label: "AWS KMS keys (concepts)",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
@@ -206,7 +206,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Envelope encryption is the practice of encrypting plaintext data with a data key, and then encrypting that data key with a KMS key, which is how services such as Amazon S3 protect data with AWS KMS. The other options describe double-encrypting with one key, reversing the roles so a data key wraps the KMS key (KMS keys never leave the service unencrypted), or layering TLS in transit with SSE-S3 at rest, none of which is envelope encryption.",
+      "In envelope encryption, a data key encrypts the data, and a KMS key then encrypts the data key. The other options describe double-encrypting with one key, reversing the roles so a data key wraps the KMS key (KMS keys never leave the service unencrypted), or layering TLS in transit with SSE-S3 at rest, none of which is envelope encryption.",
     reference: {
       label: "Amazon S3 server-side encryption with AWS KMS (envelope encryption)",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
@@ -299,7 +299,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Snapshots of an encrypted volume and volumes restored from them are encrypted, and EBS encryption happens on the servers hosting EC2 instances, securing both data at rest and data in transit between the instance and its EBS storage. You cannot directly encrypt an existing unencrypted volume in place, EBS encryption uses managed AWS KMS keys rather than customer-run key servers, and you can attach encrypted and unencrypted volumes to the same instance at the same time.",
+      "EBS encrypts on the servers that host the instances, so data is protected at rest and in transit to the volume, and snapshots and the volumes made from them stay encrypted. You cannot directly encrypt an existing unencrypted volume in place, EBS encryption uses managed AWS KMS keys rather than customer-run key servers, and you can attach encrypted and unencrypted volumes to the same instance at the same time.",
     reference: {
       label: "Amazon EBS encryption",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
@@ -416,7 +416,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS states there is no additional charge for the SSL/TLS certificates you manage with ACM, and ACM handles creating, storing, and renewing public and private SSL/TLS certificates. Rotating database credentials is the role of AWS Secrets Manager, ACM does not bill per HTTPS request, and managing encryption keys for data at rest is the role of AWS KMS.",
+      "ACM creates, stores, and renews SSL/TLS certificates, and the public ones cost nothing extra with integrated services. Rotating database credentials is the role of AWS Secrets Manager, ACM does not bill per HTTPS request, and managing encryption keys for data at rest is the role of AWS KMS.",
     reference: {
       label: "What is AWS Certificate Manager?",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
@@ -463,7 +463,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "ACM is integrated with services such as Elastic Load Balancing and Amazon CloudFront and deploys the certificate onto the load balancer or the distribution; associating an ACM-managed certificate directly with an EC2 instance requires an AWS Nitro Enclave, and for a plain host AWS points to ACME-based issuance instead. ACM does not automatically install a certificate onto any EC2 instance you choose, and neither running the Systems Manager Agent nor granting ACM permissions through an instance profile changes that, since ACM deploys only through its integrated services.",
+      "ACM puts its certificates on integrated services, such as a load balancer or a CloudFront distribution, but not directly on a plain EC2 instance. Associating an ACM-managed certificate directly with an instance requires an AWS Nitro Enclave, and for a plain host AWS points to ACME-based issuance instead. ACM does not automatically install a certificate onto any EC2 instance you choose, and neither running the Systems Manager Agent nor granting ACM permissions through an instance profile changes that, since ACM deploys only through its integrated services.",
     reference: {
       label: "ACM: managed automation with integrated services",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
@@ -532,7 +532,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends Secrets Manager when you manage credentials that require automatic rotation, since it is purpose-built to store and rotate secrets such as database credentials. Parameter Store standard parameters do not rotate secrets automatically by default, so neither the claim that they do nor the claim that either service rotates credentials natively with no extra setup is correct. AWS KMS manages encryption keys rather than storing credentials, so KMS key rotation does not rotate a database password.",
+      "Secrets Manager is built to store credentials such as database passwords and to rotate them automatically. Parameter Store standard parameters do not rotate secrets automatically by default, so neither the claim that they do nor the claim that either service rotates credentials natively with no extra setup is correct. AWS KMS manages encryption keys rather than storing credentials, so KMS key rotation does not rotate a database password.",
     reference: {
       label: "AWS Systems Manager Parameter Store",
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
@@ -602,7 +602,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that if you want a managed service for creating and controlling encryption keys but you do not want to operate your own HSMs, you should consider AWS KMS. CloudHSM is the option when you do want to run dedicated single-tenant HSMs yourself, Secrets Manager stores credentials and itself points to AWS KMS for encryption keys, and ACM manages TLS certificates rather than general encryption keys.",
+      "AWS KMS is the managed service for creating and controlling encryption keys when you do not want to operate your own HSMs. CloudHSM is the option when you do want to run dedicated single-tenant HSMs yourself, Secrets Manager stores credentials and itself points to AWS KMS for encryption keys, and ACM manages TLS certificates rather than general encryption keys.",
     reference: {
       label: "What is AWS CloudHSM?",
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
@@ -654,7 +654,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Amazon S3 and Amazon EBS both integrate with AWS KMS, letting you use KMS keys to encrypt the data they store for you, which is why KMS is central to encryption at rest. Route 53 is DNS, Direct Connect is a dedicated network link that carries traffic rather than storing your data, and CloudWatch alarms watch metrics; they do not store your data encrypted with KMS keys in this way.",
+      "Amazon S3 and Amazon EBS both work with AWS KMS, so KMS keys can encrypt the data they store for you. Route 53 is DNS, Direct Connect is a dedicated network link that carries traffic rather than storing your data, and CloudWatch alarms watch metrics; they do not store your data encrypted with KMS keys in this way.",
     reference: {
       label: "AWS KMS keys (concepts)",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
@@ -682,7 +682,7 @@ export const domain2Encryption: Question[] = [
       d: "SSE-KMS protects stored objects, which is at rest, not in transit, so calling both in transit is wrong.",
     },
     explanation:
-      "An ACM certificate enables TLS, which protects data while it moves over the network, so that is encryption in transit; SSE-KMS encrypts objects stored in Amazon S3, so that is encryption at rest. The other options misassign one or both protections.",
+      "The ACM certificate turns on TLS, which protects data as it moves over the network, and SSE-KMS encrypts the objects that S3 stores. The other options misassign one or both protections.",
     reference: {
       label: "SEC09: protecting data in transit",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html",
@@ -939,7 +939,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "S3 Versioning preserves multiple variants of an object so you can recover from accidental overwrites or deletes, and S3 Object Lock can prevent objects from being deleted or overwritten for a fixed period using a write-once-read-many model. Intelligent-Tiering optimizes cost, Transfer Acceleration speeds uploads, and Storage Lens reports metrics; none of these protect against deletion.",
+      "S3 Versioning keeps earlier versions that you can restore, and S3 Object Lock stops objects from being deleted or overwritten for a fixed period. Intelligent-Tiering optimizes cost, Transfer Acceleration speeds uploads, and Storage Lens reports metrics; none of these protect against deletion.",
     reference: {
       label: "What is Amazon S3? Storage management (S3 Object Lock) and S3 Versioning",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
