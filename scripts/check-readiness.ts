@@ -1,31 +1,14 @@
-// Behavior assertion for the conservative readiness signal. It exercises the SAME
-// computeReadiness / EXAM_READY_PERCENT / MIN_DOMAIN_SAMPLE the readiness
-// dashboard builds on (never a reimplementation), so a pass is a guarantee about
-// the shipped honesty rules. The signal is pure over a progress slice and a
-// question pool, so it is testable without a browser — this is the gate the plan
-// calls for in place of a unit runner the repo does not have. A small synthetic
-// pool covers all four domains with distinct topics so the topic -> domain join
-// is exercised end to end.
+// Checks when the site calls somebody ready, through the same computeReadiness the
+// progress page uses.
 //
-// Assertions (all hard failures, collected and reported together):
-//   per-domain        a domain's percent equals round(correct/seen*100) summed
-//                     over the topics that resolve to it (the join + roll-up math).
-//   under-sample      a domain at 100% but with seen < MIN_DOMAIN_SAMPLE has
-//                     ready === false and is NOT counted ready — 100% of a handful
-//                     is noise, not readiness (the under-sample guard).
-//   all-domains-gate  overallReady is false when any single domain sits below
-//                     EXAM_READY_PERCENT even though the other three are strong
-//                     and well-sampled (a weak domain blocks the green signal).
-//   not-averaged      with three domains strong and one at ~40%, where BOTH the
-//                     simple and the seen-weighted average clear the bar,
-//                     overallReady is STILL false — proving it is the all-domains
-//                     gate, never an average that would hide the weak domain.
-//   all-ready         every domain >= EXAM_READY_PERCENT over >= MIN_DOMAIN_SAMPLE
-//                     yields overallReady true (the only path to green).
+// What fails:
+//   per-domain        a percentage that is not right answers over answers
+//   under-sample      a perfect score on a handful of questions that counts as ready
+//   all-domains-gate  three strong domains that hide a weak one
+//   not-averaged      the same, when even the average would pass
+//   all-ready         four strong domains that do not count as ready
 //
-// Mirrors check-review-schedule.ts / check-migration.ts: a self-contained tsx CLI
-// that collects every failure, prints a grouped report with counts, then exits 0
-// (clean) or 1 (any failure). Run via `npm run check:readiness`.
+// Run with `npm run check:readiness`.
 
 import {
   EXAM_READY_PERCENT,
@@ -62,9 +45,7 @@ class Reporter {
   }
 }
 
-// A synthetic pool: one distinct topic per domain so every topicStats key joins
-// to exactly one domain. The readiness module reads only id/domain/topic, so the
-// other Question fields are filled with inert placeholders to satisfy the type.
+// Only the id, the domain, and the topic matter here.
 function poolQuestion(id: string, domain: Domain, topic: string): Question {
   return {
     id,
@@ -81,7 +62,6 @@ function poolQuestion(id: string, domain: Domain, topic: string): Question {
   };
 }
 
-// The four-domain pool, one topic each (A=>1, B=>2, C=>3, D=>4).
 const POOL: Question[] = [
   poolQuestion("q1", 1, "A"),
   poolQuestion("q2", 2, "B"),
@@ -89,8 +69,7 @@ const POOL: Question[] = [
   poolQuestion("q4", 4, "D"),
 ];
 
-// Build a topicStats record from per-topic [seen, correct] pairs keyed by the
-// pool's topic labels, so a case reads like the domain table it models.
+// Takes [answers, right answers] for each topic.
 function stats(entries: Record<string, [number, number]>): Pick<ProgressState, "topicStats"> {
   const topicStats: Record<string, TopicStat> = {};
   for (const [topic, [seen, correct]] of Object.entries(entries)) {
@@ -102,8 +81,7 @@ function stats(entries: Record<string, [number, number]>): Pick<ProgressState, "
 function main(): void {
   const report = new Reporter();
 
-  // ---- per-domain: percent equals round(correct/seen*100) over the topic ----
-  // Domain 2 has 17 of 20 correct => 85; assert the roll-up math and the join.
+  // ---- per-domain ----
   const perDomain = computeReadiness(
     stats({ A: [20, 18], B: [20, 17], C: [20, 19], D: [20, 16] }),
     POOL,
@@ -116,9 +94,7 @@ function main(): void {
     }
   }
 
-  // ---- under-sample: 100% but below MIN_DOMAIN_SAMPLE is NOT ready ----
-  // Domain 1 is perfect but on too few answers; it must read not-ready, and that
-  // alone must block the overall signal even though the others are strong.
+  // ---- under-sample ----
   const fewSeen = Math.max(1, MIN_DOMAIN_SAMPLE - 1);
   const underSample = computeReadiness(
     stats({ A: [fewSeen, fewSeen], B: [25, 24], C: [25, 24], D: [25, 24] }),
@@ -139,9 +115,7 @@ function main(): void {
     report.fail("under-sample", "an under-sampled domain must block overallReady even at 100%");
   }
 
-  // ---- all-domains-gate: one domain below threshold blocks, others strong ----
-  // Three domains well over the bar and well-sampled, one at 50% over 30. The
-  // single weak domain must force overallReady false.
+  // ---- all-domains-gate ----
   const gate = computeReadiness(
     stats({ A: [30, 29], B: [30, 28], C: [30, 29], D: [30, 15] }),
     POOL,
@@ -154,15 +128,10 @@ function main(): void {
     report.fail("all-domains-gate", `overallReady must be false when one domain is below ${EXAM_READY_PERCENT}% though the others are strong`);
   }
 
-  // ---- not-averaged: averages clear the bar but one domain sits at ~40% ----
-  // Three domains at 100% over 30 and one at 40% over 30. The simple average is
-  // (100+100+100+40)/4 = 85, and the seen-weighted average is also 85 (equal
-  // samples) — both AT the bar. An averaging implementation would read this ready;
-  // the all-domains gate must still read it NOT ready because one domain is at 40%.
+  // ---- not-averaged ----
+  // 100, 100, 100, and 40 percent average out at exactly 85, the mark for ready.
   const weakDomainStats = stats({ A: [30, 30], B: [30, 30], C: [30, 30], D: [30, 12] });
   const notAveraged = computeReadiness(weakDomainStats, POOL);
-  // Prove the averages really do clear the bar, so the assertion is meaningful
-  // (not vacuously failing because the averages were below it anyway).
   const percents = notAveraged.byDomain.map((d) => d.percent);
   const simpleAvg = percents.reduce((s, p) => s + p, 0) / percents.length;
   const totalSeen = notAveraged.byDomain.reduce((s, d) => s + d.seen, 0);
@@ -174,14 +143,12 @@ function main(): void {
   if (notAveraged.overallReady !== false) {
     report.fail("not-averaged", `overallReady must be false: a 40% domain blocks readiness even though both the simple (${simpleAvg}) and weighted (${weightedAvg}) averages clear ${EXAM_READY_PERCENT}% — the signal is the all-domains gate, not an average`);
   }
-  // And the weak domain itself must be the one reported as not ready.
   const weak = notAveraged.byDomain.find((d) => d.domain === 4);
   if (weak && weak.ready !== false) {
     report.fail("not-averaged", `the 40% domain must be the not-ready one, got ready=${weak.ready} at ${weak.percent}%`);
   }
 
-  // ---- all-ready: every domain strong over min sample => ready ----
-  // The only path to green: all four clear EXAM_READY_PERCENT over MIN_DOMAIN_SAMPLE.
+  // ---- all-ready ----
   const allReady = computeReadiness(
     stats({ A: [25, 24], B: [25, 24], C: [25, 24], D: [25, 24] }),
     POOL,
