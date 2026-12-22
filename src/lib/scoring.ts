@@ -27,19 +27,6 @@ export function readinessFromPercent(percent: number): Readiness {
   return "exam-ready";
 }
 
-export function readinessLabel(r: Readiness): string {
-  switch (r) {
-    case "not-ready":
-      return "Not ready yet";
-    case "building":
-      return "Building";
-    case "on-track":
-      return "On track";
-    case "exam-ready":
-      return "Exam ready";
-  }
-}
-
 export function scoreAttempt(
   questions: Question[],
   answers: AttemptAnswer[],
