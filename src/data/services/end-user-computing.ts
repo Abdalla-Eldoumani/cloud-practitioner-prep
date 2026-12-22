@@ -23,7 +23,7 @@ export const endUserComputing: ServiceEntry[] = [
       label: "What Is Amazon WorkSpaces Applications? (formerly Amazon AppStream 2.0)",
       url: "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     aliases: [
       "AppStream",
       "AppStream 2.0",
@@ -48,7 +48,7 @@ export const endUserComputing: ServiceEntry[] = [
       label: "What is Amazon WorkSpaces?",
       url: "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     aliases: [
       "WorkSpaces",
       "virtual desktop",
@@ -66,12 +66,12 @@ export const endUserComputing: ServiceEntry[] = [
     purpose:
       "A managed service that lets users access internal websites and software-as-a-service applications from a secure browser running in AWS.",
     whenToUse:
-      "Reach for it when you want users to reach internal or SaaS web applications through a browser without managing the browser fleet or keeping the data on their devices.",
+      "Reach for it when you want users to reach internal or SaaS web applications through a browser without managing the browser fleet or keeping the data on their devices. It closed to new customers on October 29, 2026 but is still on the exam's in-scope list.",
     reference: {
       label: "What is Amazon WorkSpaces Secure Browser?",
       url: "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     aliases: [
       "WorkSpaces Secure Browser",
       "Amazon WorkSpaces Web",
