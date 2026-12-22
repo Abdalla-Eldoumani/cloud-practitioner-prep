@@ -1,30 +1,15 @@
-// Behavior assertion for the adaptive weak-area drill. It exercises the SAME
-// buildDrill / rankWeakTopics the engine builds the drill through (never a
-// reimplementation), so a pass is a guarantee about shipped behavior. The drill
-// is pure selection over a pool plus the stored per-topic stats, so it is
-// testable without a browser — this is the TDD gate the plan calls for in place
-// of a unit runner the repo does not have.
+// Checks the weak-spot practice, through the same buildDrill and rankWeakTopics the site
+// uses.
 //
-// Assertions (all hard failures, collected and reported together):
-//   skew            the lowest-accuracy qualifying topic ranks first, and a
-//                   drill over a pool split between a weak and a strong topic
-//                   draws mostly from the weak one.
-//   seen-threshold  a topic with seen < minSeen is absent from the ranking
-//                   (a barely-seen topic is not mislabeled weak).
-//   never-empty     a non-empty pool with cold-start (empty) stats yields a
-//                   drill of min(count, pool.length) > 0 (the fallback path).
-//   skip-unresolvable  missed ids that are not in the pool neither crash nor
-//                   appear in the result.
-//   empty-input     buildDrill over an empty pool returns no questions.
+// What fails:
+//   skew            the least accurate topic is not first, or a set does not favour it
+//   seen-threshold  a topic with too few answers counts as weak
+//   never-empty     nothing answered yet gives an empty set
+//   skip-unresolvable  a missed question that is no longer in the bank breaks the set
+//   empty-input     an empty bank gives questions
 //
-// Math.random drives the shuffle inside buildDrill, so the skew assertion is
-// statistical: it seeds a large lopsided pool and asserts a comfortable
-// majority, not an exact count. The deterministic rank-order checks carry the
-// precise-skew guarantee.
-//
-// Mirrors check-shuffle-uniformity.ts: a self-contained tsx CLI that collects
-// every failure, prints a grouped report with counts, then exits 0 (clean) or 1
-// (any failure). Run via `npm run check:drill`.
+// The set is drawn at random, so the skew check looks for a clear majority. The order of
+// the topics is not random and is checked exactly. Run with `npm run check:drill`.
 
 import { buildDrill, rankWeakTopics } from "../src/lib/exam";
 import { normalizeTopic } from "../src/lib/topics";
@@ -58,9 +43,7 @@ class Reporter {
   }
 }
 
-// A minimal synthetic question: only the fields buildDrill reads (id, topic)
-// matter, the rest satisfy the type. Topic strings here deliberately vary casing
-// so the test also proves normalizeTopic keeps them in one bucket.
+// Only the id and the topic matter here.
 function q(id: string, topic: string): Question {
   return {
     id,
@@ -84,7 +67,6 @@ function stat(topic: string, seen: number, correct: number, lastSeen?: number): 
   return { topic, seen, correct, lastSeen };
 }
 
-// topicStats are keyed by normalizeTopic, exactly as the store records them.
 function statsByKey(...entries: TopicStat[]): Record<string, TopicStat> {
   const out: Record<string, TopicStat> = {};
   for (const s of entries) out[normalizeTopic(s.topic)] = s;
@@ -94,8 +76,7 @@ function statsByKey(...entries: TopicStat[]): Record<string, TopicStat> {
 function main(): void {
   const report = new Reporter();
 
-  // ---- skew: rank order is deterministic ----
-  // "Pricing" is the weak topic (1/5), "IAM" strong (5/5), "EC2" mid (3/5).
+  // ---- skew: the order of the topics ----
   const rankStats = statsByKey(
     stat("Pricing", 5, 1),
     stat("IAM", 5, 5),
@@ -111,31 +92,22 @@ function main(): void {
   if (ranked[ranked.length - 1]?.key !== normalizeTopic("IAM")) {
     report.fail("skew", `strongest topic should rank last; got "${ranked[ranked.length - 1]?.label}"`);
   }
-  // The ranked label keeps the original human casing, not the normalized key.
   if (ranked[0]?.label !== "Pricing") {
     report.fail("skew", `ranked topic should keep its display label "Pricing"; got "${ranked[0]?.label}"`);
   }
 
-  // ---- skew: the assembled drill over-samples a weak topic over a strong one ----
-  // The drill draws from the bottom DRILL_TOPIC_COUNT (5) topics. To prove a weak
-  // topic is preferred over a strong one, the pool carries the weak topic plus
-  // five filler topics that rank ABOVE it but still inside the band, and one
-  // clearly-strong topic ("Strong", high accuracy) that ranks SIXTH — outside the
-  // band — so its questions only arrive via backfill. With 40 weak + 40 strong
-  // and a draw of 20, every drawn question should come from the weak band and
-  // none from the excluded strong topic (backfill is not reached at count 20).
+  // ---- skew: the set itself ----
+  // A set draws from the five weakest topics. Here "Strong" is sixth, so with forty
+  // questions on the weakest topic, a set of twenty should have none from it.
   const skewWeakKey = normalizeTopic("Pricing");
   const fillerTopics = ["Networking", "Storage", "Databases", "Monitoring", "Migration"];
   const skewPool: Question[] = [
     ...Array.from({ length: 40 }, (_, i) => q(`weak-${i}`, "Pricing")),
     ...Array.from({ length: 40 }, (_, i) => q(`strong-${i}`, "Strong")),
-    // A couple of questions per filler topic so the band is populated but small.
     ...fillerTopics.flatMap((t, ti) =>
       Array.from({ length: 2 }, (_, i) => q(`fill-${ti}-${i}`, t)),
     ),
   ];
-  // Pricing weakest (1/10); the five fillers mid (each 5/10) sit inside the band;
-  // "Strong" (9/10) ranks last and falls OUTSIDE the bottom-5 weak set.
   const skewStats = statsByKey(
     stat("Pricing", 10, 1),
     ...fillerTopics.map((t) => stat(t, 10, 5)),
@@ -160,10 +132,10 @@ function main(): void {
     report.fail("skew", `weakTopics must not name the excluded strong topic; got [${skew.weakTopics.join(", ")}]`);
   }
 
-  // ---- seen-threshold: a barely-seen topic is excluded ----
+  // ---- seen-threshold ----
   const thresholdStats = statsByKey(
-    stat("Barely", 1, 0), // seen 1 < minSeen 2 -> excluded even at 0% accuracy
-    stat("Seen", 4, 1), // qualifies
+    stat("Barely", 1, 0), // one answer, wrong
+    stat("Seen", 4, 1),
   );
   const thresholdRanked = rankWeakTopics(thresholdStats, { minSeen: 2 });
   if (thresholdRanked.some((t) => t.key === normalizeTopic("Barely"))) {
@@ -173,7 +145,7 @@ function main(): void {
     report.fail("seen-threshold", `a topic with seen >= minSeen should rank; "Seen" (seen 4) was missing`);
   }
 
-  // ---- never-empty: cold-start fallback over a non-empty pool ----
+  // ---- never-empty ----
   const coldPool: Question[] = Array.from({ length: 8 }, (_, i) => q(`cold-${i}`, `Topic ${i}`));
   const cold = buildDrill(coldPool, { topicStats: {}, incorrectQuestions: [] }, 10);
   if (cold.questions.length !== Math.min(10, coldPool.length)) {
@@ -182,12 +154,11 @@ function main(): void {
   if (cold.questions.length === 0) {
     report.fail("never-empty", `cold-start drill over a non-empty pool must not be empty`);
   }
-  // No duplicates in the assembled set.
   if (new Set(cold.questions.map((x) => x.id)).size !== cold.questions.length) {
     report.fail("never-empty", `drill contains duplicate questions`);
   }
 
-  // ---- skip-unresolvable: stale missed ids do not crash or appear ----
+  // ---- skip-unresolvable ----
   const resolvablePool: Question[] = Array.from({ length: 5 }, (_, i) => q(`real-${i}`, "Pricing"));
   const staleStats = statsByKey(stat("Pricing", 5, 1));
   const skip = buildDrill(
@@ -202,7 +173,7 @@ function main(): void {
     report.fail("skip-unresolvable", `a resolvable missed id should still be drawn ("real-0" missing)`);
   }
 
-  // ---- empty-input: empty pool -> no questions ----
+  // ---- empty-input ----
   const empty = buildDrill([], { topicStats: statsByKey(stat("Pricing", 5, 1)), incorrectQuestions: [] }, 10);
   if (empty.questions.length !== 0) {
     report.fail("empty-input", `buildDrill over an empty pool must return no questions, got ${empty.questions.length}`);
