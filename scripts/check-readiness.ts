@@ -141,7 +141,7 @@ function main(): void {
     report.fail("not-averaged", `test setup: both averages must clear ${EXAM_READY_PERCENT}% so the property is non-trivial (simple=${simpleAvg}, weighted=${weightedAvg})`);
   }
   if (notAveraged.overallReady !== false) {
-    report.fail("not-averaged", `overallReady must be false: a 40% domain blocks readiness even though both the simple (${simpleAvg}) and weighted (${weightedAvg}) averages clear ${EXAM_READY_PERCENT}% — the signal is the all-domains gate, not an average`);
+    report.fail("not-averaged", `overallReady must be false: a 40% domain blocks readiness even though both the simple (${simpleAvg}) and weighted (${weightedAvg}) averages clear ${EXAM_READY_PERCENT}%`);
   }
   const weak = notAveraged.byDomain.find((d) => d.domain === 4);
   if (weak && weak.ready !== false) {
