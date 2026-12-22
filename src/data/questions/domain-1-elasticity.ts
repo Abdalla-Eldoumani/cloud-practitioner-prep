@@ -1,13 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 1: Cloud Concepts, elasticity cluster. Original practice questions
-// written to test the exam-guide concepts of elasticity, scalability, agility,
-// and high availability, and how AWS Auto Scaling and elastic managed services
-// embody them. These are not real exam items. Every fact is verified against
-// current AWS documentation; each question cites the page that backs its answer.
-//
-// Ids keep their historical d1-elast- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files.
 export const domain1Elasticity: Question[] = [
   {
     id: "d1-elast-01",
