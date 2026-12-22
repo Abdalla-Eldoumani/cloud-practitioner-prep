@@ -45,6 +45,9 @@ All notable changes to this project are documented here. The format follows
 - Flashcards ask what each of the 109 services is for, fifteen at a time, starting
   with the ones you did not know. Missed questions have their own page instead.
 - The diagrams can be read and used on a phone.
+- After an answer the reason and the next button are on screen without scrolling. The
+  next button used to be below the edge of the screen after 94 percent of answers on
+  a laptop and 99 percent on a phone.
 - The reading time of a lesson is worked out from its text. The old times were typed
   in by hand and about three times too long.
 - The practice pages weigh between 14 and 91 KB, down from between 277 KB and 1.9 MB.
@@ -75,11 +78,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- The deployed site did not work offline. The offline worker saves every
-  page when it installs, and the host answers one of them, the "not found" page, with
-  an error, which stopped the whole install. Where it did install, choosing a service
-  in the search box opened the home page, because it did not recognize an address
-  with a query in it. Both are fixed, and the offline copy is 40 percent smaller.
+- The deployed site did not work offline. The offline worker saves every page when it
+  installs, and the host answers one of them, the "not found" page, with an error,
+  which stopped the whole install. Where it did install, choosing a service in the
+  search box opened the home page, because it did not recognize an address with a
+  query in it. Both are fixed, and the offline copy is 40 percent smaller.
 - One value of the wrong kind in a saved progress file could keep every page from
   loading. Such a value is now left out.
 - The weak-spot practice could name topics you had never missed.
