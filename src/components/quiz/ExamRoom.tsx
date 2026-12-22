@@ -313,7 +313,7 @@ function Room({ exam, bank, at, left, listOpen, onList, onShow, onChange, onHand
             onPick={pick}
           />
         </article>
-        <div className="-ml-3.5 mt-7 flex items-center">
+        <div className="stage-foot">
           {at > 0 && (
             <button type="button" onClick={() => onShow(at - 1)} className="btn btn-quiet">
               Back
