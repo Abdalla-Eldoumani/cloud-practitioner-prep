@@ -31,6 +31,7 @@
 //                  reviewSchedule, so the two cases stay independent) but mockSeen
 //                  omitted loads with mockSeen SEEDED as an object, version stays
 //                  2, and the union lists survive — no v3 bump.
+//   v2-missing-runs  the same proof for the additive runs field.
 //
 // Mirrors check-drill.ts / check-deck.ts: a self-contained tsx CLI that collects
 // every failure, prints a grouped report with counts, then exits 0 (clean) or 1
@@ -234,6 +235,22 @@ function main(): void {
     // The pre-existing fields must still survive the merge untouched.
     if (!deepEqual(seededLoad.flaggedQuestions, ["d2-x-01"]) || !deepEqual(seededLoad.incorrectQuestions, ["d3-y-02"])) {
       report.fail("v2-missing-reviewSchedule", `the union lists must be preserved while the new field is seeded`);
+    }
+  }
+
+  // ---- v2-missing-runs: progress saved before the runs existed ----
+  {
+    const { runs: _runs, ...older } = {
+      ...defaultProgress(),
+      completedLessons: ["intro"],
+      incorrectQuestions: ["d3-y-02"],
+    };
+    const loaded = migrateProgress(older);
+    if (typeof loaded.runs !== "object" || Object.keys(loaded.runs).length !== 0) {
+      report.fail("v2-missing-runs", "runs should be seeded as an empty object");
+    }
+    if (loaded.version !== 2 || loaded.incorrectQuestions[0] !== "d3-y-02") {
+      report.fail("v2-missing-runs", "older progress must survive while runs is seeded");
     }
   }
 
