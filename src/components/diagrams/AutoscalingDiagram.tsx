@@ -117,10 +117,6 @@ export default function AutoscalingDiagram() {
   );
 }
 
-// The inline knowledge-check datum the lesson embeds after the diagram. Single
-// answer, stable content-named option ids, no option-letter or positional
-// phrasing; the explanation names option CONTENT. Traces to the EC2 Auto Scaling
-// user guide.
 const autoscalingCheck: KnowledgeCheckDatum = {
   prompt:
     "In an Auto Scaling group, what do the minimum, desired, and maximum settings do?",
