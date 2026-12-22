@@ -151,7 +151,7 @@ export const domain1WellArchitected: Question[] = [
     type: "single",
     topic: "Security pillar",
     difficulty: "easy",
-    stem: "A security engineer is concerned with protecting data, systems, and assets, and with using cloud technologies to improve the organization's security posture. Which Well-Architected pillar maps to these concerns?",
+    stem: "A team is deciding who may read its customer records, how those records are encrypted, and how it would notice an intruder. Which Well-Architected pillar covers these decisions?",
     options: [
       { id: "a", text: "Security" },
       { id: "b", text: "Reliability" },
@@ -374,11 +374,11 @@ export const domain1WellArchitected: Question[] = [
     difficulty: "hard",
     stem: "A reviewer is sorting concerns into the right pillars. Which TWO concerns belong to the Performance Efficiency pillar? (Choose two.)",
     options: [
-      { id: "a", text: "Selecting instance types that meet response-time requirements as demand grows" },
-      { id: "b", text: "Adopting a managed or serverless service to use resources more efficiently" },
+      { id: "a", text: "Selecting instance types that meet response-time requirements" },
+      { id: "b", text: "Adopting a serverless service to use resources more efficiently" },
       { id: "c", text: "Encrypting traffic in transit between services" },
       { id: "d", text: "Committing to a one-year Savings Plan to lower the bill" },
-      { id: "e", text: "Replicating across Availability Zones so a single failure is survivable" },
+      { id: "e", text: "Replicating across Availability Zones to survive a failure" },
     ],
     correct: ["a", "b"],
     explanation:
@@ -462,7 +462,7 @@ export const domain1WellArchitected: Question[] = [
     type: "single",
     topic: "AWS Well-Architected Tool",
     difficulty: "easy",
-    stem: "Which AWS service lets you review a workload against the Well-Architected Framework, document your architectural decisions, and get recommendations to improve, at no charge?",
+    stem: "Which AWS service lets you review a workload against the design practices AWS recommends, by answering questions about it, and gives you a list of improvements at no charge?",
     options: [
       { id: "a", text: "AWS Well-Architected Tool" },
       { id: "b", text: "AWS Trusted Advisor" },
@@ -486,14 +486,14 @@ export const domain1WellArchitected: Question[] = [
     difficulty: "medium",
     stem: "A team plans to use the AWS Well-Architected Tool. What does the tool actually do?",
     options: [
-      { id: "a", text: "It measures your architecture against best practices and recommends improvements." },
-      { id: "b", text: "It automatically rearchitects and redeploys your workload to fix every issue it finds." },
+      { id: "a", text: "It reviews a workload against best practices and recommends improvements." },
+      { id: "b", text: "It rebuilds and redeploys a workload to fix the issues it finds." },
       { id: "c", text: "It estimates the monthly cost of a workload before you deploy it." },
-      { id: "d", text: "It issues an official AWS compliance certificate for the workload." },
+      { id: "d", text: "It issues an AWS compliance certificate for a workload." },
     ],
     correct: ["a"],
     explanation:
-      "The AWS Well-Architected Tool gives a consistent process to measure your architecture against best practices, document your decisions, and get recommendations to make workloads more reliable, secure, efficient, and cost-effective. It does not rearchitect or redeploy your workloads for you, estimating monthly cost before you deploy is the job of the AWS Pricing Calculator, and it does not issue a compliance certificate.",
+      "The AWS Well-Architected Tool gives a consistent process to measure a workload against best practices, document your decisions, and get recommendations to make it more reliable, secure, efficient, and cost-effective. It only recommends: nothing in it rebuilds or redeploys a workload for you. Estimating monthly cost before you deploy is the job of the AWS Pricing Calculator, and the tool does not issue a compliance certificate.",
     reference: {
       label: "What is AWS Well-Architected Tool?",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
@@ -508,10 +508,10 @@ export const domain1WellArchitected: Question[] = [
     difficulty: "medium",
     stem: "Which statement about the cost of the AWS Well-Architected Tool is accurate?",
     options: [
-      { id: "a", text: "AWS offers the Well-Architected Tool for reviewing workloads at no charge." },
-      { id: "b", text: "It requires an Enterprise Support plan before it can be used." },
-      { id: "c", text: "It charges a fee for each workload you define and review in the tool." },
-      { id: "d", text: "It is billed as a fixed monthly subscription per AWS account." },
+      { id: "a", text: "It can be used at no charge." },
+      { id: "b", text: "It needs an Enterprise Support plan." },
+      { id: "c", text: "It charges a fee for each workload reviewed." },
+      { id: "d", text: "It is billed as a monthly subscription per account." },
     ],
     correct: ["a"],
     explanation:
@@ -550,7 +550,7 @@ export const domain1WellArchitected: Question[] = [
     type: "single",
     topic: "General design principles",
     difficulty: "medium",
-    stem: "A team wants to validate a release against a full-size copy of production, run its tests, and then tear the environment down so it only pays while the test runs. Which Well-Architected general design principle does this follow?",
+    stem: "A team builds a full-size copy of its live environment, checks a release against it, and shuts the copy down an hour later. Which Well-Architected general design principle does this follow?",
     options: [
       { id: "a", text: "Test systems at production scale" },
       { id: "b", text: "Stop guessing your capacity needs" },
@@ -794,7 +794,7 @@ export const domain1WellArchitected: Question[] = [
     type: "single",
     topic: "Pillar discrimination",
     difficulty: "hard",
-    stem: "A team plans game days to rehearse failures and adds automated recovery so the workload keeps serving traffic through component failures. Which single pillar do these reliability-focused practices most directly support?",
+    stem: "A team rehearses outages on purpose and adds automatic recovery, so that the workload keeps serving traffic when a component breaks. Which pillar do these practices support most directly?",
     options: [
       { id: "a", text: "Reliability" },
       { id: "b", text: "Cost Optimization" },
@@ -864,11 +864,11 @@ export const domain1WellArchitected: Question[] = [
     difficulty: "medium",
     stem: "Which TWO statements about the AWS Well-Architected Tool are correct? (Choose two.)",
     options: [
-      { id: "a", text: "It is available at no charge for reviewing your workloads." },
-      { id: "b", text: "It measures a workload against the Well-Architected Framework and gives recommendations for improvement." },
-      { id: "c", text: "It guarantees the workload will pass a formal AWS compliance audit." },
-      { id: "d", text: "It is only available to customers on the Enterprise Support plan." },
-      { id: "e", text: "It continuously records every configuration change to your resources." },
+      { id: "a", text: "It is available at no charge." },
+      { id: "b", text: "It recommends improvements after a review." },
+      { id: "c", text: "It guarantees that a workload passes a compliance audit." },
+      { id: "d", text: "It is reserved for Enterprise Support customers." },
+      { id: "e", text: "It records configuration changes to your resources." },
     ],
     correct: ["a", "b"],
     explanation:
@@ -1018,10 +1018,10 @@ export const domain1WellArchitected: Question[] = [
     difficulty: "hard",
     stem: "A team right-sizes a fleet of over-provisioned instances. The finance lead calls the change a Cost Optimization win and the sustainability lead calls it a Sustainability win. Which statement is correct?",
     options: [
-      { id: "a", text: "Both are right, because the change lowers both the cost of the workload and the resources it consumes." },
-      { id: "b", text: "Only Cost Optimization applies, because Sustainability covers renewable energy purchasing rather than architecture." },
-      { id: "c", text: "Only Sustainability applies, because Cost Optimization covers billing tools rather than resource choices." },
-      { id: "d", text: "Neither applies, because sizing decisions belong to the Performance Efficiency pillar alone." },
+      { id: "a", text: "The change lowers the bill and the resources consumed, so it counts for both pillars." },
+      { id: "b", text: "The change counts for Cost Optimization, while Sustainability is about buying renewable energy." },
+      { id: "c", text: "The change counts for Sustainability, while Cost Optimization is about billing tools." },
+      { id: "d", text: "The change belongs to Performance Efficiency, so neither of them is right." },
     ],
     correct: ["a"],
     distractorRationales: {
