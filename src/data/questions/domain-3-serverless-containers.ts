@@ -104,21 +104,21 @@ export const domain3ServerlessContainers: Question[] = [
     type: "single",
     topic: "AWS Lambda",
     difficulty: "hard",
-    stem: "A team is moving a job that sometimes takes about 25 minutes to finish onto a single standard AWS Lambda function. What is the concern they must account for?",
+    stem: "A nightly report takes about five hours to finish. A developer wants to move it, unchanged, into one AWS Lambda function. What stands in the way?",
     options: [
-      { id: "a", text: "A Lambda function can run for up to 15 minutes per invocation, so a 25-minute job would exceed the limit." },
-      { id: "b", text: "A Lambda function has no time limit, so the 25-minute job runs without issue." },
-      { id: "c", text: "A Lambda function can run for up to 60 minutes, so 25 minutes is well within range." },
-      { id: "d", text: "A Lambda function can run only for 1 minute, so almost no job fits." },
+      { id: "a", text: "The job runs for longer than one Lambda run allows." },
+      { id: "b", text: "The job cannot be started on a schedule in Lambda." },
+      { id: "c", text: "The job cannot read data from other AWS services." },
+      { id: "d", text: "The job is billed on nights when it does not run." },
     ],
     correct: ["a"],
     explanation:
-      "Standard Lambda functions run for up to 15 minutes per invocation, so a 25-minute task would exceed the timeout and must be split, redesigned, or moved to a service suited to longer runs. There is no unlimited runtime, the limit is not 60 minutes so 25 minutes is not well within range, and it is not a 1-minute cap under which almost no job fits.",
+      "A standard Lambda function can run for up to 30 minutes at a time, so a five-hour job has to be split into smaller pieces or moved to something made for long work, such as AWS Batch or a container. A function can be started on a schedule, its code can read data from other AWS services such as Amazon S3, and it is billed only while it runs, so nights without a run cost nothing.",
     reference: {
-      label: "AWS Lambda quotas",
-      url: "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+      label: "Configure Lambda function timeout",
+      url: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     services: ["Lambda"],
   },
   {
@@ -812,17 +812,17 @@ export const domain3ServerlessContainers: Question[] = [
     options: [
       { id: "a", text: "Amazon ECS with the AWS Fargate launch type." },
       { id: "b", text: "Amazon EC2 instances with containers installed and managed by hand." },
-      { id: "c", text: "AWS Lambda packaged as a 25-minute batch process." },
+      { id: "c", text: "Amazon EKS on EC2 instances that the team patches." },
       { id: "d", text: "Lightsail instances running Docker that you patch." },
     ],
     correct: ["a"],
     explanation:
-      "Amazon ECS with the Fargate launch type runs containers without managing servers and does not require Kubernetes, which matches the requirement. Self-managed EC2 means managing servers, a 25-minute task exceeds Lambda's 15-minute limit, and Lightsail instances are virtual private servers that you still patch and manage.",
+      "Amazon ECS with the Fargate launch type runs containers without managing servers and does not require Kubernetes, which matches the requirement. Containers installed on EC2 by hand mean managing servers, Amazon EKS on EC2 instances adds Kubernetes and still leaves the team patching, and Lightsail instances are virtual private servers that you look after yourself.",
     reference: {
-      label: "AWS Lambda quotas",
-      url: "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+      label: "AWS Fargate",
+      url: "https://aws.amazon.com/fargate/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["ECS", "Fargate"],
   },
   {
