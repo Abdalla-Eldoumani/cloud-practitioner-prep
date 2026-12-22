@@ -16,7 +16,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS defines a Region as a physical location in the world where it has multiple Availability Zones. It is not a single data center, a caching server placed close to end users to speed up content delivery, or an account isolation boundary; a Region is a geographic area that groups several Availability Zones together.",
+      "A Region is a physical location in the world where AWS has multiple Availability Zones. It is not a single data center, a caching server placed close to end users to speed up content delivery, or an account isolation boundary; a Region is a geographic area that groups several Availability Zones together.",
     reference: {
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
@@ -38,7 +38,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes an Availability Zone as one or more discrete data centers, each with redundant power, networking, and connectivity, housed in separate facilities. The other options describe an edge network, a customer's own virtual network (a VPC, which is something you create rather than physical infrastructure), and a single shared rack, none of which is an Availability Zone.",
+      "An Availability Zone is one or more discrete data centers in separate facilities, each with redundant power, networking, and connectivity. The other options describe an edge network, a customer's own virtual network (a VPC, which is something you create rather than physical infrastructure), and a single shared rack, none of which is an Availability Zone.",
     reference: {
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
@@ -65,7 +65,7 @@ export const domain3Global: Question[] = [
       d: "Five overstates the floor; AWS guarantees a minimum of three Availability Zones, not five.",
     },
     explanation:
-      "AWS states that each Region consists of a minimum of three isolated, physically separate Availability Zones. A Region never has just one or two Availability Zones, and the floor is three rather than five.",
+      "Every Region has at least three Availability Zones, isolated and physically separate from one another. A Region never has just one or two Availability Zones, and the floor is three rather than five.",
     reference: {
       label: "AWS Global Infrastructure: Regions and Availability Zones",
       url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
@@ -87,7 +87,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS says Availability Zones let you operate applications and databases that are more highly available, fault tolerant, and scalable than would be possible from a single data center. Spreading across Availability Zones is about resilience, not a guaranteed price cut, lower latency for users on other continents (the zones in a Region sit in one geographic area), or free cross-Region transfer.",
+      "If one zone fails, the copies in the other zones keep the application running. Spreading across Availability Zones is about resilience, not a guaranteed price cut, lower latency for users on other continents (the zones in a Region sit in one geographic area), or free cross-Region transfer.",
     reference: {
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
@@ -132,7 +132,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that each Region is physically isolated and independent of the other Regions, which provides fault tolerance and stability. Regions do not share data centers, do not auto-replicate resources everywhere, and do not share Availability Zones with neighboring Regions; each Region has its own zones.",
+      "Each Region is physically isolated from the others and independent of them, which gives fault tolerance and stability. Regions do not share data centers, do not auto-replicate resources everywhere, and do not share Availability Zones with neighboring Regions; each Region has its own zones.",
     reference: {
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
@@ -201,7 +201,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "CloudFront routes each request to the lowest-latency edge location, and if the content is not already cached there it retrieves the content from the origin you defined, such as an S3 bucket or HTTP server. It does not pin every request to one Region or route by the origin's Availability Zone, and edge locations do not each hold a full copy of all content: CloudFront sends a distribution's configuration, not its content, to the edge locations, so an uncached request still reaches the origin.",
+      "CloudFront sends each request to the edge location with the lowest latency, and gets the content from your origin if it is not cached there. It does not pin every request to one Region or route by the origin's Availability Zone, and edge locations do not each hold a full copy of all content: CloudFront sends a distribution's configuration, not its content, to the edge locations, so an uncached request still reaches the origin.",
     reference: {
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
@@ -224,7 +224,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "If the content is not already at the nearest edge location, CloudFront retrieves it from the origin you defined, such as an S3 bucket or an HTTP server, delivers it, and keeps a copy for the next user. It does not return an error while waiting for an upload, send the user to the origin's own address, or show a placeholder until the next refresh.",
+      "CloudFront gets the content from your origin, such as an S3 bucket or an HTTP server, delivers it, and keeps a copy for the next user. It does not return an error while waiting for an upload, send the user to the origin's own address, or show a placeholder until the next refresh.",
     reference: {
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
@@ -403,7 +403,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS says the AWS Cloud infrastructure is built around Regions and Availability Zones, so those are the global infrastructure building blocks. VPCs, EC2 instances, and Amazon Machine Images are resources you create and configure in your account, not parts of the physical global infrastructure.",
+      "AWS builds its infrastructure around Regions and Availability Zones. VPCs, EC2 instances, and Amazon Machine Images are resources you create and configure in your account, not parts of the physical global infrastructure.",
     reference: {
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
@@ -425,7 +425,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Edge locations are part of the CloudFront content delivery network and cache content close to users, while Availability Zones are the discrete data centers in a Region where you run compute and store data. Edge locations do not run your databases while Availability Zones only cache static files, the two are not the same thing, and edge locations are not larger than Regions.",
+      "Edge locations keep cached content close to users, and Availability Zones are the data centers where your workloads run. Edge locations do not run your databases while Availability Zones only cache static files, the two are not the same thing, and edge locations are not larger than Regions.",
     reference: {
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
@@ -448,7 +448,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS positions Local Zones as an extension of an AWS Region that places compute, storage, and other select services closer to large population and industry centers. A Local Zone is tied to a parent Region rather than being a separate cloud, it does not replace Regions, and it is distinct from a CloudFront edge location.",
+      "A Local Zone extends a Region and puts compute, storage, and some other services closer to large cities and industry centers. A Local Zone is tied to a parent Region rather than being a separate cloud, it does not replace Regions, and it is distinct from a CloudFront edge location.",
     reference: {
       label: "AWS Local Zones User Guide: How AWS Local Zones work",
       url: "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html",
@@ -471,7 +471,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS lists running low-latency applications at the edge and meeting stringent state and local data residency requirements, in sectors such as healthcare, financial services, and government, as reasons to use Local Zones. Local Zones do not eliminate the need for any Region, offer select services rather than every service in the parent Region, and are not part of the CloudFront edge network that caches content.",
+      "Local Zones are for applications that need very low latency near their users, and for rules that data must stay in a certain state or area. Local Zones do not eliminate the need for any Region, offer select services rather than every service in the parent Region, and are not part of the CloudFront edge network that caches content.",
     reference: {
       label: "AWS Local Zones User Guide: What is AWS Local Zones?",
       url: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
@@ -543,7 +543,7 @@ export const domain3Global: Question[] = [
       d: "An edge location is a CloudFront cache point, not a tier in the Region-to-data-center hierarchy.",
     },
     explanation:
-      "A Region is a geographic area containing multiple Availability Zones, and each Availability Zone is made up of one or more discrete data centers, so the order from largest to smallest is Region, Availability Zone, data center. The other orderings misplace these layers, and an edge location is a CloudFront cache point, not a tier in this Region-to-data-center hierarchy.",
+      "A Region contains several Availability Zones, and each Availability Zone is one or more data centers. The other orderings misplace these layers, and an edge location is a CloudFront cache point, not a tier in this Region-to-data-center hierarchy.",
     reference: {
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
@@ -612,7 +612,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Multiple Regions let customers launch resources close to their users for lower latency and within particular countries to satisfy legal and compliance requirements, which is why AWS offers a worldwide spread of Regions. Prices are not the same in every Region, AWS does not automatically copy resources or data between Regions, and IAM data and credentials work across Regions rather than being created separately in each.",
+      "With several Regions, customers can run workloads close to their users, and keep them in a particular country when the law asks for it. Prices are not the same in every Region, AWS does not automatically copy resources or data between Regions, and IAM data and credentials work across Regions rather than being created separately in each.",
     reference: {
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
@@ -792,7 +792,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS defines an Availability Zone as one or more discrete data centers, each with redundant power, networking, and connectivity, housed in separate facilities. It is not a single server, a group of CloudFront edge locations that cache content, or a duplicate Region; those descriptions miss the redundancy and physical separation that make zones useful for resilience.",
+      "An Availability Zone is one or more discrete data centers in separate facilities, each with redundant power, networking, and connectivity. It is not a single server, a group of CloudFront edge locations that cache content, or a duplicate Region; those descriptions miss the redundancy and physical separation that make zones useful for resilience.",
     reference: {
       label: "AWS global infrastructure overview",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
@@ -836,7 +836,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that a DR strategy across multiple Availability Zones in a single Region can mitigate disaster events like fires, floods, and major power outages, because the zones are physically separate. Replication copies data corruption to every zone, so that needs point-in-time backups, and an event that prevents the workload from running anywhere in the Region, let alone an outage affecting several Regions, calls for a multi-Region DR strategy rather than a multi-AZ one.",
+      "The zones of a Region are physically separate, so a fire, a flood, or a large power outage at one of them leaves the others working. Replication copies data corruption to every zone, so that needs point-in-time backups, and an event that prevents the workload from running anywhere in the Region, let alone an outage affecting several Regions, calls for a multi-Region DR strategy rather than a multi-AZ one.",
     reference: {
       label: "REL13-BP02: use defined recovery strategies",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
@@ -969,7 +969,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS lists backup and restore as the lowest cost and lowest complexity DR strategy, where you back up data and redeploy when needed, accepting a longer RTO and RPO. Multi-site active-active, warm standby, and pilot light each add cost and complexity to shorten recovery time.",
+      "Backup and restore is the cheapest and simplest strategy. You only keep backups and deploy again when you need to, and in return recovery takes longer. Multi-site active-active, warm standby, and pilot light each add cost and complexity to shorten recovery time.",
     reference: {
       label: "Disaster recovery options in the cloud",
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
@@ -996,7 +996,7 @@ export const domain3Global: Question[] = [
       d: "This scrambles the sequence, putting the highest-cost strategy second rather than last.",
     },
     explanation:
-      "AWS lists the four strategies in increasing order of cost and complexity and decreasing order of RTO and RPO: backup and restore, pilot light, warm standby, then multi-site active-active. The other orderings scramble that progression.",
+      "From cheapest and slowest to most expensive and fastest, the strategies are backup and restore, pilot light, warm standby, and multi-site active-active. The other orderings scramble that progression.",
     reference: {
       label: "REL13-BP02: use defined recovery strategies",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
@@ -1018,7 +1018,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Multi-site active-active runs the workload in multiple Regions serving traffic from all of them, which can bring recovery time near zero, and AWS notes it is the most complex and costly DR approach. Backup and restore has the longest recovery time, pilot light keeps non-core resources switched off rather than serving traffic, and warm standby keeps a scaled-down but fully functional copy always running in the recovery Region rather than nothing.",
+      "Multi-site active-active serves traffic from several Regions all the time, so recovery time is near zero, and it is the most complex and expensive strategy. Backup and restore has the longest recovery time, pilot light keeps non-core resources switched off rather than serving traffic, and warm standby keeps a scaled-down but fully functional copy always running in the recovery Region rather than nothing.",
     reference: {
       label: "Disaster recovery options in the cloud",
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
@@ -1040,7 +1040,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS explains that both keep copies of primary assets in the recovery Region, but pilot light cannot process requests without first turning on and scaling resources, whereas warm standby is already running at reduced capacity and can take traffic immediately. The claim that pilot light serves full production traffic while warm standby keeps everything switched off inverts the two, the claim that warm standby needs no resources in the recovery Region is wrong, and since both strategies keep an environment in a recovery Region, neither is limited to protecting one Availability Zone.",
+      "A pilot light has to be switched on and scaled up before it can serve requests, while a warm standby already runs at reduced capacity. The claim that pilot light serves full production traffic while warm standby keeps everything switched off inverts the two, the claim that warm standby needs no resources in the recovery Region is wrong, and since both strategies keep an environment in a recovery Region, neither is limited to protecting one Availability Zone.",
     reference: {
       label: "REL13-BP02: use defined recovery strategies",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
@@ -1062,7 +1062,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS notes that infrastructure as code, using services such as AWS CloudFormation, lets you redeploy infrastructure quickly and without errors, which lowers recovery time. Without it, restoring a workload can be slow and exceed your RTO. Backups of the data are still needed, because a template describes infrastructure and not the data in it. It does not replicate the database to another Region, and it does not make the recovery Region serve production traffic.",
+      "With infrastructure as code, such as an AWS CloudFormation template, you can redeploy quickly and without errors. Without it, restoring a workload can be slow and exceed your RTO. Backups of the data are still needed, because a template describes infrastructure and not the data in it. It does not replicate the database to another Region, and it does not make the recovery Region serve production traffic.",
     reference: {
       label: "Disaster recovery options in the cloud",
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
@@ -1154,7 +1154,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS advises copying backups to another Region for protection and using infrastructure as code so recovery is fast and consistent. You must also back up configuration and application code, not just data; replicas are not a substitute for backups, because replication may copy data corruption or deletion, so AWS says to take point-in-time backups as well; and keeping every backup in the source Region leaves nothing to restore from if that Region is lost.",
+      "A copy of the backups in another Region protects them, and infrastructure as code makes the recovery fast and consistent. You must also back up configuration and application code, not just data; replicas are not a substitute for backups, because replication may copy data corruption or deletion, so AWS says to take point-in-time backups as well; and keeping every backup in the source Region leaves nothing to restore from if that Region is lost.",
     reference: {
       label: "REL13-BP02: use defined recovery strategies",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
@@ -1222,7 +1222,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Spreading across multiple Availability Zones and automatically replacing unhealthy instances both raise availability, as AWS describes for EC2 Auto Scaling. A larger instance type in one zone, a nightly snapshot of a single instance, and a cluster placement group, which keeps its instances within a single Availability Zone, each leave the application dependent on one location.",
+      "Spreading the application across several Availability Zones and replacing unhealthy instances automatically both keep it available. A larger instance type in one zone, a nightly snapshot of a single instance, and a cluster placement group, which keeps its instances within a single Availability Zone, each leave the application dependent on one location.",
     reference: {
       label: "Auto Scaling benefits for application architecture",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
@@ -1250,7 +1250,7 @@ export const domain3Global: Question[] = [
       d: "AWS does not hold a spare zone offline waiting for a failure. Redundancy comes from you running across several zones at once.",
     },
     explanation:
-      "AWS defines an Availability Zone as one or more discrete data centers with redundant power, networking, and connectivity, and it separates the zones in a Region by a meaningful distance, so an event that hits one zone is unlikely to hit another. A shared power feed would reintroduce the single point of failure the design removes, the zones are physical facilities rather than copies of a virtual machine kept in lockstep, and AWS keeps no spare zone offline waiting to be switched on; the resilience comes from your workload running in several zones at once.",
+      "Each Availability Zone has its own power, networking, and connectivity and is a meaningful distance from the others, so one event is unlikely to hit two. A shared power feed would reintroduce the single point of failure the design removes, the zones are physical facilities rather than copies of a virtual machine kept in lockstep, and AWS keeps no spare zone offline waiting to be switched on; the resilience comes from your workload running in several zones at once.",
     reference: {
       label: "AWS Global Infrastructure: Regions and Availability Zones",
       url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
@@ -1272,7 +1272,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that you choose the AWS Region or Regions in which your content is stored, and that it will not move or replicate your content outside them without your agreement. It does not move content at night to even out capacity, it does not make copies in other Regions on its own, and the Region you pick decides where the content physically sits as well as the prices you pay.",
+      "You choose the Regions where your content is stored, and AWS does not move or copy it anywhere else without your agreement. It does not move content at night to even out capacity, it does not make copies in other Regions on its own, and the Region you pick decides where the content physically sits as well as the prices you pay.",
     reference: {
       label: "AWS Data Privacy FAQ",
       url: "https://aws.amazon.com/compliance/data-privacy-faq/",
@@ -1295,7 +1295,7 @@ export const domain3Global: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS names both of these: running workloads in a Region closer to end users can improve performance and lower latency, and you might launch resources in another Region to be nearer those customers or to meet legal requirements. The other three are wrong on the facts. An account's IAM data and credentials are configured to work across all default Regions from the moment it is created, so no second Region is needed to use IAM. Enabling or disabling a Region is free, and you are charged only for the resources you create in it, so turning one on carries no fee of its own. And each Region is physically isolated and independent of the others, so no Region reuses a neighboring Region's hardware.",
+      "A Region closer to your users lowers latency for them, and a Region in the right country can meet a legal requirement. The other three are wrong on the facts. An account's IAM data and credentials are configured to work across all default Regions from the moment it is created, so no second Region is needed to use IAM. Enabling or disabling a Region is free, and you are charged only for the resources you create in it, so turning one on carries no fee of its own. And each Region is physically isolated and independent of the others, so no Region reuses a neighboring Region's hardware.",
     reference: {
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
