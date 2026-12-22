@@ -37,9 +37,9 @@ const firewalls = {
       axis: "Best for",
       cells: {
         "security-group":
-          "The everyday control of what can reach a specific instance or resource.",
+          "Controlling what can reach one instance or resource.",
         "network-acl":
-          "A broad, coarse guardrail across a whole subnet, such as blocking a range of addresses.",
+          "A rule for a whole subnet, such as blocking a range of addresses.",
       },
     },
     {
@@ -48,7 +48,7 @@ const firewalls = {
         "security-group":
           "It is stateful and allow-only; you cannot write an explicit deny rule in it.",
         "network-acl":
-          "It is stateless: forgetting the matching outbound (or inbound) rule silently breaks the return path.",
+          "It is stateless. If you forget the rule for the replies, they do not get out.",
       },
     },
   ],
