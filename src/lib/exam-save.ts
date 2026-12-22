@@ -59,20 +59,11 @@ export function clearSavedExam(): void {
   }
 }
 
-// How many of the saved attempt's questions carry at least one mark. The
-// banner's honest facts line and the engine's resume affordances both quote
-// this number, so it is computed one way.
-export function savedAnsweredCount(saved: SavedExam): number {
-  return saved.questionIds.filter((id) => (saved.answers?.[id] ?? []).length > 0)
-    .length;
+export function answeredCount(exam: SavedExam): number {
+  return exam.questionIds.filter((id) => (exam.answers?.[id] ?? []).length > 0).length;
 }
 
-// Discarding an attempt is destructive, so it takes a typed word, not a click.
-// Shared by every surface that can drop a saved attempt (the resume banner's
-// Discard, starting a fresh exam over a live save).
+// Shared by every place that can drop a running attempt.
 export function confirmDiscardExam(): boolean {
-  const typed = window.prompt(
-    "This deletes the in-progress attempt and its answers. Type DISCARD to confirm.",
-  );
-  return typed !== null && typed.trim().toUpperCase() === "DISCARD";
+  return window.confirm("This throws away the exam you started and every answer in it.");
 }
