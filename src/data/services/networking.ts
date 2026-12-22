@@ -7,10 +7,9 @@ export const networking: ServiceEntry[] = [
     shortName: "API Gateway",
     domain: 3,
     category: "Networking and Content Delivery",
-    purpose:
-      "A fully managed service for creating, publishing, securing, and monitoring APIs at any scale.",
+    purpose: "Creates, publishes, secures, and monitors APIs.",
     whenToUse:
-      "Reach for it when you want a managed front door for an API, so your application can expose REST or WebSocket endpoints without running the API servers yourself.",
+      "Use it to give an application a REST, HTTP, or WebSocket API without running API servers yourself.",
     reference: {
       label: "What is Amazon API Gateway?",
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
@@ -31,9 +30,9 @@ export const networking: ServiceEntry[] = [
     domain: 3,
     category: "Networking and Content Delivery",
     purpose:
-      "A content delivery network that caches content at edge locations close to users to deliver it with low latency.",
+      "A content delivery network. It keeps copies of your content at edge locations close to your users.",
     whenToUse:
-      "Reach for it when you want to serve websites, files, or media to a global audience faster by caching them near the people requesting them.",
+      "Use it to make websites, files, and media load faster around the world.",
     reference: {
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
@@ -54,9 +53,9 @@ export const networking: ServiceEntry[] = [
     domain: 3,
     category: "Networking and Content Delivery",
     purpose:
-      "A service that establishes a dedicated private network connection between your premises and AWS.",
+      "A dedicated private network connection between your premises and AWS.",
     whenToUse:
-      "Reach for it when you need consistent, private network performance between a data center and AWS instead of going over the public internet.",
+      "Use it when you need consistent performance and do not want the traffic on the public internet.",
     reference: {
       label: "What is AWS Direct Connect?",
       url: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
@@ -77,9 +76,9 @@ export const networking: ServiceEntry[] = [
     domain: 3,
     category: "Networking and Content Delivery",
     purpose:
-      "A networking service that routes user traffic over the AWS global network to improve availability and performance for your applications.",
+      "Sends user traffic over the AWS global network to the nearest healthy endpoint, through static IP addresses.",
     whenToUse:
-      "Reach for it when you want to send users to the nearest healthy application endpoint over the AWS backbone, with static entry-point IP addresses.",
+      "Use it when an application needs a fixed address or fast failover between Regions.",
     reference: {
       label: "What is AWS Global Accelerator?",
       url: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
@@ -100,9 +99,9 @@ export const networking: ServiceEntry[] = [
     domain: 3,
     category: "Networking and Content Delivery",
     purpose:
-      "A service that provides private connectivity between VPCs, AWS services, and your on-premises networks without exposing traffic to the public internet.",
+      "Connects your VPC privately to AWS services, other VPCs, and your own network.",
     whenToUse:
-      "Reach for it when you want to reach an AWS service or a partner service privately from your VPC, keeping the traffic off the public internet.",
+      "Use it to reach an AWS or partner service without sending the traffic over the public internet.",
     reference: {
       label: "What is AWS PrivateLink?",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
@@ -124,9 +123,9 @@ export const networking: ServiceEntry[] = [
     domain: 3,
     category: "Networking and Content Delivery",
     purpose:
-      "A highly available and scalable Domain Name System (DNS) web service that also handles domain registration and health checking.",
+      "The AWS service for DNS. It also registers domain names and checks the health of your resources.",
     whenToUse:
-      "Reach for it when you need to register a domain, translate names to addresses, or route users to your application with policies like latency or failover.",
+      "Use it to turn a name into an address, and to route users by things like latency or failover.",
     reference: {
       label: "What is Amazon Route 53?",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
@@ -146,10 +145,9 @@ export const networking: ServiceEntry[] = [
     shortName: "Transit Gateway",
     domain: 3,
     category: "Networking and Content Delivery",
-    purpose:
-      "A network transit hub that connects your VPCs and on-premises networks through a central gateway.",
+    purpose: "A hub that connects many VPCs and on-premises networks.",
     whenToUse:
-      "Reach for it when you have many VPCs and network connections to interconnect and want to manage them through one hub instead of many point-to-point links.",
+      "Use it when many networks have to reach each other and a separate link for every pair would be too many.",
     reference: {
       label: "What is AWS Transit Gateway?",
       url: "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
@@ -170,10 +168,9 @@ export const networking: ServiceEntry[] = [
     shortName: "VPC",
     domain: 3,
     category: "Networking and Content Delivery",
-    purpose:
-      "A service that lets you provision a logically isolated section of the AWS cloud where you launch resources in a virtual network you define.",
+    purpose: "Your own isolated virtual network on AWS.",
     whenToUse:
-      "Reach for it whenever you need a private network in AWS with control over IP ranges, subnets, route tables, and gateways for your resources.",
+      "Use it to control the IP ranges, subnets, route tables, and gateways around your resources.",
     reference: {
       label: "What is Amazon VPC?",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
@@ -194,9 +191,9 @@ export const networking: ServiceEntry[] = [
     domain: 3,
     category: "Networking and Content Delivery",
     purpose:
-      "A service that provides secure connections to AWS through two managed offerings: Site-to-Site VPN for network-to-network links and Client VPN for individual remote users.",
+      "Encrypted connections to AWS, in two kinds: Site-to-Site VPN for whole networks and Client VPN for single users.",
     whenToUse:
-      "Reach for Site-to-Site VPN to connect a data center or office network to a VPC over an encrypted tunnel, and Client VPN to give remote users secure access to AWS and on-premises resources.",
+      "Use Site-to-Site VPN to connect an office or a data center, and Client VPN for people who work remotely.",
     reference: {
       label: "AWS VPN overview",
       url: "https://docs.aws.amazon.com/vpn/",
