@@ -362,17 +362,9 @@ const [barLight, barDark] = BAR[domain ?? 0];
     */}
     <CommandPalette client:idle />
 
-    {/*
-      The reload prompt, mounted once for every page so a new version can surface
-      anywhere as an opt-in reload — never an auto-reload that would interrupt an
-      in-progress timed exam. client:idle (not load): it is not needed at first
-      paint and only ever appears once a new version is waiting. It takes no
-      props (it reads the service-worker registration itself). The manifest link,
-      theme-color, and apple-touch-icon are declared explicitly in <head> above,
-      because the build's automatic head injection does not run on this Astro
-      version.
-    */}
-    <ReloadPrompt client:idle />
+    {/* The build cannot add its own <head> tags on this Astro version, so the
+        manifest link and the icons are written out above. */}
+    <ReloadPrompt client:idle quiet={bare} />
 
     {/*
       The global keyboard trigger. Runs on every page regardless of island
