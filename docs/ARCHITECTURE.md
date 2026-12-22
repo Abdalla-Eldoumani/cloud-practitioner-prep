@@ -6,12 +6,12 @@ different exam.
 
 ## The shape of it
 
-It is a static site. Astro renders every page to plain HTML at build time, and a
-few small React components ("islands") hydrate in the browser only where a page
-needs interactivity, the quiz engine, the catalog filter, the diagrams. There is
-no backend, no database, no accounts, and no tracking. All learner state, which
-lessons are done, attempt history, the review queue, lives in the browser's
-local storage and never leaves the device.
+It is a static site. Astro renders every page to plain HTML at build time, and
+React components ("islands") take over in the browser where a page is interactive:
+the runs, the exam, the service search, the diagrams. There is no backend, no
+database, no accounts, and no tracking. All learner state (which runs are done,
+attempt history, the list of mistakes) lives in the browser's local storage and
+never leaves the device.
 
 That choice drives most of the design: anything dynamic either runs at build
 time (turning typed data into pages) or runs entirely in the visitor's browser.
@@ -26,8 +26,8 @@ time (turning typed data into pages) or runs entirely in the visitor's browser.
 - **TypeScript** throughout, including the question bank and the study data.
 - **MDX** authors the lessons.
 - **`@vite-pwa/astro`** (Workbox) makes the site installable and offline-capable.
-- Fonts are self-hosted with Fontsource (Archivo for UI, Literata for lesson
-  prose, Sometype Mono for figures and labels), so nothing loads from a
+- Fonts are self-hosted with Fontsource (Gabarito for headings and buttons,
+  Atkinson Hyperlegible Next for everything you read), so nothing loads from a
   third-party origin at runtime.
 
 ## Directory map
@@ -37,10 +37,13 @@ src/
   pages/         routes (see below); everything here is rendered by Astro
   layouts/       BaseLayout (the shell, head, nav, footer) and LessonLayout
   components/    presentational .astro components and React islands (.tsx)
-    catalog/     the service-catalog browser island and its cards
-    diagrams/    interactive lesson diagrams + the shared accessible-SVG shell
-    quiz/        the practice/exam/review engine, flashcards, results
-    navigation/  the command palette island
+    home/        the week on the home page and the card with the next step
+    run/         the run and checkpoint players, and the parts every question
+                 on the site is drawn with
+    quiz/        practice sets, the mock exam and its results, flashcards
+    catalog/     the service search and the comparison tables
+    diagrams/    interactive lesson diagrams and the frame around them
+    navigation/  the search box and the list of keyboard shortcuts
     pwa/         the update-available reload prompt island
   content/
     lessons/     the MDX lessons (a content collection)
@@ -68,28 +71,36 @@ silently shadows the one here.
 
 Pages live in `src/pages/` and map directly to URLs:
 
-- `/` the home page and the seven-day plan.
+- `/` the seven days, with the next step at the top.
+- `/run/<slug>` a run; `/checkpoint/<day>` the checkpoint that ends a day.
 - `/learn` the lesson index; `/learn/<slug>` a single lesson (from MDX).
-- `/practice` the hub; `/practice/<domain>` per-domain drills; `/practice/exam`
-  the timed mock; `/practice/review` the review queue; `/practice/drill` the
-  adaptive weak-area drill; `/practice/flashcards` the flashcard deck.
-- `/catalog` the AWS service catalog browser.
-- `/coverage` the exam blueprint mapped to lessons and question counts.
-- `/cheat-sheet` and `/cheat-sheet/<domain>` the printable per-domain summaries.
-- `/exam-day` the zero-JavaScript exam-day facts page.
-- `/progress` the readiness dashboard and progress import/export.
+- `/practice` the hub; `/practice/<domain>` ten questions from one domain;
+  `/practice/exam` the timed mock; `/practice/review` old mistakes;
+  `/practice/drill` the topics you miss most; `/practice/flashcards` the services.
+- `/catalog` every service in the exam guide, with comparisons.
+- `/coverage` the exam guide's task statements and what covers each of them.
+- `/cheat-sheet` and `/cheat-sheet/<domain>` the printable summaries.
+- `/exam-day` what to do before and on the day.
+- `/progress` where you stand, and saving or loading your progress as a file.
 - `/about`, and a `404`.
+- `/questions.json` and `/search.json` the two data files the pages share (below).
 
 ## Data is the source of truth
 
 Content is typed data, not prose scattered through components. Questions live in
 `src/data/questions/` as per-domain topic files, each exporting an array that is
 collected once in `index.ts` into `ALL_QUESTIONS`. Services live in
-`src/data/services/`, the study plan in `src/data/study-plan`, and the exam
-blueprint (the official task statements) in `src/data/blueprint`. Pages read this
-data at build time and pass only what a page needs to its islands as plain
-JSON-serializable props, so an island never imports the whole catalog or question
-bank into the browser bundle.
+`src/data/services/`, the days in `src/data/week.ts`, and the exam blueprint (the
+official task statements) in `src/data/blueprint`. Pages read this data at build
+time and pass only what they need to their islands as plain JSON-serializable
+props, so no island imports the catalog or the question bank into its bundle.
+
+Some pages draw from the whole bank: practice, the mock exam, the checkpoints, old
+mistakes. Those fetch `/questions.json` through `useBank()` in `src/lib/bank.ts`.
+It is one file of about 240 KB compressed that the browser keeps, where the same
+questions used to be written into each of those pages. A run needs a dozen
+questions and gets them as props. The search box works the same way with
+`/search.json`, fetched the first time it opens.
 
 The constants that describe the exam itself, question count, scored split, time
 limit, passing scaled score, retake wait, domain weights, live once in
@@ -128,9 +139,7 @@ each of the 19 task statements, the lesson slugs and question topics that cover
 it. The coverage page resolves that join at build time, matching questions on
 domain plus normalized topic and lessons on slug. The join is total in both
 directions: every statement resolves to at least one lesson and one question, and
-every question resolves to at least one statement. The count in the page footer
-is derived from the join rather than from the size of the bank, so it reports
-what the page actually maps.
+every question resolves to at least one statement.
 
 ## Runs
 
@@ -150,8 +159,10 @@ close the run, without cards.
   with its options in a new order, at most three times. Only first tries count. An
   unfinished run is saved after every answer and checked before it is reopened,
   since a content update may have removed a card or a question in the meantime.
-- `src/lib/plan.ts` decides what comes next: a run left half way, then yesterday's
-  mistakes, then the first step of the week that is not finished.
+- `src/lib/plan.ts` decides what comes next: a run left half way, then one round of
+  old mistakes a day, then the first step of the week that is not finished. After
+  the last step it says to book the exam only if the last two mocks were at 85
+  percent or better.
 
 Days one to six end with a checkpoint: twelve questions with no feedback until the
 end, eight from that day and four from the days before. They come from the `test`
@@ -165,33 +176,55 @@ card says nothing about exam day.
 
 ## The islands and shared state
 
-Islands take plain props and hydrate with the lightest correct strategy:
-`client:visible` for things below the fold (diagrams, the lesson-complete
-button), `client:idle` for the always-present site-wide pieces (the command
-palette, the reload prompt), and `client:load` only where interaction can happen
-immediately. Shared client state, the progress object and the theme, goes
+Islands take plain props. The ones a page is about hydrate with `client:load`,
+things further down a lesson with `client:visible`, and the site-wide pieces (the
+search box, the reload prompt) with `client:idle`. Shared client state, the progress object and the theme, goes
 through the nanostores atoms in `src/lib/store.ts`; components subscribe rather
 than duplicating state. Progress is read from and written to local storage with a
 versioned key, and a migration runs on load so an older saved shape upgrades
 cleanly instead of breaking.
 
-## The quiz engine
+## Asking questions
 
-`src/components/quiz/QuizEngine.tsx` runs practice, exam, and review modes. A few
-rules are load-bearing:
+Four players ask questions, and all of them draw a question with the same parts
+(`src/components/run/parts.tsx`):
+
+- `RunPlayer` a run: cards, sorts, and the questions behind them.
+- `CheckpointPlayer` twelve questions, marked at the end.
+- `SetPlayer` practice in one domain, weak spots, and old mistakes, with the
+  answer after each question.
+- `ExamRoom` the mock exam, with a clock and a list to go back through.
+
+A few rules are load-bearing:
 
 - Answer options shuffle per question instance, and scoring compares option ids,
-  never positions or letters. A resumed exam restores the exact saved option
-  order so the screen matches what the learner left.
+  never positions or letters. An unfinished run, checkpoint, or exam restores the
+  exact option order, so the screen matches what the learner left.
 - The exam timer derives remaining time from a stored start timestamp and
-  persists across a reload, so refreshing does not reset the clock.
-- Review mode orders the union of flagged and missed questions by a spaced
-  repetition schedule (`src/lib/review.ts`, a Leitner-box scheduler) and records
-  each grade on reveal.
+  persists across a reload, so refreshing does not reset the clock. An exam whose
+  time ran out while the page was closed is marked with the answers it had.
+- A question that asks for two answers never holds more than two picks. A third
+  one replaces the oldest.
+- Every player reports to `noteAnswers` in `src/lib/store.ts`. A miss puts the
+  question on the list of mistakes. A right answer moves it along, at most once a
+  day, and the third day takes it off. The order of the list is a Leitner-box
+  scheduler (`src/lib/review.ts`).
 
 Scoring (`src/lib/scoring`) reports a raw percent, a per-domain breakdown, and a
 conservative readiness band. It is deliberately never presented as the AWS scaled
 score; the two are kept separate everywhere.
+
+## The design
+
+The site is a pack of index cards, and the parts follow from that. White ruled
+fronts teach and blank backs ask. The four card colours stand for the four exam
+domains and nothing else, so a page that belongs to no domain stays black on white.
+Yellow is a highlighter and marks only the words that decide a question, or the
+part of a drawing that is switched on. Buttons are ink.
+
+The colours, type sizes, and card styles are in `src/styles/global.css`. A page
+takes its domain colour from `data-domain` on the body, and any part of a page can
+take another with the same attribute.
 
 ## Content accuracy
 
@@ -215,8 +248,10 @@ constants as the visible page, so the two cannot drift.
 
 ## Progressive web app
 
-`@vite-pwa/astro` precaches the built HTML, JS, CSS, SVG, and fonts with Workbox
-and serves a same-origin service worker. Updates are opt-in: a new version
+`@vite-pwa/astro` precaches the built HTML, JS, CSS, SVG, fonts, and the two JSON
+files with Workbox and serves a same-origin service worker. It ignores query
+strings, so `/catalog?q=...` opens the cached catalog, and it has no fallback page:
+an address that is not in the cache goes to the server. Updates are opt-in: a new version
 surfaces a reload prompt rather than reloading automatically, so it never
 interrupts an in-progress timed exam. The manifest, theme color, and touch icon
 are declared explicitly in the head.
@@ -287,11 +322,13 @@ into a study site for a different exam is mostly a content exercise:
 1. Set `SITE_URL` (or the `site` value in `astro.config.mjs`) to your origin, and
    update the `Sitemap:` line in `public/robots.txt` to match.
 2. Replace the questions in `src/data/questions/`, the services in
-   `src/data/services/`, the blueprint in `src/data/blueprint`, and the lessons
-   in `src/content/lessons/`.
+   `src/data/services/`, the blueprint in `src/data/blueprint`, the lessons in
+   `src/content/lessons/`, and the runs, clues, and days in `src/data/runs/`,
+   `src/data/clues.ts`, and `src/data/week.ts`.
 3. Update the exam facts in `src/lib/constants` (`EXAM`, `DOMAINS`, and
    `DOMAIN_QUESTION_FLOORS`).
 4. Keep the content-integrity rules: original questions, every fact sourced, and
    run the gate.
 
-The engine, scoring, progress, diagrams, and PWA carry over unchanged.
+The players, scoring, progress, and offline support carry over unchanged. The
+diagrams are about AWS and do not.
