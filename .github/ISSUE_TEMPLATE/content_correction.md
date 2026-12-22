@@ -1,27 +1,20 @@
 ---
 name: Content correction
-about: A lesson, question, or explanation no longer matches the AWS documentation
+about: A card, question, or lesson is wrong or out of date
 title: ""
 labels: content
 ---
 
-Every fact on this site must trace to current AWS documentation. If something is
-wrong or out of date, this is the fastest way to get it fixed.
+AWS changes things, so thank you for this.
 
-## Where
+## Where is it?
 
-The lesson, question id, or page with the issue (a link or the on-screen text).
+A link to the page, or the text on the screen.
 
-## What is wrong
+## What does the site say?
 
-What the site currently says.
+## What should it say?
 
-## The correct fact
+## Which AWS page says so?
 
-What it should say instead.
-
-## Official AWS source
-
-A link to the current AWS documentation that backs the correction. A correction
-without a source cannot be accepted, because the source is what makes it
-verifiable.
+A link to the AWS documentation. The change is checked against it.
