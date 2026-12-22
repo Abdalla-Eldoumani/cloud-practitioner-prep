@@ -54,7 +54,7 @@ const KEY = "grid size-[1.625rem] shrink-0 place-items-center rounded-[5px] bord
 export function Options({ question, order, picked, revealed, onPick }: OptionsProps) {
   const many = question.type === "multi";
   return (
-    <ul className="mt-5 grid gap-2.5" role={many ? "group" : "radiogroup"} aria-label="Answers">
+    <ul className="mt-5 grid gap-2.5 short:mt-3.5 short:gap-2" role={many ? "group" : "radiogroup"} aria-label="Answers">
       {order.map((id, i) => {
         const option = question.options.find((o) => o.id === id)!;
         const chosen = picked.includes(id);
@@ -78,14 +78,14 @@ export function Options({ question, order, picked, revealed, onPick }: OptionsPr
               ? "border-ink-1 bg-ink-1 text-paper"
               : "border-line-2 text-ink-2";
         return (
-          <li key={id} role="presentation">
+          <li key={id} role="presentation" className={revealed && !right && !wrong ? "answer-other" : undefined}>
             <button
               type="button"
               role={many ? "checkbox" : "radio"}
               aria-checked={chosen}
               aria-disabled={revealed || undefined}
               onClick={() => !revealed && onPick(id)}
-              className={`relative flex w-full items-center gap-3.5 rounded-[7px] border-[1.5px] px-3.5 py-3 text-left leading-snug transition-colors ${revealed ? "cursor-default" : ""} ${row}`}
+              className={`relative flex w-full items-center gap-3.5 rounded-[7px] border-[1.5px] px-3.5 py-3 text-left leading-snug short:py-2.5 transition-colors ${revealed ? "cursor-default" : ""} ${row}`}
             >
               <span className={`${KEY} ${key}`}>{right ? <Tick /> : wrong ? <Cross /> : i + 1}</span>
               <span className="flex-1">{option.text}</span>
@@ -105,7 +105,7 @@ export function Options({ question, order, picked, revealed, onPick }: OptionsPr
   );
 }
 
-// On a phone the answers fill the screen, so the reason is brought up from below.
+// Scrolls just enough to show something that opened below the edge of the screen.
 export function bringUp(el: Element | null) {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
@@ -128,9 +128,9 @@ export function Why({ ref, question, onGuess, children }: WhyProps) {
   return (
     <>
       <p ref={ref}>{why}</p>
-      <div className="t-small mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink-2">
+      <div className="t-small mt-4 flex flex-wrap items-baseline short:mt-2.5 gap-x-5 gap-y-2 text-ink-2">
         {rest && (
-          <details className="open:basis-full">
+          <details className="open:basis-full" onToggle={(e) => e.currentTarget.open && bringUp(e.currentTarget)}>
             <summary className="link inline">Why the others are wrong</summary>
             <p className="pt-2 text-[1.0625rem] leading-normal text-ink-1">{rest}</p>
           </details>
@@ -183,7 +183,7 @@ const MARK_LABEL: Record<Mark, string> = {
 // small cards are buttons, so any card you have seen is one tap away.
 export function StageBar({ title, steps }: { title: string; steps?: Steps }) {
   return (
-    <header className="stage-bar flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pt-3 sm:px-6 sm:pt-4">
+    <header className="stage-bar flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pt-3 sm:px-6 sm:pt-4 short:pt-1.5">
       <a
         href="/"
         aria-label="Leave. Your place is kept."
@@ -219,7 +219,7 @@ export function StageBar({ title, steps }: { title: string; steps?: Steps }) {
 
 export function Stage({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col items-center px-3 pb-10 pt-4 sm:px-6 sm:pt-7">
+    <div className="flex flex-1 flex-col items-center px-3 pb-10 pt-4 sm:px-6 sm:pt-7 short:pb-3 short:pt-2">
       <div className="w-full max-w-[42.5rem]">{children}</div>
     </div>
   );
