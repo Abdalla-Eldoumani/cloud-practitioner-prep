@@ -1,50 +1,26 @@
 ---
-// The two lesson callouts, and only two: NOTE (structure speaking — blueprint
-// rule on the explanation ground) and EXAM TIP (the flag family with its
-// pennant). Legacy MDX types map onto them: key/note read as NOTE, tip/warning
-// as EXAM TIP. Body text is the reflection voice (Literata). Never stack two
-// callouts adjacently in content.
+// A lesson's asides. "key" and "note" are small index cards; "tip" and "warning"
+// are about the exam and stand on yellow. Two in a row read as a wall, so keep
+// text between them.
 interface Props {
   type?: "key" | "note" | "tip" | "warning";
   title?: string;
 }
 
 const { type = "note", title } = Astro.props;
-
-const isTip = type === "tip" || type === "warning";
-const heading = title ?? (isTip ? "Exam tip" : "Note");
+const exam = type === "tip" || type === "warning";
 ---
 
 <aside
-  class="not-prose my-6 rounded-r-r2 border-l-[3px] px-5 py-4"
-  style={isTip
-    ? "background: var(--flag-fill); border-color: var(--flag)"
-    : "background: var(--ground-2); border-color: var(--blueprint)"}
+  class:list={[
+    "my-7! overflow-hidden text-[1.0625rem] leading-normal",
+    exam ? "rounded-card bg-flag-fill" : "card card-outlined",
+  ]}
 >
-  <p
-    class="t-mono-label m-0 inline-flex items-center gap-2"
-    style={isTip ? "color: var(--flag)" : "color: var(--kicker-ink)"}
-  >
-    {
-      isTip && (
-        <svg
-          width="11"
-          height="11"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3.5 14.5V2.5"></path>
-          <path d="M3.5 3h8.5l-2.2 2.8L12 8.5H3.5"></path>
-        </svg>
-      )
-    }
-    {heading}
+  <p class:list={["t-label px-5 font-bold", exam ? "pt-4" : "border-b-2 border-margin pb-2 pt-4"]}>
+    {title ?? (exam ? "On the exam" : "Worth remembering")}
   </p>
-  <div class="t-note mt-2 text-ink-2 [&_p]:m-0 [&_p+p]:mt-2">
+  <div class:list={["px-5 pb-4 [&_p+p]:mt-2", exam ? "pt-1.5" : "pt-3"]}>
     <slot />
   </div>
 </aside>
