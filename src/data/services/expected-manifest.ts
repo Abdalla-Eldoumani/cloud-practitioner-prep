@@ -5,14 +5,16 @@
 // bank's DOMAIN_QUESTION_FLOORS). A missing in-scope id AND an unexpected/extra
 // id both hard-fail the lint once content exists.
 //
-// Derived from the official CLF-C02 in-scope-services appendix (19 categories,
-// 115 listed services/features), with these collapsing decisions applied
-// uniformly:
+// Derived from the official CLF-C02 in-scope-services appendix, exam guide
+// version 1.3 (October 29, 2026: 19 categories, 111 listed services/features),
+// with these collapsing decisions applied uniformly:
 //   - The VPN trio (AWS VPN + AWS Site-to-Site VPN + AWS Client VPN) collapses
 //     to one entry, "aws-vpn", which covers the Site-to-Site and Client variants.
 //   - AWS Management Console and AWS CLI are access tools, not services, but are
 //     exam-named, so each is kept as an entry.
 //   - Amazon S3 and Amazon S3 Glacier are distinct entries; both are kept.
+//   - Amazon Quick keeps the id "amazon-quicksight", its earlier name, because an
+//     id is the key a learner's saved flashcards are stored under.
 //
 // Slug convention: the natural lowercase id form the content plans author
 // (provider prefix + hyphenated name), e.g. "amazon-ec2", "aws-lambda",
@@ -70,11 +72,10 @@ export const EXPECTED_SERVICE_IDS: Record<string, string[]> = {
     "amazon-workspaces",
     "amazon-workspaces-secure-browser",
   ],
-  "Frontend Web and Mobile": ["aws-amplify", "aws-appsync"],
+  "Frontend Web and Mobile": ["aws-amplify"],
   "Internet of Things": ["aws-iot-core"],
   "Machine Learning": [
     "amazon-comprehend",
-    "amazon-kendra",
     "amazon-lex",
     "amazon-polly",
     "amazon-q",
@@ -109,7 +110,6 @@ export const EXPECTED_SERVICE_IDS: Record<string, string[]> = {
     "migration-evaluator",
     "aws-migration-hub",
     "aws-schema-conversion-tool",
-    "aws-snow-family",
   ],
   "Networking and Content Delivery": [
     "amazon-api-gateway",
@@ -124,7 +124,6 @@ export const EXPECTED_SERVICE_IDS: Record<string, string[]> = {
   ],
   "Security, Identity, and Compliance": [
     "aws-artifact",
-    "aws-audit-manager",
     "aws-certificate-manager",
     "aws-cloudhsm",
     "amazon-cognito",
