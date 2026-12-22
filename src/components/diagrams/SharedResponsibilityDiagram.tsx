@@ -109,9 +109,6 @@ export default function SharedResponsibilityDiagram() {
   );
 }
 
-// The inline knowledge-check: classify an item to the correct side. Single
-// answer, stable option ids, no option-letter or positional phrasing; the
-// explanation names option CONTENT. Traces to the Shared Responsibility page.
 const sharedResponsibilityCheck: KnowledgeCheckDatum = {
   prompt:
     "On Amazon EC2, who is responsible for installing operating-system security patches on the instance?",
