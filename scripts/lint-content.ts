@@ -1,25 +1,17 @@
-// Content lint over the typed question bank and the lesson frontmatter. Imports
-// the bank directly (never parses .ts source) and uses gray-matter only for
-// lesson frontmatter. Every rule below is a hard failure: the script collects
-// all of them, prints a grouped report, and exits 1 if any fired, else 0.
+// Checks the question bank and the dates on the lessons.
 //
-// Rules:
-//   floor            per-domain count >= DOMAIN_QUESTION_FLOORS            (ACC-03)
-//   lastVerified     every question has a non-empty lastVerified           (ACC-01)
-//   lesson updated   every lesson frontmatter has an `updated` date        (ACC-01)
-//   duplicate stems  no two questions share a normalized stem              (ACC-06)
-//   option-letter    no explanation or distractor rationale names an       (ACC-06)
-//                    option by letter or ordinal
-//   domain tag       domain in {1..4} and the source file name agrees      (ACC-06)
-//                    with the question's domain
-//   coverage         every incorrect option is named in the explanation    (ACC-04)
-//                    (token-overlap heuristic), with an enumerated allowlist
-//   rationale map    a populated distractorRationales covers every wrong    (ACC-04)
-//                    option id with a non-empty reason
+// What fails:
+//   floor            a domain with fewer questions than DOMAIN_QUESTION_FLOORS
+//   lastVerified     a question without the date it was checked against AWS
+//   lesson-updated   a lesson without a date
+//   duplicate-stem   two questions in the same words
+//   option-letter    an explanation that names an option by letter or position
+//   domain-tag       a domain that does not exist, or not the one in the file's name
+//   wrong-options    an explanation that says nothing about one of the wrong options
+//   rationale-map    reasons for some of the wrong options and not for all
 //
-// Warnings (informational, do not change the exit code):
-//   - questions lacking a complete structured distractorRationales map
-//   - stale "12-month free tier" phrasing for a volatile-topic review       (ACC-02)
+// "12-month free tier" is a warning: AWS changed the free tier in 2025, so the sentence
+// needs a second look. LINT_FULL=1 lists every problem instead of the first ones.
 
 import { globby } from "globby";
 import matter from "gray-matter";
@@ -50,8 +42,6 @@ const VALID_DOMAINS: ReadonlySet<number> = new Set([1, 2, 3, 4]);
 const LESSONS_GLOB = resolveGlob("../src/content/lessons/*.mdx");
 const QUESTION_FILES_GLOB = resolveGlob("../src/data/questions/domain-*.ts");
 
-// Collects hard failures and soft warnings separately. Only failures set the
-// exit code; warnings surface review items without blocking.
 class Reporter {
   private failures = new Map<string, string[]>();
   private warnings = new Map<string, string[]>();
@@ -71,8 +61,6 @@ class Reporter {
   }
 
   print(): void {
-    // LINT_FULL prints every violation id (no truncation) so a content pass can
-    // enumerate and fix all of them; default output stays capped for readability.
     const full = !!process.env.LINT_FULL;
     if (this.warnings.size > 0) {
       console.log("\nWarnings (review, non-blocking):");
@@ -102,16 +90,11 @@ class Reporter {
   }
 }
 
-// Normalize a stem for duplicate detection: trim, lowercase, collapse runs of
-// whitespace to a single space.
 function normalizeStem(stem: string): string {
   return stem.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-// Map every question id to the domain its source file name encodes. Globs the
-// per-domain files, imports each (each exports exactly one Question[]), and
-// records id -> fileDomain. This validates the third domain-tag clause (the
-// source file name) without parsing .ts source.
+// The domain in the name of the file each question is in.
 async function fileDomainById(): Promise<Map<string, number>> {
   const files = await globby(QUESTION_FILES_GLOB);
   const map = new Map<string, number>();
@@ -134,7 +117,6 @@ async function main(): Promise<void> {
   const questions = loadQuestions();
   const report = new Reporter();
 
-  // ACC-03: per-domain floor. Regression guard; current counts already clear it.
   const counts = countByDomain(questions);
   for (const domainKey of Object.keys(DOMAIN_QUESTION_FLOORS)) {
     const d = Number(domainKey) as Domain;
@@ -145,18 +127,15 @@ async function main(): Promise<void> {
     }
   }
 
-  // Source-file-name -> domain map for the domain-tag rule.
   const fileDomain = await fileDomainById();
 
   const seenStems = new Map<string, string>();
 
   for (const q of questions) {
-    // ACC-01: every question carries a non-empty lastVerified date.
     if (!q.lastVerified || q.lastVerified.trim() === "") {
       report.fail("lastVerified", `${q.id}: missing lastVerified`);
     }
 
-    // ACC-06: no duplicate stems across the bank.
     const key = normalizeStem(q.stem);
     if (seenStems.has(key)) {
       report.fail(
@@ -167,9 +146,6 @@ async function main(): Promise<void> {
       seenStems.set(key, q.id);
     }
 
-    // ACC-06: no option-letter or ordinal reference in the explanation or in any
-    // per-distractor rationale. Both are read next to shuffled options, so a
-    // positional phrase there points at whatever landed in that slot.
     if (OPTION_LETTER_RE.test(q.explanation)) {
       report.fail("option-letter", `${q.id}: explanation names an option by letter/ordinal`);
     }
@@ -182,10 +158,8 @@ async function main(): Promise<void> {
       }
     }
 
-    // ACC-06: domain tag agrees two ways — range, source file name. An id prefix
-    // is deliberately NOT checked: an id is the permanent key a learner's saved
-    // progress is stored under, so it keeps its original prefix through a retag
-    // and names the domain the question was first written for, not its current one.
+    // The prefix of an id can name another domain. Saved progress is stored under the id, so
+    // it stays the same when a question moves.
     if (!VALID_DOMAINS.has(q.domain)) {
       report.fail("domain-tag", `${q.id}: domain ${q.domain} not in {1,2,3,4}`);
     }
@@ -197,16 +171,13 @@ async function main(): Promise<void> {
       );
     }
 
-    // ACC-04 whole-bank coverage (hard). For each incorrect option, at least one
-    // distinguishing token must appear in the prose explanation. Options with no
-    // distinguishing token (their text fully overlaps the correct answer) are
-    // not checkable by this heuristic and are skipped. Allowlisted ids are
-    // skipped entirely but tracked in the summary.
+    // An option whose words are all in the right answer as well cannot be checked this
+    // way.
     if (!ACC04_COVERAGE_ALLOWLIST.has(q.id)) {
       const explanationLower = q.explanation.toLowerCase();
       const tokensByOption = incorrectOptionTokens(q);
       for (const [optionId, tokens] of Object.entries(tokensByOption)) {
-        if (tokens.length === 0) continue; // nothing distinguishing to require
+        if (tokens.length === 0) continue;
         const covered = tokens.some((t) => explanationLower.includes(t));
         if (!covered) {
           report.fail(
@@ -217,9 +188,6 @@ async function main(): Promise<void> {
       }
     }
 
-    // ACC-04 structured completeness (hard, where a map exists). A populated
-    // distractorRationales must cover every incorrect option id with a non-empty
-    // reason. The correct ids are excluded.
     if (q.distractorRationales && Object.keys(q.distractorRationales).length > 0) {
       const correct = new Set(q.correct);
       for (const opt of q.options) {
@@ -232,18 +200,15 @@ async function main(): Promise<void> {
         }
       }
     } else {
-      // Informational: how many questions still lack a complete structured map.
       report.warn("rationale-map-missing", q.id);
     }
 
-    // ACC-02 (warning): stale "12-month free tier" phrasing for review.
     const stale = /12[\s-]?month.*free tier/i;
     if (stale.test(q.stem) || stale.test(q.explanation)) {
       report.warn("stale-free-tier", q.id);
     }
   }
 
-  // ACC-01: every lesson frontmatter carries an `updated` date.
   const lessonFiles = await globby(LESSONS_GLOB);
   for (const file of lessonFiles) {
     const base = file.split("/").pop() ?? file;
@@ -253,7 +218,6 @@ async function main(): Promise<void> {
     }
   }
 
-  // Summary header before the detail report.
   console.log(
     `Content lint: ${questions.length} questions, ${lessonFiles.length} lessons.`,
   );
