@@ -18,7 +18,13 @@ All notable changes to this project are documented here. The format follows
 - 42 runs across the seven days. A run is five to seven cards on one idea: read the
   front, answer the back, and finish in five to eight minutes. Together they name
   every in-scope service.
-- A clue for each of the 552 questions the runs ask: the words that decide it.
+- A clue for each of the 552 questions the runs ask: the words that decide it. The
+  site highlights them once you have answered.
+- A checkpoint at the end of days one to six: twelve questions with no feedback
+  until you hand them in.
+- "I guessed. Ask me again another day", under a right answer.
+- A checklist on the exam-day page, with the half hour extra AWS gives people whose
+  first language is not English, the ID rules, and how late you can move a booking.
 - `check:runs`, which checks the cards and plays through the runs.
 - Questions on Capacity Reservations and on writing your own IAM policy instead of
   using an AWS managed one. The exam guide names both and nothing asked about them.
@@ -28,6 +34,22 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- A new design. The site is a pack of index cards: a front that teaches, a back that
+  asks, and one colour for each exam domain. The home page shows the seven days and
+  the one thing to do next. The fonts are Gabarito and Atkinson Hyperlegible Next.
+- Missed questions come back three cards later, the next day, and three days after
+  that, and leave the list once you have been right on three different days. A day
+  opens with at most ten of them.
+- The site says to book the exam only after two mock exams in a row at 85 percent or
+  better.
+- Flashcards ask what each of the 109 services is for, fifteen at a time, starting
+  with the ones you did not know. Missed questions have their own page instead.
+- The diagrams can be read and used on a phone.
+- The reading time of a lesson is worked out from its text. The old times were typed
+  in by hand and about three times too long.
+- The practice pages weigh between 14 and 91 KB, down from between 277 KB and 1.9 MB.
+  The question bank is now one file that they share and the browser keeps.
+- The page about what the exam covers lists the runs for each task statement.
 - Content now follows version 1.3 of the exam guide (October 29, 2026). The support
   plans are Basic, Business Support+, Enterprise Support, and Unified Operations.
   Amazon QuickSight is now Amazon Quick. AWS Migration Hub and Application Discovery
@@ -50,8 +72,20 @@ All notable changes to this project are documented here. The format follows
 - `lint:distractors` now plays those guessing strategies against the bank and fails
   if one of them works.
 
+### Fixed
+
+- Choosing a service in the search box opened the home page for anybody who had been
+  on the site before. The offline copy did not recognize an address with a query in
+  it. It also showed the home page for addresses that do not exist, which now get
+  the "not found" page.
+- One value of the wrong kind in a saved progress file could keep every page from
+  loading. Such a value is now left out.
+- The weak-spot practice could name topics you had never missed.
+- Every entry in the service list said "Reach for it when" twice.
+
 ### Removed
 
+- The step that asked how sure you were before it showed the answer.
 - The AWS Snow Family, Amazon Kendra, AWS AppSync, and AWS Audit Manager, which AWS
   took off the in-scope list, and the four questions that asked about the Snow
   Family or DataSync.
