@@ -33,6 +33,8 @@
 //                         .woff2 — so no named surface is left uncached. A
 //                         missing class fails (e.g. no .woff2 -> offline fonts
 //                         missing); an undiscoverable list is itself a failure.
+//   precache-answers      the 404 page is not on that list. The host sends it with
+//                         an error status, and one error stops the install.
 //   register-type-prompt  astro.config.mjs declares registerType 'prompt' (NOT
 //                         autoUpdate), and the emitted sw.js reflects prompt mode:
 //                         it carries the SKIP_WAITING message handshake (client-
@@ -292,6 +294,12 @@ async function main(): Promise<void> {
           `precache references no ${label} — that offline surface would be missing`,
         );
       }
+    }
+    if (urls.some((u) => /^\/?404(\.html)?\/?$/.test(u))) {
+      report.fail(
+        "precache-answers",
+        "precache lists the 404 page, which the host answers with an error, so the worker would never install",
+      );
     }
     const htmlByExtension = urls.some((u) => /\.html$/.test(u));
     const htmlByDirectoryIndex =
