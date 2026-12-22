@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CheckpointPlayer from "@/components/run/CheckpointPlayer.tsx";
+import { ALL_QUESTIONS } from "@/data/questions";
+import { ALL_RUNS } from "@/data/runs";
+import { CHECKPOINT_DAYS } from "@/data/week";
+import { weekCards } from "@/lib/plan";
+
+export function getStaticPaths() {
+  return CHECKPOINT_DAYS.map((day) => ({ params: { day: String(day) }, props: { day } }));
+}
+
+const { day } = Astro.props as { day: number };
+const bank = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
+const runs = ALL_RUNS.filter((r) => r.day <= day).map(({ slug, title, day, test }) => ({ slug, title, day, test }));
+---
+
+<BaseLayout
+  title={`Checkpoint for day ${day}`}
+  description={`Twelve AWS Cloud Practitioner questions on day ${day}${day > 1 ? " and the days before it" : ""}, with no feedback until you hand them in.`}
+  bare
+>
+  <div class="flex flex-1 flex-col bg-ground-2">
+    <CheckpointPlayer client:load day={day} runs={runs} week={weekCards(ALL_RUNS, bank)} />
+    <noscript><p class="wrap pb-10">The checkpoint needs JavaScript.</p></noscript>
+  </div>
+</BaseLayout>
