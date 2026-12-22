@@ -62,7 +62,7 @@ export const domain3FileDatabases: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that using Amazon EFS with Microsoft Windows-based Amazon EC2 instances is not supported, so Windows fleets use Amazon FSx for Windows File Server instead. EFS is designed for massively parallel access from many instances, a Regional EFS file system spans multiple Availability Zones, and it is file storage that instances mount rather than object storage.",
+      "Amazon EFS does not support Windows-based EC2 instances, so Windows servers use Amazon FSx for Windows File Server instead. EFS is designed for massively parallel access from many instances, a Regional EFS file system spans multiple Availability Zones, and it is file storage that instances mount rather than object storage.",
     reference: {
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
@@ -165,7 +165,7 @@ export const domain3FileDatabases: Question[] = [
       d: "FSx for Windows File Server is accessed over SMB, not NFS, and its file shares are shared by many compute instances, so sharing is not unique to EFS.",
     },
     explanation:
-      "Amazon EFS is a shared file system for Linux workloads over the NFS protocol, and Amazon FSx for Windows File Server is a shared file system for Windows workloads over SMB, so the pairing is not the other way around. Neither one stores objects in buckets, which is what Amazon S3 does, or blocks on a volume, which is what Amazon EBS does. Many instances can use an EFS file system at the same time, not one.",
+      "Amazon EFS shares files between Linux servers over NFS, and Amazon FSx for Windows File Server does it for Windows over SMB. Neither one stores objects in buckets, which is what Amazon S3 does, or blocks on a volume, which is what Amazon EBS does. Many instances can use an EFS file system at the same time, not one.",
     reference: {
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
@@ -468,7 +468,7 @@ export const domain3FileDatabases: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "DynamoDB is a NoSQL database that does not support the JOIN operator, so AWS recommends modeling data differently than in a relational schema. It is not relational, it is not an RDS engine, and DynamoDB is serverless, so there are no servers to provision or patch.",
+      "DynamoDB is a NoSQL database without a JOIN operator, so the data is modeled differently than in relational tables. It is not relational, it is not an RDS engine, and DynamoDB is serverless, so there are no servers to provision or patch.",
     reference: {
       label: "What is Amazon DynamoDB?",
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
@@ -894,7 +894,7 @@ export const domain3FileDatabases: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon EBS gives one EC2 instance a volume it can format and use like a local drive, and Amazon EFS is a file system that many Linux instances can mount at the same time. The reverse does not work, because EFS is a shared file system and a standard EBS volume belongs to one instance. Amazon S3 stores objects that applications read and write through an API, so it is neither a drive for an instance nor a file system to mount.",
+      "Amazon EBS gives one instance a volume to use like a local drive, and many Linux instances can mount an Amazon EFS file system at the same time. The reverse does not work, because EFS is a shared file system and a standard EBS volume belongs to one instance. Amazon S3 stores objects that applications read and write through an API, so it is neither a drive for an instance nor a file system to mount.",
     reference: {
       label: "What is Amazon Elastic Block Store?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
@@ -922,7 +922,7 @@ export const domain3FileDatabases: Question[] = [
       d: "AWS Storage Gateway bridges an on-premises environment to AWS storage. It does not run the customer's chosen file system as a managed service in AWS.",
     },
     explanation:
-      "Amazon FSx lets you choose among four widely used file systems, NetApp ONTAP, OpenZFS, Windows File Server, and Lustre, and runs them as fully managed services with like-for-like capabilities and performance, so existing tools and the way the team already manages its data carry over. Amazon S3 stores content as objects addressed by key rather than as a file system, Amazon EBS attaches a block volume to a single EC2 instance rather than serving a shared file system, and AWS Storage Gateway connects an existing on-premises appliance to AWS storage rather than running the file system itself as a managed AWS service.",
+      "Amazon FSx runs NetApp ONTAP, OpenZFS, Windows File Server, or Lustre as a managed service, so the team keeps the features and tools it already uses. Amazon S3 stores content as objects addressed by key rather than as a file system, Amazon EBS attaches a block volume to a single EC2 instance rather than serving a shared file system, and AWS Storage Gateway connects an existing on-premises appliance to AWS storage rather than running the file system itself as a managed AWS service.",
     reference: {
       label: "Amazon FSx",
       url: "https://aws.amazon.com/fsx/",
