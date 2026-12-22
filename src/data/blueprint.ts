@@ -1,69 +1,24 @@
-// The CLF-C02 exam blueprint as typed data: the 19 official task statements with
-// an explicit, hand-authored join to the lessons and question topics that cover
-// each one. The coverage page renders this join; `scripts/lint-coverage.ts` gates
-// it, hard-failing if any statement resolves to zero covering lessons OR zero
-// covering questions, or if any authored slug/topic is a typo that resolves to
-// nothing. So the map is honest by construction rather than a vacuous "all green".
+// The 19 task statements of the exam guide, each with the lessons that teach it and the
+// question topics that ask about it. The coverage page shows them, and lint-coverage.ts
+// fails when one has no lesson, no question, or a name that matches nothing.
 //
-// Source for the statement ids, titles, and domain weights: the official AWS
-// Certified Cloud Practitioner (CLF-C02) Exam Guide content outline (4 domains,
-// 19 task statements, weights 24/30/34/12). Titles are transcribed verbatim from
-// that guide. Re-verify against the guide on any content pass; the web
-// content-auditor re-checks both the titles and the join at phase end.
+// A question counts only toward statements of its own domain. A lesson counts wherever it
+// teaches: the monitoring lesson is in Domain 2 and covers X-Ray for 3.8.
 //
-// Join model (the lint and the coverage page resolve identically):
-//   lessons   = lessonSlugs mapped against the lesson content collection (by slug)
-//   questions = ALL_QUESTIONS.filter(q => q.domain === ts.domain
-//                 && normalizedTopicSet.has(normalizeTopic(q.topic)))
-// so a statement's topics are matched to questions THROUGH normalizeTopic (the
-// same key the store and the drill use) and constrained to the statement's own
-// domain.
-//
-// Tagging doctrine, which the whole bank now follows:
-//   1. A question's `domain` is the domain the exam guide places its task
-//      statement in. The bank no longer diverges from the guide anywhere, so
-//      every topic string below resolves against questions tagged to the
-//      statement's own domain. Nothing here compensates for a mis-tagged bank.
-//   2. Question ids keep their original prefixes after a retag, because an id is
-//      the key a learner's saved progress, review queue, and history are stored
-//      under and must stay stable. A `d1-` id covering a Domain 3 statement is
-//      expected, not a defect.
-//   3. The same topic string may appear under more than one statement. Across
-//      domains that is free: the join is domain-constrained, so each side
-//      resolves only its own questions. Within one domain the same questions
-//      then count toward both statements, so a repeat is used only where the
-//      questions genuinely cover both (the Domain 1 economics and migration
-//      overlaps) and never to pad a thin statement. Where one statement is the
-//      real owner, the string lives there alone.
-//   4. The lesson side is NOT domain-constrained. A lesson is credited to every
-//      statement it teaches, so a lesson tagged to one domain can cover a
-//      statement in another: the monitoring lesson sits in Domain 2 and still
-//      teaches X-Ray for 3.8 and the AWS Health Dashboard for 4.3.
-//
-// A statement being covered does not mean everything under it is. Statement 3.8
-// once passed on its messaging questions alone while its developer, desktop, and
-// IoT services went untaught, so the lint also checks each in-scope service.
+// A topic stands under two statements of one domain only when its questions really cover
+// both, never to fill up a thin one.
 
 import type { Domain, DocReference } from "../lib/types";
 
-// One exam task statement plus its coverage join. `id` is the guide's
-// "<domain>.<index>" label (e.g. "3.3"); `domain` is the leading digit; `title`
-// is the guide wording verbatim; `reference` is the exam guide. `lessonSlugs` are
-// the covering lessons by stable slug (file name without extension); `topics` are
-// the covering Question.topic strings, matched to questions via normalizeTopic.
-// The lint enforces non-empty coverage on BOTH sides and referential integrity of
-// every slug and topic.
 export interface TaskStatement {
   id: string; // "1.1" ... "4.3"
   domain: Domain;
-  title: string; // exact CLF-C02 exam-guide wording
-  reference: DocReference; // the CLF-C02 exam guide
-  lessonSlugs: string[]; // covering lessons, by stable slug
-  topics: string[]; // covering Question.topic values (normalized-match)
+  title: string; // in the words of the guide
+  reference: DocReference;
+  lessonSlugs: string[];
+  topics: string[]; // compared through normalizeTopic
 }
 
-// The CLF-C02 exam guide, the single source for every statement title below. On
-// the link-checker's AWS-host allowlist (docs.aws.amazon.com).
 const EXAM_GUIDE: DocReference = {
   label: "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
   url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
