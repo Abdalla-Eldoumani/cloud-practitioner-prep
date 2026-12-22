@@ -1,104 +1,92 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Added
 
-- A lesson on developer, business, desktop, and IoT services, and sections on AWS
-  Backup, Elastic Disaster Recovery, Transit Gateway, Directory Service, software
-  licensing, rightsizing, the smaller governance tools, and where AWS publishes
-  security information. The exam guide lists all of these and no lesson covered
-  them.
-- 52 questions on those topics, on the current support plans, and on the free
-  resources, teams, and partner programs the exam guide names.
-- 42 runs across the seven days. A run is five to seven cards on one idea: read the
-  front, answer the back, and finish in five to eight minutes. Together they name
-  every in-scope service.
-- A clue for each of the 552 questions the runs ask: the words that decide it. The
-  site highlights them once you have answered.
-- A checkpoint at the end of days one to six: twelve questions with no feedback
-  until you hand them in.
+- 42 runs over seven days. A run is five to seven cards on one idea: read the front, answer the
+  back, and finish in five to eight minutes. Together they name every service on the exam's list.
+- A checkpoint at the end of days one to six: twelve questions with no feedback until you hand them
+  in.
+- A clue for each of the 552 questions the runs ask: the words that decide it. The site highlights
+  them once you have answered.
 - "I guessed. Ask me again another day", under a right answer.
-- A checklist on the exam-day page, with the half hour extra AWS gives people whose
-  first language is not English, the ID rules, and how late you can move a booking.
-- `check:runs`, which checks the cards and plays through the runs.
-- Questions on Capacity Reservations and on writing your own IAM policy instead of
-  using an AWS managed one. The exam guide names both and nothing asked about them.
-- The coverage check now fails when any in-scope service is missing from the
-  lessons or is never the subject of a question. It used to check only that each
-  task statement had something, which let 22 services go untaught.
+- A lesson on developer, business, desktop, and IoT services, and sections on AWS Backup, Elastic
+  Disaster Recovery, Transit Gateway, Directory Service, software licensing, rightsizing, the
+  smaller governance tools, and where AWS publishes security information. The exam guide lists all
+  of these and no lesson covered them.
+- 54 questions on those topics, on the current support plans, on Capacity Reservations, on writing
+  your own IAM policy, and on the free resources, teams, and partner programs the exam guide names.
+- A checklist on the exam-day page, with the half hour extra for people whose first language is not
+  English, the ID rules, and how late you can move a booking.
+- `check:runs`, which checks the cards and plays through the runs. The coverage check now fails when
+  a service on the exam's list is missing from the lessons or is never the subject of a question. It
+  used to miss 22 of them.
 
 ### Changed
 
-- A new design. The site is a pack of index cards: a front that teaches, a back that
-  asks, and one colour for each exam domain. The home page shows the seven days and
-  the one thing to do next. The fonts are Gabarito and Atkinson Hyperlegible Next.
-- Missed questions come back three cards later, the next day, and three days after
-  that, and leave the list once you have been right on three different days. A day
-  opens with at most ten of them.
-- The site says to book the exam only after two mock exams in a row at 85 percent or
-  better.
-- Flashcards ask what each of the 109 services is for, fifteen at a time, starting
-  with the ones you did not know. Missed questions have their own page instead.
+- A new design. The site is a pack of index cards: a front that teaches, a back that asks, and one
+  color for each exam domain. The home page shows the seven days and the one thing to do next. The
+  fonts are Gabarito and Atkinson Hyperlegible Next.
+- The lessons are rewritten in plain words and are 30 percent shorter. The service list, the
+  comparison tables, and 257 explanations are rewritten too. The facts have not changed.
+- Missed questions come back three cards later, the next day, and three days after that, and leave
+  the list once you have been right on three different days. A day opens with at most ten of them.
+- The site says to book the exam only after two mock exams in a row at 85 percent or better.
+- Flashcards ask what each of the 109 services is for, fifteen at a time, starting with the ones you
+  did not know. Missed questions have their own page instead.
 - The diagrams can be read and used on a phone.
-- After an answer the reason and the next button are on screen without scrolling. The
-  next button used to be below the edge of the screen after 94 percent of answers on
-  a laptop and 99 percent on a phone. On a phone the wrong answers you did not pick
-  fold away until you ask why they are wrong, so the question stays in view as well.
-- The reading time of a lesson is worked out from its text. The old times were typed
-  in by hand and about three times too long.
-- The practice pages weigh between 14 and 91 KB, down from between 277 KB and 1.9 MB.
-  The question bank is now one file that they share and the browser keeps.
+- After an answer, the reason and the next button are on screen without scrolling. On a phone the
+  wrong answers you did not pick fold away until you ask why they are wrong.
+- The reading time of a lesson is worked out from its text. The old times were typed in by hand and
+  about three times too long.
+- The practice pages weigh between 14 and 91 KB, down from between 277 KB and 1.9 MB. The question
+  bank is now one file that they share and the browser keeps.
 - The page about what the exam covers lists the runs for each task statement.
 - The notice about a newer version waits until there is no question on screen.
-- Content now follows version 1.3 of the exam guide (October 29, 2026). The support
-  plans are Basic, Business Support+, Enterprise Support, and Unified Operations.
-  Amazon QuickSight is now Amazon Quick. AWS Migration Hub and Application Discovery
-  Service carry their March 31, 2027 retirement date.
-- Well-Architected content follows the framework AWS rewrote on November 16, 2026.
-  Three cost principles and several others have new names, and 76 questions now
-  cite the new pages. The link check rejects the old pillar papers, which AWS kept
-  only for reference. Links to the exam guide use its new address.
-- An AWS Lambda function can run for 30 minutes at a time, up from 15. The lesson
-  says so and mentions the old number, and the question no longer depends on it.
-- Amazon EBS now has volumes that span two Availability Zones, which one question
-  offered as a wrong answer. The EBS questions and the storage lesson say what
-  happens by default.
-- Reworded 242 questions whose wording gave the answer away: the right option was
-  the only one that repeated a word from the question, or the only one with a comma,
-  or the wrong ones said always and never. A guesser with no AWS knowledge used to
-  get 49 percent of the four-option questions right by looking at wording alone. It
-  now gets 33 percent, and chance is 25. On questions with two answers it went from
-  35 percent to 12, and chance is 10.
-- `lint:distractors` now plays those guessing strategies against the bank and fails
-  if one of them works.
-- Vite and the build tools under it are past two critical and four high security
-  advisories. None of that code reaches the browser.
+- Content follows version 1.3 of the exam guide (October 29, 2026). The support plans are Basic,
+  Business Support+, Enterprise Support, and Unified Operations. Amazon QuickSight is now Amazon
+  Quick. AWS Migration Hub and Application Discovery Service carry their March 31, 2027 retirement
+  date.
+- Well-Architected content follows the framework AWS rewrote on November 16, 2026. Three cost
+  principles and several others have new names, and 76 questions cite the new pages. The link check
+  rejects the old pillar papers, which AWS kept only for reference. Links to the exam guide use its
+  new address.
+- An AWS Lambda function can run for 30 minutes at a time, up from 15. The lesson says so and
+  mentions the old number, and the question no longer depends on it.
+- Amazon EBS now has volumes that span two Availability Zones, which one question offered as a wrong
+  answer. The EBS questions and the storage lesson say what happens by default.
+- Reworded 242 questions whose wording gave the answer away. The right option was the only one that
+  repeated a word from the question, or the only one with a comma, or the wrong ones said always and
+  never. Somebody who knows nothing about AWS could get 49 percent of the four-option questions
+  right that way. Now it is 33 percent, and chance is 25. On questions with two answers it went from
+  35 percent to 12, and chance is 10. `lint:distractors` plays these guessing strategies against the
+  bank and fails if one of them works.
+- The guides in `docs/` are shorter.
+- Vite and the build tools under it are past two critical and four high security advisories. None of
+  that code reaches the browser.
 
 ### Fixed
 
-- The deployed site did not work offline. The offline worker saves every page when it
-  installs, and the host answers one of them, the "not found" page, with an error,
-  which stopped the whole install. Where it did install, choosing a service in the
-  search box opened the home page, because it did not recognize an address with a
-  query in it. Both are fixed, and the offline copy is 40 percent smaller.
-- One value of the wrong kind in a saved progress file could keep every page from
-  loading. Such a value is now left out.
+- The deployed site did not work offline. The offline worker saves every page when it installs, and
+  the host answers one of them, the "not found" page, with an error, which stopped the whole
+  install. Where it did install, choosing a service in the search box opened the home page, because
+  it did not recognize an address with a query in it. Both are fixed, and the offline copy is 40
+  percent smaller.
+- One value of the wrong kind in a saved progress file could keep every page from loading. Such a
+  value is now left out.
 - The weak-spot practice could name topics you had never missed.
-- Every entry in the service list said "Reach for it when" twice.
-- Escape closes the search from anywhere in it. It used to work only while the cursor
-  was in the text field.
+- Escape closes the search from anywhere in it. It used to work only while the cursor was in the
+  text field.
 
 ### Removed
 
 - The step that asked how sure you were before it showed the answer.
-- The AWS Snow Family, Amazon Kendra, AWS AppSync, and AWS Audit Manager, which AWS
-  took off the in-scope list, and the four questions that asked about the Snow
-  Family or DataSync.
+- The AWS Snow Family, Amazon Kendra, AWS AppSync, and AWS Audit Manager, which AWS took off the
+  exam's list, and the four questions that asked about the Snow Family or DataSync.
 
 ## [2.3.1] - 2026-10-03
 
@@ -129,7 +117,7 @@ All notable changes to this project are documented here. The format follows
   replaced across the whole bank, about 700 options in all: non-AWS products,
   physical objects, concepts from an unrelated area, and options that say to do
   something obviously bad. Each replacement is a realistic mistake from the same
-  topic, such as a neighbouring AWS service, a real but wrong feature, or a
+  topic, such as a neighboring AWS service, a real but wrong feature, or a
   common misconception, and each explanation now says why it is wrong.
 - Facts brought up to date with current AWS documentation: Free Tier sign-up
   credit expiry, the closure of AWS Migration Hub and AWS Snowball Edge to new
@@ -186,62 +174,51 @@ and corrected where AWS had moved on.
 
 ## [2.1.0] - 2026-07-17
 
-The Marked Ground redesign: the whole site restyled around a surveyor's
-field-notes language, with measured grounds, ink-on-paper contrast, and
-instrument-styled controls.
+A redesign of the whole site.
 
 ### Added
 
-- A resume banner on the home and practice pages that returns you to an
-  in-progress mock exam with its remaining time intact.
-- A mark sheet in the exam room: the full question grid with flag pennants,
-  presented as a bottom sheet on small screens.
+- A banner on the home and practice pages that takes you back to a mock exam you started, with its
+  remaining time intact.
+- A grid of all the questions in the exam room, with the flagged ones marked. On a small screen it
+  opens from the bottom.
 
 ### Changed
 
-- New type system: Archivo for interface text, Literata for lesson prose, and
-  Sometype Mono for figures and labels.
-- Every surface rebuilt on one shared token set: the home study traverse, the
-  learn index stations, the lesson layout, the exam room, the results ceremony
-  and its missed-first review list, the progress dashboard, the catalog, and
-  the cheat sheets.
-- The exam room consolidates its timer, progress, and flag controls into a
-  single bar, with keyboard shortcuts for flagging and for opening the grid.
+- New fonts: Archivo for the interface, Literata for the lessons, and Sometype Mono for figures and
+  labels.
+- The home page, the lessons, the exam room, the results, the progress page, the catalog, and the
+  cheat sheets share one set of colors and sizes. The results list what you missed first.
+- The timer, progress, and flag controls of the exam room are in one bar, with keyboard shortcuts
+  for flagging and for opening the grid.
 
 ## [2.0.0] - 2026-06-25
 
-A major expansion from a lessons-and-quiz site into a complete CLF-C02 study
-tool, with a hardening and discoverability pass on top.
-
 ### Added
 
-- Service catalog: every AWS service the exam can ask about, searchable and
-  filterable by domain, with compare cards for the easily confused pairs.
-- Interactive lesson diagrams, each with an inline knowledge check.
-- Adaptive weak-area drill that weights questions toward your weakest domains.
-- Flashcards: self-graded recall over the catalog and the questions you missed.
-- Spaced-repetition review queue that schedules missed and flagged questions.
-- Exam coverage map linking every CLF-C02 task statement to its lessons and
-  questions.
-- Printable per-domain cheat sheets and an exam-day guide.
-- Readiness dashboard with per-domain scores and a mock-score trend.
-- Replayable, domain-weighted mock exams whose repeat sittings prefer unseen
-  questions.
-- Progress export and import as a JSON backup.
-- Command palette (Cmd/Ctrl+K) and keyboard shortcuts.
-- Installable progressive web app with offline support.
-- Structured data and per-page metadata for search discoverability.
-- Project documentation: an architecture guide alongside the contributing,
-  security, and code-of-conduct files.
+- A service catalog with every AWS service the exam can ask about, a search, a filter by domain, and
+  comparison cards for the pairs that are easy to confuse.
+- Interactive diagrams in the lessons, each with a question.
+- A drill that asks more questions from your weakest domains.
+- Flashcards for the catalog and for the questions you missed.
+- A review queue that brings missed and flagged questions back after a while.
+- A page that shows which lessons and questions cover each CLF-C02 task statement.
+- Printable cheat sheets for each domain and an exam-day guide.
+- A dashboard with your score in each domain and the trend of your mock exams.
+- Mock exams weighted by domain that you can repeat, and that prefer questions you have not seen.
+- Progress can be saved to a JSON file and loaded again.
+- A search box (Cmd/Ctrl+K) and keyboard shortcuts.
+- The site can be installed and works offline.
+- Structured data and descriptions on every page for search engines.
+- An architecture guide, a contributing guide, a security policy, and a code of conduct.
 
 ### Changed
 
-- Every AWS fact re-verified against current AWS documentation.
-- Every question carries an explanation of why each distractor is wrong.
-- Hardened the production security headers (Content-Security-Policy, HSTS, a
-  cross-origin opener policy, and a restrictive permissions policy).
-- Continuous integration gates every change on a full type-check, content
-  validation, and behavioral checks.
+- Every AWS fact checked again against the AWS documentation.
+- Every question explains why each wrong answer is wrong.
+- Stricter security headers: a Content-Security-Policy, HSTS, a cross-origin opener policy, and a
+  permissions policy.
+- CI checks the types, the content, and the behavior of every change.
 
 ## [1.0.0] - 2026-06-23
 
