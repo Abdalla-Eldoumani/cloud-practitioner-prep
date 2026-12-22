@@ -1,8 +1,8 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: Machine Learning. In-scope set: Amazon Comprehend, Amazon Kendra,
-// Amazon Lex, Amazon Polly, Amazon Q, Amazon Rekognition, Amazon SageMaker AI,
-// Amazon Textract, Amazon Transcribe, Amazon Translate. Use the appendix's exact
+// AWS category: Machine Learning. In-scope set: Amazon Comprehend, Amazon Lex,
+// Amazon Polly, Amazon Q, Amazon Rekognition, Amazon SageMaker AI, Amazon
+// Textract, Amazon Transcribe, Amazon Translate. Use the appendix's exact
 // current spelling (Amazon SageMaker AI, Amazon Q) verified at authoring time.
 // Authored against the official in-scope appendix; each entry carries a sourced
 // reference and a lastVerified date. Expected ids: see expected-manifest.ts.
@@ -34,34 +34,6 @@ export const machineLearning: ServiceEntry[] = [
       "sentiment",
       "entities",
       "text",
-    ],
-  },
-  {
-    id: "amazon-kendra",
-    name: "Amazon Kendra",
-    shortName: "Kendra",
-    domain: 3,
-    category: "Machine Learning",
-    purpose:
-      "An intelligent enterprise search service that uses machine learning to find answers across an organization's content.",
-    whenToUse:
-      "Reach for it when you want users to ask natural-language questions and get precise answers from your internal documents and data sources. AWS closes Amazon Kendra to new customers starting July 30, 2026 and points new users to Amazon Bedrock Knowledge Bases, but it is still on the exam guide's in-scope list.",
-    reference: {
-      label: "What is Amazon Kendra?",
-      url: "https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html",
-    },
-    lastVerified: "2026-07-29",
-    aliases: [
-      "Kendra",
-      "enterprise search",
-      "intelligent search",
-      "document search",
-    ],
-    relatedTerms: [
-      "enterprise search",
-      "search",
-      "natural language",
-      "documents",
     ],
   },
   {
