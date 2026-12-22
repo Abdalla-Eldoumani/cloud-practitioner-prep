@@ -1,6 +1,6 @@
 ---
 title: "Storage on AWS"
-description: "The three storage shapes object, block, and file, the S3 storage classes that trade cost for access, and where EBS, EFS, FSx, and Storage Gateway fit."
+description: "Object, block, and file storage, the S3 storage classes that trade cost for access, where EBS, EFS, FSx, and Storage Gateway fit, and how AWS backs it all up."
 domain: 3
 module: 8
 order: 4
@@ -12,7 +12,9 @@ services:
   - Amazon EFS
   - Amazon FSx
   - AWS Storage Gateway
-updated: 2026-07-29
+  - AWS Backup
+  - AWS Elastic Disaster Recovery
+updated: 2026-12-22
 draft: false
 ---
 
@@ -170,6 +172,26 @@ center to cloud storage, rather than moving everything in, points to Storage
 Gateway.
 </Callout>
 
+## AWS Backup
+
+AWS Backup is one place to back up data from many AWS services. You write a backup
+plan that says when to take backups and how long to keep them, assign resources to
+it, such as EBS volumes, DynamoDB tables, and EFS file systems, and AWS Backup runs
+it for you. Use it when a scenario wants backups across several services handled by
+one set of rules, instead of a separate script for each service.
+
+## AWS Elastic Disaster Recovery
+
+AWS Elastic Disaster Recovery protects whole servers. It keeps copying your
+on-premises or cloud servers into a low-cost staging area in your AWS account. If the
+originals fail, you launch recovery instances on AWS within minutes, from the latest
+state or an earlier point in time.
+
+<Callout type="tip" title="Backup or disaster recovery">
+Need to restore data that was deleted or damaged: AWS Backup. Need a failed server
+running again within minutes: AWS Elastic Disaster Recovery.
+</Callout>
+
 ## What to take away
 
 Object, block, and file are the three shapes. S3 is object storage with eleven
@@ -177,4 +199,5 @@ nines of durability and storage classes that trade cost for access, from S3
 Standard down to S3 Glacier Deep Archive. EBS is block storage for one EC2
 instance. EFS is a shared NFS file system, FSx runs managed third-party file
 systems such as Windows File Server, and Storage Gateway bridges on-premises
-applications to AWS storage.
+applications to AWS storage. AWS Backup runs one backup plan across many services, and
+AWS Elastic Disaster Recovery brings failed servers back on AWS.
