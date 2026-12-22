@@ -161,7 +161,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "A network ACL applies to all resources in the subnets it is associated with, which is why AWS frames it as a subnet-level, coarse-grained control. It is not attached to individual instances the way a security group is associated with a resource, it does not depend on a security group, and it covers its associated subnets rather than the entire VPC across all subnets at once.",
+      "A network ACL works at the subnet level, so it applies to every resource in the subnets it is associated with. It is not attached to individual instances the way a security group is associated with a resource, it does not depend on a security group, and it covers its associated subnets rather than the entire VPC across all subnets at once.",
     reference: {
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
@@ -184,7 +184,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Security groups support allow rules only; there is no deny rule in a security group, so to block a specific IP range you use a network ACL, which supports deny rules at the subnet level. A security group cannot deny traffic on outbound rules, cannot deny it through a lowest-numbered rule, and cannot deny it by attaching to a subnet; the other options each imply a deny that does not exist.",
+      "A security group has no deny rules, so blocking a range of IP addresses takes a network ACL, which has them. A security group cannot deny traffic on outbound rules, cannot deny it through a lowest-numbered rule, and cannot deny it by attaching to a subnet; the other options each imply a deny that does not exist.",
     reference: {
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
@@ -609,7 +609,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS WAF can match on web request attributes such as the originating IP address and the presence of likely SQL injection (it can also match country, header values, strings, regex patterns, request length, and cross-site scripting). The request components it inspects are parts of the web request itself, such as the method, headers, cookies, URI path, query string, and body, so the client's MAC address, an IAM role the user has assumed, and the Availability Zone the request was routed through are not criteria WAF matches on.",
+      "AWS WAF can match on the IP address a request comes from and on SQL code that is likely to be malicious. It can also match the country, header values, strings, regex patterns, request length, and cross-site scripting. The request components it inspects are parts of the web request itself, such as the method, headers, cookies, URI path, query string, and body, so the client's MAC address, an IAM role the user has assumed, and the Availability Zone the request was routed through are not criteria WAF matches on.",
     reference: {
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
@@ -725,7 +725,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "One network ACL can be associated with multiple subnets, but a given subnet can be associated with only one network ACL at a time, and associating a new one removes the previous association. The other options invert this rule or wrongly attach network ACLs to instances rather than subnets.",
+      "One network ACL can serve many subnets, but a subnet has only one network ACL at a time, and a new one replaces the old one. The other options invert this rule or wrongly attach network ACLs to instances rather than subnets.",
     reference: {
       label: "Control subnet traffic with network access control lists",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
@@ -795,7 +795,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS documents Shield Advanced as providing expanded DDoS attack protection for Amazon EC2 instances, Elastic Load Balancing load balancers, CloudFront distributions, Route 53 hosted zones, and AWS Global Accelerator standard accelerators, which are the internet-facing entry points an attack would aim at. Amazon S3 buckets, Amazon RDS databases, and AWS Lambda functions are not on that list, and neither are Amazon DynamoDB tables, Amazon EFS file systems, and Amazon EBS volumes, which are data stores rather than traffic entry points; and Amazon VPC subnets and route tables are network plumbing rather than protected resources in their own right.",
+      "Shield Advanced covers the places where internet traffic arrives: EC2 instances, load balancers, CloudFront distributions, Route 53 hosted zones, and Global Accelerator. Amazon S3 buckets, Amazon RDS databases, and AWS Lambda functions are not on that list, and neither are Amazon DynamoDB tables, Amazon EFS file systems, and Amazon EBS volumes, which are data stores rather than traffic entry points; and Amazon VPC subnets and route tables are network plumbing rather than protected resources in their own right.",
     reference: {
       label: "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
@@ -824,7 +824,7 @@ export const domain2NetworkProtection: Question[] = [
       e: "Shield Standard is not enabled per resource from the console. Every AWS customer already benefits from it automatically.",
     },
     explanation:
-      "AWS describes Shield Standard as defending against the most common, frequently occurring network and transport layer DDoS events aimed at a website or application, which is the layer 3 and layer 4 band. Shield Advanced adds detection and mitigation for larger and more sophisticated attacks and integrates with AWS WAF so that web ACL rules mitigate events at the application layer. Blocking SQL injection by reading an HTTP request body is AWS WAF's own job rather than something Shield Standard does; Shield Advanced does not stand in for AWS WAF, and a subscriber still writes the web ACL rules; and Shield Standard is not enabled per resource from the console, because every AWS customer gets it automatically.",
+      "Shield Standard covers the most common network and transport layer attacks, which are layers 3 and 4, and Shield Advanced adds protection against larger and more complex ones. Shield Advanced also works with AWS WAF, so that web ACL rules mitigate attacks at the application layer. Blocking SQL injection by reading an HTTP request body is AWS WAF's own job rather than something Shield Standard does; Shield Advanced does not stand in for AWS WAF, and a subscriber still writes the web ACL rules; and Shield Standard is not enabled per resource from the console, because every AWS customer gets it automatically.",
     reference: {
       label: "AWS Shield features",
       url: "https://aws.amazon.com/shield/features/",
@@ -847,7 +847,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS WAF is a web application firewall that monitors the HTTP and HTTPS requests forwarded to a protected resource, and its match criteria include the presence of SQL code that is likely to be malicious, along with header values, strings, regex patterns, and request length. A security group attached to the load balancer and a network ACL on the subnet both decide by source or destination, port range, and protocol, so neither reads what a request contains, and AWS Shield Advanced defends against distributed denial of service attacks rather than inspecting an individual request body.",
+      "AWS WAF reads the HTTP and HTTPS requests sent to a protected resource and can match SQL code that is likely to be malicious. A security group attached to the load balancer and a network ACL on the subnet both decide by source or destination, port range, and protocol, so neither reads what a request contains, and AWS Shield Advanced defends against distributed denial of service attacks rather than inspecting an individual request body.",
     reference: {
       label: "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
@@ -875,7 +875,7 @@ export const domain2NetworkProtection: Question[] = [
       d: "A network ACL is a separate subnet-level layer rather than an override. Traffic has to be allowed by the security group as well.",
     },
     explanation:
-      "Security groups are stateful. If you send a request from an instance, the response traffic for that request is allowed to reach the instance regardless of the inbound security group rules, and responses to allowed inbound traffic are likewise allowed to leave regardless of the outbound rules. Security groups are not stateless and no inbound rule allowing all traffic is at work here; an outbound rule governs traffic leaving the instance rather than what comes back in; and a network ACL is a separate subnet-level layer of security rather than something that overrides a security group.",
+      "Security groups are stateful, so the reply to a request the instance sent is allowed in, whatever the inbound rules say. In the same way, replies to allowed inbound traffic can leave, whatever the outbound rules say. Security groups are not stateless and no inbound rule allowing all traffic is at work here; an outbound rule governs traffic leaving the instance rather than what comes back in; and a network ACL is a separate subnet-level layer of security rather than something that overrides a security group.",
     reference: {
       label: "Control traffic to your AWS resources using security groups",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
