@@ -119,9 +119,7 @@ function main(): void {
     let permutationBroken = false;
 
     for (let s = 0; s < SAMPLES; s++) {
-      // A distinct instanceKey per sample documents per-instance ordering and
-      // guards against any accidental memoization in the helper.
-      const order = orderedOptions(q, `${q.id}#${s}`).map((o) => o.id);
+      const order = orderedOptions(q).map((o) => o.id);
 
       if (!permutationBroken && !isValidPermutation(q, order)) {
         report.fail(
