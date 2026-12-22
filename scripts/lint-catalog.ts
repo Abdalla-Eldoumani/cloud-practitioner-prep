@@ -156,7 +156,7 @@ function main(): void {
       }
     } else {
       report.note(
-        `completeness: ${services.length}/${expected.size} expected services authored, ${missing.length} not yet present (informational; set CATALOG_COMPLETE=1 to enforce — the closing plan does).`,
+        `completeness: ${missing.length} of ${expected.size} services on the exam's list are missing (a failure with CATALOG_COMPLETE=1)`,
       );
     }
   }
