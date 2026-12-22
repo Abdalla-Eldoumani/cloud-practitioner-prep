@@ -1,13 +1,7 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: End User Computing. In-scope set: Amazon AppStream 2.0, Amazon
-// WorkSpaces, Amazon WorkSpaces Secure Browser. Authored against the official
-// in-scope appendix; each entry carries a sourced reference and a lastVerified
-// date. Expected ids: see expected-manifest.ts.
-// Naming: the appendix still lists Amazon AppStream 2.0, which AWS now ships as
-// Amazon WorkSpaces Applications, so the exam term stays the primary name and
-// the current name is carried in purpose, aliases, and the reference label. The
-// appendix likewise names WorkSpaces Secure Browser, formerly WorkSpaces Web.
+// The exam guide still says AppStream 2.0, which AWS now calls WorkSpaces Applications. The
+// exam's name comes first and the new one is mentioned beside it.
 export const endUserComputing: ServiceEntry[] = [
   {
     id: "amazon-appstream-2-0",
