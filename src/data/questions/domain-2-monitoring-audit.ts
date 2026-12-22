@@ -1,13 +1,6 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, monitoring and auditing cluster. Original
-// practice questions on Amazon CloudWatch, AWS CloudTrail, and choosing between
-// them, the services the exam guide names for governance and compliance. These
-// are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
-//
-// Ids keep their historical d3-integ- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files.
+// CloudWatch and CloudTrail are here because the exam guide lists them under governance.
 export const domain2MonitoringAudit: Question[] = [
   {
     id: "d3-integ-17",
