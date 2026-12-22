@@ -231,7 +231,10 @@ Several of these exist to catch a specific way content goes wrong:
   to 32 percent of them and strictly the shortest in 18 to 32 percent, near the
   25 percent chance gives each end, so a learner cannot rule options in or out by
   length. For multi-answer questions, the correct set may be the longest options
-  in 3 to 20 percent of them.
+  in 3 to 20 percent of them. It then plays three guessing strategies over the bank
+  (pick the option that repeats a word from the question, pick the one with a
+  comma or bracket, drop the ones that say always or never) and fails if any of
+  them is right more than 40 percent of the time.
 - `lint:links` accepts only the AWS documentation, AWS site, and pricing
   calculator hosts. Community forums are not official documentation, so they are
   not a valid reference. It also rejects known archived paths, and in live mode
