@@ -7,7 +7,6 @@ import type { Domain } from "@/lib/types";
 
 const entries = (await getCollection("lessons")).filter((l) => !l.data.draft);
 
-// Group lessons under their domain and order them within each group.
 const byDomain = DOMAINS.map((d) => ({
   meta: d,
   lessons: entries
@@ -15,9 +14,7 @@ const byDomain = DOMAINS.map((d) => ({
     .sort((a, b) => a.data.order - b.data.order),
 }));
 
-// Course structured data that ties the lessons together; each lesson points
-// back to this @id via its own isPartOf. The workload is the reading time of all
-// the lessons, in whole hours.
+// For search engines. Every lesson points back to this @id.
 const siteUrl = Astro.site?.href ?? `${Astro.url.origin}/`;
 const totalMinutes = entries.reduce((sum, l) => sum + lessonMinutes(l.body), 0);
 const courseJsonLd = {
