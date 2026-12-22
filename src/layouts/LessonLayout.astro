@@ -47,9 +47,7 @@ const checked = updated.toLocaleDateString("en-US", {
 });
 const sections = headings.filter((h) => h.depth === 2);
 
-// Structured data for this lesson: a free LearningResource that is part of the
-// CLF-C02 course, plus a breadcrumb trail. URLs resolve against the configured
-// site; dateModified is the last-verified date.
+// For search engines: a free lesson that belongs to the CLF-C02 course.
 const siteUrl = Astro.site?.href ?? `${Astro.url.origin}/`;
 const lessonUrl = `${siteUrl}learn/${slug}/`;
 const lessonJsonLd = {
