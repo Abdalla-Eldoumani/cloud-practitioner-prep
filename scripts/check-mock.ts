@@ -1,40 +1,17 @@
-// Behavior assertion for the replayable mock-exam engine foundation. It exercises
-// the SAME buildMockExam / domainTargets / remainingSeconds / mockTrend /
-// scoreAttempt the engine runs through (never a reimplementation), so a pass is a
-// guarantee about shipped behavior. The draw, the timer decision, the seen-count
-// arithmetic, and the trend filter are all pure, so they are testable without a
-// browser — this is the gate the plan calls for in place of a unit runner the
-// repo does not have.
+// Checks the mock exam: how it is drawn, when time is up, and how it is scored, through the
+// functions the site uses.
 //
-// Assertions (all hard failures, collected and reported together):
-//   draw-weights   buildMockExam over a pool comfortably larger than 65 returns
-//                  exactly 65 with per-domain counts 16/19/22/8.
-//   low-overlap    two consecutive seen-aware draws over the same large fresh
-//                  pool (the first sitting fed back as seenCounts = 1) overlap
-//                  far below a sitting while the fresh pool lasts — the LRU
-//                  prefers never-seen, so the second draw barely revisits.
-//   exhaustion     when a domain's fresh (count-0) pool is smaller than its
-//                  target, the draw backfills from the fewest-seen and returns
-//                  the FULL per-domain target, with no duplicate ids.
-//   seen-bump      the pure count arithmetic recordMockSeen embodies: from {} a
-//                  sitting's 65 ids once yields each at count 1, a second sitting
-//                  increments only its ids, an empty list changes nothing.
-//   auto-submit-decision  remainingSeconds is > 0 before the limit, exactly <= 0
-//                  at now = startedAt + limit*1000, and negative past it; and
-//                  scoreAttempt over a partial answer map scores the absent
-//                  questions wrong (unanswered = wrong at auto-submit).
-//   trend-data     mockTrend over a newest-first attempts array (the order
-//                  recordAttempt writes) returns ONLY the exam attempts, oldest
-//                  -> newest, mutating nothing.
+// What fails:
+//   draw-weights   65 questions that are not 16, 19, 22, and 8 by domain
+//   low-overlap    two mocks in a row that share questions while there are unseen ones
+//   exhaustion     a domain that runs out of unseen questions and comes up short
+//   seen-bump      the count of how often a question has come up
+//   auto-submit-decision  time that does not run out exactly at the limit, or an empty
+//                  answer that is not scored as wrong
+//   trend-data     past scores in the wrong order, or with practice sets among them
 //
-// Math.random drives the shuffle inside buildMockExam, so the draw assertions are
-// over counts and id-set overlap, never an exact sequence. The deterministic
-// arithmetic checks (seen-bump, remainingSeconds, trend order) carry the precise
-// guarantees.
-//
-// Mirrors check-drill.ts: a self-contained tsx CLI that collects every failure,
-// prints a grouped report with counts, then exits 0 (clean) or 1 (any failure).
-// Run via `npm run check:mock`.
+// The draw is random, so its checks look at counts and never at the order. Run with
+// `npm run check:mock`.
 
 import { buildMockExam, domainTargets, remainingSeconds } from "../src/lib/exam";
 import { mockTrend, scoreAttempt } from "../src/lib/scoring";
@@ -75,9 +52,7 @@ class Reporter {
   }
 }
 
-// A minimal synthetic question: only the fields the draw and scoring read (id,
-// domain, correct/options) matter, the rest satisfy the type. Extended from
-// check-drill.ts's factory to take a domain so a four-domain pool can be built.
+// Only the id, the domain, and the right answer matter here.
 function q(id: string, domain: Domain): Question {
   return {
     id,
@@ -97,8 +72,6 @@ function q(id: string, domain: Domain): Question {
   };
 }
 
-// Build a pool with `per` questions in each of the four domains, ids prefixed so
-// the domain is recoverable and every id is globally unique.
 function fourDomainPool(per: number): Question[] {
   const pool: Question[] = [];
   for (const d of [1, 2, 3, 4] as Domain[]) {
@@ -113,26 +86,22 @@ function countByDomain(questions: Question[]): Record<Domain, number> {
   return out;
 }
 
-// The pure bump recordMockSeen embodies, lifted out so the check asserts the
-// arithmetic without driving the global atom (recordMockSeen mutates $progress).
+// The same count recordMockSeen keeps, without the store around it.
 function bumpSeen(seen: Record<string, number>, ids: string[]): Record<string, number> {
   const next = { ...seen };
   for (const id of ids) next[id] = (next[id] ?? 0) + 1;
   return next;
 }
 
-// A representative recorded attempt, the shape recordAttempt writes.
 function attempt(id: string, mode: QuizMode, percent: number, finishedAt: number): AttemptSummary {
   return { id, mode, domain: "all", percent, total: 65, finishedAt, durationSeconds: 600 };
 }
 
 function main(): void {
   const report = new Reporter();
-  const targets = domainTargets(EXAM.questionCount); // { 1:16, 2:19, 3:22, 4:8 }
+  const targets = domainTargets(EXAM.questionCount);
 
-  // ---- draw-weights: 16/19/22/8 summing to 65 ----
-  // 60 per domain is comfortably above every target, so the random draw fills
-  // each domain to its exact target.
+  // ---- draw-weights ----
   const weightsPool = fourDomainPool(60);
   const drawn = buildMockExam(weightsPool, EXAM.questionCount);
   if (drawn.length !== EXAM.questionCount) {
@@ -148,14 +117,9 @@ function main(): void {
     report.fail("draw-weights", `a single draw must not duplicate a question`);
   }
 
-  // ---- low-overlap: two consecutive fresh-pool draws barely intersect ----
-  // 60 per domain comfortably exceeds 2x every target (max target 22, 2x = 44 <
-  // 60), so after the first sitting's per-domain pick the count-0 remainder still
-  // exceeds each target. With seenCounts = 1 on the first 65, the LRU floats those
-  // never-seen remainders ahead, so the second draw should revisit almost none of
-  // the first. The bound is well under half a sitting; the fresh-pool math makes
-  // the real intersection ~0, so a regression that ignores seenCounts (and so
-  // re-collides ~half) trips this immediately.
+  // ---- low-overlap ----
+  // Sixty questions a domain is more than two mocks need, so the second one should hardly
+  // meet the first.
   const overlapPool = fourDomainPool(60);
   const first = buildMockExam(overlapPool, EXAM.questionCount);
   const firstIds = new Set(first.map((x) => x.id));
@@ -163,7 +127,7 @@ function main(): void {
   const second = buildMockExam(overlapPool, EXAM.questionCount, seenAfterFirst);
   const secondIds = second.map((x) => x.id);
   const overlap = secondIds.filter((id) => firstIds.has(id)).length;
-  const OVERLAP_BOUND = 5; // generous; the fresh-pool math makes it 0 in practice
+  const OVERLAP_BOUND = 5;
   if (overlap > OVERLAP_BOUND) {
     report.fail("low-overlap", `two consecutive fresh-pool draws should overlap <= ${OVERLAP_BOUND}, got ${overlap} (LRU not preferring never-seen?)`);
   }
@@ -171,18 +135,14 @@ function main(): void {
     report.fail("low-overlap", `the second sitting must still be a full ${EXAM.questionCount}, got ${second.length}`);
   }
 
-  // ---- exhaustion: a short fresh pool still fills the full per-domain target ----
-  // Domain 4's target is 8. Give it 10 questions total but mark 5 as seen, so the
-  // fresh (count-0) pool is 5 < 8: the draw must backfill from the 5 fewest-seen
-  // and still return 8, never short, never a duplicate. The other domains have
-  // ample fresh supply.
+  // ---- exhaustion ----
+  // A mock takes eight from domain 4. Here it has ten and five of them have come up before.
   const exhaustPool: Question[] = [
     ...Array.from({ length: 60 }, (_, i) => q(`d1-${i}`, 1)),
     ...Array.from({ length: 60 }, (_, i) => q(`d2-${i}`, 2)),
     ...Array.from({ length: 60 }, (_, i) => q(`d3-${i}`, 3)),
     ...Array.from({ length: 10 }, (_, i) => q(`d4-${i}`, 4)),
   ];
-  // Five of domain 4's ten are already seen, shrinking its fresh pool below 8.
   const exhaustSeen = bumpSeen({}, ["d4-0", "d4-1", "d4-2", "d4-3", "d4-4"]);
   const exhausted = buildMockExam(exhaustPool, EXAM.questionCount, exhaustSeen);
   const exhaustedCounts = countByDomain(exhausted);
@@ -196,8 +156,8 @@ function main(): void {
     report.fail("exhaustion", `a draw that backfills from seen questions must not duplicate an id`);
   }
 
-  // ---- seen-bump: the once-per-finished-sitting count arithmetic ----
-  const sittingA = first.map((x) => x.id); // a real 65-id sitting
+  // ---- seen-bump ----
+  const sittingA = first.map((x) => x.id);
   const afterA = bumpSeen({}, sittingA);
   if (Object.keys(afterA).length !== sittingA.length) {
     report.fail("seen-bump", `a first sitting should record ${sittingA.length} distinct seen ids, got ${Object.keys(afterA).length}`);
@@ -205,7 +165,6 @@ function main(): void {
   if (!sittingA.every((id) => afterA[id] === 1)) {
     report.fail("seen-bump", `every id in the first sitting should be at count 1 after one bump`);
   }
-  // A second sitting that shares some ids with the first increments only those.
   const sittingB = [sittingA[0], sittingA[1], "fresh-x", "fresh-y"];
   const afterB = bumpSeen(afterA, sittingB);
   if (afterB[sittingA[0]] !== 2 || afterB[sittingA[1]] !== 2) {
@@ -217,20 +176,17 @@ function main(): void {
   if (afterB["fresh-x"] !== 1 || afterB["fresh-y"] !== 1) {
     report.fail("seen-bump", `a newly-drawn id should start at count 1`);
   }
-  // An empty sitting is a no-op (the recordMockSeen early-return).
   const afterEmpty = bumpSeen(afterB, []);
   if (Object.keys(afterEmpty).length !== Object.keys(afterB).length) {
     report.fail("seen-bump", `an empty sitting must not change any count`);
   }
 
-  // ---- auto-submit-decision: remainingSeconds boundary + unanswered = wrong ----
+  // ---- auto-submit-decision ----
   const limit = EXAM.timeLimitSeconds;
-  const startedAt = 1_000_000; // arbitrary epoch ms
-  // Before the limit: strictly positive.
+  const startedAt = 1_000_000;
   if (!(remainingSeconds(limit, startedAt, startedAt + (limit - 1) * 1000) > 0)) {
     report.fail("auto-submit-decision", `remaining should be > 0 one second before the limit`);
   }
-  // Exactly at the limit: <= 0 (the auto-submit trigger), and precisely 0 here.
   const atLimit = remainingSeconds(limit, startedAt, startedAt + limit * 1000);
   if (atLimit > 0) {
     report.fail("auto-submit-decision", `remaining should be <= 0 at exactly startedAt + limit, got ${atLimit}`);
@@ -238,12 +194,9 @@ function main(): void {
   if (atLimit !== 0) {
     report.fail("auto-submit-decision", `remaining should be exactly 0 at the limit boundary, got ${atLimit}`);
   }
-  // Past the limit: negative.
   if (!(remainingSeconds(limit, startedAt, startedAt + (limit + 5) * 1000) < 0)) {
     report.fail("auto-submit-decision", `remaining should go negative past the limit`);
   }
-  // Unanswered = wrong: score three single-answer questions, answer only one
-  // correctly, leave the other two absent. percent must reflect 1/3 correct.
   const submitQs = [q("s1", 1), q("s2", 1), q("s3", 1)];
   const partial: AttemptAnswer[] = [{ questionId: "s1", selected: ["a"], flagged: false }];
   const scored = scoreAttempt(submitQs, partial, "exam", 600);
@@ -254,10 +207,7 @@ function main(): void {
     report.fail("auto-submit-decision", `unanswered questions must score wrong (expected ${Math.round((1 / 3) * 100)}%, got ${scored.percent}%)`);
   }
 
-  // ---- trend-data: exam-only, oldest -> newest, input unmutated ----
-  // recordAttempt stores newest-first, so the array here is newest-first across a
-  // mix of modes. mockTrend must drop the non-exam attempts and reverse to oldest
-  // -> newest.
+  // ---- trend-data ----
   const newestFirst: AttemptSummary[] = [
     attempt("exam-3", "exam", 80, 300),
     attempt("review-1", "review", 50, 250),
