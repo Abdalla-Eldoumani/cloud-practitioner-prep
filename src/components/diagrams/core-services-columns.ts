@@ -39,7 +39,7 @@ export const coreServicesCheck: KnowledgeCheckDatum = {
   ],
   correct: ["ec2-compute"],
   explanation:
-    "Amazon EC2 is the flagship Compute service: resizable virtual servers you launch and scale. Amazon S3 is object Storage, Amazon RDS is a managed relational Database, and Amazon Route 53 is a Networking and Content Delivery (DNS) service, so each of those belongs to a different core category.",
+    "Amazon EC2 gives you virtual servers, which is compute. Amazon S3 is storage, Amazon RDS is a database, and Amazon Route 53 is DNS, which belongs to networking.",
   reference: {
     label: "AWS: What is Amazon EC2?",
     url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
