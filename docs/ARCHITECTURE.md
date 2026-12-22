@@ -249,12 +249,16 @@ constants as the visible page, so the two cannot drift.
 ## Progressive web app
 
 `@vite-pwa/astro` precaches the built HTML, JS, CSS, SVG, fonts, and the two JSON
-files with Workbox and serves a same-origin service worker. It ignores query
-strings, so `/catalog?q=...` opens the cached catalog, and it has no fallback page:
-an address that is not in the cache goes to the server. Updates are opt-in: a new version
-surfaces a reload prompt rather than reloading automatically, so it never
-interrupts an in-progress timed exam. The manifest, theme color, and touch icon
-are declared explicitly in the head.
+files with Workbox and serves a same-origin service worker. The worker installs all
+of them or none. Hosts send the 404 page with an error status, which would stop the
+install, so that page is left out.
+
+The worker ignores query strings, so `/catalog?q=...` opens the cached catalog. It
+has no fallback page: an address that is not in the cache goes to the server.
+
+Updates are opt-in. A new version shows a notice with a reload button, and only on
+pages without a question on screen. The manifest, theme color, and touch icon are
+declared explicitly in the head.
 
 ## Security posture
 
