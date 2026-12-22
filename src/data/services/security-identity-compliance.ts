@@ -1,10 +1,10 @@
 import type { ServiceEntry } from "../../lib/types";
 
 // AWS category: Security, Identity, and Compliance. In-scope set: AWS Artifact,
-// AWS Audit Manager, AWS Certificate Manager (ACM), AWS CloudHSM, Amazon Cognito,
-// Amazon Detective, AWS Directory Service, AWS Firewall Manager, Amazon GuardDuty,
-// AWS IAM, AWS IAM Identity Center, Amazon Inspector, AWS KMS, Amazon Macie, AWS
-// RAM, AWS Secrets Manager, AWS Security Hub, AWS Shield, AWS WAF. Authored
+// AWS Certificate Manager (ACM), AWS CloudHSM, Amazon Cognito, Amazon Detective,
+// AWS Directory Service, AWS Firewall Manager, Amazon GuardDuty, AWS IAM, AWS IAM
+// Identity Center, Amazon Inspector, AWS KMS, Amazon Macie, AWS RAM, AWS Secrets
+// Manager, AWS Security Hub, AWS Shield, AWS WAF. Authored
 // against the official in-scope appendix; each entry carries a sourced reference
 // and a lastVerified date. Expected ids: see expected-manifest.ts.
 export const securityIdentityCompliance: ServiceEntry[] = [
@@ -526,34 +526,6 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       "audit artifacts",
       "agreements",
       "attestations",
-    ],
-  },
-  {
-    id: "aws-audit-manager",
-    name: "AWS Audit Manager",
-    shortName: "Audit Manager",
-    domain: 2,
-    category: "Security, Identity, and Compliance",
-    purpose:
-      "A service that helps you continually audit your AWS usage by automating the collection of evidence to assess your controls against frameworks and regulations.",
-    whenToUse:
-      "Reach for it when you need to prepare for an audit and want evidence gathered automatically and mapped to a framework, instead of collecting it by hand for each control. AWS has moved it to maintenance mode: from April 30, 2026 it can no longer be set up in new accounts, and existing customers keep using it where it is already enabled.",
-    reference: {
-      label: "What is AWS Audit Manager?",
-      url: "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html",
-    },
-    lastVerified: "2026-07-29",
-    aliases: [
-      "Audit Manager",
-      "audit evidence",
-      "evidence collection",
-      "compliance frameworks",
-    ],
-    relatedTerms: [
-      "audit evidence",
-      "evidence collection",
-      "compliance framework",
-      "controls",
     ],
   },
 ];
