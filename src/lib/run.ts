@@ -37,8 +37,13 @@ export function dealRun(run: Run, bank: Bank): RunSession {
   };
 }
 
+// Questions without cards, answered one by one, each asked once.
+export function dealSet(ids: readonly string[], bank: Bank): RunSession {
+  return { kind: "test", at: 0, steps: ids.map((id) => deal(id, bank)) };
+}
+
 export function dealTest(run: Run, bank: Bank): RunSession {
-  return { kind: "test", at: 0, steps: shuffle(run.test).map((id) => deal(id, bank)) };
+  return dealSet(shuffle(run.test), bank);
 }
 
 // Mostly the day's own runs, a few from the days before it. The questions are the
@@ -76,6 +81,13 @@ export function isAnswered(step: RunStep): boolean {
 export function isRight(step: RunStep, bank: Bank): boolean {
   if (step.ask === undefined) return step.misses === 0;
   return step.picked !== undefined && isAnswerCorrect(bank[step.ask], step.picked);
+}
+
+// Tap an option on or off. A question never holds more picks than it asks for: one
+// too many takes the place of the oldest.
+export function togglePick(picked: readonly string[], id: string, need: number): string[] {
+  if (need > 1 && picked.includes(id)) return picked.filter((x) => x !== id);
+  return [...picked, id].slice(-need);
 }
 
 // Record the answer to the step on screen. In a run, a miss puts the same question
