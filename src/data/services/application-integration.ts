@@ -1,10 +1,5 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: Application Integration. In-scope set: Amazon EventBridge, Amazon
-// SNS, Amazon SQS, AWS Step Functions. Authored against the official in-scope
-// appendix; each entry carries a sourced reference and a lastVerified date.
-// SQS, SNS, and EventBridge cross-reference each other as the messaging and
-// integration trio. Expected ids: see expected-manifest.ts.
 export const applicationIntegration: ServiceEntry[] = [
   {
     id: "amazon-eventbridge",
