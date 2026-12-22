@@ -16,7 +16,7 @@ import { CLUES } from "../src/data/clues";
 import { ALL_QUESTIONS } from "../src/data/questions/index";
 import { ALL_RUNS } from "../src/data/runs/index";
 import { CHECKPOINT_DAYS, WEEK, checkpointKey } from "../src/data/week";
-import { WARM_UP_SIZE, nextUp, weekSteps } from "../src/lib/plan";
+import { WARM_UP_SIZE, inARow, nextUp, weekSteps } from "../src/lib/plan";
 import { defaultProgress } from "../src/lib/progress";
 import { dueToday } from "../src/lib/review";
 import {
@@ -38,6 +38,7 @@ import {
   runMinutes,
   splitExplanation,
   tally,
+  togglePick,
 } from "../src/lib/run";
 import { normalizeTopic } from "../src/lib/topics";
 import type { ProgressState, Question, Run, RunSession } from "../src/lib/types";
@@ -213,6 +214,11 @@ const go = (s: RunSession, correct: boolean): RunSession => {
   expect(s.steps.length === run.test.length, "repeat", "a miss in the test came back");
 }
 
+expect(isDeepStrictEqual(togglePick(["a"], "b", 1), ["b"]), "pick", "a single answer was not replaced");
+expect(isDeepStrictEqual(togglePick(["a"], "a", 1), ["a"]), "pick", "tapping a single answer again took it away");
+expect(isDeepStrictEqual(togglePick(["a", "b"], "a", 2), ["b"]), "pick", "tapping a picked option again kept it");
+expect(isDeepStrictEqual(togglePick(["a", "b"], "c", 2), ["b", "c"]), "pick", "a third pick did not replace the oldest of two");
+
 // ---- Saved runs ----
 
 {
@@ -278,12 +284,13 @@ const doneThrough = (key: string, at = NOON - 30 * HOUR) => {
     steps.slice(0, upTo + 1).filter((s) => s.kind !== "mock").map((s) => [s.key, { doneAt: at, right: 8, total: 9 }]),
   );
 };
-const exam = (finishedAt: number) => ({
-  id: `exam-${finishedAt}`, mode: "exam" as const, domain: "all" as const, percent: 80, total: 65, finishedAt, durationSeconds: 4000,
+const exam = (finishedAt: number, percent = 80) => ({
+  id: `exam-${finishedAt}`, mode: "exam" as const, domain: "all" as const, percent, total: 65, finishedAt, durationSeconds: 4000,
 });
 const keyOf = (p: ProgressState) => {
   const n = nextUp(steps, p, NOON);
-  return n.kind === "step" || n.kind === "carry-on" ? `${n.kind} ${n.step.key}` : n.kind;
+  if (n.kind === "finished") return n.ready ? "finished, ready" : "finished, not ready";
+  return n.kind === "warm-up" ? n.kind : `${n.kind} ${n.step.key}`;
 };
 
 expect(steps.filter((s) => s.kind === "mock").length === 3, "plan", "the week should hold three mock exams");
@@ -327,9 +334,14 @@ const cases: [string, ProgressState, string][] = [
     `step ${ALL_RUNS.find((r) => r.day === 6)!.slug}`,
   ],
   [
-    "everything done",
-    state({ runs: doneThrough(steps.at(-1)!.key), attempts: [1, 2, 3].map((h) => exam(NOON - h * HOUR)) }),
-    "finished",
+    "everything done, with one good mock out of the last two",
+    state({ runs: doneThrough(steps.at(-1)!.key), attempts: [84, 90, 90].map((p, h) => exam(NOON - h * HOUR, p)) }),
+    "finished, not ready",
+  ],
+  [
+    "everything done, with the last two mocks good",
+    state({ runs: doneThrough(steps.at(-1)!.key), attempts: [85, 90, 60].map((p, h) => exam(NOON - h * HOUR, p)) }),
+    "finished, ready",
   ],
 ];
 for (const [who, progress, want] of cases) {
@@ -340,10 +352,25 @@ for (const [who, progress, want] of cases) {
   const many = Array.from({ length: 25 }, (_, i) => `q${i}`);
   const n = nextUp(steps, state({ runs: doneThrough(first), incorrectQuestions: many }), NOON);
   expect(n.kind === "warm-up" && n.count === WARM_UP_SIZE, "plan", "a warm-up must stay short");
+  const review = { ...exam(NOON - HOUR), mode: "review" as const };
+  const after = nextUp(steps, state({ runs: doneThrough(first), incorrectQuestions: many, attempts: [review] }), NOON);
+  expect(after.kind === "step", "plan", "one warm-up a day is enough");
+  const nextDay = nextUp(steps, state({ runs: doneThrough(first), incorrectQuestions: many, attempts: [review] }), NOON + 24 * HOUR);
+  expect(nextDay.kind === "warm-up", "plan", "the rest of the mistakes must come back the next day");
   const late = { x: { box: 1, due: NOON + 9 * HOUR, lastReviewed: NOON - 15 * HOUR } };
   expect(dueToday(["x"], late, NOON).length === 1, "plan", "a question due tonight must be due this morning");
   const tomorrow = { x: { box: 1, due: NOON + 23 * HOUR, lastReviewed: NOON - HOUR } };
   expect(dueToday(["x"], tomorrow, NOON).length === 0, "plan", "a question graded today came round again");
+}
+
+{
+  const MINUTE = HOUR / 60;
+  const ago = (...minutes: number[]) =>
+    inARow(Object.fromEntries(minutes.map((m) => [`run-${m}`, { doneAt: NOON - m * MINUTE }])), NOON);
+  expect(ago() === 0 && ago(0) === 1, "plan", "no runs are none in a row, and one is one");
+  expect(ago(0, 8, 16, 24) === 4, "plan", "four runs, eight minutes apart, are four in a row");
+  expect(ago(0, 8, 45, 53) === 2, "plan", "a long pause starts the count again");
+  expect(ago(30, 38) === 0, "plan", "runs from before a long pause are not in a row with now");
 }
 
 // ---- Small text helpers ----
