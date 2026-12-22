@@ -8,9 +8,9 @@ export const machineLearning: ServiceEntry[] = [
     domain: 3,
     category: "Machine Learning",
     purpose:
-      "A natural language processing service that uses machine learning to find insights and relationships in text.",
+      "Natural language processing. It finds things in text, such as sentiment, key phrases, and entities.",
     whenToUse:
-      "Reach for it when you want to pull sentiment, key phrases, entities, or language from documents without training a model yourself.",
+      "Use it to learn what documents or reviews say without training a model or reading them all.",
     reference: {
       label: "What is Amazon Comprehend?",
       url: "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
@@ -36,10 +36,9 @@ export const machineLearning: ServiceEntry[] = [
     shortName: "Lex",
     domain: 3,
     category: "Machine Learning",
-    purpose:
-      "A service for building conversational interfaces, or chatbots, using voice and text.",
+    purpose: "Builds chatbots and voice bots.",
     whenToUse:
-      "Reach for it when you want to build a chatbot or voice assistant that understands what a user is asking and responds.",
+      "Use it when an application has to understand what somebody types or says, and answer.",
     reference: {
       label: "What is Amazon Lex?",
       url: "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
@@ -60,10 +59,8 @@ export const machineLearning: ServiceEntry[] = [
     shortName: "Polly",
     domain: 3,
     category: "Machine Learning",
-    purpose:
-      "A service that turns text into lifelike speech using deep learning.",
-    whenToUse:
-      "Reach for it when you want to give an application a voice by reading text aloud, such as for narration or accessibility.",
+    purpose: "Turns text into lifelike speech.",
+    whenToUse: "Use it to read text aloud, for narration or accessibility.",
     reference: {
       label: "What is Amazon Polly?",
       url: "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
@@ -84,9 +81,9 @@ export const machineLearning: ServiceEntry[] = [
     domain: 3,
     category: "Machine Learning",
     purpose:
-      "A generative AI-powered assistant that answers questions and helps with tasks using your business data and AWS expertise.",
+      "A generative AI assistant, in two products. Amazon Q Business answers from a company's own content, and Amazon Q Developer helps with building and operating software.",
     whenToUse:
-      "Reach for it when you want a generative AI assistant that can answer questions, summarize, and help build using your own content and AWS knowledge. It ships as two products, Amazon Q Business and Amazon Q Developer; AWS closes Amazon Q Business to new customers starting July 31, 2026 and points new users to Amazon Quick, while Amazon Q is still on the exam guide's in-scope list.",
+      "Use it when you want a finished assistant. AWS closed Amazon Q Business to new customers on July 31, 2026 and points them to Amazon Quick, but Amazon Q is still on the exam's in-scope list.",
     reference: {
       label: "Amazon Q",
       url: "https://aws.amazon.com/q/",
@@ -111,10 +108,9 @@ export const machineLearning: ServiceEntry[] = [
     shortName: "Rekognition",
     domain: 3,
     category: "Machine Learning",
-    purpose:
-      "A service that adds image and video analysis to applications using machine learning.",
+    purpose: "Analyzes images and video with machine learning.",
     whenToUse:
-      "Reach for it when you want to detect objects, scenes, text, or faces in images and video without building a vision model.",
+      "Use it to detect objects, scenes, text, or faces without building a model.",
     reference: {
       label: "What is Amazon Rekognition?",
       url: "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
@@ -136,9 +132,8 @@ export const machineLearning: ServiceEntry[] = [
     domain: 3,
     category: "Machine Learning",
     purpose:
-      "A fully managed service to build, train, and deploy machine learning models at scale.",
-    whenToUse:
-      "Reach for it when you want an end-to-end platform to prepare data and build, train, and deploy your own machine learning models.",
+      "A managed service for building, training, and deploying machine learning models.",
+    whenToUse: "Use it when a team builds its own models.",
     reference: {
       label: "What is Amazon SageMaker AI?",
       url: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
@@ -164,10 +159,9 @@ export const machineLearning: ServiceEntry[] = [
     shortName: "Textract",
     domain: 3,
     category: "Machine Learning",
-    purpose:
-      "A service that automatically extracts text, handwriting, and data from scanned documents.",
+    purpose: "Gets text, handwriting, and data out of scanned documents.",
     whenToUse:
-      "Reach for it when you need to pull text and structured data out of forms, tables, or scanned documents instead of typing them in by hand.",
+      "Use it for forms and tables that somebody would otherwise type in by hand.",
     reference: {
       label: "What is Amazon Textract?",
       url: "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
@@ -187,10 +181,9 @@ export const machineLearning: ServiceEntry[] = [
     shortName: "Transcribe",
     domain: 3,
     category: "Machine Learning",
-    purpose:
-      "A service that converts speech in audio into text using automatic speech recognition.",
+    purpose: "Turns speech into text.",
     whenToUse:
-      "Reach for it when you want to turn recorded or live audio into a written transcript, such as for captions or call notes.",
+      "Use it for captions, call notes, and other transcripts, from recorded or live audio.",
     reference: {
       label: "What is Amazon Transcribe?",
       url: "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
@@ -210,10 +203,8 @@ export const machineLearning: ServiceEntry[] = [
     shortName: "Translate",
     domain: 3,
     category: "Machine Learning",
-    purpose:
-      "A neural machine translation service that translates text between languages.",
-    whenToUse:
-      "Reach for it when you want to translate content from one language to another quickly and at scale.",
+    purpose: "Translates text from one language to another.",
+    whenToUse: "Use it when a lot of content has to be translated quickly.",
     reference: {
       label: "What is Amazon Translate?",
       url: "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
