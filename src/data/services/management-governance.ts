@@ -1,27 +1,7 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: Management and Governance. In-scope set: AWS Auto Scaling, AWS
-// CloudFormation, AWS CloudTrail, Amazon CloudWatch, AWS Compute Optimizer, AWS
-// Config, AWS Control Tower, AWS Health Dashboard, AWS License Manager, AWS
-// Management Console, AWS Organizations, AWS Service Catalog, Service Quotas, AWS
-// Systems Manager, AWS Trusted Advisor, AWS Well-Architected Tool (the Management
-// Console is an access tool but is exam-named, so it is kept as an entry). This
-// category spans domains; pick each entry's primary domain at authoring time.
-// Authored against the official in-scope appendix; each entry carries a sourced
-// reference and a lastVerified date. Expected ids: see expected-manifest.ts.
-//
-// The recommended primary domain split is applied here: the audit/governance
-// services CloudTrail, Config, Control Tower, and Organizations are tagged D2
-// (Security and Compliance); the cost and best-practice tools Compute Optimizer,
-// Health Dashboard, License Manager, Trusted Advisor, and Well-Architected Tool
-// are tagged D4 (Billing, Pricing, and Support); the remaining technology
-// services are D3. Three compare groups are wired via relatedServices so the
-// disambiguation cards can key on them: the observability trio
-// (CloudTrail/CloudWatch/Config), the account-governance pair
-// (Organizations/Control Tower), and the guidance-tools pair (Trusted
-// Advisor/Well-Architected Tool). CloudTrail, CloudWatch, and Config are
-// deliberately given distinct purposes: API-call history, metrics and logs, and
-// resource configuration and compliance respectively.
+// These span three domains: audit and governance count as Domain 2, cost and advice as
+// Domain 4, and the rest as Domain 3.
 export const managementGovernance: ServiceEntry[] = [
   {
     id: "aws-auto-scaling",
