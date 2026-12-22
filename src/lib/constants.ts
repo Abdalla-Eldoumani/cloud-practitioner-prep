@@ -6,7 +6,6 @@ export interface DomainMeta {
   id: Domain;
   name: string;
   weight: number; // percent of scored content
-  blurb: string;
 }
 
 export const DOMAINS: DomainMeta[] = [
@@ -14,28 +13,21 @@ export const DOMAINS: DomainMeta[] = [
     id: 1,
     name: "Cloud Concepts",
     weight: 24,
-    blurb:
-      "The value of the AWS Cloud, the economics of moving to it, and core design principles.",
   },
   {
     id: 2,
     name: "Security and Compliance",
     weight: 30,
-    blurb:
-      "The shared responsibility model, access management, data protection, and compliance.",
   },
   {
     id: 3,
     name: "Cloud Technology and Services",
     weight: 34,
-    blurb:
-      "Core compute, storage, networking, database, and the broader AWS service catalog.",
   },
   {
     id: 4,
     name: "Billing, Pricing, and Support",
     weight: 12,
-    blurb: "Pricing models, cost management tools, and AWS support and resources.",
   },
 ];
 
@@ -65,6 +57,7 @@ export const EXAM = {
   // is proprietary and is not a raw percentage, so the site reports raw percent
   // and a readiness band instead, and says so plainly.
   passingScaledScore: 700,
+  priceUsd: 100,
   // AWS requires 14 calendar days between attempts after a failed exam.
   retakeWaitDays: 14,
   validityYears: 3,
