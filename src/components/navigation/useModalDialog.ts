@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef } from "react";
 
-// What every dialog here needs: the page behind it does not scroll, Tab stays inside, and
-// closing it puts focus back where it was.
+// What every dialog here needs: the page behind it does not scroll, Tab stays inside, Escape
+// closes it from anywhere, and focus goes back where it was.
 
 interface ModalDialogOptions {
   open: boolean;
+  onClose?: () => void;
   dialogRef: React.RefObject<HTMLElement | null>;
   // Without one, focus goes to the first thing in the dialog that can take it.
   initialFocusRef?: React.RefObject<HTMLElement | null>;
@@ -21,6 +22,7 @@ const FOCUSABLE_SELECTOR = [
 
 export function useModalDialog({
   open,
+  onClose,
   dialogRef,
   initialFocusRef,
 }: ModalDialogOptions): void {
@@ -64,6 +66,11 @@ export function useModalDialog({
     if (!open) return;
 
     function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && onClose) {
+        e.preventDefault();
+        onClose();
+        return;
+      }
       if (e.key !== "Tab") return;
       const items = focusables();
       if (items.length === 0) {
@@ -89,5 +96,5 @@ export function useModalDialog({
 
     document.addEventListener("keydown", onKeyDown, true);
     return () => document.removeEventListener("keydown", onKeyDown, true);
-  }, [open, focusables, dialogRef]);
+  }, [open, onClose, focusables, dialogRef]);
 }
