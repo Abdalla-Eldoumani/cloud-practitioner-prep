@@ -214,6 +214,9 @@ Several of these exist to catch a specific way content goes wrong:
   lesson or no covering question fails, and so does a question whose topic joins
   no statement in its own domain, so the map cannot read green by leaving
   something out of it.
+- `lint:coverage` also walks the service catalog. Every in-scope service has to be
+  named in a lesson and be the subject or the answer of a question, because a
+  statement can pass on one of its topics while others under it go untaught.
 - The same lint fails a lesson credited to a statement in another domain, unless
   the pair is on a short allowlist named in the script for the few lessons that
   genuinely teach across the domain line.
