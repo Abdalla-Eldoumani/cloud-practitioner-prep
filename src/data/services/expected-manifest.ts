@@ -1,25 +1,11 @@
-// The machine-readable in-scope manifest: the exact slug-id set the catalog is
-// expected to contain, grouped by AWS category. This is the single source of
-// truth the content plans author against and the catalog lint asserts
-// completeness against (the CAT-01 mechanical guard, analogous to the question
-// bank's DOMAIN_QUESTION_FLOORS). A missing in-scope id AND an unexpected/extra
-// id both hard-fail the lint once content exists.
+// Every service on the exam guide's list (version 1.3, October 29, 2026: 111 names in 19
+// categories). The catalog has to match this exactly.
 //
-// Derived from the official CLF-C02 in-scope-services appendix, exam guide
-// version 1.3 (October 29, 2026: 19 categories, 111 listed services/features),
-// with these collapsing decisions applied uniformly:
-//   - The VPN trio (AWS VPN + AWS Site-to-Site VPN + AWS Client VPN) collapses
-//     to one entry, "aws-vpn", which covers the Site-to-Site and Client variants.
-//   - AWS Management Console and AWS CLI are access tools, not services, but are
-//     exam-named, so each is kept as an entry.
-//   - Amazon S3 and Amazon S3 Glacier are distinct entries; both are kept.
-//   - Amazon Quick keeps the id "amazon-quicksight", its earlier name, because an
-//     id is the key a learner's saved flashcards are stored under.
-//
-// Slug convention: the natural lowercase id form the content plans author
-// (provider prefix + hyphenated name), e.g. "amazon-ec2", "aws-lambda",
-// "amazon-s3", "amazon-s3-glacier". The manifest and the authored ids must match
-// exactly.
+// Where it differs from the guide:
+//   - AWS VPN, Site-to-Site VPN, and Client VPN share one entry, "aws-vpn".
+//   - The console and the CLI are ways into AWS and not services, but the guide lists them.
+//   - Amazon Quick keeps "amazon-quicksight", from its earlier name, because saved flashcards
+//     are stored under the id.
 
 export const EXPECTED_SERVICE_IDS: Record<string, string[]> = {
   Analytics: [
@@ -155,6 +141,4 @@ export const EXPECTED_SERVICE_IDS: Record<string, string[]> = {
   ],
 };
 
-// The flat concatenation of every expected id, for convenient set comparison in
-// the lint (every id present in ALL_SERVICES, and no id outside this set).
 export const EXPECTED_IDS: string[] = Object.values(EXPECTED_SERVICE_IDS).flat();
