@@ -1,41 +1,18 @@
-// Correct-answer-position uniformity check for the render-time option shuffle.
-// It exercises the SAME orderedOptions helper the UI renders through (never a
-// reimplementation), so a pass is a guarantee about shipped behavior, not a
-// parallel mock. Two assertions, both hard failures:
+// Checks the shuffling of the answer options, through the function the site uses.
 //
-//   permutation   every produced ordering is a valid permutation of the
-//                 question's options: same id set, no duplicate, no drop.
-//   uniformity    for each single-answer question, the render index of the
-//                 correct option is approximately uniform across many samples.
-//                 Each of the N positions must land within a tolerance band of
-//                 1/N, so the authored "correct first" convention cannot leak a
-//                 detectable position bias into what the learner sees.
+// What fails:
+//   permutation   a shuffle that drops, repeats, or invents an option
+//   uniformity    a right answer that lands in one position more often than in the others
 //
-// Multi-answer questions have no single correct position, so they are checked
-// for permutation validity only and excluded from the position tally.
-//
-// Math.random is correct here: this is statistical fairness, not security. Do
-// not swap to crypto under a misread of the requirement (fairness != secrecy).
-// The stream is seeded (see below) so the assertion is reproducible across runs
-// instead of flaking when sampling noise crosses tolerance on CI; production
-// shuffling is untouched and stays on the live Math.random.
-//
-// Mirrors lint-content.ts: a self-contained tsx CLI that collects every failure,
-// prints a grouped report with counts, then exits 0 (clean) or 1 (any failure).
-// Run via `npm run lint:shuffle`.
+// Questions with several right answers have no single position, so only the first rule
+// applies to them. Run with `npm run lint:shuffle`.
 
 import { orderedOptions } from "../src/lib/options";
 import { loadQuestions } from "./content-lib";
 import type { Question } from "../src/lib/types";
 
-// Seed Math.random so this statistical check is deterministic. The uniformity
-// assertion below tests thousands of per-position frequencies across the bank,
-// so with a fresh generator a fair shuffle still crosses the flat tolerance on
-// roughly one run in fifty by sampling noise alone (a multiple-comparisons
-// effect). A fixed seed makes the outcome reproducible: a fair shuffle passes
-// every run and a real positional bias fails every run, because the seeded
-// stream still drives the same orderedOptions -> shuffle path. Only this process
-// is affected; production shuffling uses the live Math.random.
+// A fixed seed, for this check only. Thousands of positions are measured, so without it a
+// fair shuffle would cross the limit by luck about once in fifty runs.
 let rngState = 0x1a2b3c4d;
 Math.random = function seededRandom(): number {
   rngState |= 0;
@@ -45,18 +22,10 @@ Math.random = function seededRandom(): number {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-// Samples per single-answer question. Large enough that a fair shuffle's
-// per-position frequency concentrates tightly around 1/N (the standard error of
-// a proportion at p=1/N is sqrt(p(1-p)/n); at n=2000 and the smallest N=2 that
-// is ~1.1pp, well inside the tolerance below), while staying fast over the bank.
+// Enough that luck moves a share by about one point.
 const SAMPLES = 2000;
 
-// Allowed absolute deviation of any position's observed frequency from the ideal
-// 1/N. At 2000 samples this sits several standard errors above the sampling
-// noise for the option counts this exam uses (N is 3-5 in practice, N=2 at the
-// extreme), so a fair shuffle passes comfortably and a real bias (e.g. correct
-// always first => one position near 1.0) fails hard. A flat bound is chosen over
-// a chi-square test for a legible, single-number threshold.
+// Several times what luck does, and far less than a real bias would.
 const TOLERANCE = 0.05;
 
 class Reporter {
@@ -88,15 +57,13 @@ class Reporter {
   }
 }
 
-// A produced ordering is valid when it is the same multiset of ids as the
-// question's options: same length, same id set, no duplicate, no drop.
 function isValidPermutation(question: Question, orderedIds: string[]): boolean {
   if (orderedIds.length !== question.options.length) return false;
   const want = new Set(question.options.map((o) => o.id));
   const seen = new Set<string>();
   for (const id of orderedIds) {
-    if (!want.has(id)) return false; // foreign or dropped-then-padded id
-    if (seen.has(id)) return false; // duplicate
+    if (!want.has(id)) return false;
+    if (seen.has(id)) return false;
     seen.add(id);
   }
   return seen.size === want.size;
@@ -114,7 +81,6 @@ function main(): void {
     const isSingle = q.type === "single" && q.correct.length === 1;
     const correctId = isSingle ? q.correct[0] : null;
 
-    // Tally the correct option's render index across samples (single only).
     const positionCounts = new Array<number>(n).fill(0);
     let permutationBroken = false;
 
@@ -126,7 +92,7 @@ function main(): void {
           "permutation",
           `${q.id}: produced an ordering that is not a permutation of its options`,
         );
-        permutationBroken = true; // report once per question, keep sampling cheap
+        permutationBroken = true;
       }
 
       if (correctId !== null) {
