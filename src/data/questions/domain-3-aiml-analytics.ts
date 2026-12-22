@@ -87,7 +87,7 @@ export const domain3AimlAnalytics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon Polly is a service that converts text into lifelike speech using deep learning, which is exactly text to speech. Transcribe does the reverse by turning speech into text, Comprehend analyzes text meaning, and Amazon Lex builds chatbots, so they do not generate spoken audio from text.",
+      "Amazon Polly is a service that converts text into lifelike speech, using deep learning. Transcribe does the reverse by turning speech into text, Comprehend analyzes text meaning, and Amazon Lex builds chatbots, so they do not generate spoken audio from text.",
     reference: {
       label: "Amazon Polly",
       url: "https://aws.amazon.com/polly/",
