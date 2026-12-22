@@ -1,18 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type {
-  CommandItem,
-  LessonIndexEntry,
-  NavTarget,
-  ServiceIndexEntry,
-} from "@/lib/navigation";
+import type { CommandItem } from "@/lib/navigation";
 import { filterCommands } from "@/lib/navigation";
 import { useModalDialog } from "./useModalDialog";
 import ShortcutsHelp from "./ShortcutsHelp";
 
 // The keyboard command palette: a single hand-rolled modal dialog (no
 // command-palette dependency) mounted once by the layout and opened from
-// anywhere with Cmd/Ctrl+K. It searches one combined list of navigation
-// targets, lessons, and services through the ONE shared substring matcher
+// anywhere with Cmd/Ctrl+K. It searches one combined list of pages, runs, lessons,
+// and services through the ONE shared substring matcher
 // (filterCommands) and navigates to a chosen entry's authored href. The same
 // island also owns the "?" shortcuts overlay, so both global shortcuts are
 // wired in one place.
@@ -27,13 +22,20 @@ import ShortcutsHelp from "./ShortcutsHelp";
 // clamped (no wrap), Enter activates, and a polite live region announces the
 // result count.
 
-interface CommandPaletteProps {
-  // The primary navigation destinations (NAV_TARGETS), serialized by the layout.
-  routes: NavTarget[];
-  // The build-time lesson index (buildLessonIndex over the lessons collection).
-  lessons: LessonIndexEntry[];
-  // The build-time service index (buildServiceIndex over ALL_SERVICES).
-  services: ServiceIndexEntry[];
+// The search index is a file of its own, fetched when the search opens for the
+// first time, so no page carries it.
+let index: Promise<CommandItem[]> | null = null;
+function loadIndex(): Promise<CommandItem[]> {
+  index ??= fetch("/search.json")
+    .then((r) => {
+      if (!r.ok) throw new Error(`search.json: ${r.status}`);
+      return r.json() as Promise<CommandItem[]>;
+    })
+    .catch((error) => {
+      index = null;
+      throw error;
+    });
+  return index;
 }
 
 // The CustomEvents the layout's inline script dispatches. Named constants so the
@@ -48,22 +50,23 @@ const OPEN_HELP_EVENT = "ccp:open-help";
 const DEBOUNCE_MS = 180;
 
 // The human label for each group, shown as a section heading and used to order
-// the combined list: Go to first, then Lessons, then Services, so the roving
-// highlight moves through the list in a predictable order.
+// the combined list, so the roving highlight moves through it in a predictable
+// order.
 const GROUP_LABEL: Record<CommandItem["group"], string> = {
-  navigate: "Go to",
+  navigate: "Pages",
+  run: "Runs",
   lesson: "Lessons",
   service: "Services",
 };
-const GROUP_ORDER: CommandItem["group"][] = ["navigate", "lesson", "service"];
+const GROUP_ORDER: CommandItem["group"][] = ["navigate", "run", "lesson", "service"];
 
-// The display text for one result row. Each item type renders its own primary
-// label as JSX text only (never innerHTML); a lesson also shows its description
-// as muted secondary text.
+// The display text for one result row, rendered as JSX text only (never
+// innerHTML).
 function primaryText(item: CommandItem): string {
   switch (item.group) {
     case "navigate":
       return item.label;
+    case "run":
     case "lesson":
       return item.title;
     case "service":
@@ -79,18 +82,17 @@ function itemKey(item: CommandItem): string {
   switch (item.group) {
     case "navigate":
       return `navigate:${item.id}`;
+    case "run":
     case "lesson":
-      return `lesson:${item.slug}`;
+      return `${item.group}:${item.slug}`;
     case "service":
       return `service:${item.id}`;
   }
 }
 
-export default function CommandPalette({
-  routes,
-  lessons,
-  services,
-}: CommandPaletteProps) {
+export default function CommandPalette() {
+  const [items, setItems] = useState<CommandItem[]>([]);
+  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [open, setOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -108,13 +110,19 @@ export default function CommandPalette({
   // opens.
   useModalDialog({ open, dialogRef, initialFocusRef: inputRef });
 
-  // Precompute the combined item list ONCE per props change, in group order, so
-  // a keystroke only runs the substring match, not the assembly. Keeping the
-  // order stable (Go to -> Lessons -> Services) makes the roving predictable.
-  const items = useMemo<CommandItem[]>(
-    () => [...routes, ...lessons, ...services],
-    [routes, lessons, services],
-  );
+  useEffect(() => {
+    if (!open || state === "ready") return;
+    setState("loading");
+    loadIndex().then(
+      (loaded) => {
+        setItems(loaded);
+        setState("ready");
+      },
+      () => setState("failed"),
+    );
+    // Only opening the search should start or retry a load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // Debounce the query into deferredQuery; the input itself stays immediate.
   useEffect(() => {
@@ -276,43 +284,21 @@ export default function CommandPalette({
   return (
     <>
       {open && (
-        // The backdrop is decorative (aria-hidden) and closes on click; the
-        // dialog stops propagation so a click inside does not close. Any
-        // entrance is opacity only and the global reduced-motion rule collapses
-        // it, so the palette is fully usable with no motion.
         <div
-          aria-hidden="true"
           onClick={closePalette}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-scrim p-4 pt-[12vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-scrim p-3 pt-[10vh] sm:p-4 sm:pt-[14vh]"
         >
           <div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Command palette"
+            aria-label="Search"
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[70vh] w-full max-w-[560px] flex-col overflow-hidden rounded-lg border border-line-2 bg-ground-1 shadow-[var(--shadow-float)]"
+            className="card deal flex max-h-[72vh] w-full max-w-[38rem] flex-col overflow-hidden"
           >
-            <div className="flex items-center gap-3 border-b border-line-1 px-4 py-3">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 18 18"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <circle
-                  cx="9"
-                  cy="9"
-                  r="6.6"
-                  fill="none"
-                  stroke="var(--blueprint)"
-                  strokeWidth="1.6"
-                />
-                <circle cx="9" cy="9" r="2.3" fill="var(--blueprint)" />
-              </svg>
+            <div className="flex items-center gap-3 border-b-2 border-margin px-5 pb-3 pt-5">
               <label htmlFor="cmdp-search" className="sr-only">
-                Search navigation, lessons, and services
+                Search pages, runs, lessons, and services
               </label>
               <input
                 ref={inputRef}
@@ -327,12 +313,19 @@ export default function CommandPalette({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKeyDown}
-                placeholder="Search pages, lessons, services…"
-                className="w-full bg-transparent text-base text-ink-1 placeholder:text-ink-3 focus:outline-none"
+                placeholder="What are you looking for?"
+                className="t-title w-full bg-transparent placeholder:text-ink-3 focus:outline-none"
               />
-              <span className="t-mono-sm shrink-0 rounded-sm border border-line-1 px-1.5 py-0.5 text-ink-3">
-                ESC
-              </span>
+              <button
+                type="button"
+                onClick={closePalette}
+                aria-label="Close search"
+                className="-mr-2 grid size-10 shrink-0 place-items-center rounded-control hover:bg-ink-1/8"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <path d="m2.5 2.5 11 11M13.5 2.5l-11 11" />
+                </svg>
+              </button>
             </div>
 
             <ul
@@ -340,16 +333,15 @@ export default function CommandPalette({
               id="cmdp-listbox"
               role="listbox"
               aria-label="Results"
-              className="flex-1 overflow-y-auto p-2"
+              className="flex-1 overflow-y-auto px-2 pb-3 pt-1"
             >
               {count === 0 ? (
-                <li
-                  role="option"
-                  aria-selected="false"
-                  aria-disabled="true"
-                  className="px-3 py-6 text-center text-sm text-ink-2"
-                >
-                  No results. Try a different search.
+                <li role="option" aria-selected="false" aria-disabled="true" className="px-3 py-6 text-ink-2">
+                  {state === "loading"
+                    ? "One moment."
+                    : state === "failed"
+                      ? "The search did not load. Check your connection, then open it again."
+                      : "Nothing by that name. Try the start of a service's name, or a word such as backup."}
                 </li>
               ) : (
                 grouped.map((section) => (
@@ -357,61 +349,32 @@ export default function CommandPalette({
                     <p
                       id={`cmdp-group-${section.group}`}
                       role="presentation"
-                      className="t-mono-label px-2 pb-1 pt-2.5 text-ink-3"
+                      className="t-small px-3 pb-1 pt-3 text-ink-3"
                     >
                       {section.label}
                     </p>
                     <ul role="group" aria-labelledby={`cmdp-group-${section.group}`}>
-                      {section.rows.map(({ item, index }) => {
-                        const isActive = index === activeIndex;
-                        return (
-                          <li
-                            key={itemKey(item)}
-                            id={`cmdp-option-${itemKey(item)}`}
-                            role="option"
-                            aria-selected={isActive}
-                            onClick={() => activate(item)}
-                            onMouseMove={() => setActiveIndex(index)}
-                            className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border-l-2 px-2.5 py-2 ${
-                              isActive
-                                ? "border-blueprint bg-ground-2 font-[560] text-ink-1"
-                                : "border-transparent text-ink-1"
-                            }`}
-                          >
-                            {/* A non-color active cue: a leading return glyph
-                                plus the font weight and fill above, so the
-                                active row reads without relying on color. */}
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate">
-                                {primaryText(item)}
-                              </span>
-                              {item.group === "lesson" && (
-                                <span className="block truncate text-xs text-ink-2">
-                                  {item.description}
-                                </span>
-                              )}
-                            </span>
-                            <span
-                              aria-hidden="true"
-                              className="t-mono-sm shrink-0 rounded-sm border border-line-1 px-1.5 py-0.5 text-ink-3"
-                              style={{ visibility: isActive ? "visible" : "hidden" }}
-                            >
-                              &#9166;
-                            </span>
-                          </li>
-                        );
-                      })}
+                      {section.rows.map(({ item, index }) => (
+                        <li
+                          key={itemKey(item)}
+                          id={`cmdp-option-${itemKey(item)}`}
+                          role="option"
+                          aria-selected={index === activeIndex}
+                          onClick={() => activate(item)}
+                          onMouseMove={() => setActiveIndex(index)}
+                          className="t-label flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-control px-3 py-2 aria-selected:bg-ink-1 aria-selected:text-ink-inverse"
+                        >
+                          <span className="truncate">{primaryText(item)}</span>
+                          {item.group === "run" && (
+                            <span className="t-small shrink-0 opacity-75">Day {item.day}</span>
+                          )}
+                        </li>
+                      ))}
                     </ul>
                   </li>
                 ))
               )}
             </ul>
-
-            <div className="border-t border-line-1 px-4 py-2">
-              <p className="t-mono-sm text-ink-3">
-                Up/Down move · Enter open · Esc close
-              </p>
-            </div>
           </div>
         </div>
       )}
