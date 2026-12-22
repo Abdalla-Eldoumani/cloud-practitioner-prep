@@ -1,16 +1,11 @@
 ---
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/literata/opsz.css";
-import "@fontsource-variable/literata/opsz-italic.css";
-import "@fontsource-variable/sometype-mono/index.css";
+import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
+import "@fontsource-variable/gabarito/index.css";
+import atkinson from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import gabarito from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
 import "@/styles/global.css";
 import { getCollection } from "astro:content";
-import { ALL_SERVICES } from "@/data/services";
-import {
-  NAV_TARGETS,
-  buildLessonIndex,
-  buildServiceIndex,
-} from "@/lib/navigation";
+import type { Domain } from "@/lib/types";
 import CommandPalette from "@/components/navigation/CommandPalette.tsx";
 import ReloadPrompt from "@/components/pwa/ReloadPrompt.tsx";
 
@@ -23,37 +18,36 @@ interface Props {
   ogType?: string;
   /** Page-specific JSON-LD object(s), appended after the site-wide graph. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** The domain whose colour the top of the page takes. */
+  domain?: Domain;
+  /** The page lays out its own full-width sections. */
+  bleed?: boolean;
+  /** No header or footer: the page is one thing to do. */
+  bare?: boolean;
 }
 
-// Build the command-palette search index at build time and hand it to the
-// island as plain JSON props, so the palette ships with the lesson and service
-// lists baked in and never fetches at runtime. Static per render; the same
-// shared mappers the build-time gate uses, so the index can never drift from
-// what the gate validates.
-const allLessons = await getCollection("lessons");
-const lessonIndex = buildLessonIndex(allLessons);
-const serviceIndex = buildServiceIndex(ALL_SERVICES);
-
-// The most recent verification stamp across the lesson bank, shown in the
-// footer as the site-wide "facts verified" line.
-const latestVerified = allLessons.reduce((max, l) => {
-  const d = l.data.updated instanceof Date ? l.data.updated : new Date(l.data.updated);
-  return d > max ? d : max;
-}, new Date(0));
-const verifiedLabel = latestVerified
-  .toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
-  .toUpperCase();
+// The most recent verification stamp across the lesson bank.
+const lessons = await getCollection("lessons");
+const checked = new Date(Math.max(...lessons.map((l) => new Date(l.data.updated).getTime())));
+const checkedLabel = checked.toLocaleDateString("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 const {
   title,
-  description = "Learn AWS and prepare for the Certified Cloud Practitioner exam with free lessons, practice questions, and full timed mock exams.",
+  description = "Learn AWS and prepare for the Certified Cloud Practitioner exam in a week of short runs, with original practice questions and full timed mock exams. Free.",
   image = "/og.png",
   ogType = "website",
   jsonLd,
+  domain,
+  bleed = false,
+  bare = false,
 } = Astro.props;
 
 const siteName = "Cloud Practitioner Prep";
-const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const year = new Date().getFullYear();
 
 // Canonical and og:url resolve against the configured site. Astro.site is set
@@ -85,7 +79,7 @@ const siteJsonLd = {
       url: siteUrl,
       name: siteName,
       description:
-        "Free, open-source study site for the AWS Certified Cloud Practitioner exam (CLF-C02): lessons, original practice questions, and full timed mock exams.",
+        "Free, open-source study site for the AWS Certified Cloud Practitioner exam (CLF-C02): a week of short runs, original practice questions, and full timed mock exams.",
       inLanguage: "en",
       publisher: { "@id": orgId },
       potentialAction: {
@@ -109,20 +103,36 @@ const siteJsonLd = {
 const pageJsonLd = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 
 const nav = [
-  { href: "/", label: "Home" },
-  { href: "/learn", label: "Learn" },
+  { href: "/", label: "The week" },
+  { href: "/learn", label: "Lessons" },
   { href: "/practice", label: "Practice" },
-  { href: "/catalog", label: "Catalog" },
-  { href: "/coverage", label: "Coverage" },
+  { href: "/catalog", label: "Services" },
   { href: "/progress", label: "Progress" },
-  { href: "/about", label: "About" },
 ];
+const more = [
+  { href: "/exam-day", label: "Exam day" },
+  { href: "/coverage", label: "What the exam covers" },
+  { href: "/cheat-sheet", label: "Cheat sheets" },
+  { href: "/about", label: "About this site" },
+];
+const repo = "https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep";
 
 const path = Astro.url.pathname;
 function isActive(href: string): boolean {
   if (href === "/") return path === "/";
   return path === href || path.startsWith(`${href}/`);
 }
+
+// The browser's own bar takes the colour of the page. These are the stage tokens
+// from global.css as hex, because a meta tag cannot read a custom property.
+const BAR: Record<Domain | 0, [light: string, dark: string]> = {
+  0: ["#ffffff", "#17191e"],
+  1: ["#abdefd", "#0d2235"],
+  2: ["#ffc0c5", "#311619"],
+  3: ["#afeabe", "#0e2518"],
+  4: ["#f9e588", "#29200a"],
+};
+const [barLight, barDark] = BAR[domain ?? 0];
 ---
 
 <!doctype html>
@@ -135,12 +145,13 @@ function isActive(href: string): boolean {
       The PWA manifest, theme color, and Apple touch icon are linked explicitly.
       The build emits manifest.webmanifest + the icons, but the integration's
       automatic head injection does not run on this Astro version, so these tags
-      are declared here to make the app installable. The colors match the
-      manifest (the brand theme color, the light surface as the icon backdrop).
+      are declared here to make the app installable.
     */}
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#efeade" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171511" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={barLight} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={barDark} />
+    <link rel="preload" href={gabarito} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -157,7 +168,7 @@ function isActive(href: string): boolean {
       ogImage && (
         <meta
           property="og:image:alt"
-          content="Cloud Practitioner Prep, free AWS Cloud Practitioner CLF-C02 lessons, practice questions, and mock exams"
+          content="A stack of index cards: Cloud Practitioner Prep, the AWS exam in a week of short runs"
         />
       )
     }
@@ -185,272 +196,171 @@ function isActive(href: string): boolean {
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-ground-0 text-ink-1">
+  <body class="flex min-h-dvh flex-col" data-domain={domain}>
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-action focus:px-4 focus:py-2 focus:text-ink-inverse"
+      class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50"
     >
       Skip to content
     </a>
 
-    <header class="border-b border-line-1 bg-ground-0">
-      <div
-        class="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-[18px] sm:px-6 md:h-16 xl:px-12"
-      >
-        <a href="/" class="flex shrink-0 items-center gap-2.5 text-ink-1">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 56 56"
-            aria-hidden="true"
-            class="shrink-0"
-          >
-            <circle
-              cx="28"
-              cy="28"
-              r="15"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="4"></circle>
-            <circle cx="28" cy="28" r="5.5" fill="currentColor"></circle>
-            <path
-              d="M28 3v8M28 45v8M3 28h8M45 28h8"
-              stroke="var(--blueprint)"
-              stroke-width="4"
-              stroke-linecap="round"></path>
-          </svg>
-          <span class="text-[16.5px] font-[640] tracking-[-0.01em]">
-            Cloud Practitioner Prep
-          </span>
-        </a>
+    {
+      !bare && (
+        <header class:list={[domain && "bg-domain-stage"]}>
+          <div class="wrap flex h-16 items-center gap-1 md:h-19">
+            <a href="/" class="mr-auto flex items-center gap-2.5">
+              <svg width="30" height="25" viewBox="0 0 30 25" aria-hidden="true">
+                <rect x="5" y="5" width="24" height="19" rx="2" fill="var(--ink-1)" />
+                <rect x="1" y="1" width="24" height="19" rx="2" fill="#fff" stroke="var(--ink-1)" stroke-width="2" />
+                <path d="M2 7h22" stroke="#e5564a" stroke-width="2" />
+                <path d="M5 13h12" stroke="#ffe94a" stroke-width="5" stroke-linecap="round" />
+              </svg>
+              <span class="t-label font-[800] tracking-[-0.01em] whitespace-nowrap">
+                Cloud Practitioner Prep
+              </span>
+            </a>
 
-        {/* Desktop navigation: the active item carries an ink weight and a
-            blueprint underline at the bar's base, never a filled pill. */}
-        <nav aria-label="Primary" class="hidden lg:block">
-          <ul class="flex h-16 items-center gap-1">
-            {
-              nav.map((item) => (
-                <li class="h-full">
+            <nav aria-label="Main" class="hidden lg:block">
+              <ul class="flex items-center gap-1">
+                {nav.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      class="block rounded-control px-3 py-2 decoration-2 underline-offset-[0.45em] hover:underline aria-[current=page]:font-bold aria-[current=page]:underline"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <button
+              type="button"
+              data-open-palette
+              aria-label="Search"
+              title="Search (Ctrl K)"
+              class="grid size-11 place-items-center rounded-control hover:bg-ink-1/8"
+            >
+              <svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="6.2" />
+                <path d="m13.7 13.7 5 5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Light or dark"
+              title="Light or dark"
+              class="theme-toggle grid size-11 place-items-center rounded-control hover:bg-ink-1/8"
+            >
+              <svg width="21" height="21" viewBox="0 0 21 21" aria-hidden="true">
+                <path d="M18.3 12.9A8.2 8.2 0 0 1 8.1 2.7a8.2 8.2 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="index-open"
+              aria-controls="index-sheet"
+              aria-expanded="false"
+              aria-label="Menu"
+              class="-mr-2 grid size-11 place-items-center rounded-control hover:bg-ink-1/8 lg:hidden"
+            >
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 7h16M3 15h16" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div
+          id="index-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          hidden
+          class="fixed inset-0 z-50 overflow-y-auto bg-ground-0 lg:hidden"
+        >
+          <div class="wrap flex h-16 items-center justify-end">
+            <button
+              type="button"
+              id="index-close"
+              aria-label="Close the menu"
+              class="-mr-2 grid size-11 place-items-center rounded-control hover:bg-ground-2"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="m3.5 3.5 13 13M16.5 3.5l-13 13" />
+              </svg>
+            </button>
+          </div>
+          <nav aria-label="Menu" class="wrap pb-10">
+            <ul>
+              {nav.map((item) => (
+                <li>
                   <a
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    class:list={[
-                      "flex h-full items-center border-b-[3px] px-3 text-[15px] transition-colors",
-                      isActive(item.href)
-                        ? "border-blueprint font-[620] text-ink-1"
-                        : "border-transparent font-[520] text-ink-2 hover:text-ink-1",
-                    ]}
+                    class="t-page block py-2 decoration-4 underline-offset-8 aria-[current=page]:underline"
                   >
                     {item.label}
                   </a>
                 </li>
-              ))
-            }
-            <li class="ml-2">
-              <button
-                type="button"
-                data-open-palette
-                aria-label="Open search (Ctrl+K or Cmd+K)"
-                class="t-mono-sm rounded-sm border border-line-1 px-2 py-1 text-ink-3 transition-colors hover:border-line-2 hover:text-ink-1"
-              >
-                &#8984;K
-              </button>
-            </li>
-            <li>
-              <button
-                id="theme-toggle"
-                type="button"
-                aria-label="Switch theme"
-                class="theme-toggle flex size-[30px] items-center justify-center rounded-full text-ink-2 transition-colors hover:text-ink-1"
-              >
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                  <circle
-                    cx="9"
-                    cy="9"
-                    r="7"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"></circle>
-                  <path d="M9 2a7 7 0 0 1 0 14Z" fill="currentColor"></path>
-                </svg>
-              </button>
-            </li>
-          </ul>
-        </nav>
+              ))}
+            </ul>
+            <ul class="mt-8 border-t border-line-1 pt-5">
+              {more.map((item) => (
+                <li>
+                  <a href={item.href} class="block py-2">{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )
+    }
 
-        {/* Below lg the navigation is a full-screen index sheet, not wrapped
-            links. */}
-        <button
-          type="button"
-          id="index-open"
-          aria-controls="index-sheet"
-          aria-expanded="false"
-          class="t-mono-label flex items-center gap-1.5 rounded-sm border border-line-1 px-2.5 py-1.5 text-ink-2 transition-colors hover:border-line-2 hover:text-ink-1 lg:hidden"
-        >
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-            <path
-              d="M1 1h4v4H1zM7 1h4v4H7zM1 7h4v4H1zM7 7h4v4H7z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.2"></path>
-          </svg>
-          Index
-        </button>
-      </div>
-    </header>
-
-    {/* The mobile index sheet: route rows with survey indices, then theme and
-        search controls. Hidden until opened; the script below owns the state. */}
-    <div
-      id="index-sheet"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Site index"
-      hidden
-      class="fixed inset-0 z-50 flex flex-col bg-ground-0 lg:hidden"
-    >
-      <div class="flex h-14 items-center justify-between border-b border-line-1 px-[18px]">
-        <span class="t-mono-label text-ink-3">Index</span>
-        <button
-          type="button"
-          id="index-close"
-          class="t-mono-label rounded-sm border border-line-1 px-2.5 py-1.5 text-ink-2 hover:text-ink-1"
-        >
-          Close
-        </button>
-      </div>
-      <nav aria-label="Primary, index sheet" class="flex-1 overflow-y-auto px-[18px] py-2">
-        <ul>
-          {
-            nav.map((item, i) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  class:list={[
-                    "flex h-14 items-center gap-4 border-b border-line-1",
-                    isActive(item.href) ? "text-ink-1" : "text-ink-2",
-                  ]}
-                >
-                  <span class="t-mono-sm w-6 text-ink-3">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {isActive(item.href) && (
-                    <span
-                      aria-hidden="true"
-                      class="h-[3px] w-4 bg-blueprint"
-                    />
-                  )}
-                  <span class="text-[22px] font-[620] tracking-[-0.01em]">
-                    {item.label}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <div class="flex items-center justify-between border-t border-line-1 px-[18px] py-4">
-        <button
-          type="button"
-          aria-label="Switch theme"
-          class="theme-toggle flex items-center gap-2 text-ink-2 hover:text-ink-1"
-        >
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <circle
-              cx="9"
-              cy="9"
-              r="7"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"></circle>
-            <path d="M9 2a7 7 0 0 1 0 14Z" fill="currentColor"></path>
-          </svg>
-          <span class="t-mono-label">Theme</span>
-        </button>
-        <button
-          type="button"
-          data-open-palette
-          class="t-mono-label flex items-center gap-2 text-ink-2 hover:text-ink-1"
-        >
-          Search
-          <span class="rounded-sm border border-line-1 px-1.5 py-0.5">&#8984;K</span>
-        </button>
-      </div>
-    </div>
-
-    <main id="main" class="mx-auto w-full max-w-[1200px] px-[18px] py-8 sm:px-6 sm:py-12 xl:px-12">
+    <main id="main" class:list={["flex-1", bleed || bare ? "flex flex-col" : "wrap pt-8 pb-20 md:pt-12"]}>
       <slot />
     </main>
 
-    <footer class="mt-16 border-t border-line-1">
-      <div
-        class="mx-auto grid max-w-[1200px] gap-8 px-[18px] py-10 sm:px-6 md:grid-cols-[1fr_auto_auto] md:gap-12 xl:px-12"
-      >
-        <div class="t-body-sm max-w-[52ch] text-ink-3">
-          <p>
-            An independent, free study site for the AWS Certified Cloud
-            Practitioner exam (CLF-C02). Not affiliated with, authorized by,
-            sponsored by, or endorsed by Amazon Web Services. AWS, Amazon Web
-            Services, and Certified Cloud Practitioner are trademarks of
-            Amazon.com, Inc. or its affiliates.
-          </p>
-          <p class="mt-3">© {year} Abdalla Eldoumani</p>
-        </div>
-        <ul class="t-body-sm flex flex-col gap-2 text-ink-2">
-          <li>
-            <a href="/about" class="transition-colors hover:text-ink-1">
-              About and sources
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep"
-              rel="noopener"
-              class="transition-colors hover:text-ink-1"
-            >
-              GitHub &#8599;
-            </a>
-          </li>
-          <li>MIT licensed</li>
-        </ul>
-        <div class="flex items-start gap-2">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 18 18"
-            aria-hidden="true"
-            class="mt-px shrink-0"
-          >
-            <circle
-              cx="9"
-              cy="9"
-              r="6.6"
-              fill="none"
-              stroke="var(--ink-3)"
-              stroke-width="1.6"></circle>
-            <circle cx="9" cy="9" r="2.3" fill="var(--ink-3)"></circle>
-          </svg>
-          <span class="t-mono-label text-ink-3">
-            Facts verified · {verifiedLabel}
-          </span>
-        </div>
-      </div>
-    </footer>
+    {
+      !bare && (
+        <footer class="border-t border-line-1">
+          <div class="wrap grid gap-x-16 gap-y-8 py-10 md:grid-cols-[1fr_auto]">
+            <div class="t-small max-w-[34rem] text-ink-2">
+              <p>
+                Made by Abdalla Eldoumani. The facts were last checked against AWS's own pages in {checkedLabel}. Found
+                one that's wrong? <a class="link" href={`${repo}/issues/new`} rel="noopener">Tell me</a>.
+              </p>
+              <p class="mt-3 text-ink-3">
+                This site is independent. Amazon Web Services doesn't run it, sponsor it, or endorse it. AWS, Amazon
+                Web Services, and AWS Certified Cloud Practitioner are trademarks of Amazon.com, Inc. or its affiliates.
+              </p>
+              <p class="mt-3 text-ink-3">&copy; {year} Abdalla Eldoumani. MIT license.</p>
+            </div>
+            <ul class="grid grid-cols-2 gap-x-10 gap-y-1 md:grid-cols-1">
+              {more.map((item) => (
+                <li>
+                  <a href={item.href} class="block py-1 hover:underline">{item.label}</a>
+                </li>
+              ))}
+              <li>
+                <a href={repo} rel="noopener" class="block py-1 hover:underline">Code on GitHub</a>
+              </li>
+            </ul>
+          </div>
+        </footer>
+      )
+    }
 
     {/*
       The command palette and the shortcuts help, mounted once for every page so
       Cmd/Ctrl+K and "?" work site-wide. client:idle (not load): the palette is
       not needed at first paint, and the inline trigger below covers any keypress
       that lands before the island hydrates by dispatching an event the island
-      replays on mount. The search index is computed above and passed as props.
+      replays on mount.
     */}
-    <CommandPalette
-      client:idle
-      routes={NAV_TARGETS}
-      lessons={lessonIndex}
-      services={serviceIndex}
-    />
+    <CommandPalette client:idle />
 
     {/*
       The reload prompt, mounted once for every page so a new version can surface
@@ -527,7 +437,7 @@ function isActive(href: string): boolean {
 
     {/*
       Header controls that reuse the palette's open signal, and the mobile
-      index sheet. The sheet is plain DOM state: hidden attribute, an
+      menu. The sheet is plain DOM state: hidden attribute, an
       aria-expanded mirror on the opener, a scroll lock on the root element,
       and Escape to close. Links inside close it on activation so navigation
       feels immediate even when the next page is instant.
