@@ -11,7 +11,8 @@ services:
   - Amazon Route 53
   - AWS Direct Connect
   - AWS Site-to-Site VPN
-updated: 2026-07-29
+  - AWS Transit Gateway
+updated: 2026-12-22
 draft: false
 ---
 
@@ -166,10 +167,19 @@ high-bandwidth link points to Direct Connect; one asking for an encrypted
 connection over an existing internet connection points to VPN.
 </Callout>
 
+## Connecting many networks with AWS Transit Gateway
+
+Two VPCs are easy to connect. Twenty VPCs and three offices are not, if every one
+needs its own link to every other. AWS Transit Gateway is a hub for that. You attach
+each VPC, VPN connection, and Direct Connect gateway to it once, and the hub routes
+traffic between them. When a scenario has many VPCs and on-premises networks that all
+need to reach each other, the answer is Transit Gateway.
+
 ## What to take away
 
 A VPC is your isolated network on AWS. Subnets divide it by Availability Zone, and
 a subnet is public only when its route table routes to an internet gateway. A NAT
 gateway gives private instances outbound-only access. Route 53 is DNS, turning
 names into addresses. Direct Connect is a dedicated private line to AWS, and
-Site-to-Site VPN is an encrypted tunnel over the internet.
+Site-to-Site VPN is an encrypted tunnel over the internet. AWS Transit Gateway is the
+hub that joins many VPCs and on-premises networks.
