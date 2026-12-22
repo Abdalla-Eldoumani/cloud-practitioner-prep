@@ -1,40 +1,25 @@
 import type { TopicStat } from "./types";
 
-// Topic key for the rolling per-topic stats. The bank has casing collisions
-// (e.g. "Consolidated billing" vs "Consolidated Billing") that would otherwise
-// fork into two buckets, so a topic is keyed by its trimmed, lowercased form.
-// The human-readable label is kept on the stored stat (first-seen casing).
-//
-// This lives in its own store-free module so both the recorder (store.ts, which
-// pulls in nanostores) and the pure assembly layer (exam.ts, which must stay
-// React/store-free) import the SAME function and so agree on every key. Without
-// one shared definition a drill could rank a topic the recorder never wrote.
+// The bank writes some topics two ways ("Consolidated billing", "Consolidated Billing"),
+// so everything that matches on a topic goes through this. It has its own file so that
+// code without nanostores can import it.
 export function normalizeTopic(topic: string): string {
   return topic.trim().toLowerCase();
 }
 
-// Options for ranking weak topics. `minSeen` is the floor of attempts a topic
-// needs before it can be called weak, so a never-seen (or barely-seen) topic is
-// not mislabeled the weakest spot.
 export interface WeakTopicOptions {
-  minSeen: number;
+  minSeen: number; // topics with fewer answers are left out
 }
 
-// One ranked weak topic: the normalized key (for matching questions) plus the
-// human label (for naming it on the setup view) and the accuracy that ranked it.
 export interface WeakTopic {
-  key: string; // normalizeTopic(topic) — matches recorded topicStats keys
-  label: string; // first-seen human casing, for display
-  accuracy: number; // correct / seen, 0..1
+  key: string; // normalizeTopic(topic)
+  label: string; // the topic as first written
+  accuracy: number; // 0 to 1
   seen: number;
 }
 
-// Rank a learner's weakest topics from the rolling per-topic stats. Returns the
-// qualifying topics (seen >= minSeen) sorted by accuracy ascending, ties broken
-// by fewer attempts first (least-practiced surfaces sooner), then by most-recent
-// activity. Topics below the seen floor are excluded entirely: an untouched
-// topic is not weak, just unmeasured. With no qualifying
-// topics (cold start) this returns [] and the caller falls back to a mixed draw.
+// Least accurate first, then least practiced. A topic nobody has touched is not weak,
+// only unknown, so it is left out.
 export function rankWeakTopics(
   topicStats: Record<string, TopicStat>,
   opts: WeakTopicOptions,
