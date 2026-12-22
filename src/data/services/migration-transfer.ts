@@ -1,12 +1,6 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: Migration and Transfer. In-scope set: AWS Application Discovery
-// Service, AWS Application Migration Service, AWS DMS, Migration Evaluator, AWS
-// Migration Hub, AWS Schema Conversion Tool. All tagged D3 (Cloud Technology and
-// Services). Acronyms (DMS, SCT) are carried as aliases. The Snow Family left the
-// in-scope list in exam guide version 1.3, so it has no entry. Authored against
-// the official in-scope appendix; each entry carries a sourced reference and a
-// lastVerified date. Expected ids: see expected-manifest.ts.
+// The Snow Family left the exam with version 1.3 of the guide, so it has no entry.
 export const migrationTransfer: ServiceEntry[] = [
   {
     id: "aws-application-discovery-service",
