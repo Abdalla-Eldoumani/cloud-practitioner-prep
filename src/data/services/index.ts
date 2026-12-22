@@ -19,9 +19,6 @@ import { securityIdentityCompliance } from "./security-identity-compliance";
 import { serverless } from "./serverless";
 import { storage } from "./storage";
 
-// The full catalog. Add entries to the per-category files; they flow through
-// here. Mirrors src/data/questions/index.ts: one import per category file,
-// concatenated, with an id lookup. Order is by AWS category name.
 export const ALL_SERVICES: ServiceEntry[] = [
   ...analytics,
   ...applicationIntegration,
@@ -46,8 +43,6 @@ export const ALL_SERVICES: ServiceEntry[] = [
 
 const byId = new Map(ALL_SERVICES.map((s) => [s.id, s]));
 
-// The catalog entry with this id, or undefined. The id is the stable slug used
-// as the anchor target and the join key for `services[]` references elsewhere.
 export function serviceById(id: string): ServiceEntry | undefined {
   return byId.get(id);
 }
