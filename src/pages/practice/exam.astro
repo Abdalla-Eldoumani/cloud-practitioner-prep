@@ -1,32 +1,21 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import QuizEngine from "@/components/quiz/QuizEngine.tsx";
+import ExamRoom from "@/components/quiz/ExamRoom.tsx";
 import { ALL_QUESTIONS } from "@/data/questions";
+import { ALL_RUNS } from "@/data/runs";
+import { EXAM } from "@/lib/constants";
+import { weekCards } from "@/lib/plan";
+
+const bank = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
 ---
 
 <BaseLayout
-  title="AWS Cloud Practitioner Mock Exam (CLF-C02)"
-  description="A full, timed AWS Cloud Practitioner mock exam (CLF-C02): domain-weighted questions under real exam conditions, scored with a per-domain breakdown."
+  title={`Free AWS Cloud Practitioner mock exam (${EXAM.code})`}
+  description={`A full AWS Cloud Practitioner mock exam: ${EXAM.questionCount} original questions in ${EXAM.timeLimitSeconds / 60} minutes, weighted like the real one, with an explanation for every answer.`}
+  bare
 >
-  {/*
-    The page's own heading carries exam-hide: while an attempt is live the
-    island removes all chrome and the instrument bar owns the top, so this
-    header exists only around the gate and the results.
-  */}
-  <header class="exam-hide mx-auto w-full max-w-[920px]">
-    <a
-      href="/practice"
-      class="t-mono-sm uppercase text-[var(--kicker-ink)] transition-colors hover:text-ink-1"
-    >
-      &larr; Back to practice
-    </a>
-    <h1 class="t-page mt-3 text-ink-1">Mock exam</h1>
-  </header>
-
-  {/*
-    No width constraint or margin here: the island sizes and spaces each phase
-    itself (gate and results center on their own measure; the live exam room
-    spans the viewport with the instrument bar hard against the top).
-  */}
-  <QuizEngine client:load pool={ALL_QUESTIONS} mode="exam" />
+  <div class="flex flex-1 flex-col bg-ground-2">
+    <ExamRoom client:load week={weekCards(ALL_RUNS, bank)} />
+    <noscript><p class="wrap pb-10">The exam needs JavaScript.</p></noscript>
+  </div>
 </BaseLayout>
