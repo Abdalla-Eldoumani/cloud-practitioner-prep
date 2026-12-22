@@ -28,9 +28,9 @@ export const domain1WellArchitected: Question[] = [
       "The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building on AWS and gives a consistent way to measure architectures against best practices. The Pricing Calculator estimates cost, the Cloud Adoption Framework helps an organization plan its digital transformation and assess its cloud readiness, and the Service Health Dashboard reports service status, so none of them assess a workload's architectural design.",
     reference: {
       label: "AWS Well-Architected Framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-02",
@@ -50,9 +50,9 @@ export const domain1WellArchitected: Question[] = [
       "AWS states that reviewing an architecture is a constructive conversation about architectural decisions and is not an audit mechanism. It does not grade pass or fail, it is not a mandatory check AWS must approve before launch, and it does not perform penetration testing.",
     reference: {
       label: "AWS Well-Architected Framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-03",
@@ -71,10 +71,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "The framework is built on six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Earlier versions listed five before sustainability was added, but the current framework names six, so neither four nor seven is correct.",
     reference: {
-      label: "The pillars of the framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-04",
@@ -94,10 +94,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Operational Excellence, Performance Efficiency, and Sustainability are three of the six pillars, along with Security, Reliability, and Cost Optimization. Globalization and Cost Efficiency are not pillars; the pillar that covers spend is named Cost Optimization.",
     reference: {
-      label: "The pillars of the framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-05",
@@ -117,10 +117,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Cost Optimization, Reliability, and Security are pillars. High Availability and Agility are not pillars; high availability is an outcome supported by the Reliability pillar, and agility is a general benefit of cloud computing.",
     reference: {
-      label: "The pillars of the framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-06",
@@ -429,10 +429,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Encryption and least privilege are Security, and automatic recovery from a failure is Reliability. Delivering value at the lowest price point is Cost Optimization (not Performance Efficiency), reducing environmental impact is Sustainability (not Operational Excellence), and selecting instance types for performance is Performance Efficiency (not Cost Optimization).",
     reference: {
-      label: "The pillars of the framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-19",
@@ -451,10 +451,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Surviving the loss of an Availability Zone is a Reliability goal, and reducing spend on idle resources is a Cost Optimization goal. The other pairings misassign these: Security, Performance Efficiency, and Operational Excellence do not define survivability or lowest price point.",
     reference: {
-      label: "The pillars of the framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-20",
@@ -473,10 +473,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "AWS provides the Well-Architected Tool at no charge to review and measure workloads against the framework and to receive improvement recommendations. Trusted Advisor gives best-practice checks across accounts, Config records resource configuration, and Inspector scans for software vulnerabilities; none of these is the framework-review tool.",
     reference: {
-      label: "AWS Well-Architected Framework: AWS WA Tool at no charge",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      label: "AWS Well-Architected Tool FAQs",
+      url: "https://aws.amazon.com/well-architected-tool/faqs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-21",
@@ -517,10 +517,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "AWS provides the Well-Architected Tool to review your workloads at no charge. It is not gated behind Enterprise Support, it does not charge a fee per workload reviewed, and it is not billed as a fixed monthly subscription.",
     reference: {
-      label: "AWS Well-Architected Framework: AWS WA Tool at no charge",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      label: "AWS Well-Architected Tool FAQs",
+      url: "https://aws.amazon.com/well-architected-tool/faqs/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-23",
@@ -539,10 +539,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Stop guessing your capacity needs is the principle that lets you use as much or as little capacity as needed and scale in and out automatically, avoiding both idle resources and saturation. Game days, data-driven architecture, and production-scale testing are separate principles that do not target capacity guessing.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-24",
@@ -561,10 +561,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Test systems at production scale describes creating a production-scale test environment on demand, testing, then decommissioning it, so you pay only while it runs. Stopping capacity guessing, running game days, and considering evolutionary architectures are different principles.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-25",
@@ -583,10 +583,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Improve through game days is the principle of regularly scheduling simulations of events in production to learn where improvements can be made and to build organizational experience. Testing systems at production scale, automating with architectural experimentation in mind, and stopping guessing your capacity needs are separate principles that do not describe rehearsing incidents.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-26",
@@ -605,10 +605,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Automate with architectural experimentation in mind is the principle of using automation to create and replicate workloads at low cost while tracking, auditing, and reverting changes. Driving architectures using data and production-scale testing are different principles, and scaling horizontally is a Reliability pillar principle about replacing one large resource with several small ones, not about tracking and reverting changes.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-27",
@@ -627,10 +627,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Drive architectures using data is the principle of collecting data on how architectural choices affect behavior and using it to make fact-based decisions. Capacity planning, evolutionary architectures, and game days are separate principles.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-28",
@@ -649,10 +649,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Consider evolutionary architectures is the principle that systems should evolve over time as business needs change, with automation and on-demand testing lowering the risk of design changes. Capacity planning, game days, and data-driven decisions are different principles.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-29",
@@ -671,10 +671,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Decoupling components, for example with a queue or load balancer between tiers, lets parts of a system scale and fail independently so a failure in one does not break the others. Improving through game days rehearses events to find weak spots, managing change through automation covers how infrastructure changes are made, and stopping guessing capacity covers scaling to demand; none of them isolates components so one failure cannot cascade.",
     reference: {
-      label: "REL04-BP02 Implement loosely coupled dependencies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_loosely_coupled_system.html",
+      label: "REL04-BP02: implement loosely coupled dependencies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-30",
@@ -693,10 +693,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Scaling horizontally replaces one large resource with multiple small ones and distributes requests so no single failure takes down the workload, raising aggregate availability. Buying one giant server keeps a single point of failure. Managing change through automation is about how infrastructure changes are made, and automatically recovering from failure is about monitoring business KPIs and triggering repair, so neither describes spreading the workload across smaller resources.",
     reference: {
-      label: "Reliability pillar design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-dp.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-31",
@@ -715,10 +715,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Automatically recover from failure is the reliability principle of monitoring KPIs that measure business value and triggering automation to notify, track, and repair failures, sometimes before they occur. Testing at production scale, game days, and driving architectures using data are general design principles, not this specific reliability principle.",
     reference: {
-      label: "Reliability pillar design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-dp.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-32",
@@ -731,16 +731,16 @@ export const domain1WellArchitected: Question[] = [
       { id: "a", text: "Stop guessing your capacity needs" },
       { id: "b", text: "Consider evolutionary architectures" },
       { id: "c", text: "Implement Cloud Financial Management" },
-      { id: "d", text: "Stop spending money on undifferentiated heavy lifting" },
+      { id: "d", text: "Use managed services and automation" },
     ],
     correct: ["a"],
     explanation:
-      "The Well-Architected general design principle Stop guessing your capacity needs says that in the cloud you can use as much or as little capacity as you need and scale in and out automatically, instead of sitting on expensive idle resources or living with limited capacity. Considering evolutionary architectures is about letting the design change as the business changes, implementing Cloud Financial Management is a Cost Optimization principle about building cost-management capability, and stopping spending money on undifferentiated heavy lifting is a Cost Optimization principle about letting AWS run data center operations, so none of them describes scaling capacity with demand.",
+      "The Well-Architected general design principle Stop guessing your capacity needs says that in the cloud you can use as much or as little capacity as you need and scale in and out automatically, instead of sitting on expensive idle resources or living with limited capacity. Considering evolutionary architectures is about letting the design change as the business changes, implementing Cloud Financial Management is about building cost skills into how teams work, and using managed services and automation is about handing infrastructure work to AWS, so none of them describes scaling capacity with demand.",
     reference: {
-      label: "AWS Well-Architected Framework: general design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EC2", "EC2 Auto Scaling"],
   },
   {
@@ -781,12 +781,12 @@ export const domain1WellArchitected: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Stop guessing your capacity needs and improve through game days are two of the six general design principles. Adopt a consumption model is a Cost Optimization design principle, implement a strong identity foundation is a Security design principle, and go global in minutes is a Performance Efficiency design principle, so none of them appears on the general list.",
+      "Stop guessing your capacity needs and improve through game days are two of the six general design principles. Adopt a consumption model is a Cost Optimization design principle, implement a strong identity foundation is a Security design principle, and go global in minutes is one of the six advantages of cloud computing, so none of them appears on the general list.",
     reference: {
-      label: "General design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-35",
@@ -805,10 +805,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Rehearsing failures and adding automated recovery so the workload keeps functioning through failures supports the Reliability pillar, whose design principles include testing recovery procedures and automatically recovering from failure. Cost Optimization, Security, and Sustainability address price, protection, and environmental impact respectively.",
     reference: {
-      label: "Reliability pillar design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-dp.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-36",
@@ -828,10 +828,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Test recovery procedures and scale horizontally to increase aggregate workload availability are two of the Reliability pillar's design principles, along with automatically recovering from failure, stopping capacity guessing, and managing change through automation. Lowest price point is a Cost Optimization aim, least privilege is a Security practice, and energy-efficient choices are Sustainability.",
     reference: {
-      label: "Reliability pillar design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-dp.html",
+      label: "Reliability pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-37",
@@ -851,10 +851,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "Decoupling components removes single points of failure and lets parts scale independently, and implementing elasticity scales resources automatically so you stop guessing capacity. Moving to a larger instance type still leaves one server as a single point of failure and needs a manual resize, nightly snapshots help rebuild after a failure but do not keep the workload running or add capacity, and putting the database on the web server ties the tiers together so one failure takes both down.",
     reference: {
-      label: "REL04-BP02 Implement loosely coupled dependencies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_loosely_coupled_system.html",
+      label: "REL04-BP02: implement loosely coupled dependencies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-38",
@@ -874,10 +874,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "The Well-Architected Tool is offered at no charge and measures your architecture against the framework while providing improvement recommendations. It does not guarantee passing a compliance audit and is not limited to Enterprise Support. Recording how resource configurations change over time is what AWS Config does; the Well-Architected Tool works from your answers to review questions.",
     reference: {
-      label: "AWS Well-Architected Framework: AWS WA Tool at no charge",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      label: "AWS Well-Architected Tool FAQs",
+      url: "https://aws.amazon.com/well-architected-tool/faqs/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-18",
@@ -910,7 +910,7 @@ export const domain1WellArchitected: Question[] = [
     stem: "Which TWO practices does the Sustainability pillar of the AWS Well-Architected Framework name as ways to reduce the environmental impact of a workload? (Choose two.)",
     options: [
       { id: "a", text: "Maximize utilization by reducing idle resources." },
-      { id: "b", text: "Use managed services that share infrastructure across customers." },
+      { id: "b", text: "Keep only the data that has a business purpose." },
       { id: "c", text: "Encrypt every stored object with a customer managed key." },
       { id: "d", text: "Purchase three-year Reserved Instances to lower the hourly rate." },
       { id: "e", text: "Keep a standby copy of the workload in a second Region." },
@@ -922,12 +922,12 @@ export const domain1WellArchitected: Question[] = [
       e: "A standby copy in another Region is a disaster recovery choice for the Reliability pillar, and it adds resources rather than reducing them.",
     },
     explanation:
-      "The Sustainability pillar's design principles include maximizing utilization, which means right-sizing and reducing or minimizing idle resources, processing, and storage, because two hosts running at 30 percent utilization are less efficient than one running at 60 percent. They also include using managed services, where sharing services across a broad customer base maximizes resource utilization and reduces the amount of infrastructure needed. Encrypting objects with a customer managed key is a security control, buying Reserved Instances lowers the rate you pay without changing what the workload consumes, and keeping a standby copy in a second Region is a disaster recovery choice that adds resources rather than reducing them.",
+      "Maximizing utilization is one of the pillar's design principles: two hosts running at 30 percent utilization are less efficient than one running at 60 percent, so right-size and remove idle resources. Another is to minimize the footprint of data, which means keeping only the data that has a defined business purpose. Encrypting objects with a customer managed key is a security control, buying Reserved Instances lowers the rate you pay without changing what the workload consumes, and keeping a standby copy in a second Region is a disaster recovery choice that adds resources rather than reducing them.",
     reference: {
       label: "Sustainability Pillar: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sus-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-40",
@@ -1005,10 +1005,10 @@ export const domain1WellArchitected: Question[] = [
     explanation:
       "AWS names six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Sustainability is the one missing from the list, and it is the pillar people most often forget. Scalability, compliance, and high availability all matter in cloud architecture, but none of them is a pillar of the framework.",
     reference: {
-      label: "AWS Well-Architected Framework: the pillars of the framework",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
+      label: "AWS Well-Architected Framework: definitions",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-warch-43",
