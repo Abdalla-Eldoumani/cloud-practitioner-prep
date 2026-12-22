@@ -7,10 +7,8 @@ export const containers: ServiceEntry[] = [
     shortName: "ECR",
     domain: 3,
     category: "Containers",
-    purpose:
-      "A fully managed registry for storing, sharing, and deploying your container images.",
-    whenToUse:
-      "Reach for it when you need a private, managed place to push and pull the container images your services run from.",
+    purpose: "A managed registry that stores and shares container images.",
+    whenToUse: "Use it to keep the images that your containers start from.",
     reference: {
       label: "What is Amazon Elastic Container Registry?",
       url: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
@@ -30,10 +28,8 @@ export const containers: ServiceEntry[] = [
     shortName: "ECS",
     domain: 3,
     category: "Containers",
-    purpose:
-      "A fully managed container orchestration service that runs, scales, and manages your containerized applications.",
-    whenToUse:
-      "Reach for it when you want to run containers on AWS with a simple, deeply integrated orchestrator and without operating your own control plane.",
+    purpose: "AWS's own service for running, scaling, and managing containers.",
+    whenToUse: "Use it to run containers when you do not need Kubernetes.",
     reference: {
       label: "What is Amazon Elastic Container Service?",
       url: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
@@ -53,10 +49,8 @@ export const containers: ServiceEntry[] = [
     shortName: "EKS",
     domain: 3,
     category: "Containers",
-    purpose:
-      "A managed Kubernetes service that runs the Kubernetes control plane for you so you can operate containers with Kubernetes on AWS.",
-    whenToUse:
-      "Reach for it when your team has standardized on Kubernetes and wants AWS to manage the cluster control plane.",
+    purpose: "Managed Kubernetes. AWS runs the control plane for you.",
+    whenToUse: "Use it when your team already works with Kubernetes.",
     reference: {
       label: "What is Amazon EKS?",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
