@@ -1,26 +1,14 @@
 import { useEffect, useRef } from "react";
 import { useModalDialog } from "./useModalDialog";
 
-// The discoverable keyboard-shortcuts overlay, opened with "?" from anywhere
-// outside a text field. It is the same modal-dialog recipe as the command
-// palette (a labelled role="dialog" aria-modal, focus moves in on open, focus
-// trapped, Escape and a backdrop click close and return focus, background scroll
-// locked) sharing the trap + scroll-lock + focus-return through useModalDialog,
-// so there is one implementation of that behavior. Its body is just the shortcut
-// list rendered as text: each row is a key and the action it performs, so the
-// meaning never depends on color alone.
+// The list behind "?". CommandPalette opens it, so only one of the two is ever open.
 
 interface ShortcutsHelpProps {
-  // Whether the overlay is open. The parent (the palette island) owns this and
-  // the two are mutually exclusive.
   open: boolean;
-  // Close request: Escape, a backdrop click, or the visible Close button all
-  // call this; the parent flips `open` to false and focus returns to the opener.
   onClose: () => void;
 }
 
-// The shortcuts shown. Kept in lockstep with the global trigger in the layout, the
-// palette's own keys, and the run player.
+// Has to match the script in the layout, the search, and the run player.
 const SHORTCUTS: { keys: string; action: string }[] = [
   { keys: "1 to 5", action: "Pick an answer, or a pile" },
   { keys: "Enter", action: "Flip the card, check, go on" },
@@ -34,11 +22,8 @@ export default function ShortcutsHelp({ open, onClose }: ShortcutsHelpProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Share the trap, the scroll lock (snapshot + restore), and the focus return
-  // with the palette; focus lands on the Close button when the overlay opens.
   useModalDialog({ open, dialogRef, initialFocusRef: closeRef });
 
-  // Escape closes from anywhere in the overlay. Bound while open only.
   useEffect(() => {
     if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
