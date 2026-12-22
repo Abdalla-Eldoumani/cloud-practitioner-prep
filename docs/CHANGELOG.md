@@ -25,6 +25,10 @@ All notable changes to this project are documented here. The format follows
   plans are Basic, Business Support+, Enterprise Support, and Unified Operations.
   Amazon QuickSight is now Amazon Quick. AWS Migration Hub and Application Discovery
   Service carry their March 31, 2027 retirement date.
+- Well-Architected content follows the framework AWS rewrote on November 16, 2026.
+  Three cost principles and several others have new names, and 76 questions now
+  cite the new pages. The link check rejects the old pillar papers, which AWS kept
+  only for reference. Links to the exam guide use its new address.
 
 ### Removed
 
