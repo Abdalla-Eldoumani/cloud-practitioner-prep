@@ -678,10 +678,10 @@ export const domain1Concepts: Question[] = [
     explanation:
       "AWS reliability guidance is to distribute a workload's resources across multiple Availability Zones so that an incident affecting one zone leaves the copies in the other zones available; that redundancy is what produces high availability. Scaling capacity with demand is elasticity, a different property, so elasticity and high availability are not two names for the same thing. Running on more than one instance size is not redundancy either, and elasticity on its own guarantees nothing during an Availability Zone impairment.",
     reference: {
-      label: "Reliability Pillar: deploy the workload to multiple locations",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
+      label: "REL10-BP01: deploy the workload to multiple locations",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-concepts-39",
@@ -689,7 +689,7 @@ export const domain1Concepts: Question[] = [
     type: "single",
     topic: "Undifferentiated heavy lifting",
     difficulty: "medium",
-    stem: "AWS advises customers to stop spending money on undifferentiated heavy lifting. Which work does AWS mean by that phrase?",
+    stem: "AWS says that moving to the cloud takes undifferentiated heavy lifting off your hands. Which work does that phrase mean?",
     options: [
       { id: "a", text: "Racking, stacking, and powering servers, plus managing operating systems and applications." },
       { id: "b", text: "Writing the application code that makes the company's product different from a competitor's." },
@@ -703,11 +703,11 @@ export const domain1Concepts: Question[] = [
       d: "Commercial negotiation is a business activity, not the data center and platform work the phrase names.",
     },
     explanation:
-      "AWS describes undifferentiated heavy lifting as the work it takes on for you: the data center operations of racking, stacking, and powering servers, and, through managed services, the operational burden of managing operating systems and applications, which frees you to focus on customers and business projects. Writing the application code that differentiates your product is the work AWS wants you to keep, choosing a Region is a design decision rather than infrastructure toil, and negotiating support contracts is a commercial task AWS does not take over.",
+      "Undifferentiated heavy lifting is work that every company has to do and that no customer notices. AWS describes it as the racking, stacking, and powering of servers, which the cloud takes over so you can focus on your own customers. Writing the code that sets a product apart is the work you keep, choosing a Region is a design decision, and negotiating support contracts is a commercial task that AWS does not take over.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-dp.html",
+      label: "Six advantages of cloud computing",
+      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
 ];
