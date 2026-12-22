@@ -11,7 +11,7 @@
 // Assertions (all hard failures, collected and reported together):
 //   round-trip          for representative populated states (one with completed
 //                       lessons / incorrect / flagged / attempts / topicStats /
-//                       flashcards, one with reviewSchedule + confidenceByQuestion
+//                       flashcards, one with reviewSchedule + runs
 //                       set), importProgress(exportProgress(s)) is { ok: true } and
 //                       its .state deep-equals s — lossless over the full current
 //                       ProgressState shape, including the additive reviewSchedule.
@@ -94,7 +94,7 @@ function main(): void {
   // ---- round-trip: representative populated states survive a round-trip ----
   // Two states chosen to cover the full current shape between them: the first
   // exercises the union lists / attempts / topicStats / flashcards, the second
-  // exercises the additive reviewSchedule and confidenceByQuestion. Each is built
+  // exercises the additive reviewSchedule and runs. Each is built
   // from defaultProgress() so every field is present and the equality is a
   // meaningful "lossless" claim, not vacuously true over a near-empty default.
   const stateA: ProgressState = {
@@ -120,10 +120,6 @@ function main(): void {
     ...defaultProgress(),
     incorrectQuestions: ["d4-pricing-07"],
     flaggedQuestions: ["d4-pricing-07", "d2-iam-03"],
-    confidenceByQuestion: {
-      "d4-pricing-07": "guessing",
-      "d2-iam-03": "unsure",
-    },
     reviewSchedule: {
       "d4-pricing-07": { box: 0, due: 0, lastReviewed: 1000 },
       "d2-iam-03": { box: 2, due: 259200000, lastReviewed: 2000 },
