@@ -45,8 +45,8 @@ src/
   content/
     lessons/     the MDX lessons (a content collection)
   content.config.ts   the lesson frontmatter schema
-  data/          the typed source of truth: questions, services, study plan,
-                 and the exam blueprint (task statements)
+  data/          the typed source of truth: runs, questions, services, the seven
+                 days, and the exam blueprint (task statements)
   lib/           types, constants, scoring, exam building, progress, the
                  nanostores store, navigation index, and the review scheduler
   styles/        global.css: the Tailwind import and the design tokens
@@ -132,6 +132,37 @@ every question resolves to at least one statement. The count in the page footer
 is derived from the join rather than from the size of the bank, so it reports
 what the page actually maps.
 
+## Runs
+
+The seven days are made of runs. A run is a small stack of cards on one idea and
+takes five to eight minutes. The front of a card teaches one thing in at most
+sixty words. The back asks for it straight away, either with a question from the
+bank or with a sort (put these six things in the right pile). Three more questions
+close the run, without cards.
+
+- `src/data/runs/day-N.ts` holds the cards. `again` lists the three closing
+  questions. `test` lists five more, for somebody who says they already know the
+  run: four right answers skip its cards.
+- `src/data/clues.ts` holds the words in each question that decide the answer. The
+  site highlights them once the question has been answered.
+- `src/data/week.ts` names the days and says where the mock exams go.
+- `src/lib/run.ts` holds the rules. A missed question comes back three steps later
+  with its options in a new order, at most three times. Only first tries count. An
+  unfinished run is saved after every answer and checked before it is reopened,
+  since a content update may have removed a card or a question in the meantime.
+- `src/lib/plan.ts` decides what comes next: a run left half way, then yesterday's
+  mistakes, then the first step of the week that is not finished.
+
+Days one to six end with a checkpoint: twelve questions with no feedback until the
+end, eight from that day and four from the days before. They come from the `test`
+lists, so somebody who read the cards has been taught every answer and has not seen
+the questions. No question belongs to two runs. The questions no run uses are left
+for the mock exams, which draw the least-seen ones first.
+
+Misses in a run go to the review queue. They do not touch the per-topic accuracy
+that readiness is computed from, because an answer given seconds after reading the
+card says nothing about exam day.
+
 ## The islands and shared state
 
 Islands take plain props and hydrate with the lightest correct strategy:
@@ -205,7 +236,7 @@ hosts). See [SECURITY.md](./SECURITY.md).
 `scripts/` holds a focused check per concern, wired as npm scripts and run in CI:
 content, catalog, and coverage lints, the reference link checker, the diagram and
 navigation contracts, the PWA build check, the answer-shuffle uniformity check,
-and behavioral checks for the drill, mock, deck, review schedule, readiness,
+and behavioral checks for the runs, drill, mock, deck, review schedule, readiness,
 progress migration, and progress import/export.
 
 Several of these exist to catch a specific way content goes wrong:
@@ -235,6 +266,10 @@ Several of these exist to catch a specific way content goes wrong:
   (pick the option that repeats a word from the question, pick the one with a
   comma or bracket, drop the ones that say always or never) and fails if any of
   them is right more than 40 percent of the time.
+- `check:runs` fails a card without a question, a front longer than sixty words, a
+  sort whose item names its own pile, a question used in two runs, a clue that no
+  longer matches its question, and an in-scope service that is on no card. It also
+  plays whole runs, right and wrong, and checks what the plan would say next.
 - `lint:links` accepts only the AWS documentation, AWS site, and pricing
   calculator hosts. Community forums are not official documentation, so they are
   not a valid reference. It also rejects known archived paths, and in live mode
