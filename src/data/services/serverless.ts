@@ -8,9 +8,9 @@ export const serverless: ServiceEntry[] = [
     domain: 3,
     category: "Serverless",
     purpose:
-      "A serverless compute engine for containers that runs them without you provisioning or managing the underlying servers.",
+      "Runs containers without any servers for you to manage. It works with Amazon ECS and Amazon EKS.",
     whenToUse:
-      "Reach for it when you want to run containers on ECS or EKS but would rather not manage the EC2 instances behind them.",
+      "Use it when you want the containers but not the EC2 instances behind them.",
     reference: {
       label: "AWS Fargate",
       url: "https://aws.amazon.com/fargate/",
@@ -31,9 +31,9 @@ export const serverless: ServiceEntry[] = [
     domain: 3,
     category: "Serverless",
     purpose:
-      "A serverless compute service that runs your code in response to events and scales automatically, with no servers to manage.",
+      "Runs your code when something happens, with no servers to manage.",
     whenToUse:
-      "Reach for it when you want to run short-lived code on demand or in response to an event and pay only for the time it runs.",
+      "Use it for short pieces of code. You pay only for the time they run.",
     reference: {
       label: "What is AWS Lambda?",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
