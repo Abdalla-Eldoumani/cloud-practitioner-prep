@@ -1,9 +1,7 @@
-// Test-wise lint over the typed question bank. A learner who has noticed that the
-// right answer tends to be the longest option, or the one that repeats a word from
-// the question, can pass without knowing the material, and their practice score
-// then says nothing about the exam. These rules keep every such shortcut close to
-// chance. Every rule is a hard failure; offending ids print grouped by their
-// source file, and the exit code is 1 if any rule fired, else 0.
+// Checks that no trick beats the practice questions. Somebody who has noticed that the
+// right answer tends to be the longest option, or the one that repeats a word from the
+// question, can pass without knowing the material, and their practice score then says
+// nothing about the exam. These rules keep every such trick close to chance.
 //
 // Length rules (option text character counts):
 //   ratio           a single-answer correct option longer than RATIO_LIMIT x
@@ -51,8 +49,7 @@ const COMMON_WORDS = new Set(
 
 const QUESTION_FILES_GLOB = resolveGlob("../src/data/questions/domain-*.ts");
 
-// Map every question id to its source file name, so a content pass knows which
-// file to open. Imports each topic file rather than parsing source.
+// The file each question is in, so that a failure can name it.
 async function fileById(): Promise<Map<string, string>> {
   const map = new Map<string, string>();
   for (const file of await globby(QUESTION_FILES_GLOB)) {
