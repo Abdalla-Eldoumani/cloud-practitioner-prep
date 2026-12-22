@@ -1,10 +1,14 @@
 import { defineConfig, minimal2023Preset } from "@vite-pwa/assets-generator/config";
 
-// Generate the full installable icon set from the single brand mark. The
-// minimal-2023 preset emits the transparent 64/192/512 icons, a maskable 512
-// (its own safe-zone padding), an apple-touch 180, and the favicon, so the
-// manifest and the home-screen presentation derive from one source image.
+// The icon set comes from one drawing. Phones crop the maskable icon to a circle
+// and fill the corners of the Apple one, so both get the site's blue behind them.
+const background = "#abdefd";
+
 export default defineConfig({
-  preset: minimal2023Preset,
+  preset: {
+    ...minimal2023Preset,
+    maskable: { sizes: [512], padding: 0.35, resizeOptions: { fit: "contain", background } },
+    apple: { sizes: [180], padding: 0.25, resizeOptions: { fit: "contain", background } },
+  },
   images: ["public/favicon.svg"],
 });
