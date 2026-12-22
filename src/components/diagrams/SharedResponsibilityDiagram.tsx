@@ -132,7 +132,7 @@ const sharedResponsibilityCheck: KnowledgeCheckDatum = {
   ],
   correct: ["customer-ec2-os"],
   explanation:
-    "Patching the guest operating system on an EC2 instance is the customer's job: it is security in the cloud. AWS runs the host and hypervisor, but because EC2 is treated as infrastructure, the OS, its patches, the firewall configuration, and the software on it are the customer's responsibility. On a managed service such as Amazon RDS, AWS handles the underlying OS and engine patching instead, which shows the line moving with the service.",
+    "On EC2 you patch the guest operating system, because that is security in the cloud. AWS runs the host and the hypervisor. On a managed service such as Amazon RDS, AWS patches the operating system and the database engine as well.",
   reference: {
     label: "AWS: Shared Responsibility Model",
     url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
