@@ -53,20 +53,20 @@ export const domain4: Question[] = [
     type: "single",
     topic: "AWS Support plans",
     difficulty: "medium",
-    stem: "A company running production workloads needs 24/7 phone and chat access to AWS support engineers and the full set of AWS Trusted Advisor checks. Which is the lowest-cost support plan that meets both requirements?",
+    stem: "A company needs AWS engineers it can reach by phone or chat at any hour, and it wants every AWS Trusted Advisor check. Which plan gives it both for the least money?",
     options: [
       { id: "a", text: "Basic Support" },
-      { id: "b", text: "Developer Support" },
-      { id: "c", text: "Business Support" },
+      { id: "b", text: "Unified Operations" },
+      { id: "c", text: "Business Support+" },
       { id: "d", text: "Enterprise Support" },
     ],
     correct: ["c"],
     explanation:
-      "Business Support is the lowest tier that includes 24/7 phone, chat, and email access to engineers and the full set of Trusted Advisor checks. Basic and Developer lack 24/7 engineer access and the full checks, and Enterprise adds more (such as a TAM) at higher cost than required here.",
+      "Business Support+ is the cheapest plan with round-the-clock phone, web, and chat access to engineers and the full set of Trusted Advisor checks. Basic Support has neither. Enterprise Support and Unified Operations include both but cost far more, because they add things this company did not ask for, such as a designated Technical Account Manager.",
     reference: {
-      label: "AWS Business Support",
-      url: "https://aws.amazon.com/premiumsupport/plans/business/",
+      label: "AWS Support Plans",
+      url: "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
 ];
