@@ -1,6 +1,6 @@
 ---
 title: "AI, Machine Learning, and Analytics"
-description: "The AWS services that build models, add ready-made AI, generate with foundation models, and turn raw data into insight, at the level the exam expects."
+description: "What each AWS service for AI, machine learning, and analytics is for, in four groups: building models, ready-made AI, generative AI, and analytics."
 domain: 3
 order: 7
 services:
@@ -26,107 +26,60 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-This area moves fast, but the exam stays at the level of what each service is for.
-The trick is to sort the services into groups: the platform for building your own
-models, the ready-made AI services you call without ML expertise, the generative
-AI services, and the analytics tools that turn raw data into insight. Learn the
-group a service belongs to and its one-line purpose.
+The exam asks what each of these services is for, and nothing deeper. They fall into four groups.
 
-## Building models with SageMaker AI
+## Building your own models
 
-Amazon SageMaker AI is the service for building, training, and deploying machine
-learning models on managed infrastructure. It is for teams doing the machine
-learning work themselves rather than calling a finished model. On December 3,
-2024, AWS renamed Amazon SageMaker to Amazon SageMaker AI and made Amazon
-SageMaker the name of a broader platform for data, analytics, and AI, so older
-material says SageMaker for the model building tools. For the exam the core idea
-holds: SageMaker AI is where you build, train, and deploy your own models.
+**Amazon SageMaker AI** is where teams build, train, and deploy their own machine learning models.
+AWS renamed it from Amazon SageMaker on December 3, 2024. The old name now belongs to a larger
+platform for data, analytics, and AI, so older material says SageMaker when it means this service.
 
 ## Ready-made AI services
 
-These apply machine learning to a specific task through an API, so you get the
-result without training a model. Each fetched fact below comes from the service's
-own AWS page:
+You send these a picture, a recording, or some text, and they send back a result. There is no model
+to train.
 
-- Amazon Rekognition analyzes images and video, detecting objects, scenes, and
-  faces and flagging unsafe content.
-- Amazon Comprehend is natural language processing that pulls insight from text,
-  such as sentiment, entities, and key phrases.
-- Amazon Polly is text to speech, turning written text into lifelike spoken
-  audio.
-- Amazon Transcribe is the reverse, automatic speech recognition that converts
-  spoken audio into text.
-- Amazon Translate is neural machine translation between languages.
-- Amazon Lex builds conversational interfaces, the voice and chat bots, using the
-  same technology as Alexa.
-- Amazon Textract extracts printed text, handwriting, layout elements, and form
-  and table data from scanned documents, going beyond simple optical character
-  recognition.
+- **Amazon Rekognition** finds objects, scenes, and faces in images and video, and flags unsafe
+  content.
+- **Amazon Comprehend** is natural language processing. It reads text and finds the sentiment,
+  entities such as names and places, and key phrases.
+- **Amazon Polly** turns text into speech.
+- **Amazon Transcribe** turns speech into text.
+- **Amazon Translate** translates text between languages.
+- **Amazon Lex** builds chatbots and voice bots, with the technology behind Alexa.
+- **Amazon Textract** gets text, handwriting, forms, and tables out of scanned documents.
 
-<Callout type="tip" title="A way to remember the AI services">
-Group them by sense: Rekognition sees, Polly speaks, Transcribe listens,
-Translate converts languages, Comprehend reads meaning from text, Textract reads
-documents, and Lex holds a conversation. Match the verb in the scenario to the
-service.
+<Callout type="tip" title="A way to remember them">
+Rekognition sees, Polly speaks, Transcribe listens, Comprehend understands, Textract reads paper,
+and Lex talks with you.
 </Callout>
 
 ## Generative AI services
 
-Generative AI builds on foundation models, large models that produce text, code,
-and more. AWS exposes this two ways. Amazon Bedrock is a managed service for
-building generative AI applications and agents using foundation models from
-several providers through one interface, with tools to customize them with your
-data. Amazon Bedrock Guardrails are the safety control on top of that: they apply
-configurable safeguards to a generative AI application, filtering harmful content
-and undesirable model responses. Amazon Q is a generative AI assistant: Amazon Q
-Business makes that assistant available across an organization's own content and
-systems, and Amazon Q Developer helps with building and operating software.
+These use foundation models, which are large models that write text, code, and more.
 
-<Callout type="key" title="The generative AI names to know">
-Amazon Bedrock is the platform for building generative AI applications on
-foundation models, with Bedrock Guardrails as its content safeguards. Amazon Q is
-the AWS generative AI assistant, split into Amazon Q Business and Amazon Q
-Developer.
-</Callout>
+- **Amazon Bedrock** is for building your own generative AI applications and agents. It gives you
+  foundation models from several companies through one service, and tools to customize them with
+  your data. **Amazon Bedrock Guardrails** block harmful content and unwanted answers.
+- **Amazon Q** is a finished assistant. Amazon Q Business answers questions from a company's own
+  content and systems. Amazon Q Developer helps with building and operating software.
 
 ## Analytics services
 
-Analytics turns stored data into answers. The exam expects the purpose of each:
-
-- Amazon Athena runs standard SQL queries directly against data in Amazon S3. It
-  is serverless, so there is nothing to manage, and you pay for the queries you
-  run or the compute they use.
-- AWS Glue is a serverless data integration service for extract, transform, and
-  load work, discovering and preparing data and moving it into data lakes and
-  warehouses.
-- Amazon Quick is the service for exploring business data and building dashboards. It
-  was called Amazon QuickSight, and the dashboard part is now Quick Sight.
-- Amazon Kinesis collects, processes, and analyzes real-time streaming data, such
-  as logs, clickstreams, and video.
-- Amazon EMR is a managed big data platform for running open-source frameworks
-  like Apache Spark and Apache Hive at scale.
-- Amazon Redshift is the data warehouse, for running SQL over large amounts of
-  structured data collected from many systems.
-- Amazon OpenSearch Service runs managed OpenSearch clusters. Use it to search
-  through text and to analyze logs in near real time.
-
-<Callout type="note" title="Match the analytics job to the service">
-Query S3 with SQL, use Athena. Prepare and move data with ETL, use Glue. Build
-dashboards, use Quick. Process data as it streams in, use Kinesis. Run big-data
-frameworks like Spark, use EMR. Search text and logs, use OpenSearch Service.
-</Callout>
+- **Amazon Athena** runs SQL directly on data in Amazon S3. It is serverless, and you pay for the
+  queries you run or the compute they use.
+- **AWS Glue** finds data, prepares it, and moves it into a data lake or a warehouse. This is called
+  ETL: extract, transform, and load. It is serverless.
+- **Amazon Quick** is for exploring business data and building dashboards. It was called Amazon
+  QuickSight, and the dashboard part is now Quick Sight.
+- **Amazon Kinesis** collects and processes data as it streams in, such as logs, clicks, and video.
+- **Amazon EMR** runs open-source big data frameworks, such as Apache Spark and Apache Hive.
+- **Amazon Redshift** is the data warehouse. It runs SQL over large amounts of structured data from
+  many systems.
+- **Amazon OpenSearch Service** searches through text and analyzes logs in near real time.
 
 <Callout type="note" title="Names that changed">
-The exam guide now says Amazon Quick where it used to say Amazon QuickSight. Older
-practice tests use the old name for the same dashboard service. Amazon Q is still on
-the exam's in-scope list, but Amazon Q Business no longer accepts new customers, and
-AWS points them to Amazon Quick.
+The exam guide now says Amazon Quick where it used to say Amazon QuickSight. Older practice tests
+use the old name for the same dashboard service. Amazon Q is still on the exam's in-scope list, but
+Amazon Q Business no longer accepts new customers, and AWS points them to Amazon Quick.
 </Callout>
-
-## What to take away
-
-Sort each service into its group. SageMaker AI is for building your own models.
-The ready-made AI services apply ML to one task through an API. Bedrock and
-Amazon Q are the generative AI offerings. Athena, Glue, Quick, Kinesis, EMR,
-Redshift, and OpenSearch Service are the analytics tools. The exam asks for the
-purpose, not the implementation.
