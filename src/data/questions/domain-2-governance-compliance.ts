@@ -65,7 +65,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS Artifact lets you review and accept agreements for your account or organization, including the BAA that HIPAA-regulated companies use to safeguard PHI, and you can designate accounts that may legally process PHI. Opening a billing support case does not manage AWS legal agreements, AWS Config conformance packs are collections of Config rules and remediation actions, and AWS Trusted Advisor checks recommend improvements, so none of them is where you accept a BAA.",
+      "In AWS Artifact you accept agreements such as the BAA that HIPAA-regulated companies need, and you name the accounts that may process PHI. Opening a billing support case does not manage AWS legal agreements, AWS Config conformance packs are collections of Config rules and remediation actions, and AWS Trusted Advisor checks recommend improvements, so none of them is where you accept a BAA.",
     reference: {
       label: "Managing agreements in AWS Artifact",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
@@ -88,7 +88,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that compliance certifications and attestations are assessed by a third-party, independent auditor and result in a certification, audit report, or attestation of compliance. The assessments are not done by the customer, by AWS Support, or by an account manager.",
+      "An independent third-party auditor assesses AWS for its certifications and attestations. The assessments are not done by the customer, by AWS Support, or by an account manager.",
     reference: {
       label: "AWS Compliance Programs",
       url: "https://aws.amazon.com/compliance/programs/",
@@ -133,7 +133,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Compliance is shared. AWS is responsible for the compliance of the cloud, meaning the infrastructure that runs its services, and the customer is responsible for the compliance of what it builds in the cloud. AWS does not cover both sides, the customer has no part in the AWS data centers, and patching the guest operating system on an instance is the customer's job.",
+      "Compliance is shared. AWS answers for the infrastructure that runs its services, and the customer answers for what it builds on it. AWS does not cover both sides, the customer has no part in the AWS data centers, and patching the guest operating system on an instance is the customer's job.",
     reference: {
       label: "AWS Cloud Compliance",
       url: "https://aws.amazon.com/compliance/",
@@ -155,7 +155,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS guidance directs customers to review the third-party audit attestation documents in AWS Artifact to determine the controls they inherit from AWS and which controls remain for them to implement. AWS Config rules evaluate your own resource configurations, the Health Dashboard reports service events, and Systems Manager handles operations, none of which serve audit attestations.",
+      "The audit documents in AWS Artifact show which controls you inherit from AWS, and so which ones you still have to put in place yourself. AWS Config rules evaluate your own resource configurations, the Health Dashboard reports service events, and Systems Manager handles operations, none of which serve audit attestations.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -229,7 +229,7 @@ export const domain2GovernanceCompliance: Question[] = [
       d: "Amazon CloudWatch handles metrics and logs; it does not record resource configuration history or the actor.",
     },
     explanation:
-      "AWS Config records the historical configuration of a resource, so it answers what the instance looked like at a point in time, while CloudTrail records API activity, so it answers who took an action and when. Pairing CloudTrail with the past configuration state and Config with the actor reverses their roles, and Artifact and CloudWatch do not provide this configuration-and-actor history.",
+      "AWS Config keeps the history of a resource's settings, so it shows how the instance looked, and CloudTrail records API activity, so it shows who changed it. Pairing CloudTrail with the past configuration state and Config with the actor reverses their roles, and Artifact and CloudWatch do not provide this configuration-and-actor history.",
     reference: {
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
@@ -252,7 +252,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS CloudTrail records actions taken by a user, role, or AWS service as events, capturing who took which action, what was acted upon, and when, for operational and risk auditing, governance, and compliance. Config tracks configuration state, Trusted Advisor gives best-practice checks, and Artifact serves documents.",
+      "CloudTrail records who took which action, on what, and when, whether it was a user, a role, or an AWS service. Config tracks configuration state, Trusted Advisor gives best-practice checks, and Artifact serves documents.",
     reference: {
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
@@ -415,7 +415,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "An SCP never grants permissions. It sets the most that users and roles in the member accounts can do, and the permission itself still has to come from an IAM policy, which this user does not have. SCPs work together with IAM policies and do not replace them, they do not hand access to groups, and they affect member accounts rather than the management account.",
+      "An SCP only sets the most that a user can do. The permission itself has to come from an IAM policy, which this user does not have. SCPs work together with IAM policies and do not replace them, they do not hand access to groups, and they affect member accounts rather than the management account.",
     reference: {
       label: "Service control policies (SCPs)",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
@@ -600,7 +600,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes AWS accounts as natural boundaries for permission, security, costs, and workloads, so separate accounts give the strongest isolation, and a multi-account environment is a recommended best practice. Tags, security groups, and separate buckets organize resources within one account but do not create an account-level boundary.",
+      "Separate AWS accounts are the strongest boundary for permissions, security, costs, and workloads. Tags, security groups, and separate buckets organize resources within one account but do not create an account-level boundary.",
     reference: {
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
@@ -624,7 +624,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS treats the account as a natural boundary for permission, security, costs, and workloads, and names a multi-account environment a recommended best practice when scaling, so separating workloads across accounts limits how far a compromise can spread. Accounts do not share one permission set, AWS does not merge them into a single domain, and separate accounts still require IAM permissions.",
+      "An AWS account is a natural boundary for permissions, security, costs, and workloads, and AWS recommends using several as you grow. Separate accounts also limit how far a compromise can spread. Accounts do not share one permission set, AWS does not merge them into a single domain, and separate accounts still require IAM permissions.",
     reference: {
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
@@ -716,7 +716,7 @@ export const domain2GovernanceCompliance: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "If you use AWS Organizations, AWS Artifact lets you accept an agreement such as a BAA on behalf of all accounts in the organization, and all existing and subsequent member accounts are automatically covered and can legally process PHI. The other options deny the organization-wide agreement that Artifact actually supports.",
+      "With AWS Organizations you accept the BAA once for every account, and accounts that join later are covered automatically. The other options deny the organization-wide agreement that Artifact actually supports.",
     reference: {
       label: "Managing agreements in AWS Artifact",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
