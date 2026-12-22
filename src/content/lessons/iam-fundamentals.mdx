@@ -1,6 +1,6 @@
 ---
 title: "AWS IAM Fundamentals"
-description: "The root user you lock down, users, groups, roles, and policies, plus least privilege, MFA, and centralized access with IAM Identity Center."
+description: "The root user, IAM users, groups, roles, and policies, how AWS decides a request, and who signs in through IAM Identity Center or Amazon Cognito."
 domain: 2
 order: 1
 services:
@@ -15,167 +15,124 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-AWS Identity and Access Management, or IAM, is the service that controls who can
-sign in to your AWS account and what they are allowed to do once they are in. It
-is the front door to everything else, so the exam expects you to know its parts
-and the habits that keep an account safe. IAM is a feature of your AWS account
-offered at no additional charge.
+AWS Identity and Access Management (IAM) controls who can sign in to your AWS account and what they
+can do there. It costs nothing extra. It answers two questions. Authentication is who you are.
+Authorization is what you are allowed to do.
 
-Two words frame the whole service. Authentication is proving who you are when you
-sign in. Authorization is whether you have permission to do the thing you asked.
-IAM handles both.
+## The root user
 
-## The root user, and why you protect it
+A new AWS account starts with one identity, the root user. It has complete access to every service
+and resource in the account, so there is no limit to what a mistake or a stolen password can do.
 
-When you create an AWS account you start with one sign-in identity called the root
-user. It has complete access to every service and resource in the account, and
-that power is exactly why you should not use it for daily work. A mistake or a
-leaked root credential is unlimited.
+Lock it away. Secure its credentials, turn on multi-factor authentication (MFA), and stop using it.
+Create other identities for daily work.
 
-The standard practice is to lock the root user down: secure its credentials, turn
-on multi-factor authentication for it, and then stop using it. Create separate
-identities for everyday tasks and reserve the root user for the few account-level
-actions that genuinely require it.
+A few jobs still need it. On a standalone account that is not part of AWS Organizations, only the
+root user can:
 
-Those actions are a short list. On a standalone account that is not part of AWS
-Organizations, only the root user can change the account email address, the root
-user password, and root user access keys, and only the root user can close the
-account. The root user also restores IAM user permissions when the only IAM
-administrator accidentally revokes their own access, and it activates IAM access
-to the Billing and Cost Management console. Everything else belongs to an IAM
-identity.
+- change the account's email address, the root user's password, and the root user's access keys
+- close the account
+- restore the only IAM administrator, if that person removed their own access
+- turn on IAM access to the Billing and Cost Management console
 
-<Callout type="warning" title="Treat the root user as a break-glass account">
-Protect root credentials like your most sensitive personal information, enable MFA
-on it, and do not use it for routine tasks. Day-to-day work belongs to other
-identities with only the access they need.
-</Callout>
+Everything else belongs to an IAM identity.
 
 ## Users, groups, and roles
 
-IAM gives you three building blocks for identity.
+- **An IAM user** is one person or application that needs long-term access. It has its own sign-in
+  credentials.
+- **An IAM user group** is a collection of users. You attach a policy to the group, and everyone in
+  it gets those permissions. A new developer joins the Developers group and has the right access at
+  once. A user can be in several groups, but a group cannot contain another group.
+- **An IAM role** belongs to nobody in particular. Whoever is trusted to use it assumes it and gets
+  temporary credentials that expire. A role has no password or access keys of its own.
 
-An IAM user is an identity for a specific person or application that needs
-long-term access to your account, with its own sign-in credentials.
+Roles are how a service such as EC2 or Lambda gets permission to act for you, how one AWS account
+gives access to another, and how people from an outside identity provider get in.
 
-An IAM user group is a collection of users. Instead of attaching permissions to
-each person, you attach a policy to a group and every user in it inherits those
-permissions. Add a new hire to the Developers group and they get the right access
-at once; move someone between teams by changing their group membership. A user can
-belong to multiple groups, and groups cannot be nested.
-
-An IAM role is an identity with permissions that is not tied to one person.
-Instead, a role is meant to be assumed by whoever needs it, and it has no long-term
-password or access keys. When you assume a role you receive temporary security
-credentials that expire. Roles are how an AWS service such as EC2 or Lambda gets
-permission to act on your behalf, how you grant access across accounts, and how
-outside identities reach AWS through federation.
-
-<Callout type="key" title="Users versus roles">
-A user is a permanent identity with long-term credentials. A role is assumable by
-anyone trusted to use it and hands out temporary credentials instead. Prefer roles
-and temporary credentials for both people and workloads wherever you can.
+<Callout type="key" title="User or role">
+A user has long-term credentials. A role hands out temporary ones. Prefer roles where you can, for
+people and for applications.
 </Callout>
 
-## IAM user credentials
+## The credentials of an IAM user
 
 ### Access keys
 
-An access key is the long-term credential for programmatic access. It has two
-parts, an access key ID and a secret access key, used together to sign AWS CLI,
-SDK, and API requests. The secret half is shown only when you create the key. An
-IAM user can hold at most two access keys at a time, which is what makes a clean
-cutover possible: create the second key, move applications onto it, then
-deactivate the first and delete it once nothing breaks. AWS recommends updating
-keys when needed, such as when someone leaves, and using the last-used
-information to find keys that nothing is calling. Where a workload can use a role
-instead, prefer the role and its temporary credentials.
+An access key gives a program access to AWS as that user, which is called programmatic access. The
+key has two parts, an access key ID and a secret access key, and together they sign requests from
+the AWS CLI, the SDKs, and the API. You see the secret only once, when you create the key.
+
+A user can have at most two access keys. Two is enough to replace one without an outage: create the
+second, move your applications to it, deactivate the first, and delete it when nothing breaks. AWS
+recommends changing keys when there is a reason to, such as someone leaving, and using the last-used
+date to find keys that nobody needs. Where a role would do, use the role.
 
 ### Password policy
 
-An account password policy sets the rules for IAM user console passwords: a
-minimum length, which character types are required, an expiration period, and
-prevention of reuse of a number of previous passwords. It applies to IAM users
-created after you set it, and to existing users the next time they change their
-password. Two limits are worth remembering. You cannot configure a lockout after
-a number of failed sign-in attempts, which is part of why AWS pairs a strong
-password policy with MFA. And the policy governs neither the root user password
-nor any access key, so an expired console password still leaves that user's keys
-working.
+A password policy sets the rules for the console passwords of IAM users: the minimum length, the
+character types, when a password expires, and how many old ones cannot be used again. It applies to
+users you create after setting it, and to the others when they next change their password.
+
+It cannot lock someone out after a number of failed sign-ins, which is one reason to use MFA as
+well. It also does not cover the root user or access keys, so a user whose console password has
+expired can still use their keys.
 
 ## Policies and least privilege
 
-Permissions are defined by policies, which are JSON documents that state what
-actions are allowed or denied on which resources, and under what conditions. You
-attach policies to a user, a group, or a role to grant access.
+A policy is a JSON document that says which actions are allowed or denied, on which resources, and
+under which conditions.
 
-Policies live in two places. An identity-based policy attaches to an IAM user,
-group, or role and says what that identity may do, so it never names a principal;
-the principal is implied by whatever it is attached to. A resource-based policy
-attaches to the resource instead and says who may reach it, so it has to name the
-Principal it allows. The everyday example is an Amazon S3 bucket policy: JSON
-attached to the bucket by its owner that grants or denies access to the bucket
-and the objects in it, including access from another AWS account.
+- **An identity-based policy** is attached to a user, group, or role and says what that identity may
+  do. It never names a principal, because the principal is whoever it is attached to.
+- **A resource-based policy** is attached to a resource and says who may reach it, so it has to name
+  the principal. An Amazon S3 bucket policy is one. The bucket's owner uses it to allow or deny
+  access to the bucket and its objects, also from another AWS account.
 
-The rule for writing them is least privilege: grant only the permissions required
-to perform a task, and nothing more. You might start broad while you learn what a
-workload needs, then tighten down to the minimum. Least privilege limits the
-damage from a mistake or a stolen credential, because the identity could never do
-much in the first place.
+Follow least privilege: grant only the permissions a task needs. Start with few and add more when
+they are needed, which is safer than starting broad and tightening later. A stolen credential can
+then do less damage.
 
-How a request is decided follows a small set of rules. Every request starts
-implicitly denied, the account root user excepted, since it has full access. To
-proceed, a request needs an explicit allow from a policy that applies to it. An
-explicit deny in any applicable policy overrides every allow. If nothing denies
-the request but nothing allows it either, that missing allow is itself an implicit
-deny. Inside one account, identity-based and resource-based policies are evaluated
-together, so an explicit deny in either one settles the outcome.
+AWS decides each request like this:
 
-## MFA and the case for temporary credentials
+1. Everything starts as denied, except for the root user.
+2. An allow in a policy that applies lets the request through.
+3. An explicit deny in any policy that applies beats every allow.
 
-Multi-factor authentication adds a second proof at sign-in beyond the password: a
-code or a security key from a device the user holds. Both the password and the
-device response are required to get in, so a stolen password alone is not enough.
-Require MFA wherever you keep an IAM user or use the root user.
+A request that nothing allows stays denied. That is an implicit deny. Inside one account AWS looks
+at identity-based and resource-based policies together, so a deny in either one is final.
 
-AWS guidance goes a step further: rely on temporary credentials from roles rather
-than long-lived access keys. On AWS compute such as EC2 or Lambda, AWS delivers a
-role's temporary credentials to the resource, so there are no permanent keys to
-embed or leak. Those short-lived credentials are issued by the AWS Security Token
-Service, AWS STS.
+## MFA and temporary credentials
 
-## Federation and IAM Identity Center
+Multi-factor authentication asks for a second proof after the password: a code or a security key
+from a device the person has. A stolen password alone is then not enough. Require it for the root
+user and for every IAM user you keep.
 
-Many organizations already manage their people in an existing identity provider
-and do not want a separate IAM user for everyone. Federation creates a trust
-between that external provider and AWS, so users sign in with their existing
-identity and are given a role with temporary credentials.
+For applications, AWS recommends the temporary credentials of a role over long-lived access keys. On
+EC2 or Lambda, AWS hands the role's credentials to the resource, so there is no key to store or
+leak. The service that issues them is the AWS Security Token Service (AWS STS).
 
-Customer-facing apps have their own service. Amazon Cognito adds sign-up and
-sign-in to web and mobile apps, authenticating people against its own user pools
-or an external SAML, OIDC, or social identity provider. Its identity pools then
-hand the app temporary AWS credentials, so the app can reach AWS resources on the
-signed-in user's behalf.
+## Signing in without an IAM user
 
-For managing this centrally, AWS recommends AWS IAM Identity Center. It connects
-your workforce to multiple AWS accounts and to applications from one place, and you
-can bring your own identity provider or manage users directly inside it. On July
-26, 2022, AWS Single Sign-On was renamed to AWS IAM Identity Center, so older
-material and some API names still say AWS SSO.
+Many companies already manage their people in an identity provider. **Federation** makes AWS trust
+that provider: people sign in with the account they have and get a role with temporary credentials.
 
-If your company runs on Microsoft Active Directory, AWS Directory Service gives you a
-managed Active Directory in AWS, or a connector to the one you already have, so
-Windows workloads and AWS applications keep using the same directory.
+**AWS IAM Identity Center** is what AWS recommends for your workforce. It gives people one place to
+sign in to several AWS accounts and applications. You can connect your own identity provider or
+manage the users in it. Until July 26, 2022 it was called AWS Single Sign-On (AWS SSO). If a
+question offers both names, IAM Identity Center is the current one.
 
-<Callout type="note" title="Current naming matters on the exam">
-The service is AWS IAM Identity Center. AWS SSO is the former name for the same
-service. If a question offers both, IAM Identity Center is the current term.
-</Callout>
+**Amazon Cognito** is for the users of your own app. It adds sign-up and sign-in to web and mobile
+apps, with its own user pools or an external SAML, OIDC, or social identity provider. Its identity
+pools then give the app temporary AWS credentials to act for the person who signed in.
 
-## What to take away
+**AWS Directory Service** is for companies on Microsoft Active Directory. It runs a managed Active
+Directory in AWS, or connects to the one you have, so that Windows workloads and AWS applications
+keep using the same directory.
 
-Lock down and rarely use the root user, give people their own identities, and group
-those identities to manage permissions cleanly. Use roles and temporary credentials
-instead of long-term keys, write policies to least privilege, require MFA, and reach
-for IAM Identity Center to centralize workforce access. Those are the IAM habits the
-Security and Compliance domain keeps testing.
+## In short
+
+- The root user gets MFA and then stays unused.
+- Groups give permissions to people. Roles give temporary credentials to whoever assumes them.
+- Grant only what a task needs. An explicit deny always wins.
+- Staff sign in through IAM Identity Center, and users of your app through Amazon Cognito.
