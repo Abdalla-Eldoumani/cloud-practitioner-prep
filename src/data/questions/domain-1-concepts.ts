@@ -18,7 +18,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS defines cloud computing as the on-demand delivery of IT resources over the internet with pay-as-you-go pricing. Running virtual machines on servers in your own data center is still owning on-premises hardware, syncing files across devices describes one consumer use of remote storage rather than the definition, and a fixed annual server contract is the opposite of the on-demand, consumption-based model AWS describes.",
+      "This is how AWS defines cloud computing: IT resources on demand, over the internet, with pay-as-you-go pricing. Running virtual machines on servers in your own data center is still owning on-premises hardware, syncing files across devices describes one consumer use of remote storage rather than the definition, and a fixed annual server contract is the opposite of the on-demand, consumption-based model AWS describes.",
     reference: {
       label: "What is cloud computing?",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
@@ -62,7 +62,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that cloud computing delivers IT resources over the internet. A dedicated private network connection and servers installed in your own data center are not what the definition names, and pay-as-you-go pricing is part of the definition but describes how customers pay, not how they reach the resources.",
+      "Cloud computing delivers IT resources over the internet, so you can reach them from anywhere. A dedicated private network connection and servers installed in your own data center are not what the definition names, and pay-as-you-go pricing is part of the definition but describes how customers pay, not how they reach the resources.",
     reference: {
       label: "What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
@@ -108,7 +108,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS defines cloud computing as the on-demand delivery of IT resources over the internet with pay-as-you-go pricing, so on-demand delivery and pay-as-you-go pricing are both part of it. The definition names delivery over the internet rather than a dedicated private network, it makes no promise of guaranteed uptime, and a usage-independent flat fee contradicts pay-as-you-go pricing.",
+      "Cloud computing is the on-demand delivery of IT resources over the internet with pay-as-you-go pricing, so both of these are in the definition. The definition names delivery over the internet rather than a dedicated private network, it makes no promise of guaranteed uptime, and a usage-independent flat fee contradicts pay-as-you-go pricing.",
     reference: {
       label: "What is cloud computing?",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
@@ -152,7 +152,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS defines an EC2 instance as a virtual server in the AWS Cloud, which acts as the server side of the client-server model. A preconfigured server template is an Amazon Machine Image, a storage volume for data is an Amazon EBS volume, and a firewall rule that filters traffic belongs to a security group; each is used with an instance but is not the instance itself.",
+      "An EC2 instance is a virtual server in the AWS Cloud, so it is the server in the client-server model. A preconfigured server template is an Amazon Machine Image, a storage volume for data is an Amazon EBS volume, and a firewall rule that filters traffic belongs to a security group; each is used with an instance but is not the instance itself.",
     reference: {
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
@@ -199,7 +199,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS interfaces such as the SDKs and the Query API submit requests over HTTP or HTTPS and receive responses, which is the client-server model with the caller as client and AWS as server, so both of those are correct. It is not peer-to-peer, AWS never acts as the client with the developer's tool as the server, and a directed request-response is not a broadcast.",
+      "The developer's tool sends a request and AWS sends back a response. In the client-server model that makes the tool the client and AWS the server. It is not peer-to-peer, AWS never acts as the client with the developer's tool as the server, and a directed request-response is not a broadcast.",
     reference: {
       label: "What is an API?",
       url: "https://aws.amazon.com/what-is/api/",
@@ -221,7 +221,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS frames trading fixed expense for variable expense as paying only when you consume resources rather than investing in data centers and servers up front. Stopping spending money running and maintaining data centers is about freeing teams from racking, stacking, and powering servers, while stopping capacity guessing and increasing agility describe capacity planning and provisioning speed.",
+      "Trading fixed expense for variable expense means you pay when you use resources, not up front for data centers and servers. Stopping spending money running and maintaining data centers is about freeing teams from racking, stacking, and powering servers, while stopping capacity guessing and increasing agility describe capacity planning and provisioning speed.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -243,7 +243,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes stop guessing capacity as eliminating the problem of sitting on idle resources or hitting limited capacity, since you can access as much or as little as needed and scale with a few minutes' notice. The other advantages are real but address global reach, aggregated pricing, and expense type rather than the over-provisioning-for-a-peak problem.",
+      "Stop guessing capacity means you take what you need now and scale up or down within minutes, so nothing sits idle after the peak. The other advantages are real but address global reach, aggregated pricing, and expense type rather than the over-provisioning-for-a-peak problem.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -265,7 +265,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes massive economies of scale as achieving a lower variable cost than you could on your own because usage from hundreds of thousands of customers is aggregated, which translates into lower pay-as-you-go prices. The advantage about stopping spending money running and maintaining data centers is about maintenance labor rather than aggregated cost, while increasing agility and going global are different advantages again.",
+      "AWS adds up the usage of hundreds of thousands of customers, which lowers its costs, and passes that on as lower pay-as-you-go prices. The advantage about stopping spending money running and maintaining data centers is about maintenance labor rather than aggregated cost, while increasing agility and going global are different advantages again.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -287,7 +287,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes this advantage as letting you focus on projects that differentiate your business rather than the heavy lifting of racking, stacking, and powering servers. Capacity guessing, expense type, and global reach are separate advantages that do not center on data center maintenance labor.",
+      "When AWS runs the data centers, your people stop racking, stacking, and powering servers and work on what makes your business different. Capacity guessing, expense type, and global reach are separate advantages that do not center on data center maintenance labor.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -309,7 +309,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes go global in minutes as deploying your application in multiple Regions around the world with a few clicks, providing lower latency and a better customer experience at minimal cost. Economies of scale, capacity planning, and expense type are different advantages.",
+      "Go global in minutes means deploying your application in several Regions with a few clicks, so customers there get lower latency at minimal cost. Economies of scale, capacity planning, and expense type are different advantages.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -331,7 +331,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes increase speed and agility as new IT resources being only a click away, cutting provisioning time from weeks to minutes and lowering the cost and time to experiment. Stopping spending money running and maintaining data centers is about maintenance labor, the benefit from massive economies of scale is about aggregated pricing, and trading fixed for variable expense is about cost type, none of which is provisioning speed.",
+      "Speed and agility come from resources that are ready in minutes instead of weeks, which makes it cheaper and faster to try things. Stopping spending money running and maintaining data centers is about maintenance labor, the benefit from massive economies of scale is about aggregated pricing, and trading fixed for variable expense is about cost type, none of which is provisioning speed.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -376,7 +376,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that a key benefit of cloud computing is replacing upfront capital infrastructure expenses with low variable costs that scale with your business. The cloud does not turn usage into a large fixed purchase, it shifts spending away from capital expense rather than toward it, and pay-as-you-go billing varies with usage rather than being a flat fee.",
+      "In the cloud, large capital expenses up front become low variable costs that follow your business. The cloud does not turn usage into a large fixed purchase, it shifts spending away from capital expense rather than toward it, and pay-as-you-go billing varies with usage rather than being a flat fee.",
     reference: {
       label: "Overview of Amazon Web Services: introduction",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
@@ -399,7 +399,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS states that with the cloud, businesses no longer need to procure servers weeks or months in advance and can instead instantly spin up hundreds or thousands of servers in minutes and deliver results faster, so both of those are correct. Customers still choose the type and size of the resources they provision rather than AWS picking every server, accounts do have service quotas that set maximum values for resources, and workloads still use servers, just provisioned on demand.",
+      "Companies can start hundreds or thousands of servers in minutes instead of ordering them weeks or months ahead, so they deliver results sooner. Customers still choose the type and size of the resources they provision rather than AWS picking every server, accounts do have service quotas that set maximum values for resources, and workloads still use servers, just provisioned on demand.",
     reference: {
       label: "Overview of Amazon Web Services: introduction",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
@@ -445,7 +445,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS frames the cloud as trading fixed expenses for variable expenses and as letting you scale up and down instead of over-provisioning for a peak. Securing the data you store stays the customer's responsibility under the shared responsibility model, a workload becomes highly available through how it is spread across Availability Zones rather than by default, and AWS does not automatically copy workloads into every Region; you choose where they run.",
+      "In the cloud you pay variable costs instead of fixed ones, and you scale up and down instead of buying enough for the peak. Securing the data you store stays the customer's responsibility under the shared responsibility model, a workload becomes highly available through how it is spread across Availability Zones rather than by default, and AWS does not automatically copy workloads into every Region; you choose where they run.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -467,7 +467,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that a cloud services platform such as AWS owns and maintains the network-connected hardware required for application services, while the customer provisions and uses what it needs through a web application. The customer does not own that hardware or maintain the servers inside AWS buildings, and AWS itself maintains it rather than a reseller.",
+      "AWS owns the hardware and keeps it running, and you set up and use what you need through a web application. The customer does not own that hardware or maintain the servers inside AWS buildings, and AWS itself maintains it rather than a reseller.",
     reference: {
       label: "What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
@@ -490,7 +490,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS describes cloud computing as the on-demand delivery of IT resources over the internet, where a cloud services platform such as AWS owns and maintains the network-connected hardware while you provision and use what you need, so buying and installing your own servers is the opposite of the model. You do not buy servers for the provider to house, cloud computing delivers compute power, databases, and applications as well as storage, and its pay-as-you-go pricing needs no multi-year contract before you start.",
+      "Cloud computing delivers IT resources over the internet from a provider that owns and maintains the hardware, and you provision what you need. Buying and installing your own servers is the opposite. You do not buy servers for the provider to house, cloud computing delivers compute power, databases, and applications as well as storage, and its pay-as-you-go pricing needs no multi-year contract before you start.",
     reference: {
       label: "Overview of Amazon Web Services: What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
@@ -535,7 +535,7 @@ export const domain1Concepts: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes trading fixed expense for variable expense as paying only when you consume computing resources and only for how much you consume, instead of investing in hardware up front. Pay-as-you-go needs no prepaid year of usage, a running instance is billed even while it sits idle, and compute time is a charged resource rather than included with storage.",
+      "With a variable expense you pay only when you use computing resources, and only for how much you use. Pay-as-you-go needs no prepaid year of usage, a running instance is billed even while it sits idle, and compute time is a charged resource rather than included with storage.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -562,7 +562,7 @@ export const domain1Concepts: Question[] = [
       d: "You choose the Regions your resources run in. AWS does not copy them into every Region for you.",
     },
     explanation:
-      "AWS states that you can deploy your application in multiple Regions around the world with just a few clicks, which means you can provide lower latency and a better experience for your customers at minimal cost. AWS does not guarantee that an application will never suffer an outage, deploying more widely does not make data transfer free between Regions, and AWS does not create automatic copies of your resources in every Region: you decide where they run.",
+      "A few clicks put the application in several Regions around the world, which gives its customers lower latency at minimal cost. AWS does not guarantee that an application will never suffer an outage, deploying more widely does not make data transfer free between Regions, and AWS does not create automatic copies of your resources in every Region: you decide where they run.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -590,7 +590,7 @@ export const domain1Concepts: Question[] = [
       e: "A multi-year capacity commitment is the buying pattern the cloud removes; agility comes from provisioning in minutes without one.",
     },
     explanation:
-      "AWS describes agility as easy access to a broad range of technologies so you can innovate faster, deploying technology services in a matter of minutes and getting from idea to implementation orders of magnitude faster than before. It describes elasticity as provisioning only the resources you currently require instead of over-provisioning for future peak demand, then scaling those resources up or down to grow and shrink capacity as your business needs change. Nothing moves a workload to the cheapest Region on its own, surviving the loss of an Availability Zone comes from redundancy rather than elasticity, and a multi-year capacity commitment is the on-premises purchasing pattern the cloud replaces.",
+      "Agility is deploying services in minutes and getting from an idea to a running product sooner, and elasticity is provisioning what you need now and scaling it as your needs change. Nothing moves a workload to the cheapest Region on its own, surviving the loss of an Availability Zone comes from redundancy rather than elasticity, and a multi-year capacity commitment is the on-premises purchasing pattern the cloud replaces.",
     reference: {
       label: "What is cloud computing? Benefits of cloud computing",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
@@ -617,7 +617,7 @@ export const domain1Concepts: Question[] = [
       d: "You still pick the Region. Spreading across zones protects against a failure inside the Region you chose.",
     },
     explanation:
-      "AWS states that each Region has multiple, isolated locations known as Availability Zones, and that by launching instances in multiple Availability Zones you protect your applications from the failure of a single location in the Region. Spreading across zones does not lower latency for users in other countries, since you select a Region close to specific customers for that; each zone is a location within one Region rather than a separate Region; and you still choose the Region the workload runs in.",
+      "Availability Zones are isolated from one another, so instances spread across several of them survive the failure of one location. Spreading across zones does not lower latency for users in other countries, since you select a Region close to specific customers for that; each zone is a location within one Region rather than a separate Region; and you still choose the Region the workload runs in.",
     reference: {
       label: "Amazon EC2: Regions and Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
@@ -671,7 +671,7 @@ export const domain1Concepts: Question[] = [
       d: "Scaling adds capacity in response to demand, not a second location to fail over to.",
     },
     explanation:
-      "AWS reliability guidance is to distribute a workload's resources across multiple Availability Zones so that an incident affecting one zone leaves the copies in the other zones available; that redundancy is what produces high availability. Scaling capacity with demand is elasticity, a different property, so elasticity and high availability are not two names for the same thing. Running on more than one instance size is not redundancy either, and elasticity on its own guarantees nothing during an Availability Zone impairment.",
+      "High availability comes from running copies in several Availability Zones, and scaling up and down does not put anything in a second zone. Scaling capacity with demand is elasticity, a different property, so elasticity and high availability are not two names for the same thing. Running on more than one instance size is not redundancy either, and elasticity on its own guarantees nothing during an Availability Zone impairment.",
     reference: {
       label: "REL10-BP01: deploy the workload to multiple locations",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html",
