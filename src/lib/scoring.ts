@@ -10,16 +10,14 @@ import type {
 } from "./types";
 import { DOMAINS } from "./constants";
 
-// A response is correct only when the selected set equals the correct set.
-// This matches the real exam: multiple-response items award no partial credit.
+// All or nothing, as on the real exam.
 export function isAnswerCorrect(question: Question, selected: string[]): boolean {
   if (selected.length !== question.correct.length) return false;
   const want = new Set(question.correct);
   return selected.every((id) => want.has(id));
 }
 
-// Readiness is a conservative study signal, not the AWS scaled score.
-// Bands sit above the rough passing line so a green result means real readiness.
+// A study signal, not the AWS scaled score.
 export function readinessFromPercent(percent: number): Readiness {
   if (percent < 60) return "not-ready";
   if (percent < 75) return "building";
@@ -75,12 +73,7 @@ export function scoreAttempt(
   };
 }
 
-// The mock score trend: exam attempts only, oldest-to-newest. recordAttempt
-// persists attempts newest-first, but the trend reads left-to-right oldest-first
-// (so a climbing score reads as climbing), hence the reverse. Copy before
-// reversing so the caller's array is never mutated. This is the single source
-// the trend view and its check both read, so the filter/order rule lives in one
-// tested place rather than inline in the island.
+// Attempts are saved newest first. A trend reads better from the oldest.
 export function mockTrend(attempts: AttemptSummary[]): AttemptSummary[] {
   return attempts.filter((a) => a.mode === "exam").slice().reverse();
 }
