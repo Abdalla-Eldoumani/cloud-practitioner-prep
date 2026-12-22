@@ -1,17 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 1: Cloud Concepts, cloud economics cluster. Original practice
-// questions covering the six advantages of cloud computing as AWS states them,
-// capital versus operational expenditure, total cost of ownership, economies of
-// scale, consumption-based pricing, reducing undifferentiated heavy lifting,
-// and the cost habits that follow from them: right-sizing and shutting down
-// idle capacity. These are not real exam items. Every fact is verified against
-// current AWS documentation; each question cites the page that backs its
-// answer.
-//
-// Ids keep their historical d3-ec2- and d4-pricing- prefixes deliberately: an
-// id is a stable key in a learner's saved progress, so it survives a move
-// between files and stays put when a question is retagged to another domain.
 export const domain1Economics: Question[] = [
   {
     id: "d1-econ-01",
