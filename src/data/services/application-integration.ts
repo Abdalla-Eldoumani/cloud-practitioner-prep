@@ -8,9 +8,9 @@ export const applicationIntegration: ServiceEntry[] = [
     domain: 3,
     category: "Application Integration",
     purpose:
-      "A serverless event bus that routes events from your applications, AWS services, and third-party sources to targets using rules.",
+      "A serverless event bus. Events come in from AWS services, your applications, and other companies' software, and rules send each one to its target.",
     whenToUse:
-      "Reach for it when you want to connect applications with events and route each event to the right target based on rules, without writing the plumbing.",
+      "Use it to make applications react to events without writing the code that connects them.",
     reference: {
       label: "What is Amazon EventBridge?",
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
@@ -32,9 +32,9 @@ export const applicationIntegration: ServiceEntry[] = [
     domain: 3,
     category: "Application Integration",
     purpose:
-      "A fully managed publish/subscribe messaging service for sending messages to many subscribers, applications, and endpoints at once.",
+      "Publish/subscribe messaging. You send one message to a topic, and all its subscribers get it at once.",
     whenToUse:
-      "Reach for it when one event should fan out to many receivers at the same time, such as notifying several systems, email addresses, or queues.",
+      "Use it when one event has to reach many receivers, such as several systems, email addresses, or queues.",
     reference: {
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
@@ -57,9 +57,9 @@ export const applicationIntegration: ServiceEntry[] = [
     domain: 3,
     category: "Application Integration",
     purpose:
-      "A fully managed message queuing service that lets application components send, store, and receive messages so they can work independently.",
+      "A managed message queue. One part of an application puts messages in, and another takes them out when it is ready.",
     whenToUse:
-      "Reach for it when you want to decouple parts of an application, buffering work in a queue so a sender and a receiver do not have to run at the same pace.",
+      "Use it to decouple two parts of an application, so that a slow one does not hold up the other.",
     reference: {
       label: "What is Amazon SQS?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
@@ -81,9 +81,9 @@ export const applicationIntegration: ServiceEntry[] = [
     domain: 3,
     category: "Application Integration",
     purpose:
-      "A serverless orchestration service that coordinates multiple AWS services into workflows defined as a series of steps.",
+      "Runs workflows with several steps, and handles their order, branches, retries, and errors. It is serverless.",
     whenToUse:
-      "Reach for it when you need to coordinate several steps or services in order, with branching, retries, and error handling managed for you.",
+      "Use it when a process goes through several services and you do not want to code the coordination yourself.",
     reference: {
       label: "What is AWS Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
