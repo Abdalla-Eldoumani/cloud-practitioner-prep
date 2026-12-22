@@ -111,7 +111,7 @@ export const domain3FileDatabases: Question[] = [
     type: "single",
     topic: "Amazon FSx for NetApp ONTAP",
     difficulty: "hard",
-    stem: "An enterprise runs NetApp ONTAP storage on premises and wants the same ONTAP features in AWS, with multiprotocol access over NFS, SMB, and iSCSI, without rewriting application code. Which AWS service matches?",
+    stem: "An enterprise reaches the same storage from Windows over SMB, from Linux over NFS, and from its database servers over iSCSI. It wants one AWS file service that speaks all three. Which fits?",
     options: [
       { id: "a", text: "Amazon FSx for NetApp ONTAP" },
       { id: "b", text: "Amazon FSx for OpenZFS" },
@@ -120,7 +120,7 @@ export const domain3FileDatabases: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon FSx for NetApp ONTAP is fully managed shared storage built on NetApp's ONTAP file system, with access over NFS, SMB, and iSCSI, so customers can move NetApp workloads to AWS without changing application code. FSx for OpenZFS is built on OpenZFS rather than ONTAP, Amazon EFS is NFS-only, and FSx for Windows File Server is built on Windows Server and serves SMB shares rather than running ONTAP.",
+      "Amazon FSx for NetApp ONTAP offers access over NFS, SMB, and iSCSI at the same time. Amazon FSx for OpenZFS and Amazon EFS are reached over NFS, and Amazon FSx for Windows File Server over SMB, so each of those covers only part of the need.",
     reference: {
       label: "Amazon FSx for NetApp ONTAP",
       url: "https://aws.amazon.com/fsx/netapp-ontap/",
@@ -165,10 +165,10 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "medium",
     stem: "A team needs to decide between Amazon EFS and Amazon FSx for Windows File Server for a shared file system. Which statement correctly distinguishes them?",
     options: [
-      { id: "a", text: "EFS serves Linux over NFS; FSx for Windows File Server serves Windows over SMB." },
-      { id: "b", text: "EFS is for Windows workloads and FSx for Windows File Server is for Linux workloads." },
-      { id: "c", text: "Both are object storage services that store data as objects in buckets." },
-      { id: "d", text: "Both use NFS, but only EFS lets multiple instances share the same files." },
+      { id: "a", text: "EFS serves Linux over NFS, and FSx serves Windows over SMB." },
+      { id: "b", text: "EFS serves Windows over SMB, and FSx serves Linux over NFS." },
+      { id: "c", text: "EFS stores objects in buckets, and FSx stores blocks on a volume." },
+      { id: "d", text: "EFS serves one instance at a time, and FSx serves many." },
     ],
     correct: ["a"],
     distractorRationales: {
@@ -177,7 +177,7 @@ export const domain3FileDatabases: Question[] = [
       d: "FSx for Windows File Server is accessed over SMB, not NFS, and its file shares are shared by many compute instances, so sharing is not unique to EFS.",
     },
     explanation:
-      "EFS is a fully elastic NFS file system that Linux instances mount, while FSx for Windows File Server provides Windows file shares over SMB with Active Directory. The wrong statements reverse the operating systems by pairing EFS with Windows workloads, call them object storage, or claim both use NFS, when FSx for Windows File Server serves shares that many instances access over SMB.",
+      "Amazon EFS is a shared file system for Linux workloads over the NFS protocol, and Amazon FSx for Windows File Server is a shared file system for Windows workloads over SMB, so the pairing is not the other way around. Neither one stores objects in buckets, which is what Amazon S3 does, or blocks on a volume, which is what Amazon EBS does. Many instances can use an EFS file system at the same time, not one.",
     reference: {
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
@@ -311,8 +311,8 @@ export const domain3FileDatabases: Question[] = [
     options: [
       { id: "a", text: "It maintains a standby DB instance in a different Availability Zone." },
       { id: "b", text: "It provides automatic failover support if the primary instance fails." },
-      { id: "c", text: "Its standard standby instance serves application read traffic to scale reads." },
-      { id: "d", text: "It replaces the need to take any backups of the database." },
+      { id: "c", text: "It uses the standby to serve read traffic for the application." },
+      { id: "d", text: "It replaces the need to take backups of the database." },
       { id: "e", text: "It keeps the standby copy in a different AWS Region from the primary." },
     ],
     correct: ["a", "b"],
@@ -380,10 +380,10 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "easy",
     stem: "Which statement about Amazon RDS automated backups is accurate?",
     options: [
-      { id: "a", text: "Amazon RDS automates backups as one of the management tasks it handles for you." },
-      { id: "b", text: "Automated backups are kept forever, whatever retention period you set." },
-      { id: "c", text: "Automated backups are stored only on the DB instance's own storage volume." },
-      { id: "d", text: "You can restore only to the exact moment the most recent backup ran." },
+      { id: "a", text: "RDS takes them for you, without any scripts of your own." },
+      { id: "b", text: "RDS keeps them for one year, whatever retention period you set." },
+      { id: "c", text: "RDS stores them on the DB instance, on its own storage volume." },
+      { id: "d", text: "RDS can restore the last backup, but no moment after it." },
     ],
     correct: ["a"],
     explanation:
@@ -473,10 +473,10 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "hard",
     stem: "A developer migrating from a relational database to Amazon DynamoDB expects to keep using SQL JOIN operations across tables. What should the developer understand about DynamoDB?",
     options: [
-      { id: "a", text: "DynamoDB is NoSQL and does not support the JOIN operator, so data is modeled differently." },
-      { id: "b", text: "DynamoDB supports JOINs exactly like a relational database and requires a fixed schema." },
-      { id: "c", text: "DynamoDB is a relational database engine offered through Amazon RDS." },
-      { id: "d", text: "DynamoDB requires you to provision and patch its database servers." },
+      { id: "a", text: "DynamoDB has no JOIN, so the data has to be modeled differently." },
+      { id: "b", text: "DynamoDB supports JOIN, as long as the tables share a fixed schema." },
+      { id: "c", text: "DynamoDB is an engine in Amazon RDS, so JOIN works as before." },
+      { id: "d", text: "DynamoDB supports JOIN, once you provision a server for it." },
     ],
     correct: ["a"],
     explanation:
@@ -712,10 +712,10 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "medium",
     stem: "A team needs a shared file system that many Linux EC2 instances can mount concurrently. A teammate suggests using Amazon DynamoDB instead. Why is DynamoDB not the right fit for this requirement?",
     options: [
-      { id: "a", text: "DynamoDB is a NoSQL database, not a file system that instances can mount." },
-      { id: "b", text: "DynamoDB can be mounted as an NFS file system but only on Windows." },
-      { id: "c", text: "DynamoDB is a relational database, so it cannot store key-value data." },
-      { id: "d", text: "DynamoDB is an in-memory cache that loses data on restart." },
+      { id: "a", text: "DynamoDB is a database and has no files to mount." },
+      { id: "b", text: "DynamoDB can be mounted over NFS on Windows but not on Linux." },
+      { id: "c", text: "DynamoDB is a relational database and cannot hold key-value data." },
+      { id: "d", text: "DynamoDB is an in-memory cache and loses its data on restart." },
     ],
     correct: ["a"],
     explanation:
@@ -806,8 +806,8 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "medium",
     stem: "A startup is choosing between Amazon RDS and Amazon DynamoDB for a new application that has a flexible, evolving data structure, expects very high request rates, and wants no servers to manage. Which choice and reason are correct?",
     options: [
-      { id: "a", text: "Amazon DynamoDB, a serverless NoSQL database for flexible data and high request rates." },
-      { id: "b", text: "Amazon RDS, because NoSQL databases cannot scale to high request rates." },
+      { id: "a", text: "Amazon DynamoDB, because it is a serverless NoSQL database." },
+      { id: "b", text: "Amazon RDS, because NoSQL databases cannot handle that many requests." },
       { id: "c", text: "Amazon RDS, because its Multi-AZ standby serves the extra request traffic." },
       { id: "d", text: "Amazon RDS, because it is a serverless cache that requires no management." },
     ],
@@ -852,10 +852,10 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "hard",
     stem: "In an Amazon RDS Multi-AZ DB instance deployment, how is data kept on the standby, and what is the standby used for during normal operation?",
     options: [
-      { id: "a", text: "Synchronously replicated; used for failover, not for reads." },
-      { id: "b", text: "The standby is updated once a day and serves all read queries." },
-      { id: "c", text: "Asynchronously replicated; it serves read-only queries." },
-      { id: "d", text: "The standby serves write traffic in parallel with the primary." },
+      { id: "a", text: "Data is copied synchronously, and the standby waits for a failover." },
+      { id: "b", text: "Data is copied once a day, and the standby serves read queries." },
+      { id: "c", text: "Data is copied asynchronously, and the standby serves read queries." },
+      { id: "d", text: "Data is copied synchronously, and the standby shares the write traffic." },
     ],
     correct: ["a"],
     explanation:
@@ -876,9 +876,9 @@ export const domain3FileDatabases: Question[] = [
     stem: "Which TWO statements about an Amazon RDS Multi-AZ DB instance deployment are correct? (Choose two.)",
     options: [
       { id: "a", text: "It keeps a standby in a different Availability Zone for failover." },
-      { id: "b", text: "It helps protect the database against DB instance failure and Availability Zone disruption." },
-      { id: "c", text: "The standby replica serves read traffic to scale read-heavy workloads." },
-      { id: "d", text: "It removes the need to ever back up the database." },
+      { id: "b", text: "It helps protect the database when an instance or an Availability Zone fails." },
+      { id: "c", text: "It uses the standby to serve read traffic." },
+      { id: "d", text: "It removes the need to back up the database." },
       { id: "e", text: "It places the standby in a different AWS Region from the primary." },
     ],
     correct: ["a", "b"],
@@ -901,12 +901,12 @@ export const domain3FileDatabases: Question[] = [
     options: [
       { id: "a", text: "Amazon EBS for the single instance's volume, and Amazon EFS for the shared file system" },
       { id: "b", text: "Amazon EFS for the single instance's volume, and Amazon EBS for the shared file system" },
-      { id: "c", text: "Amazon S3 for both needs" },
-      { id: "d", text: "Amazon FSx for Windows File Server for both needs" },
+      { id: "c", text: "Amazon S3 for the single instance's volume, and Amazon EFS for the shared file system" },
+      { id: "d", text: "Amazon EBS for the single instance's volume, and Amazon S3 for the shared file system" },
     ],
     correct: ["a"],
     explanation:
-      "An Amazon EBS volume attaches to an EC2 instance, and once attached you use it in the same way you would use a local hard drive attached to a computer, which is what the single instance needs. Amazon EFS is an elastic NFS file system that many Linux compute instances share at once, which is what the fleet needs. Handing EFS the single formatted volume and EBS the shared file system reverses their roles; Amazon S3 is object storage reached through a web services interface rather than a mountable drive or a POSIX file system; and Amazon FSx for Windows File Server serves Windows file shares over SMB, which does not cover either half of this pairing.",
+      "Amazon EBS gives one EC2 instance a volume it can format and use like a local drive, and Amazon EFS is a file system that many Linux instances can mount at the same time. The reverse does not work, because EFS is a shared file system and a standard EBS volume belongs to one instance. Amazon S3 stores objects that applications read and write through an API, so it is neither a drive for an instance nor a file system to mount.",
     reference: {
       label: "What is Amazon Elastic Block Store?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
@@ -922,10 +922,10 @@ export const domain3FileDatabases: Question[] = [
     difficulty: "hard",
     stem: "An enterprise depends on the specific features and administrative tooling of the file system its applications already run against, and it wants AWS to run that same file system as a managed service instead of rebuilding on a different one. Which service is designed for that requirement?",
     options: [
-      { id: "a", text: "Amazon FSx, which runs fully managed versions of widely used file systems" },
-      { id: "b", text: "Amazon S3, which stores the same content as objects addressed by key" },
-      { id: "c", text: "Amazon EBS, which attaches a block volume to a single EC2 instance" },
-      { id: "d", text: "AWS Storage Gateway, which connects an existing on-premises appliance to AWS storage" },
+      { id: "a", text: "Amazon FSx" },
+      { id: "b", text: "Amazon S3" },
+      { id: "c", text: "Amazon EBS" },
+      { id: "d", text: "AWS Storage Gateway" },
     ],
     correct: ["a"],
     distractorRationales: {
