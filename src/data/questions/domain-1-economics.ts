@@ -232,12 +232,12 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The adopt-a-consumption-model principle says to pay only for the computing resources you consume and increase or decrease usage with business need, and AWS cites stopping dev and test resources outside of working hours for a potential 75 percent saving. A running instance is billed for every second it runs even when idle, so a low CPU load saves nothing; Reserved Instances are billed for every hour of the term whether or not the instances run, so they pay for the idle nights and weekends; and moving to dedicated hardware raises cost rather than reducing it.",
+      "Adopting a consumption model means matching what you run to what you use, and AWS suggests automating the lifecycle of anything that does not have to be available all the time. Eight hours on five days is 40 hours out of 168, so stopping the environment outside working hours removes about three quarters of its running time. A running instance is billed for every second it runs even when idle, so a low CPU load saves nothing; Reserved Instances are billed for every hour of the term whether or not the instances run, so they pay for the idle nights and weekends; and moving to dedicated hardware raises the cost rather than reducing it.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Cost optimization pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-11",
@@ -245,21 +245,21 @@ export const domain1Economics: Question[] = [
     type: "single",
     topic: "Undifferentiated heavy lifting",
     difficulty: "medium",
-    stem: "A team chooses AWS managed services so it no longer has to rack and power servers or patch the underlying operating system, freeing it to focus on its customers and product. Which AWS cost optimization design principle does this follow?",
+    stem: "A team moves its database to a service where AWS looks after the servers and the patching, so its engineers can spend their time on the product. Which AWS cost optimization design principle does this follow?",
     options: [
-      { id: "a", text: "Stop spending money on undifferentiated heavy lifting" },
-      { id: "b", text: "Analyze and attribute expenditure" },
-      { id: "c", text: "Measure overall efficiency" },
-      { id: "d", text: "Implement cloud financial management" },
+      { id: "a", text: "Use managed services and automation" },
+      { id: "b", text: "Implement granular cost allocation" },
+      { id: "c", text: "Measure business outcomes relative to costs" },
+      { id: "d", text: "Implement Cloud Financial Management" },
     ],
     correct: ["a"],
     explanation:
-      "AWS describes stopping spending on undifferentiated heavy lifting as letting AWS handle data center operations like racking, stacking, and powering servers, and using managed services to remove the burden of managing operating systems and applications, so you focus on customers and business projects. Analyzing expenditure, measuring efficiency, and cloud financial management are other principles that do not describe offloading infrastructure operations.",
+      "The principle called use managed services and automation says that handing infrastructure work to AWS reduces operational effort, so your teams can work on the features that matter to the business. Implementing granular cost allocation is about tracing costs to the parts of a workload, measuring business outcomes relative to costs weighs what a workload delivers against what it takes to run, and implementing Cloud Financial Management builds cost practices into how teams work.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Cost optimization pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-12",
@@ -300,10 +300,10 @@ export const domain1Economics: Question[] = [
     explanation:
       "Moving to AWS removes much of the cost of buying, powering, cooling, and maintaining your own servers, because AWS does the heavy lifting of data center operations, which lowers total cost of ownership. Application code stays the customer's to write, controlling who can access data remains a customer responsibility under the shared responsibility model, and AWS still bills for data transferred out to the internet, so internet bandwidth does not stop being a cost.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Six advantages of cloud computing",
+      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-14",
@@ -411,12 +411,12 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The AWS adopt-a-consumption-model design principle is to pay only for the computing resources you consume and to scale usage up or down with business requirements. A fixed annual fee, a commitment to a set hourly spend for one or three years (the Savings Plans model), and an upfront lump sum all fix spending in advance rather than paying only for what you consume.",
+      "In a consumption model you pay only for the computing resources you consume, and your spending goes up and down with your use of them. A fixed annual fee, a commitment to a set hourly spend for one or three years (the Savings Plans model), and an upfront lump sum all fix spending in advance rather than paying only for what you consume.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Six advantages of cloud computing",
+      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-20",
@@ -424,22 +424,22 @@ export const domain1Economics: Question[] = [
     type: "multi",
     topic: "Cloud economics principles",
     difficulty: "hard",
-    stem: "Which TWO statements correctly describe AWS cost optimization design principles in the Well-Architected Framework? (Choose two.)",
+    stem: "Which TWO of these AWS Well-Architected design principles help a team keep its spending down? (Choose two.)",
     options: [
-      { id: "a", text: "Adopt a consumption model: pay only for the resources you consume" },
-      { id: "b", text: "Analyze and attribute expenditure so IT costs can be assigned to workload owners" },
+      { id: "a", text: "Adopt a consumption model" },
+      { id: "b", text: "Implement granular cost allocation" },
       { id: "c", text: "Scale horizontally to increase aggregate workload availability" },
-      { id: "d", text: "Automatically recover from failure by monitoring workload KPIs" },
-      { id: "e", text: "Take on the undifferentiated heavy lifting of running your own data centers to cut cost" },
+      { id: "d", text: "Automatically recover from failure" },
+      { id: "e", text: "Implement a strong identity foundation" },
     ],
     correct: ["a", "b"],
     explanation:
-      "Adopting a consumption model and analyzing and attributing expenditure are two of the AWS cost optimization design principles. Scaling horizontally to increase aggregate workload availability and automatically recovering from failure are reliability design principles, not cost optimization ones, and the cost principle is to stop spending on undifferentiated heavy lifting by letting AWS run the data centers, not to take that work on yourself.",
+      "Adopting a consumption model and implementing granular cost allocation are two of the five cost optimization design principles: run only what demand calls for, and know what each part of a workload costs. Scaling horizontally to increase aggregate workload availability and automatically recovering from failure are reliability design principles, and implementing a strong identity foundation is a security design principle.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Cost optimization pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-21",
@@ -479,12 +479,12 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS describes the undifferentiated heavy lifting it removes as data center operations like racking, stacking, and powering servers, and operating the underlying infrastructure so managed services lift the burden of running operating systems and applications. Patching the guest operating system on EC2 instances and using IAM to manage permissions stay with the customer under the shared responsibility model, and writing business logic is the differentiating work AWS frees customers to focus on, not heavy lifting AWS performs.",
+      "AWS takes on the racking, stacking, and powering of servers, and it operates the infrastructure that its managed services run on. Patching the guest operating system on EC2 instances and managing IAM permissions stay with the customer under the shared responsibility model, and writing the business logic of an application is the work that makes a company different, so it stays with the company too.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "AWS Shared Responsibility Model",
+      url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-23",
@@ -516,19 +516,19 @@ export const domain1Economics: Question[] = [
     difficulty: "hard",
     stem: "A finance team wants to assign cloud costs to the specific products and teams that incurred them, so each owner can see and optimize their own spend. Which AWS cost optimization design principle supports this?",
     options: [
-      { id: "a", text: "Analyze and attribute expenditure" },
+      { id: "a", text: "Implement granular cost allocation" },
       { id: "b", text: "Adopt a consumption model" },
-      { id: "c", text: "Stop spending money on undifferentiated heavy lifting" },
-      { id: "d", text: "Measure overall efficiency" },
+      { id: "c", text: "Use managed services and automation" },
+      { id: "d", text: "Measure business outcomes relative to costs" },
     ],
     correct: ["a"],
     explanation:
-      "AWS describes analyze and attribute expenditure as the cloud making it easier to identify the cost and usage of workloads and transparently attribute IT costs to revenue streams and individual workload owners, helping measure ROI and optimize. Adopting a consumption model is about paying for what you use, stopping undifferentiated heavy lifting is about offloading infrastructure work, and measuring overall efficiency is about business output versus cost, so they do not specifically describe attributing cost to owners.",
+      "Granular cost allocation means designing a workload so that each cost can be traced to the component, team, or product that caused it, which lets every owner see and improve their own spend. Adopting a consumption model is about running only what demand calls for, using managed services and automation is about handing over infrastructure work, and measuring business outcomes relative to costs weighs value against spend rather than assigning spend to an owner.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Cost optimization pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-26",
@@ -593,10 +593,10 @@ export const domain1Economics: Question[] = [
     explanation:
       "AWS performs the heavy lifting of data center operations, so moving to the cloud most directly reduces the costs of buying servers and the power, cooling, and physical maintenance to keep them running, which lowers total cost of ownership. Developing and testing application code and managing which users can access data remain the customer's work under the shared responsibility model, and AWS still bills for data sent out to the internet, so those costs are not removed by the move.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Six advantages of cloud computing",
+      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-29",
@@ -604,21 +604,21 @@ export const domain1Economics: Question[] = [
     type: "single",
     topic: "Cloud economics principles",
     difficulty: "hard",
-    stem: "A leadership team wants to know whether the business value its workloads produce justifies what the workloads cost to run, so it can judge the gains from added output and functionality against spend. Which AWS cost optimization design principle is this?",
+    stem: "A leadership team compares what each workload brings in with what it takes to run, and uses the answer to decide where to invest next. Which AWS cost optimization design principle is this?",
     options: [
-      { id: "a", text: "Measure overall efficiency" },
+      { id: "a", text: "Measure business outcomes relative to costs" },
       { id: "b", text: "Adopt a consumption model" },
-      { id: "c", text: "Stop spending money on undifferentiated heavy lifting" },
-      { id: "d", text: "Implement cloud financial management" },
+      { id: "c", text: "Use managed services and automation" },
+      { id: "d", text: "Implement granular cost allocation" },
     ],
     correct: ["a"],
     explanation:
-      "AWS describes measure overall efficiency as measuring the business output of a workload and the costs of delivering it, then using that data to understand the gains from increasing output and functionality and reducing cost. Adopting a consumption model, stopping undifferentiated heavy lifting, and cloud financial management are separate principles that do not specifically describe weighing business output against cost.",
+      "Measuring business outcomes relative to costs means tracking metrics that connect what a workload costs to what it delivers, then using them to guide architecture and spending decisions. Adopting a consumption model is about running only what demand calls for, using managed services and automation hands infrastructure work to AWS, and implementing granular cost allocation traces each cost to its source without judging whether it was worth it.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html",
+      label: "Cost optimization pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-30",
@@ -703,10 +703,10 @@ export const domain1Economics: Question[] = [
     explanation:
       "Right-sizing means selecting the instance type that matches the workload's actual compute, memory, and storage needs, so an underused large instance should move to a smaller, fitting type to cut cost. Turning on detailed CloudWatch monitoring only adds per-metric charges for data the review already has, a three-year Reserved Instance for the current type lowers the rate but keeps paying for capacity the workload does not use, and a Dedicated Host raises cost rather than addressing the size mismatch.",
     reference: {
-      label: "Select the correct resource type, size, and number",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html",
+      label: "COST06-BP02: select resource type, size, and number based on data",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EC2"],
   },
   {
@@ -918,10 +918,10 @@ export const domain1Economics: Question[] = [
     explanation:
       "AWS states that automation permits you to create and replicate your workloads at low cost and avoid the expense of manual effort, and that you can track changes to your automation, audit the impact, and revert to previous parameters when necessary. AWS does not bill an automated workload at a lower hourly rate than a manually created one, AWS does not pick instance sizes for you because automation provisions the resources and properties you define, and automation does not transfer patching of guest operating systems to AWS.",
     reference: {
-      label: "AWS Well-Architected Framework: general design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/general-design-principles.html",
+      label: "AWS Well-Architected Framework: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-40",
@@ -929,12 +929,12 @@ export const domain1Economics: Question[] = [
     type: "single",
     topic: "Cloud economics principles",
     difficulty: "medium",
-    stem: "A company decides to build a dedicated capability for managing cloud cost and usage, with knowledge building, programs, resources, and processes behind it, the same way it built its security capability. Which AWS cost optimization design principle is this?",
+    stem: "A company treats the economics of its workloads as a skill to build, the way it built up security: training, shared practices, and a place in everyday development work. Which AWS cost optimization design principle is this?",
     options: [
       { id: "a", text: "Implement Cloud Financial Management" },
       { id: "b", text: "Adopt a consumption model" },
-      { id: "c", text: "Measure overall efficiency" },
-      { id: "d", text: "Analyze and attribute expenditure" },
+      { id: "c", text: "Use managed services and automation" },
+      { id: "d", text: "Implement granular cost allocation" },
     ],
     correct: ["a"],
     distractorRationales: {
@@ -943,12 +943,12 @@ export const domain1Economics: Question[] = [
       d: "That principle identifies usage and cost so they can be attributed to individual workload owners.",
     },
     explanation:
-      "The AWS cost optimization design principle implement Cloud Financial Management says your organization should dedicate time and resources to build capability in this domain through knowledge building, programs, resources, and processes, in the same way you build a security or operational excellence capability. Adopt a consumption model is about paying only for the computing resources you require and adjusting usage with business need, measure overall efficiency weighs the business output of a workload against what it costs to deliver, and analyze and attribute expenditure identifies usage and cost so they can be assigned transparently to individual workload owners.",
+      "Implementing Cloud Financial Management means building the ability to understand, measure, and optimize the economics of your workloads into development and operations, the way security already is. Adopting a consumption model is about running only what demand calls for, using managed services and automation hands infrastructure work to AWS, and implementing granular cost allocation traces each cost to the part of a workload that caused it.",
     reference: {
-      label: "Cost Optimization Pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-dp.html",
+      label: "Cost optimization pillar: design principles",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d1-econ-41",
