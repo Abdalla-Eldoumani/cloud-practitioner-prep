@@ -7,10 +7,9 @@ export const compute: ServiceEntry[] = [
     shortName: "Batch",
     domain: 3,
     category: "Compute",
-    purpose:
-      "A fully managed service that runs batch computing jobs by provisioning and scaling the compute behind them for you.",
+    purpose: "Runs batch jobs, and sets up and scales the compute behind them.",
     whenToUse:
-      "Reach for it when you have many queued or scheduled jobs to run and want AWS to size and manage the compute instead of running a cluster yourself.",
+      "Use it when many jobs are waiting to run and you do not want to manage a cluster for them.",
     reference: {
       label: "What is AWS Batch?",
       url: "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
@@ -26,9 +25,9 @@ export const compute: ServiceEntry[] = [
     domain: 3,
     category: "Compute",
     purpose:
-      "Resizable virtual servers in the cloud that you launch, size, and scale, paying for the capacity you run.",
+      "Virtual servers in the cloud. You choose the size and pay for what you run.",
     whenToUse:
-      "Reach for it when you need full control of the operating system and a server you can configure, scale up for peak load, and scale back down.",
+      "Use it when you need full control of the operating system and the software on a server.",
     reference: {
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
@@ -51,9 +50,9 @@ export const compute: ServiceEntry[] = [
     domain: 3,
     category: "Compute",
     purpose:
-      "A service that deploys and manages your web application by handling the provisioning, load balancing, scaling, and health monitoring for you.",
+      "Takes your application code and sets up what it needs to run: servers, load balancing, scaling, and health monitoring.",
     whenToUse:
-      "Reach for it when you want to upload application code and have AWS run the underlying environment without managing each piece yourself.",
+      "Use it to get a web application online without setting up each of those pieces yourself.",
     reference: {
       label: "What is AWS Elastic Beanstalk?",
       url: "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
@@ -69,9 +68,9 @@ export const compute: ServiceEntry[] = [
     domain: 3,
     category: "Compute",
     purpose:
-      "An easy-to-use service that bundles a virtual server, storage, and networking into preconfigured plans at a predictable price.",
+      "A virtual server, storage, and networking in one plan at a predictable price.",
     whenToUse:
-      "Reach for it when you want a simple way to launch a small website or application without configuring the individual building blocks.",
+      "Use it for a small website or application when you want a simple start.",
     reference: {
       label: "What is Amazon Lightsail?",
       url: "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html",
@@ -87,9 +86,9 @@ export const compute: ServiceEntry[] = [
     domain: 3,
     category: "Compute",
     purpose:
-      "Fully managed AWS infrastructure and services delivered to your own data center or on-premises location as physical racks or servers that AWS owns and operates.",
+      "AWS hardware in your own data center, as racks or servers that AWS owns and operates.",
     whenToUse:
-      "Reach for it when a workload must stay on-premises for low latency or data residency but you still want a consistent AWS experience.",
+      "Use it when a workload has to stay on premises, for low latency or data residency, but you want the same AWS services and tools.",
     reference: {
       label: "What is AWS Outposts?",
       url: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
