@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import LessonLayout from "@/layouts/LessonLayout.astro";
+import { ALL_RUNS } from "@/data/runs";
+import { lessonMinutes } from "@/lib/lessons";
 
 export async function getStaticPaths() {
   const entries = (await getCollection("lessons")).filter(
@@ -18,16 +20,6 @@ export async function getStaticPaths() {
     params: { slug: entry.id },
     props: {
       entry,
-      index: i + 1,
-      total: ordered.length,
-      // The domain's own lessons, in order, for the right-rail chain.
-      domainLessons: ordered
-        .filter((e) => e.data.domain === entry.data.domain)
-        .map((e) => ({
-          slug: e.id,
-          title: e.data.title,
-          minutes: e.data.estimatedMinutes,
-        })),
       prev:
         i > 0
           ? { slug: ordered[i - 1].id, title: ordered[i - 1].data.title }
@@ -40,7 +32,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const { entry, prev, next, index, total, domainLessons } = Astro.props;
+const { entry, prev, next } = Astro.props;
 const { Content, headings } = await render(entry);
 const d = entry.data;
 ---
@@ -49,16 +41,13 @@ const d = entry.data;
   title={d.title}
   description={d.description}
   domain={d.domain}
-  module={d.module}
-  estimatedMinutes={d.estimatedMinutes}
+  minutes={lessonMinutes(entry.body)}
   updated={d.updated}
   services={d.services}
   slug={entry.id}
   prev={prev}
   next={next}
-  index={index}
-  total={total}
-  domainLessons={domainLessons}
+  runs={ALL_RUNS.filter((run) => run.lesson === entry.id)}
   headings={headings}
 >
   <Content />
