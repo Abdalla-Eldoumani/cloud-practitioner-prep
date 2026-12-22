@@ -1,12 +1,7 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services. The in-scope services that belong to no
-// larger topic: developer tools, business applications, end-user computing,
-// frontend web and mobile, and IoT (task statement 3.8), plus OpenSearch Service,
-// AWS Backup, Elastic Disaster Recovery, Transit Gateway, the Schema Conversion
-// Tool, Systems Manager, and the choice between a one-time change and a repeatable
-// one. The exam asks these as "which service fits this need", so the questions do.
-// Original practice questions. Every fact verified against current AWS docs.
+// Services that belong to no larger topic. The exam asks which of them fits a need, so these
+// questions do too.
 export const domain3OtherServices: Question[] = [
   {
     id: "d3-oth-01",
