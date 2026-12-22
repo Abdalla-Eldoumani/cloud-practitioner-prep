@@ -15,6 +15,11 @@ All notable changes to this project are documented here. The format follows
   them.
 - 52 questions on those topics, on the current support plans, and on the free
   resources, teams, and partner programs the exam guide names.
+- 42 runs across the seven days. A run is five to seven cards on one idea: read the
+  front, answer the back, and finish in five to eight minutes. Together they name
+  every in-scope service.
+- A clue for each of the 552 questions the runs ask: the words that decide it.
+- `check:runs`, which checks the cards and plays through the runs.
 - Questions on Capacity Reservations and on writing your own IAM policy instead of
   using an AWS managed one. The exam guide names both and nothing asked about them.
 - The coverage check now fails when any in-scope service is missing from the
