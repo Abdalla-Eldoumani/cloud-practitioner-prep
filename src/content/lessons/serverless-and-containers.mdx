@@ -1,6 +1,6 @@
 ---
 title: "Serverless and Containers"
-description: "AWS Lambda and the serverless model, plus how Amazon ECS, Amazon EKS, and AWS Fargate run containers with or without servers to manage."
+description: "AWS Lambda and what serverless means, how ECS, EKS, ECR, and Fargate divide the work of running containers, and four smaller compute services."
 domain: 3
 order: 2
 services:
@@ -19,147 +19,73 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-EC2 hands you a whole virtual server to manage. Two other models hand back more of
-that work. Serverless lets you run code with no servers to provision, and
-containers package an application so it runs the same everywhere. The exam expects
-you to know AWS Lambda, the serverless idea, the container services, and a
-handful of other compute options.
+With EC2 you look after a whole server. The services in this lesson take over some or all of that
+work.
 
 ## AWS Lambda
 
-AWS Lambda is a compute service that runs your code without the need to manage
-servers. You are responsible only for the code. Lambda runs it on high
-availability infrastructure and handles the servers, operating system, capacity,
-and scaling for you.
+Lambda runs your code without a server for you to manage. AWS looks after the servers, the operating
+system, the capacity, and the scaling.
 
-Lambda is event-driven. A function runs in response to a trigger, such as a file
-arriving in Amazon S3, a request hitting an API, or a scheduled time. You are not
-paying for an idle server waiting for work. When no event arrives, nothing runs
-and nothing is billed for compute.
+Lambda is event-driven. A function runs when something triggers it: a file arrives in Amazon S3, a
+request reaches an API, or a scheduled time comes. You pay for the number of requests and for the
+time your code runs. When nothing happens, you pay nothing for compute.
 
-Pricing follows that model. You pay per use: for the number of requests your
-functions handle and for the compute time they consume while running, rather than
-for a server reserved by the hour.
-
-Two limits shape what belongs in a function. A standard function runs for at most
-30 minutes at a time, so work that takes longer belongs on containers, on AWS Batch,
-on EC2, or in a Step Functions workflow. Memory is a setting you choose, from 128 MB
-to 10,240 MB, and Lambda allocates CPU in proportion, so raising memory also raises
-processing power.
+A standard function can run for at most 30 minutes at a time. Longer work belongs on containers, on
+AWS Batch, on EC2, or in a Step Functions workflow. You choose the memory, from 128 MB to 10,240 MB,
+and more memory also gets you more CPU.
 
 <Callout type="note" title="Older material says 15 minutes">
-AWS raised the limit from 15 minutes to 30. The exam cares about the idea, not the
-number: Lambda is for short work, and a job that runs for hours belongs somewhere else.
-</Callout>
-
-<Callout type="key" title="The serverless trade">
-Serverless does not mean there are no servers. It means AWS manages them and you
-never see them. You give up control of the environment and, in exchange, hand off
-provisioning, patching, and scaling, and pay only while your code runs.
+AWS raised the limit from 15 minutes to 30. Either way, Lambda is for short work, and a job that
+runs for hours belongs somewhere else.
 </Callout>
 
 ## What serverless means
 
-Serverless describes a way of building where you focus on application logic and
-let AWS run the infrastructure underneath. Two properties define it: there are no
-servers for you to provision or manage, and the service scales automatically with
-demand, up when work arrives and down when it stops. Lambda is the headline
-serverless compute service, and the same idea reaches into other AWS services that
-remove server management from your plate.
+There are still servers, but AWS runs them and you never see them. A service is serverless when you
+have no servers to provision or manage, and when it scales up and down with demand on its own.
+Lambda is the best-known one. Fargate and DynamoDB are serverless too.
+
+You give up some control over the environment, and in return AWS does the provisioning, patching,
+and scaling.
 
 ## Containers on AWS
 
-A container bundles application code with its dependencies so it runs
-consistently from a developer laptop to production. Running containers at scale
-means orchestrating them: placing them on hosts, restarting failed ones, and
-scaling them with load. AWS offers two orchestrators and one compute engine that
-runs containers without servers.
+A container packs an application together with everything it depends on, so it runs the same on a
+laptop and in production. Once you have many of them, something has to place them on servers,
+restart the ones that fail, and add more when it gets busy. That is called orchestration, and AWS
+has two services for it, ECS and EKS.
 
-The images have to live somewhere first. Amazon Elastic Container Registry is the
-AWS managed registry for container images. You push an image to a private
-repository there, and ECS and EKS pull it from Amazon ECR when they run your
-containers.
+- **Amazon Elastic Container Registry (Amazon ECR)** stores container images. ECS and EKS pull them
+  from there.
+- **Amazon Elastic Container Service (Amazon ECS)** is AWS's own orchestrator. It works with Docker
+  tools and is the more direct choice when you do not need Kubernetes.
+- **Amazon Elastic Kubernetes Service (Amazon EKS)** is managed Kubernetes, the widely used
+  open-source orchestrator. AWS runs the Kubernetes control plane. Choose it when your team already
+  uses Kubernetes or wants its tools.
+- **AWS Fargate** runs the containers of ECS or EKS without any servers for you to manage. You pay
+  for the resources the containers use. The other way is to run them on EC2 instances you manage
+  yourself.
 
-### Amazon ECS
-
-Amazon Elastic Container Service is a fully managed container orchestration
-service that helps you deploy, manage, and scale containerized applications. It
-comes with AWS configuration and operational practices built in and integrates
-with tools such as Docker. ECS is the more direct path when you want AWS-native
-orchestration without running a separate control plane yourself.
-
-### Amazon EKS
-
-Amazon Elastic Kubernetes Service is a managed service for running Kubernetes.
-Kubernetes is the widely used open-source container orchestration system. With
-EKS, AWS manages the Kubernetes control plane for you, the components that
-schedule workloads and keep the cluster running. Reach for EKS when you want
-Kubernetes specifically, perhaps because your team already uses it or you want its
-ecosystem of tooling.
-
-### AWS Fargate
-
-AWS Fargate is a serverless, pay-as-you-go compute engine for containers that
-lets you run containers without managing servers or clusters of EC2 instances. It
-works with both Amazon ECS and Amazon EKS. With Fargate you do not provision or
-manage the underlying instances; AWS handles the compute, and you pay for the
-resources your containers use.
-
-<Callout type="tip" title="Two orchestrators, one launch choice">
-ECS and EKS answer how containers are orchestrated: AWS-native or Kubernetes.
-Fargate answers where they run: serverless, with no EC2 instances to manage. The
-alternative is running them on EC2 instances you manage yourself. Match the
-service to whether the question is about orchestration or about managing the
-servers.
+<Callout type="tip" title="Two different choices">
+ECS or EKS decides how containers are managed. Fargate or EC2 decides what they run on.
 </Callout>
 
-## Other compute services
+## Four smaller compute services
 
-Four more compute services sit on the exam's service list. Recognize what each
-one is for.
+- **AWS Elastic Beanstalk** takes your code and does the rest: EC2 instances, load balancing, health
+  monitoring, and scaling. You can still open and change everything it creates. Beanstalk itself is
+  free, and you pay for the resources underneath.
+- **AWS Batch** runs large numbers of jobs. You submit them, and it finds the compute to run them on
+  ECS, EKS, Fargate, or EC2.
+- **Amazon Lightsail** is a simple virtual server for a website or a small application. Storage,
+  data transfer, DNS management, and a static IP address are included in one low monthly price.
+- **AWS Outposts** is AWS hardware in your own data center, installed and run by AWS. You use the
+  same services, APIs, and tools there as in a Region.
 
-### AWS Elastic Beanstalk
+## In short
 
-You upload application code and Elastic Beanstalk deploys it as a running web
-application. It provisions the EC2 instances, configures load balancing, sets up
-health monitoring, and scales the environment for you. You keep full control of
-the AWS resources it creates and can work with them directly. There is no
-additional charge for Elastic Beanstalk itself. You pay only for the underlying
-resources your application uses.
-
-### AWS Batch
-
-AWS Batch runs batch computing workloads. You submit jobs, and Batch provisions
-the compute resources they need and distributes the work across them. There is no
-batch computing software to install or manage, and the jobs run on Amazon ECS,
-Amazon EKS, Fargate, and EC2 capacity underneath.
-
-### Amazon Lightsail
-
-Amazon Lightsail is the simplest way to get a virtual private server running on
-AWS, aimed at websites and small applications. A plan bundles the instance with
-SSD storage, a data transfer allowance, DNS management, and a static IP address
-for a low, predictable monthly price.
-
-### AWS Outposts
-
-AWS Outposts is fully managed AWS infrastructure that AWS installs and operates
-in your own data center. It extends AWS services, APIs, and tools to your site,
-so you build on premises with the same interfaces you use in a Region. This is
-the hybrid model in physical form.
-
-## Choosing among the models
-
-EC2 gives you the most control and the most operational work. Containers on ECS or
-EKS give you portability and orchestration, and Fargate removes the servers
-beneath them. Lambda goes furthest, running event-driven code with no servers and
-billing only for what runs. The exam often frames a scenario by how much
-operational control the team wants to keep versus hand to AWS.
-
-## What to take away
-
-Lambda runs code with no servers to manage, triggered by events, billed per
-request and duration. Serverless means no server management plus automatic
-scaling. ECS and EKS orchestrate containers, ECS as an AWS-native service and EKS
-as managed Kubernetes, and Fargate runs containers for either one without
-provisioning EC2 instances.
+- EC2 gives you the most control and the most work.
+- ECS and EKS manage containers. With Fargate you also have no servers to look after.
+- Lambda runs short pieces of code when something happens, and you pay per request and for the
+  running time.
