@@ -6,13 +6,11 @@ import type { Question } from "../../lib/types";
 // live in domain-1-migration-caf.ts.
 // Original practice questions. Every fact verified against current AWS docs.
 //
-// Support-plan note: AWS has announced a consolidation. Developer Support,
-// Business Support, and Enterprise On-Ramp reach end of support on
-// January 1, 2027. Developer and Business customers move to Business Support+,
-// and Enterprise On-Ramp customers move to Enterprise Support. The CLF-C02 exam
-// still frames the classic five tiers (Basic, Developer, Business, Enterprise
-// On-Ramp, Enterprise), so the questions teach those tiers and the verified
-// severity response times, with a question acknowledging the change.
+// Support-plan note: the exam guide names four plans since version 1.3 (October
+// 29, 2026): Basic, Business Support+, Enterprise Support, and Unified
+// Operations. Developer Support, Business Support, and Enterprise On-Ramp end on
+// January 1, 2027. The questions teach the current four and the severity response
+// times, with one question that maps the old names for people using older guides.
 //
 // Ids keep their historical d4-supportmig- and d3-integ- prefixes deliberately:
 // an id is a stable key in a learner's saved progress, so it survives a move
@@ -26,19 +24,19 @@ export const domain4SupportMigration: Question[] = [
     difficulty: "easy",
     stem: "Which AWS Support plan is included for every AWS account at no additional charge?",
     options: [
-      { id: "a", text: "Developer Support" },
-      { id: "b", text: "Business Support" },
+      { id: "a", text: "Business Support+" },
+      { id: "b", text: "Unified Operations" },
       { id: "c", text: "Basic Support" },
       { id: "d", text: "Enterprise Support" },
     ],
     correct: ["c"],
     explanation:
-      "Basic Support comes with every AWS account at no cost. It covers account and billing questions, service quota increase requests, AWS Trusted Advisor core checks, and round-the-clock access to documentation and the AWS re:Post community. Developer Support, Business Support, and Enterprise Support are all paid plans that add technical support cases and further features, so none of them is the one included free.",
+      "Basic Support comes with every AWS account at no cost. It covers account and billing questions, service quota increase requests, a small set of AWS Trusted Advisor checks, and round-the-clock access to documentation and the AWS re:Post community. Business Support+, Enterprise Support, and Unified Operations are paid plans that add technical support cases and more.",
     reference: {
       label: "AWS Support Plans",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-02",
@@ -48,19 +46,19 @@ export const domain4SupportMigration: Question[] = [
     difficulty: "easy",
     stem: "A startup on the Basic Support plan hits an error in its application running on AWS and wants to open a technical support case with an AWS engineer. What must it do first?",
     options: [
-      { id: "a", text: "Nothing; Basic Support already includes technical support cases." },
-      { id: "b", text: "Upgrade to a paid plan such as Developer or Business." },
+      { id: "a", text: "Nothing, because Basic Support covers technical cases." },
+      { id: "b", text: "Move to a paid plan such as Business Support+." },
       { id: "c", text: "Buy a separate Trusted Advisor subscription." },
       { id: "d", text: "Open it as an account and billing case instead." },
     ],
     correct: ["b"],
     explanation:
-      "With Basic Support you cannot create a technical support case. Account, billing, and service quota increase cases are available to all customers, but an account and billing case covers billing and account questions rather than technical issues, so a technical case requires a paid plan such as Developer, Business, or Enterprise. Trusted Advisor is not a separate purchase.",
+      "With Basic Support you cannot create a technical support case. Account, billing, and service quota cases are open to all customers, but an account and billing case does not cover a technical fault, so the startup needs a paid plan such as Business Support+. Trusted Advisor is not sold separately.",
     reference: {
       label: "AWS Support case management",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-03",
@@ -68,21 +66,21 @@ export const domain4SupportMigration: Question[] = [
     type: "single",
     topic: "AWS Support plans",
     difficulty: "medium",
-    stem: "A company runs production workloads on AWS and needs 24/7 access to Cloud Support Engineers by phone, chat, and the web, plus the full set of AWS Trusted Advisor checks, at the lowest cost. Which plan meets these needs?",
+    stem: "If a company's booking site goes down, it wants an AWS engineer to respond in under 30 minutes. It wants to pay as little as possible for that. Which plan should it choose?",
     options: [
       { id: "a", text: "Basic Support" },
-      { id: "b", text: "Developer Support" },
-      { id: "c", text: "Business Support" },
-      { id: "d", text: "Enterprise Support" },
+      { id: "b", text: "Enterprise Support" },
+      { id: "c", text: "Business Support+" },
+      { id: "d", text: "Unified Operations" },
     ],
     correct: ["c"],
     explanation:
-      "Business Support is the lowest classic tier that provides 24/7 phone, chat, and web access to Cloud Support Engineers along with the full set of Trusted Advisor checks. Basic and Developer lack 24/7 engineer access and the full checks. Enterprise adds a designated Technical Account Manager and faster critical response, but at higher cost than required here. AWS is consolidating its lineup, with Business Support reaching end of support on January 1, 2027 and customers moving to Business Support+, but the exam still frames the classic tier.",
+      "Business Support+ aims for a first response in under 30 minutes when a business-critical system is down, at the lowest price of the paid plans. Enterprise Support answers in under 15 minutes and Unified Operations within 5, but both cost much more than this company needs to spend. Basic Support does not allow technical cases at all.",
     reference: {
-      label: "AWS Business Support",
-      url: "https://aws.amazon.com/premiumsupport/plans/business/",
+      label: "Creating support cases and case management",
+      url: "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-04",
@@ -90,21 +88,21 @@ export const domain4SupportMigration: Question[] = [
     type: "single",
     topic: "AWS Support plans",
     difficulty: "medium",
-    stem: "Under the classic AWS Support tiers the CLF-C02 exam covers, which plan is the cheapest paid tier that lets a developer open technical support cases?",
+    stem: "A payment company cannot be down for more than a few minutes. It wants AWS to watch its systems day and night and an incident engineer to respond within 5 minutes of a critical outage. Which plan fits?",
     options: [
-      { id: "a", text: "Basic Support" },
-      { id: "b", text: "Developer Support" },
-      { id: "c", text: "Business Support" },
-      { id: "d", text: "Enterprise Support" },
+      { id: "a", text: "Enterprise Support" },
+      { id: "b", text: "Unified Operations" },
+      { id: "c", text: "Business Support+" },
+      { id: "d", text: "Basic Support" },
     ],
     correct: ["b"],
     explanation:
-      "Developer Support is the entry paid plan aimed at testing and early development, and it is the cheapest tier that can open technical support cases. Basic cannot open technical cases at all, while Business and Enterprise are built for production workloads and cost more than a non-production experiment needs. AWS is consolidating its lineup: Developer Support and Business Support closed to new subscriptions on December 2, 2025, and Developer Support reaches end of support on January 1, 2027 with customers moving to Business Support+, but the exam still frames the classic tier.",
+      "AWS Unified Operations is the plan for mission-critical workloads: it includes 24/7 workload monitoring and a response from an Incident Management Engineer within 5 minutes. Enterprise Support aims for under 15 minutes and Business Support+ for under 30, and neither includes the monitoring in its price. Basic Support covers billing questions, not outages.",
     reference: {
-      label: "AWS Support FAQs",
-      url: "https://aws.amazon.com/premiumsupport/faqs/",
+      label: "Compare AWS Support plans",
+      url: "https://aws.amazon.com/premiumsupport/plans/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-05",
@@ -112,21 +110,21 @@ export const domain4SupportMigration: Question[] = [
     type: "single",
     topic: "AWS Support plans",
     difficulty: "medium",
-    stem: "Which AWS Support feature is available only with the Enterprise Support plan?",
+    stem: "What does Enterprise Support give a customer that Business Support+ does not?",
     options: [
-      { id: "a", text: "A designated Technical Account Manager (TAM)" },
+      { id: "a", text: "A Technical Account Manager assigned to the customer" },
       { id: "b", text: "The full set of AWS Trusted Advisor checks" },
-      { id: "c", text: "24/7 access to Cloud Support Engineers by phone and chat" },
-      { id: "d", text: "Service quota increase requests" },
+      { id: "c", text: "Phone and chat access to engineers day and night" },
+      { id: "d", text: "An unlimited number of technical support cases" },
     ],
     correct: ["a"],
     explanation:
-      "A designated Technical Account Manager is part of Enterprise Support. The full set of Trusted Advisor checks and 24/7 engineer access by phone and chat are already available at the Business tier, and service quota increase requests are open to every customer including Basic Support.",
+      "A designated Technical Account Manager starts with Enterprise Support. The full set of Trusted Advisor checks, phone and chat access to engineers at any hour, and an unlimited number of technical support cases are already part of Business Support+.",
     reference: {
       label: "Features of AWS Support Plans",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-06",
@@ -134,21 +132,21 @@ export const domain4SupportMigration: Question[] = [
     type: "single",
     topic: "Support case severity",
     difficulty: "medium",
-    stem: "On a plan that supports it, a customer opens a case at the highest severity, business-critical system down, with Enterprise Support. What is the first-response time AWS targets for this severity on Enterprise Support?",
+    stem: "A business-critical system is down at a company with Enterprise Support. How quickly does AWS aim to send its first response?",
     options: [
-      { id: "a", text: "15 minutes" },
-      { id: "b", text: "1 hour" },
-      { id: "c", text: "4 hours" },
-      { id: "d", text: "24 hours" },
+      { id: "a", text: "Within 15 minutes" },
+      { id: "b", text: "Within 5 minutes" },
+      { id: "c", text: "Within 30 minutes" },
+      { id: "d", text: "Within 1 hour" },
     ],
     correct: ["a"],
     explanation:
-      "For a business-critical system down case, Enterprise Support targets a first response in under 15 minutes, the fastest commitment AWS offers in this tier. The 1 hour figure is for a production system down case, 4 hours is for a production system impaired case, and 24 hours is for a general guidance case.",
+      "On Enterprise Support, a business-critical system down case has a first-response target of under 15 minutes. Unified Operations aims to respond within 5 minutes and Business Support+ within 30 minutes. One hour is the target for the next severity down, production system down, on any paid plan.",
     reference: {
       label: "Choosing a support case severity level",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-07",
@@ -170,7 +168,7 @@ export const domain4SupportMigration: Question[] = [
       label: "Understanding AWS Support response times",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-08",
@@ -193,29 +191,29 @@ export const domain4SupportMigration: Question[] = [
       label: "Choosing a support case severity level",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-09",
     domain: 4,
     type: "single",
-    topic: "AWS Support plans",
-    difficulty: "hard",
-    stem: "AWS has announced changes to its support plan lineup. Which statement reflects the announced consolidation?",
+    topic: "AWS Health Dashboard",
+    difficulty: "medium",
+    stem: "An operations team wants its own dashboard to read AWS events that affect its account, through an API. The account is on Basic Support. What does the team need?",
     options: [
-      { id: "a", text: "Developer and Business Support end; customers move to Business Support+." },
-      { id: "b", text: "Basic Support is being discontinued and replaced by a paid entry plan." },
-      { id: "c", text: "Enterprise Support is being discontinued with no successor." },
-      { id: "d", text: "Enterprise On-Ramp replaces Developer and Business Support for all customers." },
+      { id: "a", text: "Business Support+ or higher, to use the AWS Health API" },
+      { id: "b", text: "Nothing more, since the AWS Health API comes with Basic Support" },
+      { id: "c", text: "An AWS Config rule for each service the account uses" },
+      { id: "d", text: "A product from AWS Marketplace that publishes AWS events" },
     ],
     correct: ["a"],
     explanation:
-      "AWS announced that Developer Support, Business Support, and Enterprise On-Ramp reach end of support on January 1, 2027. Developer and Business customers can move to Business Support+, and Enterprise On-Ramp customers are upgraded to Enterprise Support. Basic Support continues, Enterprise Support continues, and Enterprise On-Ramp is itself being discontinued rather than replacing Developer and Business Support.",
+      "The AWS Health API lets your own tools read the same events the AWS Health Dashboard shows, and it needs Business Support+ or a higher plan. The dashboard itself is free for everyone on Basic Support, but the API is not included. AWS Config rules check how resources are set up, and no product from AWS Marketplace is needed.",
     reference: {
-      label: "Developer, Business, and Enterprise On-Ramp end of support",
-      url: "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+      label: "What is AWS Health?",
+      url: "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-10",
@@ -268,21 +266,21 @@ export const domain4SupportMigration: Question[] = [
     type: "single",
     topic: "AWS Trusted Advisor",
     difficulty: "medium",
-    stem: "A company on Basic Support wants the complete set of AWS Trusted Advisor checks across all six categories rather than the limited set its plan provides. What is required?",
+    stem: "A company on Basic Support sees only a few AWS Trusted Advisor checks and wants all of them, in all six categories. What does it have to do?",
     options: [
-      { id: "a", text: "Upgrade to a Business or Enterprise support plan." },
-      { id: "b", text: "Enable AWS Config in every Region." },
-      { id: "c", text: "Subscribe to Trusted Advisor through AWS Marketplace." },
-      { id: "d", text: "Open an Enterprise On-Ramp case to unlock the checks." },
+      { id: "a", text: "Move to Business Support+ or a higher plan." },
+      { id: "b", text: "Turn on AWS Config in each Region it uses." },
+      { id: "c", text: "Subscribe to Trusted Advisor in AWS Marketplace." },
+      { id: "d", text: "Ask for more checks in a billing support case." },
     ],
     correct: ["a"],
     explanation:
-      "Basic and Developer Support include all checks in the Service limits category plus a small set of specific Security and Fault tolerance checks. The full set of Trusted Advisor checks across all six categories requires a Business or Enterprise support plan. Trusted Advisor is not purchased through Marketplace, and Config addresses configuration recording rather than these checks.",
+      "Basic Support includes the service limits checks and a small selection of security and fault tolerance checks. The full set needs Business Support+, Enterprise Support, or Unified Operations. AWS Config records how resources are configured, Trusted Advisor is not sold in AWS Marketplace, and a billing support case cannot change what the plan includes.",
     reference: {
-      label: "AWS Trusted Advisor check reference",
-      url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
+      label: "AWS Trusted Advisor",
+      url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d4-supportmig-13",
@@ -433,12 +431,12 @@ export const domain4SupportMigration: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Account and billing cases and service quota increase requests are available to every AWS customer, including Basic Support. Technical support cases require a paid plan, a designated Technical Account Manager is an Enterprise Support feature, and the full set of Trusted Advisor checks requires Business or Enterprise Support.",
+      "Account and billing cases and service quota increase requests are available to every AWS customer, including those on Basic Support. Technical support cases with an engineer and the full set of Trusted Advisor checks start with Business Support+, and a designated Technical Account Manager starts with Enterprise Support.",
     reference: {
       label: "AWS Support case management",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d3-integ-26",
@@ -485,5 +483,276 @@ export const domain4SupportMigration: Question[] = [
     },
     lastVerified: "2026-10-03",
     services: ["AWS Health"],
+  },
+  {
+    id: "d4-res-01",
+    domain: 4,
+    type: "single",
+    topic: "AWS resources and help",
+    difficulty: "easy",
+    stem: "A company sees repeated break-in attempts on its website from an IP address that belongs to AWS. Who should it report this to?",
+    options: [
+      { id: "a", text: "AWS Professional Services" },
+      { id: "b", text: "The AWS Trust and Safety team" },
+      { id: "c", text: "AWS Support, as a technical case" },
+      { id: "d", text: "The AWS Partner Network" },
+    ],
+    correct: ["b"],
+    explanation:
+      "The AWS Trust and Safety team handles reports of AWS resources being used for abuse, such as intrusion attempts and spam. AWS Professional Services is the consulting team, AWS Support helps customers with their own accounts and does not take abuse reports, and the AWS Partner Network is a community of companies that work with AWS.",
+    reference: {
+      label: "CLF-C02 Exam Guide, Domain 4",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-02",
+    domain: 4,
+    type: "single",
+    topic: "AWS resources and help",
+    difficulty: "medium",
+    stem: "A large insurer wants to pay AWS's own consultants to help plan and carry out a two-year migration. Which team does this work?",
+    options: [
+      { id: "a", text: "AWS Trust and Safety" },
+      { id: "b", text: "AWS re:Post" },
+      { id: "c", text: "AWS Professional Services" },
+      { id: "d", text: "AWS Marketplace" },
+    ],
+    correct: ["c"],
+    explanation:
+      "AWS Professional Services is the AWS team of experts that customers hire for large projects such as migrations. AWS Trust and Safety handles reports of abuse, AWS re:Post is a community site for questions and answers, and AWS Marketplace is a catalog of third-party software.",
+    reference: {
+      label: "AWS Professional Services",
+      url: "https://aws.amazon.com/professional-services/",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-03",
+    domain: 4,
+    type: "single",
+    topic: "AWS resources and help",
+    difficulty: "medium",
+    stem: "An architect wants detailed patterns, written by AWS experts, for modernizing an old application. Where is the best place to look?",
+    options: [
+      { id: "a", text: "AWS Prescriptive Guidance" },
+      { id: "b", text: "AWS Health Dashboard" },
+      { id: "c", text: "AWS Trusted Advisor" },
+      { id: "d", text: "AWS Artifact" },
+    ],
+    correct: ["a"],
+    explanation:
+      "AWS Prescriptive Guidance is a library of strategies, guides, and patterns from AWS experts for cloud adoption and modernization projects. The AWS Health Dashboard shows events that affect your account, AWS Trusted Advisor checks your account against best practices, and AWS Artifact provides compliance reports.",
+    reference: {
+      label: "AWS Prescriptive Guidance",
+      url: "https://aws.amazon.com/prescriptive-guidance/",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-04",
+    domain: 4,
+    type: "single",
+    topic: "AWS resources and help",
+    difficulty: "easy",
+    stem: "A developer keeps hitting a common S3 permission error and wants to read an answer written by AWS itself. Where should they look first?",
+    options: [
+      { id: "a", text: "AWS Marketplace" },
+      { id: "b", text: "AWS Prescriptive Guidance" },
+      { id: "c", text: "The AWS Health Dashboard" },
+      { id: "d", text: "The AWS Knowledge Center" },
+    ],
+    correct: ["d"],
+    explanation:
+      "The AWS Knowledge Center holds AWS's own articles and videos on the questions customers ask most often, and it is now part of AWS re:Post. AWS Marketplace sells third-party software, AWS Prescriptive Guidance covers larger projects such as migrations, and the AWS Health Dashboard shows events affecting your account.",
+    reference: {
+      label: "CLF-C02 Exam Guide, Domain 4",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-05",
+    domain: 4,
+    type: "single",
+    topic: "AWS resources and help",
+    difficulty: "medium",
+    stem: "A new customer would like to talk through the design of its first workload with someone at AWS before building anything. Which role does this?",
+    options: [
+      { id: "a", text: "A member of the Trust and Safety team" },
+      { id: "b", text: "An AWS solutions architect" },
+      { id: "c", text: "An independent software vendor" },
+      { id: "d", text: "An AWS Marketplace seller" },
+    ],
+    correct: ["b"],
+    explanation:
+      "AWS solutions architects are AWS employees who help customers design workloads on AWS. The Trust and Safety team investigates abuse, and an independent software vendor and an AWS Marketplace seller are outside companies that offer their own products.",
+    reference: {
+      label: "CLF-C02 Exam Guide, Domain 4",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-06",
+    domain: 4,
+    type: "single",
+    topic: "AWS resources and help",
+    difficulty: "easy",
+    stem: "Where in the AWS console do you open a support case and follow its progress?",
+    options: [
+      { id: "a", text: "AWS Support Center" },
+      { id: "b", text: "AWS Health Dashboard" },
+      { id: "c", text: "AWS Systems Manager" },
+      { id: "d", text: "AWS Trusted Advisor" },
+    ],
+    correct: ["a"],
+    explanation:
+      "AWS Support Center is where you create support cases and see their status. The AWS Health Dashboard shows events that affect your resources, AWS Systems Manager operates servers, and AWS Trusted Advisor recommends changes to your account.",
+    reference: {
+      label: "Getting started with AWS Support",
+      url: "https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html",
+    },
+    lastVerified: "2026-12-22",
+    services: ["AWS Support"],
+  },
+  {
+    id: "d4-res-07",
+    domain: 4,
+    type: "multi",
+    topic: "AWS Partner Network",
+    difficulty: "medium",
+    stem: "Which TWO are benefits of being an AWS Partner? (Choose two.)",
+    options: [
+      { id: "a", text: "AWS services at no charge" },
+      { id: "b", text: "A say in how AWS sets its prices" },
+      { id: "c", text: "Training and certification for its staff" },
+      { id: "d", text: "Exemption from the shared responsibility model" },
+      { id: "e", text: "Volume discounts" },
+    ],
+    correct: ["c", "e"],
+    explanation:
+      "Partners get benefits such as training and certification, partner events, and volume discounts. AWS services are not free of charge for partners, partners have no say in how AWS sets its prices, and the shared responsibility model applies to them as it does to everyone else.",
+    reference: {
+      label: "CLF-C02 Exam Guide, Domain 4",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-08",
+    domain: 4,
+    type: "single",
+    topic: "AWS Partner Network",
+    difficulty: "medium",
+    stem: "A company wants another firm to design and build its AWS environment. Which kind of AWS Partner does this work?",
+    options: [
+      { id: "a", text: "An independent software vendor" },
+      { id: "b", text: "A Technical Account Manager" },
+      { id: "c", text: "A system integrator" },
+      { id: "d", text: "A Marketplace buyer" },
+    ],
+    correct: ["c"],
+    explanation:
+      "A system integrator plans and builds systems on AWS for its clients. An independent software vendor makes software products that run on AWS, a Technical Account Manager is an AWS employee who comes with the higher support plans, and a Marketplace buyer is simply a customer.",
+    reference: {
+      label: "AWS Partner Network",
+      url: "https://aws.amazon.com/partners/",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-09",
+    domain: 4,
+    type: "single",
+    topic: "AWS Partner Network",
+    difficulty: "easy",
+    stem: "What does an independent software vendor (ISV) in the AWS Partner Network do?",
+    options: [
+      { id: "a", text: "Makes software products that work with AWS" },
+      { id: "b", text: "Builds AWS environments for its clients" },
+      { id: "c", text: "Answers technical support cases for AWS" },
+      { id: "d", text: "Runs the test centers for certification exams" },
+    ],
+    correct: ["a"],
+    explanation:
+      "An ISV is a company that makes software which runs on AWS or works with it. Building environments for clients is what system integrators do, technical support cases are answered by AWS Support, and test centers are run by the exam delivery provider.",
+    reference: {
+      label: "CLF-C02 Exam Guide, Domain 4",
+      url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02-domain4.html",
+    },
+    lastVerified: "2026-12-22",
+  },
+  {
+    id: "d4-res-10",
+    domain: 4,
+    type: "multi",
+    topic: "AWS Marketplace",
+    difficulty: "medium",
+    stem: "Besides buying software, which TWO things can a company do with AWS Marketplace? (Choose two.)",
+    options: [
+      { id: "a", text: "Open technical support cases" },
+      { id: "b", text: "See purchase costs across its accounts" },
+      { id: "c", text: "Download AWS audit reports" },
+      { id: "d", text: "Control which products its staff may buy" },
+      { id: "e", text: "Estimate the price of a design before building it" },
+    ],
+    correct: ["b", "d"],
+    explanation:
+      "AWS Marketplace shows purchase costs across an organization's accounts, and Private Marketplace controls which products its users may buy. Technical support cases are opened in AWS Support Center, audit reports come from AWS Artifact, and estimating a design is a job for the AWS Pricing Calculator.",
+    reference: {
+      label: "Private Marketplace",
+      url: "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
+    },
+    lastVerified: "2026-12-22",
+    services: ["Marketplace"],
+  },
+  {
+    id: "d4-res-11",
+    domain: 4,
+    type: "multi",
+    topic: "AWS Support plans",
+    difficulty: "hard",
+    stem: "Which TWO are included in AWS Unified Operations but not in Business Support+? (Choose two.)",
+    options: [
+      { id: "a", text: "The full set of Trusted Advisor checks" },
+      { id: "b", text: "A designated Technical Account Manager" },
+      { id: "c", text: "Phone, web, and chat access to engineers at any hour" },
+      { id: "d", text: "An Incident Management Engineer within 5 minutes of a critical outage" },
+      { id: "e", text: "Technical support cases opened by any authorized user" },
+    ],
+    correct: ["b", "d"],
+    explanation:
+      "Unified Operations adds a designated Technical Account Manager and a 5 minute response from an Incident Management Engineer when a business-critical system is down. Business Support+ already has the full set of Trusted Advisor checks, round-the-clock phone, web, and chat access to engineers, and technical cases opened by any authorized user.",
+    reference: {
+      label: "Compare AWS Support plans",
+      url: "https://aws.amazon.com/premiumsupport/plans/",
+    },
+    lastVerified: "2026-12-22",
+    services: ["AWS Support"],
+  },
+  {
+    id: "d4-res-12",
+    domain: 4,
+    type: "single",
+    topic: "AWS Support plans",
+    difficulty: "easy",
+    stem: "An older study guide describes a plan called AWS Developer Support. Which current plan do those customers move to?",
+    options: [
+      { id: "a", text: "Basic Support" },
+      { id: "b", text: "Enterprise Support" },
+      { id: "c", text: "Business Support+" },
+      { id: "d", text: "Unified Operations" },
+    ],
+    correct: ["c"],
+    explanation:
+      "Developer Support and the old Business Support plan end on January 1, 2027, and their customers move to Business Support+. Basic Support is the free plan that every account has, Enterprise Support is where Enterprise On-Ramp customers are moved, and Unified Operations is the top plan.",
+    reference: {
+      label: "Developer, Business, and Enterprise On-Ramp end of support",
+      url: "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+    },
+    lastVerified: "2026-12-22",
+    services: ["AWS Support"],
   },
 ];
