@@ -1,7 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 1: Cloud Concepts. Original practice questions written to test the
-// concepts in the exam guide. These are not real exam items.
 export const domain1: Question[] = [
   {
     id: "d1-elasticity-01",
