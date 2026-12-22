@@ -7,7 +7,7 @@ export interface WeekDay {
   day: number;
   title: string;
   about: string;
-  mocks: number;
+  mocks: string[]; // one line to go with each full mock exam of the day
 }
 
 export const WEEK: WeekDay[] = [
@@ -15,43 +15,46 @@ export const WEEK: WeekDay[] = [
     day: 1,
     title: "The cloud itself",
     about: "What it is, why companies move to it, and how AWS spreads it around the world.",
-    mocks: 0,
+    mocks: [],
   },
   {
     day: 2,
     title: "Who can do what",
     about: "Your half of security, and how people and programs get in.",
-    mocks: 0,
+    mocks: [],
   },
   {
     day: 3,
     title: "Keeping it safe",
     about: "Encryption, firewalls, the services that keep watch, and proof for an auditor.",
-    mocks: 0,
+    mocks: [],
   },
   {
     day: 4,
     title: "Servers, networks, storage",
     about: "The services you will be asked about most.",
-    mocks: 0,
+    mocks: [],
   },
   {
     day: 5,
     title: "Data, messages, and tools",
     about: "Databases, queues, AI, analytics, and the services that get one question each.",
-    mocks: 1,
+    mocks: ["Billing comes tomorrow, so don't worry about those questions."],
   },
   {
     day: 6,
     title: "Money, support, moving",
     about: "What things cost, who helps you, and how a company moves in.",
-    mocks: 0,
+    mocks: [],
   },
   {
     day: 7,
     title: "Mix-ups and mocks",
     about: "The names people confuse, then two full exams.",
-    mocks: 2,
+    mocks: [
+      "You have seen everything it can ask about.",
+      "Take a few hours off after the last one, or leave this for tomorrow.",
+    ],
   },
 ];
 
