@@ -1,50 +1,18 @@
-// Convention-based, self-discovering gate for the command palette, the
-// cross-content search index, and the exam-day citations. It imports the REAL
-// NAV_TARGETS / buildLessonIndex / buildServiceIndex / EXAM_DAY_CITATIONS from
-// the navigation module (never a reimplementation) and discovers the real
-// page-route set by globbing src/pages, so a pass is a guarantee about shipped
-// data: every navigable target resolves to a route that exists, the index
-// covers every non-draft lesson and every catalog service exactly, and every
-// exam-day citation is an allowlisted, non-historical AWS URL.
+// Checks everything the search box can open, and the exam-day page.
 //
-// Why a dedicated gate: the reference link-checker (check-links.ts) scans the
-// question bank, the catalog, and the lesson MDX bodies — it does NOT scan
-// .astro pages. The exam-day page is .astro, so its AWS citations would rot
-// undetected. Keeping the citations as typed data (EXAM_DAY_CITATIONS) and
-// asserting them here, reusing the same AWS_HOSTS + HISTORICAL_MARKERS the
-// link-checker uses, closes that blind spot.
+// The link check does not read .astro files, so the AWS pages cited on the exam-day page
+// are kept as data in src/lib/navigation.ts and checked here.
 //
-// Rules (each a named hard-failure group; collected, grouped-printed, exit 0/1):
-//   routes-resolve       every NAV_TARGETS / lesson / service href resolves to a
-//                        real page route (query stripped; a dynamic segment
-//                        resolves to its parent base). A missing route is fatal,
-//                        EXCEPT a href in PENDING_ROUTES, which emits a notice.
-//   registry-wellformed  NAV_TARGETS ids unique + non-empty, hrefs root-relative,
-//                        labels non-empty.
-//   lesson-coverage      buildLessonIndex over the globbed lessons covers EVERY
-//                        non-draft slug and no extra (exact set equality).
-//   service-coverage     buildServiceIndex over ALL_SERVICES covers EVERY service
-//                        id and no extra (exact set equality).
-//   citations-allowlisted  every EXAM_DAY_CITATIONS url parses, is on AWS_HOSTS,
-//                        and matches no HISTORICAL_MARKER.
-//   exam-day-literals    src/pages/exam-day.astro imports EXAM AND carries no
-//                        bare exam-fact number (65/50/700/90) in its body where a
-//                        typed EXAM constant exists. This makes "the page sources
-//                        EXAM" enforceable: a number that drifts from EXAM by
-//                        being re-typed as a literal fails, so the page can only
-//                        derive it (EXAM.questionCount / scoredCount /
-//                        passingScaledScore / round(timeLimitSeconds/60)).
+// What fails:
+//   routes-resolve       a search result that leads to no page
+//   registry-wellformed  a page entry without an id, a label, or a proper address
+//   lesson-coverage      a lesson the search does not know, or one that does not exist
+//   service-coverage     the same for services
+//   citations-allowlisted  an exam-day citation that is not a current AWS page
+//   exam-day-literals    a number about the exam typed into the page instead of taken
+//                        from EXAM
 //
-// PENDING_ROUTES: routes planned in a later change. routes-resolve emits a
-// notice (not a failure) for a PENDING href whose page file is absent, and each
-// entry is removed here when its page lands. It is currently empty: the exam-day
-// page now exists, so its route is fully fatal like every other target (the
-// mechanism stays for any future planned route). Every NON-pending missing route
-// is fatal — the gate stays non-vacuous.
-//
-// Mirrors check-diagrams.ts / check-mock.ts: a self-contained tsx CLI. Run via
-// `npm run check:nav` (sandbox OFF, as a script file — it prints nothing under
-// the default sandbox; it makes no network call, so no --use-system-ca).
+// Run with `npm run check:nav`.
 
 import { globby } from "globby";
 import matter from "gray-matter";
@@ -66,9 +34,7 @@ import { ALL_SERVICES } from "../src/data/services/index";
 import { EXAM } from "../src/lib/constants";
 import type { Domain } from "../src/lib/types";
 
-// Routes planned in a later change. A PENDING href whose page is absent is a
-// notice, not a failure; remove an entry here when its page lands. Currently
-// empty — every navigable route now resolves to a real page.
+// Addresses the search may link to before their page exists.
 const PENDING_ROUTES = new Set<string>([]);
 
 const PAGES_GLOB = resolveGlob("../src/pages/**/*.{astro,md,mdx}");
@@ -76,12 +42,7 @@ const PAGES_ROOT = resolveGlob("../src/pages");
 const LESSONS_GLOB = resolveGlob("../src/content/lessons/**/*.{md,mdx}");
 const EXAM_DAY_PAGE = resolveGlob("../src/pages/exam-day.astro");
 
-// The exam-fact numbers that have a typed EXAM home, so the exam-day page must
-// derive each from EXAM rather than re-type it as a bare literal. Drawn from the
-// SAME EXAM constant the page imports (never re-hardcoded here): the question
-// count, the scored count, the passing scaled score, and the minutes the page
-// renders as Math.round(timeLimitSeconds / 60). A bare occurrence of one of
-// these as a standalone number in the page body is the drift this rule catches.
+// The numbers the exam-day page has to take from EXAM.
 const EXAM_FACT_LITERALS = new Set<number>([
   EXAM.questionCount,
   EXAM.scoredCount,
@@ -131,25 +92,15 @@ class Reporter {
   }
 }
 
-// Turn one page file path into the route it serves, plus whether that route is
-// a DYNAMIC base (a parent that also covers deeper child paths). The path is
-// relative to src/pages; strip the extension, then:
-//   index            -> the directory it sits in (index.astro -> /, the dir/)
-//   [...slug]/[x]    -> the PARENT base, marked dynamic (learn/[...slug] ->
-//                       /learn covers /learn AND every /learn/<slug>;
-//                       practice/[domain] -> /practice covers /practice/<n>)
-//   anything else    -> the file's own path, exact-only (catalog -> /catalog)
-// The leading slash is always present; a trailing slash is trimmed (except "/").
+// The address a page file serves. A file with a [parameter] in its name serves everything
+// under its folder.
 function routeForFile(relPath: string): { route: string; dynamic: boolean } {
   const noExt = relPath.slice(0, relPath.length - extname(relPath).length);
   const segments = noExt.split("/").filter((s) => s.length > 0);
   const last = segments[segments.length - 1];
 
   let dynamic = false;
-  // index.astro serves its directory (an exact route).
   if (last === "index") segments.pop();
-  // A dynamic segment ([slug], [...slug], [domain]) is served by its parent
-  // base, which covers every dynamic child below it, not just the base itself.
   else if (last !== undefined && last.startsWith("[")) {
     segments.pop();
     dynamic = true;
@@ -160,9 +111,6 @@ function routeForFile(relPath: string): { route: string; dynamic: boolean } {
   return { route, dynamic };
 }
 
-// The route an href maps to for resolution: drop any query string (a service
-// deep-links to /catalog?q=..., which resolves to /catalog) and trim a trailing
-// slash so "/learn/" and "/learn" compare equal. The root "/" is preserved.
 function routeForHref(href: string): string {
   const noQuery = href.split("?")[0] ?? href;
   return noQuery.length > 1 && noQuery.endsWith("/")
@@ -170,18 +118,13 @@ function routeForHref(href: string): string {
     : noQuery;
 }
 
-// The getCollection-shaped lesson entry assembled from globbed frontmatter, so
-// buildLessonIndex can consume it without the Astro content runtime. The schema
-// guarantees these fields exist (and validates them at build); the gate reads
-// them structurally and treats a missing draft as the schema default (false).
+// What Astro would hand to buildLessonIndex, read straight from the files.
 interface ShapedLesson {
   id: string;
   data: { title: string; description: string; domain: Domain; draft: boolean };
 }
 
 async function loadLessons(): Promise<ShapedLesson[]> {
-  // Exclude uppercase-named files, mirroring src/content.config.ts, so a stray
-  // doc file in the lessons directory never counts as a lesson.
   const files = await globby([LESSONS_GLOB, "!" + resolveGlob("../src/content/lessons/**/[A-Z]*")]);
   const lessons: ShapedLesson[] = [];
   for (const file of files) {
@@ -203,16 +146,11 @@ async function loadLessons(): Promise<ShapedLesson[]> {
 async function main(): Promise<void> {
   const report = new Reporter();
 
-  // ---- discover the real page-route set ----
-  // exactRoutes: routes that match a href verbatim (static pages + index dirs).
-  // dynamicBases: parent bases of a dynamic segment, each covering itself AND
-  // any deeper child path (so /learn covers every /learn/<slug>).
+  // ---- the pages that exist ----
   const pageFiles = await globby(PAGES_GLOB);
   const exactRoutes = new Set<string>();
   const dynamicBases = new Set<string>();
   for (const file of pageFiles) {
-    // Path relative to src/pages, forward-slashed (resolveGlob already
-    // normalized the glob; the matched paths are forward-slashed too).
     const rel = file.startsWith(`${PAGES_ROOT}/`)
       ? file.slice(PAGES_ROOT.length + 1)
       : file;
@@ -220,8 +158,6 @@ async function main(): Promise<void> {
     exactRoutes.add(route);
     if (dynamic) dynamicBases.add(route);
   }
-  // A route resolves if it is an exact route, or it sits under a dynamic base
-  // (the base itself, or any deeper path beneath it).
   const routeExists = (route: string): boolean => {
     if (exactRoutes.has(route)) return true;
     for (const base of dynamicBases) {
@@ -231,9 +167,6 @@ async function main(): Promise<void> {
   };
   const routeCount = exactRoutes.size;
 
-  // A shared resolver: a href resolves if its route exists in the discovered
-  // set. A miss is fatal unless the (post-strip) route is a documented pending
-  // one, in which case it is a notice.
   const resolveOrReport = (id: string, href: string): void => {
     const route = routeForHref(href);
     if (routeExists(route)) return;
@@ -249,7 +182,7 @@ async function main(): Promise<void> {
     );
   };
 
-  // ---- registry-wellformed + routes-resolve over NAV_TARGETS ----
+  // ---- registry-wellformed, routes-resolve ----
   const seenIds = new Set<string>();
   for (const t of NAV_TARGETS) {
     if (!t.id || t.id.trim() === "") {
@@ -271,7 +204,7 @@ async function main(): Promise<void> {
     resolveOrReport(t.id, t.href);
   }
 
-  // ---- lesson-coverage: exact set equality vs the globbed non-draft slugs ----
+  // ---- lesson-coverage ----
   const lessons = await loadLessons();
   const expectedLessonSlugs = new Set(
     lessons.filter((l) => !l.data.draft).map((l) => l.id),
@@ -294,10 +227,9 @@ async function main(): Promise<void> {
       );
     }
   }
-  // routes-resolve over each built lesson href.
   for (const e of lessonIndex) resolveOrReport(e.slug, e.href);
 
-  // ---- service-coverage: exact set equality vs ALL_SERVICES ids ----
+  // ---- service-coverage ----
   const expectedServiceIds = new Set(ALL_SERVICES.map((s) => s.id));
   const serviceIndex = buildServiceIndex(ALL_SERVICES);
   const indexedServiceIds = new Set(serviceIndex.map((e) => e.id));
@@ -317,10 +249,9 @@ async function main(): Promise<void> {
       );
     }
   }
-  // routes-resolve over each built service href (post-strip -> /catalog).
   for (const e of serviceIndex) resolveOrReport(e.id, e.href);
 
-  // ---- citations-allowlisted: each url parses, allowlisted, non-historical ----
+  // ---- citations-allowlisted ----
   for (const c of EXAM_DAY_CITATIONS) {
     const parsed = parseUrl(c.url);
     if (!parsed) {
@@ -344,16 +275,9 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- exam-day-literals: the page sources EXAM, no re-typed fact number ----
-  // The page renders the verified exam-format numbers; they must come from the
-  // typed EXAM constant, not be re-typed as bare literals (a re-typed number can
-  // drift from EXAM and ship uncaught — the link-checker does not scan .astro,
-  // and routes-resolve only proves the page exists, not that its facts match
-  // EXAM). This rule makes "facts come from EXAM" enforceable. It (a) requires an
-  // EXAM import/reference in the frontmatter, then (b) strips every {...} JSX
-  // expression from the body (those are the legitimate EXAM-derived insertions,
-  // e.g. {EXAM.passingScaledScore} / {minutes}) and fails on any standalone
-  // EXAM-fact number (65/50/700/90) left in the literal markup text.
+  // ---- exam-day-literals ----
+  // A number that was typed in can go stale without anybody noticing. Everything between
+  // braces comes from code, so what is left after taking those out is typed text.
   let examDaySource = "";
   try {
     examDaySource = readFileSync(EXAM_DAY_PAGE, "utf8");
@@ -364,7 +288,6 @@ async function main(): Promise<void> {
     );
   }
   if (examDaySource) {
-    // Split the frontmatter (the first --- fenced block) from the body markup.
     const fmMatch = examDaySource.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     const frontmatter = fmMatch ? fmMatch[1] : "";
     const body = fmMatch
@@ -378,9 +301,6 @@ async function main(): Promise<void> {
       );
     }
 
-    // Drop every {...} JSX expression: those are the EXAM-derived interpolations
-    // (and any other computed value). What remains is the literal text the page
-    // hard-codes — a fact number there is the re-typed drift this rule forbids.
     const literalText = body.replace(/\{[^{}]*\}/g, " ");
     for (const m of literalText.matchAll(/(?<![\d.,])\d+(?![\d.,])/g)) {
       const value = Number(m[0]);
