@@ -8,9 +8,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that controls who is authenticated and authorized to use AWS resources by managing users, groups, roles, and the permission policies attached to them.",
+      "Controls who can sign in to your AWS account and what they can do there.",
     whenToUse:
-      "Reach for it whenever you need to grant or restrict access to AWS, applying least-privilege permissions to people and to applications through roles rather than sharing long-lived credentials.",
+      "Use it to give people and applications access to AWS, with only the permissions they need.",
     reference: {
       label: "What is IAM?",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
@@ -39,9 +39,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that centrally manages workforce single sign-on access to multiple AWS accounts and business applications from one place.",
+      "One sign-in for your workforce to many AWS accounts and applications.",
     whenToUse:
-      "Reach for it when your organization has many AWS accounts and you want employees to sign in once, with access assigned from a central directory instead of separate users in each account.",
+      "Use it when employees should sign in once instead of having a separate user in every account.",
     reference: {
       label: "What is IAM Identity Center?",
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
@@ -68,10 +68,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     shortName: "Cognito",
     domain: 2,
     category: "Security, Identity, and Compliance",
-    purpose:
-      "A service that adds sign-up, sign-in, and access control to your web and mobile applications for your customers.",
+    purpose: "Adds sign-up and sign-in to your own web and mobile apps.",
     whenToUse:
-      "Reach for it when you are building an app and need to authenticate end users, supporting their own credentials or social and enterprise identity providers, without building an identity system yourself.",
+      "Use it for the users of an app you build, with their own password or a social or company login.",
     reference: {
       label: "What is Amazon Cognito?",
       url: "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
@@ -97,10 +96,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     shortName: "KMS",
     domain: 2,
     category: "Security, Identity, and Compliance",
-    purpose:
-      "A managed service that lets you create and control the cryptographic keys used to encrypt your data across AWS services and your applications.",
+    purpose: "Creates and controls the keys that encrypt your data.",
     whenToUse:
-      "Reach for it when you need to encrypt data with managed keys, controlling who can use each key and keeping an audit trail of its use, integrated with services like S3, EBS, and RDS.",
+      "Use it to encrypt data in services such as S3, EBS, and RDS, decide who can use each key, and keep a record of its use.",
     reference: {
       label: "What is AWS KMS?",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
@@ -127,9 +125,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that provides dedicated, single-tenant hardware security modules in the cloud so you can generate and use your own encryption keys with sole control.",
+      "Hardware security modules that no other customer shares, for encryption keys only you control.",
     whenToUse:
-      "Reach for it when a compliance or contractual requirement calls for single-tenant HSMs that you alone control, including your own HSM user management, instead of the fully managed keys and AWS-controlled HSMs of KMS.",
+      "Use it when a rule says the keys must be on hardware of your own. Otherwise AWS KMS is simpler.",
     reference: {
       label: "What is AWS CloudHSM?",
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
@@ -156,9 +154,8 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that stores, manages, and automatically rotates secrets such as database credentials, API keys, and other tokens.",
-    whenToUse:
-      "Reach for it when you want to keep credentials out of your code and configuration, retrieving them at runtime through the API and rotating them on a schedule without an outage.",
+      "Stores database passwords, API keys, and other secrets, and rotates them automatically.",
+    whenToUse: "Use it to keep credentials out of your code.",
     reference: {
       label: "What is AWS Secrets Manager?",
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
@@ -183,10 +180,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     shortName: "ACM",
     domain: 2,
     category: "Security, Identity, and Compliance",
-    purpose:
-      "A service that provisions, manages, and deploys public and private SSL/TLS certificates for use with AWS services.",
+    purpose: "Provides and renews the SSL/TLS certificates that HTTPS needs.",
     whenToUse:
-      "Reach for it when you need TLS certificates to secure a website or application and want AWS to issue and renew them automatically so they do not expire unnoticed.",
+      "Use it when a website or application needs a certificate and nobody should have to remember to renew it.",
     reference: {
       label: "What is AWS Certificate Manager?",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
@@ -213,9 +209,8 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that provides managed Microsoft Active Directory in the cloud and ways to connect AWS resources to an existing on-premises directory.",
-    whenToUse:
-      "Reach for it when your workloads depend on Active Directory for sign-in and group policy, and you want a managed directory in AWS or a connection to the one you already run.",
+      "Managed Microsoft Active Directory in AWS, or a connection to the one you already run.",
+    whenToUse: "Use it when your workloads depend on Active Directory.",
     reference: {
       label: "What is AWS Directory Service?",
       url: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
@@ -240,10 +235,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     shortName: "RAM",
     domain: 2,
     category: "Security, Identity, and Compliance",
-    purpose:
-      "A service that lets you securely share your AWS resources with other AWS accounts or within your organization.",
+    purpose: "Shares AWS resources with other AWS accounts.",
     whenToUse:
-      "Reach for it when you want to share resources such as subnets, Transit Gateways, or License Manager configurations across accounts instead of duplicating them in each one.",
+      "Use it to share things such as subnets and transit gateways instead of creating them again in each account.",
     reference: {
       label: "What is AWS RAM?",
       url: "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
@@ -269,9 +263,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A threat detection service that continuously monitors your AWS accounts and workloads for malicious or unauthorized activity.",
+      "Threat detection. It watches your accounts and workloads for malicious or unauthorized activity.",
     whenToUse:
-      "Reach for it when you want ongoing detection of threats such as compromised credentials or unusual API calls, analyzed from your account activity and network logs without deploying agents.",
+      "Use it to find out about things like stolen credentials or unusual API calls, with no agents to install.",
     reference: {
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
@@ -298,9 +292,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "An automated vulnerability management service that continually scans your workloads for software vulnerabilities and unintended network exposure.",
+      "Scans your workloads for software vulnerabilities and unintended network exposure.",
     whenToUse:
-      "Reach for it when you need to find known vulnerabilities in your EC2 instances, container images, and Lambda functions and have them prioritized so you can patch the riskiest first.",
+      "Use it to find out what to patch first on EC2 instances, container images, and Lambda functions.",
     reference: {
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
@@ -327,9 +321,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A data security service that uses machine learning and pattern matching to discover and protect sensitive data stored in Amazon S3.",
+      "Finds sensitive data in Amazon S3 with machine learning and pattern matching.",
     whenToUse:
-      "Reach for it when you need to know whether sensitive data such as personally identifiable information is sitting in your S3 buckets, and to be alerted when it is exposed.",
+      "Use it to find out whether personal data is sitting in your buckets.",
     reference: {
       label: "What is Amazon Macie?",
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
@@ -356,9 +350,8 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that analyzes and visualizes security data to help you investigate the root cause of potential security issues and suspicious activity.",
-    whenToUse:
-      "Reach for it after a finding is raised, when you need to dig into what happened by exploring linked events and activity over time to confirm and scope an issue.",
+      "Helps you investigate a security finding by showing what happened around it over time.",
+    whenToUse: "Use it after an alert, to find the root cause.",
     reference: {
       label: "What is Amazon Detective?",
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
@@ -384,10 +377,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     shortName: "Shield",
     domain: 2,
     category: "Security, Identity, and Compliance",
-    purpose:
-      "A managed service that protects applications running on AWS against Distributed Denial of Service (DDoS) attacks.",
+    purpose: "Protects applications on AWS from DDoS attacks.",
     whenToUse:
-      "Reach for it to defend an internet-facing application from DDoS attacks, with always-on standard protection for everyone and an advanced tier for higher-risk workloads.",
+      "Every AWS customer has Shield Standard at no extra cost. Shield Advanced is for applications with more at risk.",
     reference: {
       label: "How AWS Shield and Shield Advanced work",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
@@ -414,9 +406,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A web application firewall that filters and monitors HTTP and HTTPS requests to your web applications, blocking common exploits with rules you define.",
+      "A web application firewall. It filters HTTP and HTTPS requests by rules you set.",
     whenToUse:
-      "Reach for it to protect a web application or API from request-based threats such as SQL injection and cross-site scripting, by allowing, blocking, counting, or rate-limiting requests on a CloudFront distribution, Application Load Balancer, or API Gateway REST API.",
+      "Use it against SQL injection, cross-site scripting, and other bad requests, in front of a CloudFront distribution, an Application Load Balancer, or an API Gateway REST API.",
     reference: {
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
@@ -443,9 +435,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A security management service that centrally configures and manages firewall rules across your accounts and applications in AWS Organizations.",
+      "Manages firewall rules for all the accounts in an organization from one place.",
     whenToUse:
-      "Reach for it when you run many accounts and want to apply and enforce a consistent set of WAF rules, Shield protections, and security group policies from one place.",
+      "Use it when many accounts need the same WAF rules, Shield protections, and security groups.",
     reference: {
       label: "What is AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
@@ -471,9 +463,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that gives you a comprehensive view of your security posture by aggregating, organizing, and prioritizing security findings from across AWS services and partner tools. AWS now splits it in two: Security Hub CSPM runs the standards and best-practice checks, and Security Hub correlates and prioritizes the findings.",
+      "Collects security findings from AWS services and partner tools and puts the most important first. AWS now splits it in two: Security Hub CSPM runs the standards and best-practice checks, and Security Hub correlates and prioritizes the findings.",
     whenToUse:
-      "Reach for it when you want one place to see and prioritize security alerts and automated best-practice checks gathered from services like GuardDuty, Inspector, and Macie.",
+      "Use it to see the findings of services like GuardDuty, Inspector, and Macie in one place.",
     reference: {
       label: "What are Security Hub and Security Hub CSPM?",
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html",
@@ -500,9 +492,9 @@ export const securityIdentityCompliance: ServiceEntry[] = [
     domain: 2,
     category: "Security, Identity, and Compliance",
     purpose:
-      "A service that provides on-demand access to AWS security and compliance reports and to select online agreements.",
+      "AWS's own compliance reports to download, and agreements with AWS to accept.",
     whenToUse:
-      "Reach for it when an auditor or customer asks for evidence of AWS compliance, such as a SOC or PCI report, or when you need to review and accept an agreement like a BAA.",
+      "Use it when an auditor or a customer asks for proof that AWS complies, such as a SOC or PCI report, or when you need an agreement such as a BAA.",
     reference: {
       label: "What is AWS Artifact?",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
