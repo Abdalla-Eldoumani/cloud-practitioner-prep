@@ -1,6 +1,6 @@
 ---
 title: "Protecting the Network and Web Applications"
-description: "Security groups versus network ACLs, and how AWS WAF, Shield, and Firewall Manager defend traffic at different layers."
+description: "Security groups and network ACLs side by side, and what AWS WAF, AWS Shield, and AWS Firewall Manager each protect you from."
 domain: 2
 order: 3
 services:
@@ -14,89 +14,61 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-Inside a virtual private cloud you control which traffic reaches your resources,
-and AWS gives you layered tools to do it. The first pair, security groups and
-network ACLs, are the built-in firewalls of a VPC. The exam loves the difference
-between them, so start there, then layer on the services that defend web
-applications and absorb attacks.
+A VPC has two firewalls built in, security groups and network ACLs. Three more services protect web
+applications: AWS WAF, AWS Shield, and AWS Firewall Manager.
 
-## Security groups versus network ACLs
+## Security groups and network ACLs
 
-A security group controls the traffic allowed to reach and leave the resources it
-is attached to, such as an EC2 instance. It is stateful: if you allow a request
-out, the response is automatically allowed back in, regardless of the inbound
-rules, and the reverse holds for allowed inbound traffic. Security groups hold
-allow rules only; there is no explicit deny. Think of a security group as a
-firewall wrapped around the instance.
+| Question | Security group | Network ACL |
+| --- | --- | --- |
+| What it protects | A resource, such as an EC2 instance | A whole subnet |
+| What rules it has | Allow only | Allow and deny, checked from the lowest number up until one matches |
+| What happens to replies | Stateful: the reply to an allowed request gets through | Stateless: the reply needs a rule of its own |
 
-A network ACL works at the subnet level, controlling traffic entering and leaving
-a whole subnet. It is stateless: it does not remember a request, so a response is
-only allowed if a separate rule permits it. Network ACLs support both allow and
-deny rules, and the rules are numbered and evaluated in order from the lowest
-number up; the first match wins and no further rules are checked. Every subnet is
-associated with a network ACL, and a subnet can have only one at a time.
+Every subnet has a network ACL, and only one at a time.
 
-<Callout type="key" title="Stateful versus stateless">
-Security group: stateful, instance level, allow rules only, return traffic
-automatic. Network ACL: stateless, subnet level, allow and deny rules evaluated
-in number order, return traffic needs its own rule. If a question hinges on
-return traffic or on a deny rule, it is testing this distinction.
+<Callout type="tip" title="What gives it away">
+Blocking one address takes a deny rule, so it takes a network ACL. If requests get in but the
+replies do not get out, a network ACL is missing a rule. Security groups have no deny rules and
+always let replies through.
 </Callout>
 
 ## AWS WAF filters web requests
 
-AWS WAF is a web application firewall. It inspects the HTTP and HTTPS requests
-sent to your web-facing resources and lets you allow, block, or count them based
-on conditions you define. Because it reads the request itself, it operates at the
-application layer, often called layer 7, and it can act on traits like the source
-IP address, the country of origin, header values, and strings in the request. It
-includes protections against common web attacks such as SQL injection and
-cross-site scripting.
+AWS WAF is a web application firewall. It reads the HTTP and HTTPS requests sent to your application
+and allows, blocks, or counts them by rules you set. A rule can look at the IP address, the country,
+a header, or text in the request. This is layer 7, the application layer. WAF protects against
+common web attacks such as SQL injection and cross-site scripting.
 
-You do not have to write every rule yourself. The rules a resource uses live in
-a web ACL, and you can add AWS Managed Rules rule groups to it: curated,
-ready-to-use rule sets that AWS writes and maintains, with more available from
-AWS Marketplace sellers.
+The rules live in a web ACL. You can write your own or add AWS Managed Rules, which are ready-made
+sets that AWS writes and maintains. Sellers on AWS Marketplace offer more.
 
-WAF attaches to the services that front your applications, including Amazon
-CloudFront, Application Load Balancer, and Amazon API Gateway. Reach for WAF when
-the threat is malicious or unwanted web requests rather than raw network floods.
+WAF attaches to the services in front of your application, such as Amazon CloudFront, Application
+Load Balancer, and Amazon API Gateway.
 
-## AWS Shield defends against DDoS
+## AWS Shield stops DDoS attacks
 
-A distributed denial of service attack tries to overwhelm a target with traffic.
-AWS Shield is the service that defends against it, and it comes in two tiers.
-Shield Standard is included automatically at no extra cost and guards against
-common network and transport layer attacks for all AWS customers. Shield Advanced
-is a paid subscription that adds expanded protection, including at the application
-layer, for resources such as EC2 instances, Elastic Load Balancing, CloudFront,
-and Route 53, plus richer attack visibility and access to a dedicated response
-team. It also includes DDoS cost protection: if an attack drives a usage spike
-that scales up protected EC2, Elastic Load Balancing, CloudFront, Global
-Accelerator, or Route 53 resources, you can request service credits for the
-charges that spike caused.
+In a distributed denial of service (DDoS) attack, somebody floods a target with traffic until it
+cannot answer. AWS Shield defends against that. It has two tiers.
 
-<Callout type="note" title="Standard is free, Advanced is paid">
-Every AWS account already has Shield Standard at no charge. You pay only when you
-subscribe to Shield Advanced for its expanded coverage and support. A question
-naming automatic, no-cost DDoS protection is describing Shield Standard.
-</Callout>
+- **Shield Standard** is on for every AWS customer, costs nothing extra, and covers common attacks
+  on the network and transport layers.
+- **Shield Advanced** is a paid subscription. It adds protection up to the application layer for
+  EC2, Elastic Load Balancing, CloudFront, Route 53, and Global Accelerator. You see more about an
+  attack and can call on a response team. If an attack makes those resources scale up, you can ask
+  for service credits for what it cost.
 
-## AWS Firewall Manager applies protections across accounts
+A question about automatic DDoS protection at no cost means Shield Standard.
 
-AWS Firewall Manager centrally configures and maintains protections across the
-accounts and resources in an AWS Organizations organization, among them AWS WAF
-rules, Shield Advanced protections, and VPC security groups and network ACLs.
-You set a policy up once and Firewall Manager applies it automatically as new
-accounts and resources appear. Reach for it when the problem is consistency
-across many accounts rather than protecting one application.
+## AWS Firewall Manager covers many accounts
 
-## What to take away
+AWS Firewall Manager sets WAF rules, Shield Advanced protections, security groups, and network ACLs
+across all the accounts in an AWS Organizations organization. You write a policy once, and it
+applies to new accounts and resources as they appear. Use it when many accounts have to follow the
+same rules.
 
-The core comparison is security groups, stateful and instance level with allow
-rules only, against network ACLs, stateless and subnet level with allow and deny
-rules in number order. On top of that, WAF filters web requests at layer 7 for
-services like CloudFront and load balancers, Shield defends against DDoS with a
-free Standard tier and a paid Advanced tier, and Firewall Manager rolls those
-protections out consistently across every account in an organization. Knowing
-which tool acts at which layer, and which one spans accounts, is the goal here.
+## In short
+
+- Bad web requests: AWS WAF.
+- Floods of traffic: AWS Shield.
+- The same protection in every account: AWS Firewall Manager.
