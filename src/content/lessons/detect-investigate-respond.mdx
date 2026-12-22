@@ -1,6 +1,6 @@
 ---
 title: "Detecting, Investigating, and Auditing Activity"
-description: "CloudTrail, Config, GuardDuty, Inspector, Security Hub, Macie, and Detective, and how to tell these commonly confused services apart."
+description: "What CloudTrail, Config, GuardDuty, Inspector, Macie, Security Hub, and Detective each do, and how to tell them apart in a question."
 domain: 2
 order: 4
 services:
@@ -17,106 +17,79 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-Protecting an account is not only about blocking traffic; it is about seeing what
-happened, spotting threats, and investigating them. AWS groups several services
-around this work, and the exam tends to test whether you can match a service to
-its job. The three that get confused most often are CloudTrail, Config, and
-GuardDuty, so pin those down first.
+These seven services tell you what happened in your account, whether somebody is attacking it, and
+what to fix. Each one answers a different question.
 
-## CloudTrail records what was done
+| The question | The service |
+| --- | --- |
+| Who did this, and when? | AWS CloudTrail |
+| How is this set up, and does it follow our rules? | AWS Config |
+| Is somebody attacking us? | Amazon GuardDuty |
+| Do our servers have known weaknesses? | Amazon Inspector |
+| Is there sensitive data in our S3 buckets? | Amazon Macie |
+| Can we see all the findings in one place? | AWS Security Hub |
+| What caused this finding? | Amazon Detective |
 
-AWS CloudTrail records the actions taken in your account as events. When a user,
-a role, or an AWS service makes a call through the console, the CLI, or an SDK,
-CloudTrail captures who did it, what they did, and when. It exists for auditing,
-governance, and compliance: the question CloudTrail answers is "who made this
-API call?"
+## AWS CloudTrail
 
-CloudTrail is on from the start: Event history is available automatically when
-you create an account, and it gives you a viewable, searchable, downloadable
-record of the past 90 days of management events in a Region. It is not a
-permanent archive. When activity has to be kept and analyzed beyond that window,
-create a trail that delivers events to an Amazon S3 bucket.
+CloudTrail records the actions taken in your account as events. It notes who did what, and when,
+whether they used the console, the CLI, or an SDK. Companies keep it for auditing, governance, and
+compliance.
 
-## Config records how resources are set up
+It is on from the start. The Event history shows the past 90 days of management events in a Region,
+and you can search and download it. To keep events longer, create a trail, which saves them to an
+Amazon S3 bucket.
 
-AWS Config tracks the configuration of your resources and how it changes over
-time. It records the settings of things like EC2 instances, security groups, and
-S3 buckets, and keeps a history so you can see how a resource was configured at
-any past point. With Config rules, it evaluates resources against the settings
-you want and flags any that are noncompliant. The question Config answers is
-"how is this resource configured, and does it meet my rules?"
+## AWS Config
 
-<Callout type="key" title="CloudTrail versus Config versus GuardDuty">
-CloudTrail logs actions: who did what. Config tracks resource configuration and
-compliance: how things are set up. GuardDuty detects threats: signs of malicious
-activity. A scenario about an audit trail of API calls is CloudTrail; about
-resource settings or compliance drift is Config; about detecting an attack is
+Config records the settings of your resources, such as EC2 instances, security groups, and S3
+buckets, and keeps their history. You can see how a resource was configured at any past point.
+Config rules compare the settings with what you want and flag every resource that does not comply.
+
+<Callout type="key" title="CloudTrail, Config, or GuardDuty?">
+An action somebody took: CloudTrail. A setting, or a rule about settings: Config. An attack:
 GuardDuty.
 </Callout>
 
-## GuardDuty detects threats
+## Amazon GuardDuty
 
-Amazon GuardDuty is a threat detection service that continuously monitors your
-account for malicious or unauthorized activity. It analyzes data sources such as
-CloudTrail management events, VPC flow logs, and DNS logs, and applies threat
-intelligence and machine learning to spot suspicious behavior, like compromised
-credentials or unusual API patterns. When it finds something, it produces a
-security finding for you to act on. You do not feed it rules; you turn it on and
-it watches.
+GuardDuty is a threat detection service. It watches your account all the time for malicious or
+unauthorized activity. It reads CloudTrail management events, VPC flow logs, and DNS logs, and uses
+threat intelligence and machine learning to spot trouble, such as stolen credentials or unusual API
+calls. When it finds something, it creates a security finding. You only turn it on. There are no
+rules to write.
 
-## Inspector checks for vulnerabilities
+## Amazon Inspector
 
-Amazon Inspector is a vulnerability management service. It automatically scans
-workloads for software vulnerabilities and unintended network exposure, covering
-EC2 instances, container images in Amazon ECR, and Lambda functions. Where
-GuardDuty asks "is something attacking me right now?", Inspector asks "do my
-resources have known weaknesses that could be exploited?" It produces a finding
-for each issue, with details and remediation guidance.
+Inspector scans for software vulnerabilities and for network exposure that nobody intended. It
+covers EC2 instances, container images in Amazon ECR, and Lambda functions. Each issue becomes a
+finding with advice on how to fix it.
 
-## Macie finds sensitive data in S3
+GuardDuty tells you about an attack that is going on. Inspector tells you about a weakness that
+somebody could use.
 
-Amazon Macie is a data security service that discovers sensitive data using
-machine learning and pattern matching. It focuses on Amazon S3: it builds an
-inventory of your buckets, evaluates them for security and access control, and
-detects sensitive data such as personally identifiable information. If it finds a
-bucket that is too open or an object holding sensitive data, it raises a finding.
-When a question mentions discovering PII or protecting sensitive data in S3,
-think Macie.
+## Amazon Macie
 
-## Security Hub aggregates the findings
+Macie finds sensitive data in Amazon S3, such as personally identifiable information (PII), with
+machine learning and pattern matching. It also checks your buckets and tells you when one is too
+open.
 
-Each service above produces its own findings, and AWS Security Hub pulls them
-together. It gives you a single, comprehensive view of your security state,
-collecting and prioritizing findings from services like GuardDuty, Inspector, and
-Macie, along with supported partner products. It also runs automated checks
-against security standards and best practices. Security Hub is the single pane of
-glass that answers "what is my overall security posture?"
+## AWS Security Hub
 
-AWS documentation now writes this capability as AWS Security Hub CSPM, short for
-Cloud Security Posture Management. The exam uses the shorter name, AWS Security
-Hub. Both point at the same service and the same job.
+Security Hub collects the findings of GuardDuty, Inspector, Macie, and partner products, and puts
+the most important ones first. It also checks your account against security standards and best
+practices.
 
-## Detective investigates the root cause
+AWS documentation now calls this AWS Security Hub CSPM, short for Cloud Security Posture Management.
+The exam guide uses the shorter name.
 
-Once you have a finding, Amazon Detective helps you investigate it. It
-automatically collects log data from your resources, including CloudTrail and VPC
-flow logs, and ingests GuardDuty findings, then uses machine learning and graph
-analysis to build interactive visualizations of how resources behaved over time.
-That lets you trace a finding back to its root cause and understand the scope of
-an incident.
+## Amazon Detective
 
-<Callout type="note" title="Detect, aggregate, investigate">
-GuardDuty, Inspector, and Macie detect issues. Security Hub aggregates and
-prioritizes them in one place. Detective is where you dig into a finding to find
-the root cause. Keeping those three roles separate untangles most questions in
-this group.
+Detective is for the moment after a finding. It collects CloudTrail logs, VPC flow logs, and
+GuardDuty findings, and shows how your resources behaved over time. From there you can trace a
+finding to its root cause and see how far the problem spread.
+
+<Callout type="note" title="Find, collect, explain">
+GuardDuty, Inspector, and Macie find problems. Security Hub collects them in one place. Detective
+helps you explain one of them.
 </Callout>
-
-## What to take away
-
-Anchor on the three that are confused most: CloudTrail logs API actions, Config
-tracks resource configuration and compliance, and GuardDuty detects threats.
-Around them, Inspector scans for vulnerabilities, Macie finds sensitive data in
-S3, Security Hub aggregates findings into one view and checks them against
-standards, and Detective investigates a finding to its root cause. Match the
-service to the job and this domain becomes straightforward.
