@@ -16,7 +16,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The email address and password used to create an AWS account belong to the AWS account root user, the single sign-in identity that begins with complete access to all AWS services and resources in the account. Its access is not limited to billing data, it is not confined to only the services explicitly granted by an administrator, and unlike an IAM user it does not start with no permissions or wait for a policy.",
+      "The email address and password you open an AWS account with belong to the root user, which has complete access to everything in the account. Its access is not limited to billing data, it is not confined to only the services explicitly granted by an administrator, and unlike an IAM user it does not start with no permissions or wait for a policy.",
     reference: {
       label: "AWS account root user",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
@@ -39,7 +39,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS strongly recommends that you do not use the root user for everyday tasks and that you safeguard its credentials, using it only for the tasks that only the root user can perform. Using it for daily administration contradicts that guidance, and MFA makes root sign-in safer but does not make the root user suitable for daily tasks. Trying to delete it is also wrong; the root user cannot be deleted.",
+      "Keep the root user for the few tasks that only it can do, and keep its credentials safe the rest of the time. Using it for daily administration contradicts that guidance, and MFA makes root sign-in safer but does not make the root user suitable for daily tasks. Trying to delete it is also wrong; the root user cannot be deleted.",
     reference: {
       label: "AWS account root user",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
@@ -62,7 +62,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Because the root user can perform privileged actions, AWS recommends securing its sign-in with MFA as a second factor beyond the email and password. AWS specifically recommends not creating access keys for the root user, and you cannot attach an identity-based policy to the root user. The IAM account password policy does not apply to the root user password, and a password rule would not add a second factor in any case.",
+      "The root user can do anything, so AWS recommends MFA as a second factor beyond its email and password. AWS specifically recommends not creating access keys for the root user, and you cannot attach an identity-based policy to the root user. The IAM account password policy does not apply to the root user password, and a password rule would not add a second factor in any case.",
     reference: {
       label: "Root user best practices for your AWS account",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
@@ -132,7 +132,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Changing account settings such as the email or root password on a standalone account, and restoring permissions when the sole administrator has locked themselves out, are both root-only tasks AWS lists. Launching EC2 instances, creating S3 buckets, and managing group membership are ordinary actions any suitably permissioned IAM identity can do.",
+      "On a standalone account only the root user can change the root password, and only the root user can help the sole administrator who removed their own access. Launching EC2 instances, creating S3 buckets, and managing group membership are ordinary actions any suitably permissioned IAM identity can do.",
     reference: {
       label: "Tasks that require root user credentials",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
@@ -155,7 +155,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "An IAM user is an entity you create in your AWS account to represent the person or workload that uses it to interact with AWS, and it consists of a name and credentials. A group is a collection of users rather than a single identity, an access key is a credential an IAM user can hold for programmatic calls rather than an identity itself, and a resource-based policy is a permissions document, not an identity.",
+      "An IAM user stands for one person or workload that uses AWS, and it has a name and credentials of its own. A group is a collection of users rather than a single identity, an access key is a credential an IAM user can hold for programmatic calls rather than an identity itself, and a resource-based policy is a permissions document, not an identity.",
     reference: {
       label: "IAM users",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
@@ -363,7 +363,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that user groups cannot be nested; a group can contain only users, not other IAM groups. Groups cannot be nested five levels deep, nesting is not enabled by matching policies, and users cannot inherit a parent group's policies through a nested group, because IAM provides no group nesting at all.",
+      "User groups cannot be nested, so a group can contain users but not other groups. Groups cannot be nested five levels deep, nesting is not enabled by matching policies, and users cannot inherit a parent group's policies through a nested group, because IAM provides no group nesting at all.",
     reference: {
       label: "IAM user groups: important characteristics",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
@@ -386,7 +386,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS notes that when a person changes jobs you can remove them from their old groups and add them to new ones instead of editing their permissions directly. You do not delete and recreate the user from scratch with new policies, no one is converted to the root user, and a permissions boundary only caps the maximum permissions a user can have without granting any on its own.",
+      "When people change jobs, you move them to other groups, and their permissions change with the group. You do not delete and recreate the user from scratch with new policies, no one is converted to the root user, and a permissions boundary only caps the maximum permissions a user can have without granting any on its own.",
     reference: {
       label: "IAM user groups",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
@@ -572,7 +572,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "When no statement allows an action, the absence of an allow is an implicit deny and the request is denied. The action is not allowed merely because nothing explicitly denies it, the request does not fall back to the root user's permissions, and an absent allow is not silently limited to read operations.",
+      "When no statement allows an action, the absence of an allow is an implicit deny and the request is denied. The action is not allowed just because nothing denies it, the request does not fall back to the root user's permissions, and an absent allow is not silently limited to read operations.",
     reference: {
       label: "How AWS evaluates requests to allow or deny access",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
@@ -623,7 +623,7 @@ export const domain2IamBasics: Question[] = [
       d: "Federation lets users from an external identity provider sign in to AWS; it does not decide how much permission to grant.",
     },
     explanation:
-      "Granting only the permissions required to perform a task is the principle of least privilege, which AWS recommends as a best practice. Separation of duties is a related but separate principle that splits tasks among different people, shared responsibility describes the split of security duties between AWS and the customer, and federation lets users from an external identity provider sign in to AWS.",
+      "Least privilege means granting only the permissions that a task needs. Separation of duties is a related but separate principle that splits tasks among different people, shared responsibility describes the split of security duties between AWS and the customer, and federation lets users from an external identity provider sign in to AWS.",
     reference: {
       label: "Apply least-privilege permissions",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
@@ -646,7 +646,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS advises starting with a minimum set of permissions and granting additional permissions as necessary, which is more secure than starting too broad and tightening later. Beginning with full admin access works against least privilege, AWS managed policies might not grant least privilege for a specific use case because every customer can use them, and service control policies do not grant permissions at all, so relying on them alone leaves users with none.",
+      "Starting with few permissions and adding more when they are needed is safer than starting broad and tightening later. Beginning with full admin access works against least privilege, AWS managed policies might not grant least privilege for a specific use case because every customer can use them, and service control policies do not grant permissions at all, so relying on them alone leaves users with none.",
     reference: {
       label: "Grant least privilege",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
@@ -697,7 +697,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "A policy attached to a resource such as an S3 bucket and specifying who has access and what they can do is a resource-based policy; an S3 bucket policy is the most common example. Identity-based policies attach to identities, a permissions boundary caps an identity's maximum permissions, and a service control policy sets guardrails across accounts in an organization.",
+      "A policy that is attached to a resource and says who has access to it is a resource-based policy, and an S3 bucket policy is the usual example. Identity-based policies attach to identities, a permissions boundary caps an identity's maximum permissions, and a service control policy sets guardrails across accounts in an organization.",
     reference: {
       label: "Identity-based policies and resource-based policies",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html",
@@ -767,7 +767,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Using groups to assign permissions and managing group membership scales cleanly as people change roles, which is why AWS describes user groups as making permissions easier to manage for multiple users at once. Per-user inline policies are hard to maintain at scale, a separate role for each developer with copied policies repeats the same per-person upkeep that groups avoid, and service control policies only set maximum permissions without granting any.",
+      "With groups you set the permissions once, and only change who is in the group as people come, go, and switch jobs. Per-user inline policies are hard to maintain at scale, a separate role for each developer with copied policies repeats the same per-person upkeep that groups avoid, and service control policies only set maximum permissions without granting any.",
     reference: {
       label: "IAM user groups",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
@@ -841,7 +841,7 @@ export const domain2IamBasics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends that human users assume IAM roles, commonly through federation with an identity provider, so they use temporary credentials instead of long-term ones. Permanent per-user access keys conflict with that best practice, updating access keys is AWS advice only for cases that must keep long-term credentials, and keys stored in AWS Secrets Manager are still long-term credentials.",
+      "People should assume IAM roles, usually by signing in through an identity provider, so that they get temporary credentials instead of long-term ones. Permanent per-user access keys conflict with that best practice, updating access keys is AWS advice only for cases that must keep long-term credentials, and keys stored in AWS Secrets Manager are still long-term credentials.",
     reference: {
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
