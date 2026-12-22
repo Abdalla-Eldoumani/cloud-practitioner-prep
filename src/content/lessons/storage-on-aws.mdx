@@ -108,9 +108,11 @@ retention.
 
 Amazon Elastic Block Store provides block storage volumes for use with EC2
 instances. You attach a volume to an instance and use it like a local hard drive,
-to store files or install applications. A volume lives in one Availability Zone
-and is automatically replicated within that zone to guard against component
-failure. EBS is the disk behind an EC2 instance, distinct from S3's object model.
+to store files or install applications. By default a volume lives in one
+Availability Zone and is automatically replicated within that zone to guard against
+component failure, and it can only be attached to an instance in the same zone. A
+multi-AZ volume also keeps a synchronized copy in a second zone. EBS is the disk
+behind an EC2 instance, distinct from S3's object model.
 
 Volume types fall into two categories. SSD-backed volumes are for transactional
 work with frequent small reads and writes, where IOPS is the dominant attribute.
