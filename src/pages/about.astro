@@ -1,148 +1,69 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { EXAM } from "@/lib/constants";
+import { ALL_QUESTIONS } from "@/data/questions";
+import { ALL_SERVICES } from "@/data/services";
 
-const examGuide =
-  "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html";
-const certPage =
-  "https://aws.amazon.com/certification/certified-cloud-practitioner/";
 const repo = "https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep";
 ---
 
 <BaseLayout
-  title="About"
-  description="About this free, open-source AWS Cloud Practitioner (CLF-C02) study site: how the original practice questions are written and verified, and how scoring works."
+  title="About this site"
+  description="Who makes this free AWS Cloud Practitioner study site, where its facts and questions come from, and what it does with your data."
 >
-  <div class="mx-auto max-w-2xl">
-    <p class="t-mono-sm uppercase" style="color: var(--kicker-ink)">
-      About · independent · open source
-    </p>
-    <h1 class="t-page mt-3 text-ink-1">About this project</h1>
-    <p class="t-prose mt-5 text-ink-2">
-      A free, open-source way to learn AWS fundamentals and prepare for the
-      Certified Cloud Practitioner exam, built so a focused week of study is
-      enough to walk in ready.
-    </p>
-
-    <section class="mt-8 rounded-r-r2 border-l-[3px] px-5 py-4" style="background: var(--ground-2); border-color: var(--blueprint)">
-      <h2 class="t-mono-label" style="color: var(--kicker-ink)">Note — not affiliated with AWS</h2>
-      <p class="t-note mt-2 text-ink-2">
-        This is an independent study aid. It is not affiliated with, authorized
-        by, sponsored by, or endorsed by Amazon Web Services in any way, and it
-        is not an AWS partner or official training provider. AWS, Amazon Web
-        Services, and Certified Cloud Practitioner are trademarks of
-        Amazon.com, Inc. or its affiliates, used here only to describe the exam
-        this material prepares for. The lessons and questions are independent
-        study material, not official AWS content.
+  <h1 class="t-page">About this site</h1>
+  <p class="t-lead mt-4 max-w-[42rem]">
+    I'm Abdalla Eldoumani. I made this to pass the AWS Cloud Practitioner exam myself, and it is free for anyone else who
+    has to.
+  </p>
+  <div class="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
+    <section>
+      <h2 class="t-title">Why cards</h2>
+      <p class="mt-2">
+        The exam is wide and not deep. It names {ALL_SERVICES.length} services and wants one or two facts about most of
+        them. That fits on index cards. So the week is made of short runs, and every card asks you something before you
+        move on.
       </p>
     </section>
-
-    <section class="mt-8">
-      <h2 class="t-title text-[21px] text-ink-1">How the questions are made</h2>
-      <p class="t-note mt-2.5 text-ink-2">
-        Every practice question is original, written to test the concepts in the
-        published exam guide. None of it is copied from the real exam, and none
-        of it comes from leaked or shared exam content. Each answer explanation
-        links to current AWS documentation so you can verify it and read deeper.
+    <section>
+      <h2 class="t-title">Where the facts come from</h2>
+      <p class="mt-2">
+        The AWS documentation. Every card and every answer links to the page it was checked against, and the bottom of
+        each page says when that was last done. AWS changes things, so if you find something out of date,{" "}
+        <a class="link" href={`${repo}/issues/new`} rel="noopener" target="_blank">tell me</a>.
       </p>
     </section>
-
-    <section class="mt-8">
-      <h2 class="t-title text-[21px] text-ink-1">How scoring works here</h2>
-      <p class="t-note mt-2.5 text-ink-2">
-        Results show a raw percentage and a per-domain breakdown, plus an honest
-        readiness band: building, on track, or exam ready. The bands sit above
-        the rough passing line on purpose, so a green result means real
-        readiness rather than a bare pass.
-      </p>
-      <p class="t-note mt-2.5 text-ink-2">
-        These are study signals, not the official score. The real exam reports a
-        scaled score from 100 to 1000 with a passing mark of {
-          EXAM.passingScaledScore
-        }, calculated by AWS using a method that is not a simple percentage. This
-        site never claims to reproduce that scaled score.
+    <section>
+      <h2 class="t-title">The questions</h2>
+      <p class="mt-2">
+        There are {ALL_QUESTIONS.length}, all written for this site from the public exam guide and the documentation.
+        None come from the real exam.
       </p>
     </section>
-
-    <section class="mt-8">
-      <h2 class="t-title text-[21px] text-ink-1">The exam at a glance</h2>
-      <ul class="t-note mt-3 flex flex-col gap-2 text-ink-2">
-        <li>
-          Exam code {EXAM.code}, the current version of the Cloud Practitioner
-          exam.
-        </li>
-        <li>
-          {EXAM.questionCount} questions in total. {EXAM.scoredCount} are scored;
-          the other 15 are unscored and are not identified during the exam.
-        </li>
-        <li>
-          90 minutes, with multiple-choice and multiple-response question types.
-        </li>
-        <li>
-          Scaled score from 100 to 1000, passing at {EXAM.passingScaledScore}.
-          Scoring is compensatory, so a strong overall score can offset a weaker
-          domain.
-        </li>
-        <li>
-          The certification is valid for {EXAM.validityYears} years.
-        </li>
-      </ul>
-      <p class="t-body-sm mt-3 text-ink-3">
-        Sources:{" "}
-        <a
-          href={examGuide}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="underline underline-offset-2 transition-colors hover:text-ink-1" style="color: var(--kicker-ink)"
-        >
-          official {EXAM.code} exam guide
-        </a>{" "}
-        and the{" "}
-        <a
-          href={certPage}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="underline underline-offset-2 transition-colors hover:text-ink-1" style="color: var(--kicker-ink)"
-        >
-          certification page
-        </a>. Always confirm current details with AWS before you book, since
-        exam policies can change.
+    <section>
+      <h2 class="t-title">The scores</h2>
+      <p class="mt-2">
+        Plain percentages: right answers out of all the answers. The real exam gives a scaled score that AWS works out in
+        its own way, and this site does not guess at it.
       </p>
     </section>
-
-    <section class="mt-8">
-      <h2 class="t-title text-[21px] text-ink-1">Open source and self-hostable</h2>
-      <p class="t-note mt-2.5 text-ink-2">
-        This whole site is open source under the MIT license, and you can run
-        your own copy. It builds to static files with no backend, no database,
-        and no accounts, so you can clone the repository and deploy it for free
-        to Vercel or any static host, or run it locally. Your study progress
-        stays in your own browser and never leaves your device.
+    <section>
+      <h2 class="t-title">Your data</h2>
+      <p class="mt-2">
+        There is no account, no tracking, and no server that knows you. What you have done is kept in your own browser.
+        You can <a class="link" href="/progress">save it as a file or erase it</a>.
       </p>
-      <p class="t-note mt-2.5 text-ink-2">
-        Contributions are welcome: new lessons, more practice questions, and
-        corrections. If you find a claim that no longer matches the AWS
-        documentation, please open an issue.
-      </p>
-      <a
-        href={repo}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secondary mt-4 inline-block"
-      >
-        View the source on GitHub
-      </a>
     </section>
-
-    <section class="mt-10 rounded-r3 border border-line-1 bg-ground-1 px-5 py-4.5 sm:px-6">
-      <p class="t-mono-label" style="color: var(--kicker-ink)">Colophon</p>
-      <div class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 font-mono text-[11.5px]">
-        <span class="text-ink-3">STACK</span><span class="text-ink-2">Astro · Tailwind v4 · React islands</span>
-        <span class="text-ink-3">STORAGE</span><span class="text-ink-2">localStorage only — no accounts, no tracking</span>
-        <span class="text-ink-3">TYPE</span><span class="text-ink-2">Archivo · Literata · Sometype Mono (Fontsource)</span>
-        <span class="text-ink-3">LICENSE</span><span class="text-ink-2">MIT · source on GitHub</span>
-        <span class="text-ink-3">VERIFIED</span><span class="text-ink-2">Facts checked against AWS docs</span>
-      </div>
+    <section>
+      <h2 class="t-title">The code</h2>
+      <p class="mt-2">
+        <a class="link" href={repo} rel="noopener" target="_blank">It is all on GitHub</a>, under the MIT license. You can
+        run your own copy, or turn it into one for another exam. Corrections and new questions are welcome.
+      </p>
     </section>
   </div>
+  <p class="t-small mt-14 max-w-[44rem] border-t border-line-1 pt-6 text-ink-2">
+    Not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS, Amazon Web Services, and AWS Certified
+    Cloud Practitioner are trademarks of Amazon.com, Inc. or its affiliates, used here only to say which exam this is for.
+    The site is set in Gabarito and in Atkinson Hyperlegible Next, which the Braille Institute drew to be easy to read.
+  </p>
 </BaseLayout>
