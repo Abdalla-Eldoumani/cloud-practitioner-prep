@@ -1,11 +1,7 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: Customer Enablement. In-scope set: AWS Support (tagged D4,
-// Billing, Pricing, and Support). The entry names the four plans and what the
-// retired names became, because older practice material still uses them; the
-// per-plan comparison is taught in the support lesson. Authored against the
-// official in-scope appendix; the entry carries a sourced reference and a
-// lastVerified date. Expected ids: see expected-manifest.ts.
+// Says what the retired plans became, because older practice material still uses their
+// names.
 export const customerEnablement: ServiceEntry[] = [
   {
     id: "aws-support",
