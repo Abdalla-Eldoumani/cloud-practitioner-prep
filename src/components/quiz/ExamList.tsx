@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useModalDialog } from "@/components/navigation/useModalDialog";
 import type { SavedExam } from "@/lib/exam-save";
 
@@ -16,12 +16,7 @@ interface Props {
 export default function ExamList({ exam, open, at, onShow, onClose, onHandIn }: Props) {
   const dialog = useRef<HTMLDivElement>(null);
   const keep = useRef<HTMLButtonElement>(null);
-  useModalDialog({ open: true, dialogRef: dialog, initialFocusRef: keep });
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  useModalDialog({ open: true, onClose, dialogRef: dialog, initialFocusRef: keep });
 
   const flags = exam.flags.filter((id) => exam.questionIds.includes(id)).length;
 
