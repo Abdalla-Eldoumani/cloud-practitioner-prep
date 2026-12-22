@@ -1,15 +1,6 @@
 import type { Question } from "../../lib/types";
 
-// Domain 4: Billing, Pricing, and Support, pricing cluster. Original practice
-// questions written to test the exam-guide concepts. These are not real exam
-// items. Every fact is verified against current AWS documentation; each
-// question cites the page that backs its answer. Includes the EC2 purchasing and
-// tenancy questions, which the exam guide files under 4.1 rather than Domain 3,
-// and the cost drivers that shape a bill: compute, storage, and data transfer.
-//
-// Ids keep their historical d4-pricing-, d3-ec2-, and d1-econ- prefixes
-// deliberately: an id is a stable key in a learner's saved progress, so it
-// survives a move between files.
+// Includes the ways to buy EC2, which the exam guide puts under 4.1.
 export const domain4Pricing: Question[] = [
   {
     id: "d4-pricing-01",
