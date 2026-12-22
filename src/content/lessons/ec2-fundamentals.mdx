@@ -1,6 +1,6 @@
 ---
 title: "Amazon EC2 Fundamentals"
-description: "Virtual servers you launch in minutes, the instance families and sizes, and the purchase options that decide how much they cost."
+description: "How Amazon EC2 instances work, what an AMI is, what happens when you stop one, the instance families, and the seven ways to pay for them."
 domain: 3
 order: 0
 services:
@@ -23,136 +23,102 @@ import CoreServicesDiagram, { meta as coreServicesMeta } from "@/components/diag
 import { buildCoreServicesGroups } from "@/components/diagrams/core-services-map";
 import KnowledgeCheck from "@/components/diagrams/KnowledgeCheck";
 
-Amazon EC2 gives you virtual servers, called instances, that you can launch,
-stop, and terminate in minutes. You pay primarily while an instance runs. EC2 is
-the service people picture first when they think of the cloud, and it anchors the
-compute part of the exam.
-
-EC2 is one service in a wider map. Before going deeper, here are the core service
-categories the exam covers and a flagship service or two in each, so you can see
-where EC2 sits among them.
+Amazon EC2 gives you virtual servers, called instances. You launch, stop, and terminate them in
+minutes, and you pay mainly while they run. The map below shows where EC2 sits among the other core
+services.
 
 <CoreServicesDiagram client:visible groups={buildCoreServicesGroups()} />
 
 <KnowledgeCheck client:visible {...coreServicesMeta.check} />
 
-## How EC2 works under the hood
+## How EC2 works
 
-Many virtual machines share one physical host. A piece of software called a
-hypervisor keeps them isolated so one tenant cannot see or disturb another. AWS
-operates the host and the hypervisor. You choose the operating system, install
-your software, and decide how the instance connects to the network.
+Many virtual machines share one physical server. A piece of software called a hypervisor keeps them
+apart, so one customer cannot see or disturb another. AWS runs the server and the hypervisor. You
+choose the operating system, install your software, and decide how the instance connects to the
+network.
 
 ### Amazon Machine Images
 
-An Amazon Machine Image (AMI) is the image that provides the software required
-to set up and boot an instance: the operating system plus anything preinstalled
-on top of it. You must specify one at launch. An AMI is specific to a Region, an
-operating system, and a processor architecture, so there are AMIs for Linux and
-for Windows alike. Launching from an AMI does not consume it, so you can start
-many identical instances from one, and you can create your own AMI from an
-instance you have configured.
+An Amazon Machine Image (AMI) is what an instance starts from: the operating system and anything
+installed on top of it. You have to pick one at launch. An AMI belongs to one Region, one operating
+system, and one processor architecture. You can start any number of identical instances from the
+same AMI, and you can make your own from an instance you have set up.
 
-Three other launch inputs are easy to confuse. User data is a script you pass at
-launch so the instance configures itself without you logging in. Instance
-metadata is data about the running instance, such as its instance id or
-Availability Zone. A key pair is the credential that proves your identity when
-you connect. By default a user data script runs only on the first boot; running
-it on later reboots or starts takes extra configuration, such as the persist
-flag.
+Three other names are easy to mix up.
+
+- **User data** is a script that runs when an instance starts for the first time, so that it sets
+  itself up. Running it again on later starts takes extra configuration.
+- **Instance metadata** is information about the running instance, such as its ID or its
+  Availability Zone.
+- **A key pair** proves who you are when you connect to the instance.
 
 ### Reboot, stop, terminate
 
-The three lifecycle actions differ in what survives. A reboot is an operating
-system restart: the instance stays on the same host and keeps its public DNS
-name, its addresses, and any data on instance store volumes. Stopping and
-starting typically moves the instance to a new host, so it comes back with a new
-public IPv4 address and its instance store data erased. Terminating is
-permanent: the instance is deleted and cannot be recovered or started again.
+- **Reboot** restarts the operating system. The instance stays on the same host and keeps its
+  addresses and the data on its instance store.
+- **Stop and start** usually moves it to another host. It comes back with a new public IPv4 address,
+  and the data on its instance store is erased.
+- **Terminate** deletes it for good.
 
-<Callout type="note" title="Stopping versus storage cost">
-Stopping an instance stops its compute charges. An attached EBS volume can still
-cost money for storage until you delete it. The exam likes this distinction.
-</Callout>
+A stopped instance has no compute charge, but an EBS volume attached to it still costs money for
+storage until you delete the volume.
 
-### Ways to reach AWS
+### Ways to use AWS
 
-Everything is driven by an API. You can click through the console to learn, run
-commands through the CLI to automate, or call the service from code with an SDK.
-The console is fine for one-off tasks; automation is how real fleets are managed.
+Everything on AWS is done through an API, and there are four common ways to call it.
 
-A fourth way is infrastructure as code. AWS CloudFormation provisions AWS
-resources from a declarative template written in JSON or YAML and manages the
-related resources it creates as a single unit called a stack, so you create,
-update, and delete the whole collection together. The AWS Cloud Development Kit
-(AWS CDK) lets you define the same infrastructure in a general-purpose
-programming language such as TypeScript or Python, then deploys it through
-CloudFormation.
+- **The console,** in a browser. It is good for looking around and for one-off tasks.
+- **The CLI,** from a terminal or a script.
+- **An SDK,** from your own code.
+- **Infrastructure as code.** AWS CloudFormation creates resources from a template in JSON or YAML
+  and manages them together as one unit, called a stack. With the AWS Cloud Development Kit (AWS
+  CDK) you describe the same thing in a programming language such as TypeScript or Python, and it
+  deploys through CloudFormation.
 
 <Callout type="tip" title="Once, or again and again">
-The exam asks you to choose between a one-time operation and a repeatable process.
-Trying something out or changing one setting today: use the console. The same setup in
-several Regions or accounts, or every week: write it as a template or a script, so it
-comes out the same each time.
+Trying something out or changing one setting today: the console. The same setup in several Regions
+or accounts, or every week: a template or a script, so that it comes out the same each time.
 </Callout>
 
-## Instance families and sizing
+## Instance families
 
-AWS groups instances into families tuned for different work:
+- **General purpose:** a balance of compute, memory, and networking.
+- **Compute optimized:** CPU-heavy work, such as batch processing.
+- **Memory optimized:** large datasets kept in memory.
+- **Accelerated computing:** GPUs and other hardware accelerators, for graphics and machine
+  learning.
+- **Storage optimized:** work that needs very fast local disks.
+- **HPC optimized:** high-performance computing at scale.
 
-- General purpose: a balance of compute, memory, and networking.
-- Compute optimized: for CPU-heavy work such as batch processing.
-- Memory optimized: for large in-memory datasets.
-- Accelerated computing: GPUs and other hardware accelerators for graphics and
-  machine learning.
-- Storage optimized: for workloads that need high local disk throughput.
-- HPC optimized: purpose built for running high-performance computing workloads
-  at scale.
+Picking the family and size that fit the work is called rightsizing. You can change both later.
 
-Right-sizing means picking the family and size that fit the workload, then
-adjusting later as needs change. You are not locked into your first choice.
+## Ways to pay
 
-## EC2 purchase options
+- **On-Demand:** pay by the second or hour while an instance runs, with no commitment. For short or
+  unpredictable work.
+- **Savings Plans:** commit to an amount of spending per hour for one or three years and get a large
+  discount. A Compute Savings Plan also covers Fargate and Lambda. An EC2 Instance Savings Plan has
+  a bigger discount, for one instance family in one Region.
+- **Reserved Instances:** commit to a specific instance configuration for one or three years. For
+  steady work.
+- **Spot Instances:** spare capacity at a steep discount. AWS can take it back with a short warning,
+  so it is for work that can be interrupted.
+- **Dedicated Hosts:** a physical server for you alone, billed per host. You can see its sockets and
+  cores, which licenses tied to the hardware need.
+- **Dedicated Instances:** instances on hardware that no other account uses, billed per instance.
+  You do not see the server or choose where they run.
+- **Capacity Reservations:** capacity held for you in one Availability Zone.
 
-AWS documents these options for optimizing what EC2 costs, and the exam guide
-names the same set. Billing questions often turn on picking the right one:
+[AWS Pricing Models and the Free Tier](/learn/pricing-models) has the details.
 
-- On-Demand: pay per running second or hour with no commitment. Good for short
-  or unpredictable workloads.
-- Savings Plans: commit to a steady amount of spend per hour for one or three
-  years for a large discount. A Compute Savings Plan covers Fargate and Lambda
-  usage as well as EC2; an EC2 Instance Savings Plan buys a deeper discount on
-  one instance family in one Region and does not.
-- Reserved Instances: commit to specific instance usage for one or three years
-  for steady, predictable workloads.
-- Spot Instances: use spare AWS capacity at a steep discount, with the catch
-  that AWS can reclaim it with a short warning. Good for interruptible work.
-- Dedicated Hosts: a physical server reserved for you, billed per host, with
-  visibility of its sockets and cores so you can bring server-bound licenses.
-- Dedicated Instances: instances on hardware dedicated to your account, billed
-  per instance, with no visibility or control over placement.
-- Capacity Reservations: reserve capacity for your instances in a specific
-  Availability Zone.
-
-<Callout type="key" title="Match the model to the scenario">
-Unpredictable and short, choose On-Demand. Steady for a year or more, choose a
-Savings Plan or Reserved Instances. Interruptible and cost-sensitive, choose
-Spot. Single tenancy for licensing or compliance, choose Dedicated Hosts when
-you need visibility of sockets and cores or full bring-your-own-license support,
-and Dedicated Instances when dedicated hardware on its own is enough.
+<Callout type="key" title="Which one fits?">
+Short or unpredictable: On-Demand. Steady for a year or more: a Savings Plan or Reserved Instances.
+Can be interrupted: Spot. Licenses tied to sockets or cores: Dedicated Hosts.
 </Callout>
 
-## Where EC2 sits among compute options
+## EC2 or something with less work
 
-EC2 gives you the most control and, with it, the most responsibility: you manage
-the operating system, patching, and scaling strategy. At the other end, AWS
-Lambda runs your code with no servers for you to manage and scales automatically.
-Choosing between them is a recurring exam theme: reach for EC2 when you need
-control over the environment, and for serverless when you want to hand that
-operational work to AWS.
-
-## What to take away
-
-Know that EC2 is virtual servers billed mainly while running, that the families
-map to workload shapes, and that each purchase option fits a different demand
-pattern. Those are the points the exam returns to again and again.
+EC2 gives you the most control and the most work: the operating system, patching, and scaling are
+yours. At the other end is AWS Lambda, which runs your code with no servers to manage. Choose EC2
+when you need control over the environment.
