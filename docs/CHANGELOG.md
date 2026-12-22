@@ -50,6 +50,7 @@ All notable changes to this project are documented here. The format follows
 - The practice pages weigh between 14 and 91 KB, down from between 277 KB and 1.9 MB.
   The question bank is now one file that they share and the browser keeps.
 - The page about what the exam covers lists the runs for each task statement.
+- The notice about a newer version waits until there is no question on screen.
 - Content now follows version 1.3 of the exam guide (October 29, 2026). The support
   plans are Basic, Business Support+, Enterprise Support, and Unified Operations.
   Amazon QuickSight is now Amazon Quick. AWS Migration Hub and Application Discovery
@@ -74,10 +75,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- Choosing a service in the search box opened the home page for anybody who had been
-  on the site before. The offline copy did not recognize an address with a query in
-  it. It also showed the home page for addresses that do not exist, which now get
-  the "not found" page.
+- The site never worked offline once it was deployed. The offline worker saves every
+  page when it installs, and the host answers one of them, the "not found" page, with
+  an error, which stopped the whole install. Where it did install, choosing a service
+  in the search box opened the home page, because it did not recognize an address
+  with a query in it. Both are fixed, and the offline copy is 40 percent smaller.
 - One value of the wrong kind in a saved progress file could keep every page from
   loading. Such a value is now left out.
 - The weak-spot practice could name topics you had never missed.
