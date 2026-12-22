@@ -1,603 +1,200 @@
 import { useEffect, useState } from "react";
 import { useStore } from "@nanostores/react";
-import { $progress } from "@/lib/store";
-import { storageAvailable } from "@/lib/progress";
+import { WEEK } from "@/data/week";
 import { domainName } from "@/lib/constants";
-import { mockTrend, readinessFromPercent, readinessLabel } from "@/lib/scoring";
-import { computeReadiness, MIN_DOMAIN_SAMPLE } from "@/lib/readiness";
-import BandChip, { readinessVars } from "@/components/BandChip";
-import type { AttemptSummary, Question, Readiness } from "@/lib/types";
+import { DRILL_MIN_SEEN } from "@/lib/exam";
+import { finishedKeys, type WeekCard } from "@/lib/plan";
+import { storageAvailable } from "@/lib/progress";
+import { EXAM_READY_PERCENT, MIN_DOMAIN_SAMPLE, computeReadiness } from "@/lib/readiness";
+import { mockTrend } from "@/lib/scoring";
+import { $progress } from "@/lib/store";
+import { rankWeakTopics } from "@/lib/topics";
+import type { AttemptSummary, Question } from "@/lib/types";
+import NextStep from "@/components/run/NextStep";
 
-// The progress page: readiness legible in three seconds. Verdict chip first,
-// one plain sentence naming what holds it down, three stats — then the mock
-// traverse (attempts as survey stations against the band contours), domain
-// bars, and the attempt history. Conservative by design: the overall verdict
-// is only as strong as the weakest domain.
-
-interface ProgressDashboardProps {
-  totalLessons: number;
-  // Slim projection of the bank (topic + domain per question) for readiness
-  // attribution; islands take data as props, never import the bank.
-  pool: Pick<Question, "topic" | "domain">[];
+interface Props {
+  week: WeekCard[];
+  // One entry per topic, which is all it takes to say which domain an answer
+  // belongs to.
+  topics: Pick<Question, "topic" | "domain">[];
 }
 
-const BAND_RANK: Record<Readiness, number> = {
-  "not-ready": 0,
-  building: 1,
-  "on-track": 2,
-  "exam-ready": 3,
-};
+const DAY = new Intl.DateTimeFormat("en", { month: "short", day: "numeric" });
 
-function formatDate(ms: number): string {
-  try {
-    return new Date(ms).toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return "";
+// Where you stand, in one sentence. It only says ready when the last two mocks and
+// every domain say so.
+function verdict(mocks: readonly AttemptSummary[], ready: boolean, done: number): string {
+  const [last, before] = mocks.slice(-2).reverse();
+  if (!last) {
+    return done === 0
+      ? "Nothing yet. Do the first run and come back."
+      : "On your way. The first mock exam will tell you more than anything on this page.";
   }
+  const good = (a?: AttemptSummary) => a !== undefined && a.percent >= EXAM_READY_PERCENT;
+  if (good(last) && good(before)) {
+    return ready
+      ? "You are ready. Book the exam."
+      : "Your mock scores say you are ready. Before you book, do ten questions on any part below with a short bar or few answers.";
+  }
+  if (good(last)) return "One more mock exam like the last one and you are ready.";
+  return `Not yet. Your last mock was ${last.percent} percent, and ${EXAM_READY_PERCENT} twice in a row is the mark to book on.`;
 }
 
-// The mock traverse: attempts as stations on a percent elevation, band
-// thresholds as dotted contours. One drawing for any count — the axis never
-// changes, nothing extrapolates. Desktop and mobile are separate drawings of
-// the same data, never a shrunken copy.
-function Traverse({
-  trend,
-  compact,
-}: {
-  trend: AttemptSummary[];
-  compact: boolean;
-}) {
-  const w = compact ? 560 : 1120;
-  const h = compact ? 250 : 268;
-  const yAt60 = compact ? 164 : 176;
-  const k = compact ? 3.0 : 3.2; // px per percent
-  // Elevation is honest; only the drawing position clamps so an outlier
-  // cannot leave the panel. The printed number stays the true score.
-  const y = (p: number) => yAt60 - (Math.max(30, Math.min(100, p)) - 60) * k;
-  const xL = compact ? 42 : 76;
-  const xR = compact ? 476 : 1000;
-  const n = trend.length;
-  const x = (i: number) =>
-    n === 1 ? (xL + xR) / 2 : xL + ((xR - xL) * i) / (n - 1);
-  const lineEnd = compact ? 508 : 1020;
-  const labelX = compact ? 512 : 1028;
-  const labelStep = Math.max(1, Math.ceil(n / 8));
-  const label =
-    n === 1
-      ? `One mock attempt at ${trend[0].percent} percent.`
-      : `${n} mock attempts drawn as survey stations from ${trend[0].percent} to ${trend[n - 1].percent} percent against the band contours at 60, 75, and 85.`;
-  const contours: { p: number; color: string; text: string }[] = [
-    { p: 60, color: "var(--err)", text: compact ? "60" : "60 — BUILDING LINE" },
-    { p: 75, color: "var(--flag)", text: compact ? "75" : "75 — ON TRACK LINE" },
-    { p: 85, color: "var(--ok)", text: compact ? "85" : "85 — EXAM READY" },
-  ];
+export default function ProgressDashboard({ week, topics }: Props) {
+  const progress = useStore($progress);
+  // All of this lives in the browser, so there is nothing to draw before then.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div className="min-h-screen" />;
+
+  const done = finishedKeys(week, progress);
+  const mocks = mockTrend(progress.attempts);
+  const readiness = computeReadiness(progress, topics);
+  const weak = rankWeakTopics(progress.topicStats, { minSeen: DRILL_MIN_SEEN })
+    .filter((t) => t.accuracy < 0.8)
+    .slice(0, 6);
+
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      className="mt-3 h-auto w-full"
-      role="img"
-      aria-label={label}
-    >
-      {contours.map((c) => (
-        <g key={c.p}>
-          <path
-            d={`M${xL - (compact ? 22 : 36)} ${y(c.p)}H${lineEnd}`}
-            stroke={c.color}
-            strokeOpacity="0.4"
-            strokeWidth="1"
-            strokeDasharray="2 5"
-          />
-          <text
-            x={labelX}
-            y={y(c.p) + 4}
-            fontFamily="Sometype Mono Variable, monospace"
-            fontSize={compact ? 12 : 9}
-            fill={c.color}
-          >
-            {c.text}
-          </text>
-        </g>
-      ))}
-      {n > 1 && (
-        <polyline
-          points={trend.map((a, i) => `${x(i)},${y(a.percent)}`).join(" ")}
-          fill="none"
-          stroke="var(--blueprint)"
-          strokeWidth="1.6"
-          strokeDasharray="0.1 6.5"
-          strokeLinecap="round"
-          opacity="0.8"
-        />
+    <>
+      {!storageAvailable() && (
+        <p className="mb-6 rounded-card bg-flag-fill px-4 py-3">
+          This browser does not let the site save anything, so your progress is gone when you close the page.
+        </p>
       )}
-      {trend.map((a, i) => {
-        const last = i === n - 1;
-        return (
-          <g key={a.id}>
-            {last && (
-              <circle
-                cx={x(i)}
-                cy={y(a.percent)}
-                r="10"
-                fill="none"
-                stroke="color-mix(in srgb, var(--blueprint) 50%, transparent)"
-                strokeWidth="1.5"
-              />
-            )}
-            <circle
-              cx={x(i)}
-              cy={y(a.percent)}
-              r="7"
-              fill="var(--ground-1)"
-              stroke="var(--ink-1)"
-              strokeWidth="1.6"
-            />
-            <circle cx={x(i)} cy={y(a.percent)} r="2.4" fill="var(--ink-1)" />
-            {(i % labelStep === 0 || last) && (
-              <text
-                x={x(i)}
-                y={h - (compact ? 30 : 36)}
-                textAnchor="middle"
-                fontFamily="Sometype Mono Variable, monospace"
-                fontSize={compact ? 13 : 9.5}
-                fill={last ? "var(--ink-1)" : "var(--ink-3)"}
-              >
-                {compact ? a.percent : `A${i + 1} · ${a.percent}`}
-              </text>
-            )}
-            {last && !compact && (
-              <text
-                x={x(i)}
-                y={y(a.percent) - 21}
-                textAnchor="middle"
-                fontFamily="Sometype Mono Variable, monospace"
-                fontSize="8.5"
-                fill="var(--blueprint)"
-              >
-                LATEST
-              </text>
-            )}
-          </g>
-        );
-      })}
-    </svg>
+      <p className="t-lead max-w-[42rem]">{verdict(mocks, readiness.overallReady, done.size)}</p>
+      <NextStep week={week} progress={progress} />
+
+      <section className="mt-12">
+        <h2 className="t-title">The week</h2>
+        <p className="mt-1 text-ink-2">
+          {done.size} of {week.length} done
+        </p>
+        <ul className="mt-4 grid max-w-[32rem] gap-2.5">
+          {WEEK.map(({ day }) => {
+            const steps = week.filter((s) => s.day === day);
+            const finished = steps.filter((s) => done.has(s.key)).length;
+            return (
+              <li key={day} className="grid grid-cols-[3.5rem_1fr_3.5rem] items-center gap-3">
+                <span className="t-label">Day {day}</span>
+                <span aria-hidden="true" className="flex gap-1">
+                  {steps.map((s) => (
+                    <span
+                      key={s.key}
+                      data-domain={s.domain}
+                      className={`h-5 max-w-8 flex-1 rounded-[2px] border-2 ${
+                        done.has(s.key)
+                          ? `border-ink-1 ${s.domain ? "bg-domain-card" : "bg-ink-1"}`
+                          : "border-line-2"
+                      }`}
+                    />
+                  ))}
+                </span>
+                <span className="t-small text-right tabular-nums text-ink-2">
+                  {finished} of {steps.length}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <div className="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <section>
+          <h2 className="t-title">Mock exams</h2>
+          {mocks.length === 0 ? (
+            <p className="mt-2 text-ink-2">
+              None yet. The first is at the end of day 5.{" "}
+              <a className="link" href="/practice/exam">
+                Take one now
+              </a>
+            </p>
+          ) : (
+            <Mocks mocks={mocks.slice(-8)} />
+          )}
+        </section>
+
+        <section>
+          <h2 className="t-title">The four parts of the exam</h2>
+          <p className="mt-1 text-ink-2">
+            Right answers in checkpoints, practice, and mock exams. The runs don&apos;t count here, because you read the card
+            a moment before.
+          </p>
+          <ul className="mt-5 grid gap-4">
+            {readiness.byDomain.map((d) => (
+              <li key={d.domain} data-domain={d.domain}>
+                <p className="flex justify-between gap-4">
+                  <span>{domainName(d.domain)}</span>
+                  <span className="shrink-0 tabular-nums">
+                    {d.seen === 0
+                      ? "no answers yet"
+                      : d.seen < MIN_DOMAIN_SAMPLE
+                        ? `${d.correct} of ${d.seen}, too few to tell`
+                        : `${d.percent} percent of ${d.seen}`}
+                  </span>
+                </p>
+                <div className="mt-1 h-3.5 overflow-hidden rounded-[3px] bg-ground-3">
+                  <div
+                    className={`h-full bg-domain ${d.seen < MIN_DOMAIN_SAMPLE ? "opacity-35" : ""}`}
+                    style={{ width: `${d.percent}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {weak.length > 0 && (
+        <section className="mt-14">
+          <h2 className="t-title">What you miss most</h2>
+          <ul className="mt-3 max-w-[46rem]">
+            {weak.map((t) => (
+              <li key={t.key} className="flex justify-between gap-6 border-b border-rule py-2">
+                <span>{t.label}</span>
+                <span className="shrink-0 tabular-nums text-ink-2">
+                  {Math.round(t.accuracy * t.seen)} of {t.seen} right
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a href="/practice/drill" className="btn btn-secondary mt-5">
+            Practice these
+          </a>
+        </section>
+      )}
+    </>
   );
 }
 
-export default function ProgressDashboard({
-  totalLessons,
-  pool,
-}: ProgressDashboardProps) {
-  const progress = useStore($progress);
-  const persists = storageAvailable();
-  const [bannerDismissed, setBannerDismissed] = useState(() => {
-    try {
-      return sessionStorage.getItem("ccp-prep:storage-banner") === "dismissed";
-    } catch {
-      return false;
-    }
-  });
-  const [showAllAttempts, setShowAllAttempts] = useState(false);
-  // Everything here reads browser-only state (the store, storage
-  // availability), so the server renders nothing and the view mounts after
-  // hydration; otherwise the server's empty snapshot mismatches the client's
-  // loaded one.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const lessonsDone = progress.completedLessons.length;
-  const trend = mockTrend(progress.attempts);
-  const bestMock =
-    trend.length > 0 ? Math.max(...trend.map((a) => a.percent)) : null;
-  const reviewQueueSize = new Set([
-    ...progress.flaggedQuestions,
-    ...progress.incorrectQuestions,
-  ]).size;
-
-  const readiness = computeReadiness(progress, pool);
-  const answeredTotal = readiness.byDomain.reduce((s, d) => s + d.seen, 0);
-
-  const empty =
-    progress.attempts.length === 0 && lessonsDone === 0 && reviewQueueSize === 0;
-
-  // The verdict: exam-ready only when every domain clears the bar over a real
-  // sample; otherwise the weakest measured domain's band, capped at building
-  // while any domain is still unmeasured.
-  const measured = readiness.byDomain.filter((d) => d.seen > 0);
-  const unmeasured = readiness.byDomain.filter((d) => d.seen === 0);
-  let verdict: Readiness | null = null;
-  if (measured.length > 0) {
-    verdict = readiness.overallReady
-      ? "exam-ready"
-      : measured.reduce<Readiness>((acc, d) => {
-          const b = readinessFromPercent(d.percent);
-          return BAND_RANK[b] < BAND_RANK[acc] ? b : acc;
-        }, "exam-ready");
-    if (!readiness.overallReady && unmeasured.length > 0 && BAND_RANK[verdict] > 1) {
-      verdict = "building";
-    }
-  }
-
-  const weakNames = measured
-    .filter((d) => d.seen >= MIN_DOMAIN_SAMPLE && d.percent < 75)
-    .map((d) => domainName(d.domain));
-  const thinNames = readiness.byDomain
-    .filter((d) => d.seen < MIN_DOMAIN_SAMPLE)
-    .map((d) => domainName(d.domain));
-  const naming = (names: string[]) =>
-    names.length === 1
-      ? names[0]
-      : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-  const sentence = readiness.overallReady
-    ? "Every domain reads exam-ready over a real sample. If your last two mocks agree, trust them and book."
-    : weakNames.length > 0
-      ? `${naming(weakNames)} ${weakNames.length === 1 ? "is" : "are"} holding the verdict down. Exam-ready needs every domain on track — the verdict is only as strong as the weakest one.`
-      : thinNames.length > 0
-        ? `${naming(thinNames)} ${thinNames.length === 1 ? "has" : "have"} not logged enough answers to read yet. A domain needs ${MIN_DOMAIN_SAMPLE} answered questions before its band counts.`
-        : "Every measured domain is on track. Push each one past 85 to read exam-ready.";
-
-  const historyRows = [...trend].reverse();
-  const visibleRows = showAllAttempts ? historyRows : historyRows.slice(0, 4);
-
-  const dismissBanner = () => {
-    setBannerDismissed(true);
-    try {
-      sessionStorage.setItem("ccp-prep:storage-banner", "dismissed");
-    } catch {
-      // session-only dismissal simply will not stick
-    }
-  };
-
-  if (!mounted) return null;
-
+// One bar for each exam, against the line you book on.
+function Mocks({ mocks }: { mocks: readonly AttemptSummary[] }) {
   return (
-    <div className="flex flex-col gap-5">
-      {!persists && !bannerDismissed && (
-        <div
-          className="flex flex-wrap items-center gap-3 rounded-r2 border px-4 py-3"
-          style={{
-            background: "var(--flag-fill)",
-            borderColor: "var(--flag-line)",
-          }}
-        >
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="var(--flag)"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3.5 14.5V2.5" />
-            <path d="M3.5 3h8.5l-2.2 2.8L12 8.5H3.5" />
-          </svg>
-          <span className="t-body-sm font-[520]" style={{ color: "var(--flag)" }}>
-            This browser is blocking storage. Everything works — nothing will
-            persist after you leave.
-          </span>
-          <button
-            type="button"
-            onClick={dismissBanner}
-            className="t-mono-sm ml-auto rounded-r1 border px-2.5 py-1 uppercase text-ink-3 transition-colors hover:text-ink-1"
-            style={{ borderColor: "var(--flag-line)" }}
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
-
-      {empty ? (
-        <div className="flex flex-col items-start gap-3.5 rounded-r3 border border-line-1 bg-ground-1 px-6 py-9 sm:px-8">
-          <span className="inline-flex items-center gap-3">
-            <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true">
-              <circle
-                cx="9"
-                cy="9"
-                r="6.6"
-                fill="none"
-                stroke="var(--ink-3)"
-                strokeWidth="1.6"
-              />
-            </svg>
-            <span
-              aria-hidden="true"
-              className="inline-block w-[72px] border-t-2 border-dotted"
-              style={{
-                borderColor: "color-mix(in srgb, var(--blueprint) 50%, transparent)",
-              }}
-            />
-            <span
-              className="font-mono text-[10px] tracking-[0.14em]"
-              style={{ color: "var(--kicker-ink)" }}
+    <div className="mt-5">
+      <ol className="relative flex h-52 items-end gap-2 border-b-2 border-ink-1 sm:gap-3">
+        <li aria-hidden="true" className="absolute inset-x-0 border-t-2 border-margin" style={{ bottom: `${EXAM_READY_PERCENT}%` }}>
+          <span className="t-small absolute right-0 top-1 text-err">{EXAM_READY_PERCENT}</span>
+        </li>
+        {mocks.map((a) => (
+          <li key={a.id} className="relative flex h-full max-w-16 flex-1 items-end">
+            <div
+              className={`flex w-full justify-center rounded-t-[3px] pt-1.5 font-display font-bold tabular-nums ${
+                a.percent >= EXAM_READY_PERCENT ? "bg-ok text-paper" : "bg-ink-1 text-ink-inverse"
+              }`}
+              style={{ height: `${Math.max(a.percent, 14)}%` }}
             >
-              FIRST STATION AHEAD
-            </span>
+              {a.percent}
+              <span className="sr-only"> percent on {DAY.format(a.finishedAt)}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div aria-hidden="true" className="mt-1.5 flex gap-2 sm:gap-3">
+        {mocks.map((a) => (
+          <span key={a.id} className="t-small max-w-16 flex-1 text-center text-ink-2">
+            {DAY.format(a.finishedAt)}
           </span>
-          <p className="t-sub text-ink-1">No marks yet.</p>
-          <p className="t-body-sm max-w-[400px] text-ink-2">
-            Fix your first station — day one is 75 minutes — or sit a mock cold
-            to see where you stand. Both leave marks here.
-          </p>
-          <div className="mt-1.5 flex flex-wrap gap-3">
-            <a href="/learn" className="btn-primary">
-              Start day 1
-            </a>
-            <a href="/practice/exam" className="btn-secondary">
-              Sit a mock cold
-            </a>
-          </div>
-        </div>
-      ) : (
-        <>
-          {/* The three-second readout. */}
-          <div className="flex flex-col rounded-r3 border border-line-1 bg-ground-1 md:flex-row md:items-stretch">
-            <div className="flex flex-[1.4] flex-col gap-2.5 px-6 py-6 sm:px-8">
-              {verdict ? (
-                <BandChip readiness={verdict} className="w-fit" />
-              ) : (
-                <span className="t-mono-sm w-fit rounded-r1 border border-line-2 px-3 py-2 uppercase tracking-[0.14em] text-ink-3">
-                  No verdict yet
-                </span>
-              )}
-              <p className="t-body-sm max-w-[420px] text-ink-2">{sentence}</p>
-            </div>
-            <div className="flex flex-col justify-center gap-1 border-t border-line-1 px-6 py-5 md:flex-1 md:border-t-0 md:border-l sm:px-8">
-              <span className="font-mono text-[9.5px] tracking-[0.18em] text-ink-3">
-                BEST MOCK
-              </span>
-              <span className="t-mono-lg tabular-nums text-ink-1">
-                {bestMock === null ? "—" : bestMock}
-                {bestMock !== null && (
-                  <span className="text-sm text-ink-3">%</span>
-                )}
-              </span>
-            </div>
-            <div className="flex flex-col justify-center gap-1 border-t border-line-1 px-6 py-5 md:flex-1 md:border-t-0 md:border-l sm:px-8">
-              <span className="font-mono text-[9.5px] tracking-[0.18em] text-ink-3">
-                LESSONS FIXED
-              </span>
-              <span className="t-mono-lg tabular-nums text-ink-1">
-                {lessonsDone}
-                <span className="text-sm text-ink-3">/{totalLessons}</span>
-              </span>
-              <span
-                className="mt-1 flex flex-wrap gap-[3px]"
-                role="img"
-                aria-label={`${lessonsDone} of ${totalLessons} lessons fixed`}
-              >
-                {Array.from({ length: totalLessons }, (_, i) => (
-                  <span
-                    key={i}
-                    className="block h-1 w-[9px]"
-                    style={{
-                      background:
-                        i < lessonsDone
-                          ? "var(--ink-1)"
-                          : "color-mix(in srgb, var(--blueprint) 30%, transparent)",
-                    }}
-                  />
-                ))}
-              </span>
-            </div>
-            <div className="flex flex-col justify-center gap-1 border-t border-line-1 px-6 py-5 md:flex-1 md:border-t-0 md:border-l sm:px-8">
-              <span className="font-mono text-[9.5px] tracking-[0.18em] text-ink-3">
-                REVIEW QUEUE
-              </span>
-              <span className="t-mono-lg tabular-nums text-ink-1">
-                {reviewQueueSize}
-              </span>
-              <a
-                href="/practice/review"
-                className="t-mono-sm uppercase text-ink-3 transition-colors hover:text-ink-1"
-              >
-                Unfixed points &rarr;
-              </a>
-            </div>
-          </div>
-
-          {/* The mock traverse: the page's one instrument. */}
-          <div className="substrate relative rounded-r3 border border-line-1 bg-ground-1 px-5 py-5 sm:px-7">
-            <span
-              aria-hidden="true"
-              className="absolute -top-px -left-px size-3.5 border-t-2 border-l-2 border-blueprint"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute -top-px -right-px size-3.5 border-t-2 border-r-2 border-blueprint"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-px -left-px size-3.5 border-b-2 border-l-2 border-blueprint"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-px -right-px size-3.5 border-b-2 border-r-2 border-blueprint"
-            />
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="t-mono-label" style={{ color: "var(--kicker-ink)" }}>
-                Mock traverse — {trend.length} attempt{trend.length === 1 ? "" : "s"}
-              </p>
-              {trend.length > 0 && (
-                <p className="t-mono-sm hidden uppercase text-ink-3 sm:block">
-                  Elev = raw % · contours = bands
-                </p>
-              )}
-            </div>
-            {trend.length === 0 ? (
-              <div className="mt-4 flex flex-col items-start gap-3 py-4">
-                <span className="inline-flex items-center gap-3">
-                  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                    <circle
-                      cx="9"
-                      cy="9"
-                      r="6.6"
-                      fill="none"
-                      stroke="var(--ink-3)"
-                      strokeWidth="1.6"
-                    />
-                  </svg>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block w-[64px] border-t-2 border-dotted"
-                    style={{
-                      borderColor:
-                        "color-mix(in srgb, var(--blueprint) 50%, transparent)",
-                    }}
-                  />
-                </span>
-                <p className="t-body-sm max-w-[420px] text-ink-2">
-                  The traverse draws after your first full mock. Every attempt
-                  becomes a station on this elevation.
-                </p>
-                <a href="/practice/exam" className="btn-secondary">
-                  Sit a mock
-                </a>
-              </div>
-            ) : (
-              <>
-                <div className="hidden md:block">
-                  <Traverse trend={trend} compact={false} />
-                </div>
-                <div className="md:hidden">
-                  <Traverse trend={trend} compact />
-                </div>
-                {trend.length <= 2 && (
-                  <p className="t-body-sm mt-2 text-ink-3">
-                    {trend.length === 1
-                      ? "One attempt in. The contours already mean something."
-                      : "Two attempts in. The traverse is short — the contours already mean something."}
-                  </p>
-                )}
-              </>
-            )}
-          </div>
-
-          <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
-            {/* Domain accuracy bars. */}
-            <div className="rounded-r3 border border-line-1 bg-ground-1 px-5 py-5 sm:px-7">
-              <p className="t-mono-label" style={{ color: "var(--kicker-ink)" }}>
-                By domain — practice accuracy
-              </p>
-              <div className="mt-4 flex flex-col gap-4">
-                {readiness.byDomain.map((d) => {
-                  const domainVar = `var(--d${d.domain})`;
-                  const thin = d.seen < MIN_DOMAIN_SAMPLE;
-                  const rowBand = readinessFromPercent(d.percent);
-                  return (
-                    <div
-                      key={d.domain}
-                      className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5"
-                    >
-                      <span
-                        className="t-mono-sm w-6 flex-none"
-                        style={{ color: domainVar }}
-                      >
-                        D{d.domain}
-                      </span>
-                      <span className="t-body-sm w-[170px] flex-none truncate text-ink-2">
-                        {domainName(d.domain)}
-                      </span>
-                      <span className="relative h-1.5 min-w-[80px] flex-1 overflow-hidden rounded-[1px] bg-ground-3">
-                        <span
-                          className="absolute inset-y-0 left-0"
-                          style={{ width: `${d.percent}%`, background: domainVar }}
-                        />
-                      </span>
-                      <span className="t-mono w-[42px] flex-none text-right tabular-nums text-ink-1">
-                        {thin ? "—" : `${d.percent}%`}
-                      </span>
-                      <span className="hidden w-[92px] flex-none text-right font-mono text-[10px] text-ink-3 sm:block">
-                        {d.seen} ANSWERED
-                      </span>
-                      <span
-                        className="hidden w-[90px] flex-none text-right font-mono text-[10px] uppercase tracking-[0.1em] sm:block"
-                        style={{
-                          color: thin
-                            ? "var(--ink-3)"
-                            : readinessVars(rowBand).color,
-                        }}
-                      >
-                        {thin ? "THIN DATA" : readinessLabel(rowBand)}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="t-body-sm mt-4 text-ink-3">
-                {answeredTotal} answers recorded across {pool.length} questions.
-                Accuracy counts every recorded answer; a domain reads only after{" "}
-                {MIN_DOMAIN_SAMPLE} of them.
-              </p>
-            </div>
-
-            {/* Attempt history. */}
-            <div className="rounded-r3 border border-line-1 bg-ground-1 px-5 py-5 sm:px-7">
-              <div className="flex items-baseline justify-between">
-                <p className="t-mono-label" style={{ color: "var(--kicker-ink)" }}>
-                  Attempt history
-                </p>
-                <p className="t-mono-sm uppercase text-ink-3">
-                  {trend.length} total
-                </p>
-              </div>
-              {historyRows.length === 0 ? (
-                <p className="t-body-sm mt-3 text-ink-2">
-                  Finished mocks log here, newest first.
-                </p>
-              ) : (
-                <div className="mt-2 flex flex-col">
-                  {visibleRows.map((a, i) => {
-                    const number = historyRows.length - i;
-                    const rowBand = readinessFromPercent(a.percent);
-                    return (
-                      <div
-                        key={a.id}
-                        className="flex items-center gap-3 border-b border-line-1 py-2.5 last:border-b-0"
-                      >
-                        <span className="t-mono-sm w-7 flex-none text-ink-3">
-                          A{number}
-                        </span>
-                        <span className="w-11 flex-none font-mono text-sm tabular-nums text-ink-1">
-                          {a.percent}%
-                        </span>
-                        <span
-                          className="font-mono text-[9.5px] uppercase tracking-[0.1em]"
-                          style={{ color: readinessVars(rowBand).color }}
-                        >
-                          {readinessLabel(rowBand)}
-                        </span>
-                        <span className="t-mono-sm ml-auto flex-none text-ink-3">
-                          {Math.round(a.durationSeconds / 60)} MIN
-                        </span>
-                        <span className="t-mono-sm flex-none text-ink-3">
-                          {formatDate(a.finishedAt)}
-                        </span>
-                      </div>
-                    );
-                  })}
-                  {historyRows.length > 4 && (
-                    <button
-                      type="button"
-                      onClick={() => setShowAllAttempts((v) => !v)}
-                      className="t-mono-sm self-start pt-3 uppercase text-ink-3 transition-colors hover:text-ink-1"
-                    >
-                      {showAllAttempts
-                        ? "Show fewer ▴"
-                        : `Show all ${historyRows.length} ▾`}
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </>
-      )}
+        ))}
+      </div>
     </div>
   );
 }
