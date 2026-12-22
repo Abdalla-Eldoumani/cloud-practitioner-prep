@@ -100,6 +100,75 @@ export interface CompareGroup {
   lastVerified: string; // ISO date (YYYY-MM-DD), required
 }
 
+// ---- Runs (the short card stacks each study day is made of) ----
+
+export interface SortItem {
+  text: string;
+  bin: number; // index into the exercise's bins
+  why: string; // shown once the item has been placed
+}
+
+// A card back that asks the reader to sort things instead of answering a
+// question from the bank. Used where telling similar names apart is the skill.
+export interface SortExercise {
+  prompt: string;
+  bins: string[];
+  items: SortItem[];
+}
+
+interface CardFront {
+  title: string;
+  text: string[]; // short paragraphs; **word** marks a term worth remembering
+  rows?: [term: string, meaning: string][];
+  source: string; // the AWS page behind this front
+}
+
+// The front teaches and the back asks, so a card always has exactly one back.
+export type RunCard = CardFront &
+  (
+    | { ask: string; sort?: undefined } // a Question id
+    | { sort: SortExercise; ask?: undefined }
+  );
+
+// About five minutes of study on one idea.
+export interface Run {
+  slug: string;
+  day: number; // 1-7
+  domain: Domain;
+  title: string;
+  promise: string; // finishes the sentence "After this you can ..."
+  lesson?: string; // slug of the lesson that goes deeper
+  cards: RunCard[];
+  again: string[]; // question ids asked after the last card, without a card
+  test: string[]; // question ids for proving you already know the run
+}
+
+// One thing on screen in a run: a card, or a question without a card.
+export interface RunStep {
+  card?: number; // index into the run's cards
+  ask?: string; // question id; absent when the back of the card is a sort
+  order?: string[]; // option ids as shown, fixed when the step is dealt
+  picked?: string[]; // the answer, once given
+  misses?: number; // a finished sort: how many items went into the wrong pile first
+  repeat?: number; // how many times this question has already been missed in this run
+}
+
+export interface RunSession {
+  // "cards" teaches, "test" skips the cards, "checkpoint" gives no feedback until
+  // it is handed in.
+  kind: "cards" | "test" | "checkpoint";
+  steps: RunStep[];
+  at: number; // the step on screen
+}
+
+// What the browser remembers about one run or checkpoint.
+export interface RunRecord {
+  open?: RunSession; // unfinished, so a reload carries on where it stopped
+  doneAt?: number; // epoch ms of the latest finish
+  right?: number; // right first time, on the latest finish
+  total?: number;
+}
+
 // One answer the user submitted for one question.
 export interface AttemptAnswer {
   questionId: string;
@@ -198,11 +267,15 @@ export interface ProgressState {
   // blob without this field loads with it seeded, exactly like
   // confidenceByQuestion. No version bump.
   reviewSchedule?: Record<string, ReviewEntry>;
-  // Times each question has been drawn in a FINISHED mock, keyed by question id.
-  // Drives the low-overlap LRU draw so repeat sittings prefer never-seen
-  // questions. Optional and additive on the SAME version: 2 — the migrator
+  // Times each question has come up in a FINISHED mock, run or checkpoint, keyed
+  // by question id. Drives the low-overlap LRU draw so a mock prefers questions
+  // the learner has never seen. Optional and additive on the SAME version: 2 — the migrator
   // merges a stored blob over defaults, so an older v2 (or upgraded v1) blob
   // without this field loads with it seeded, exactly like reviewSchedule. No
   // version bump.
   mockSeen?: Record<string, number>;
+  // Finished and half-finished runs, keyed by run slug, and checkpoints, keyed
+  // "checkpoint-<day>". Optional and additive on the SAME version: 2, like the
+  // fields above.
+  runs?: Record<string, RunRecord>;
 }
