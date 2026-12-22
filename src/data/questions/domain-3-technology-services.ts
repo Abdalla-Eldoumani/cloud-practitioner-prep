@@ -1,14 +1,6 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services. Original practice questions,
-// including the cloud deployment models (cloud, hybrid, and on-premises),
-// which the exam guide files under Domain 3 rather than Domain 1. These are
-// not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
-//
-// Ids keep their historical d1-concepts- prefixes deliberately: an id is a
-// stable key in a learner's saved progress, so it survives a move between files
-// and stays put when a question is retagged to another domain.
+// Includes the deployment models, which the exam guide puts in this domain.
 export const domain3: Question[] = [
   {
     id: "d3-lambda-01",
