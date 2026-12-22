@@ -41,6 +41,9 @@
 //   cleanup-outdated      astro.config.mjs configures cleanupOutdatedCaches AND
 //                         the emitted sw.js calls it (stale precaches are evicted
 //                         after a new deploy).
+//   links-with-a-query    the worker ignores query strings and has no fallback
+//                         page, so a search result (/catalog?q=...) opens the
+//                         catalog and an unknown address reaches the server.
 //   island-mounted        src/layouts/BaseLayout.astro imports ReloadPrompt from
 //                         "@/components/pwa/ReloadPrompt" AND mounts it with a
 //                         client directive, so the prompt-mode reload UX is wired
@@ -279,6 +282,8 @@ async function main(): Promise<void> {
       [".js", /\.js$/],
       [".css", /\.css$/],
       [".woff2", /\.woff2$/],
+      ["questions.json", /questions\.json$/],
+      ["search.json", /search\.json$/],
     ];
     for (const [label, re] of assetClasses) {
       if (!urls.some((u) => re.test(u))) {
@@ -355,6 +360,12 @@ async function main(): Promise<void> {
       report.fail(
         "cleanup-outdated",
         "dist/sw.js does not call cleanupOutdatedCaches (the configured eviction did not reach the emitted worker)",
+      );
+    }
+    if (!/ignoreURLParametersMatching/.test(swSource) || /NavigationRoute/.test(swSource)) {
+      report.fail(
+        "links-with-a-query",
+        "dist/sw.js would answer /catalog?q=... with the wrong page (the query must be ignored, and no fallback page may stand in for it)",
       );
     }
   }
