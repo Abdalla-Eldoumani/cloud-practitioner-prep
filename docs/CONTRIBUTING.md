@@ -38,7 +38,7 @@ Content is validated separately, by one check per concern:
 
 ```bash
 npm run lint:content    # the question bank: floors, duplicate stems, option wording
-npm run lint:distractors  # answer length: no option stands out as the right one
+npm run lint:distractors  # length and wording: no shortcut finds the right answer
 npm run lint:coverage   # every task statement and in-scope service is taught and asked
 npm run lint:catalog    # the service catalog
 npm run lint:links      # every AWS reference URL (lint:links:live fetches each one)
