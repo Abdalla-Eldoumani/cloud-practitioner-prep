@@ -1,23 +1,10 @@
 import type { CompareGroup } from "../../lib/types";
 
-// Side-by-side disambiguation cards for commonly-confused service groups. Each
-// group's serviceIds reference real ServiceEntry ids (single-sourced names and
-// doc links); every row's cells are keyed by service id, never column position,
-// so a responsive reorder cannot desync a cell from its service. The catalog
-// lint validates referential integrity (every serviceId resolves) and per-row
-// cell coverage (every row carries a cell for every member).
+// Services that people mix up, side by side. Each cell is filed under the id of its service,
+// so moving a column cannot leave its text behind.
 //
-// The four attribute rows are fixed and shared across every card: What it is /
-// You manage / Best for / Watch out for. Cells are kept to one or two short
-// sentences so the stacked mobile layout stays legible.
-//
-// Security groups and network ACLs are compared too, but both are features of a
-// VPC with no entry in the catalog, so their table is written out in catalog.astro.
-//
-// The RDS vs DynamoDB vs Redshift group's serviceIds is the sole place those
-// three ids are linked: the content files authored amazon-rds/amazon-dynamodb
-// (one batch) and amazon-redshift (another) with no cross-batch relatedServices,
-// so this card is where the relational/NoSQL/warehouse set is wired together.
+// Security groups and network ACLs are compared too. They are features of a VPC and not
+// services, so their table is written out in catalog.astro.
 const VERIFIED = "2026-07-29";
 
 export const COMPARE_GROUPS: CompareGroup[] = [
