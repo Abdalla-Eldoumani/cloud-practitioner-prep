@@ -14,7 +14,7 @@ what you just read, and go to the next card.
 
 - **The week.** 42 runs, a twelve-question checkpoint at the end of days one to six, and three
   full mock exams. The home page always shows one thing to do next. Most days take about an
-  hour, and the two days with mock exams take around three.
+  hour. Days 5 and 7 have the mock exams in them and take two and a half and three hours.
 - **Your mistakes come back.** A question you miss returns three cards later, then the next day,
   then three days after that. Get it right on three different days and it leaves the list.
 - **961 questions.** They are original, never copied from the real exam. Each one has an
@@ -82,8 +82,8 @@ output directory `dist/`. [Vercel](https://vercel.com) works with its defaults.
 Corrections are the most useful thing you can send, then questions and cards.
 [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md) has the setup and the content rules, and
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) explains how the site is put together and how to
-turn it into a site for a different exam. The rest is in [docs/](./docs/README.md): the
-[changelog](./docs/CHANGELOG.md), the [security policy](./docs/SECURITY.md), and the
+turn it into a site for a different exam. There is also a
+[changelog](./docs/CHANGELOG.md), a [security policy](./docs/SECURITY.md), and a
 [code of conduct](./docs/CODE_OF_CONDUCT.md).
 
 ## Disclaimer
