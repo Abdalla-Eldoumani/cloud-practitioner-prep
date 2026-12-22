@@ -128,6 +128,12 @@ function main(): void {
       "d4-pricing-07": { box: 0, due: 0, lastReviewed: 1000 },
       "d2-iam-03": { box: 2, due: 259200000, lastReviewed: 2000 },
     },
+    runs: {
+      "what-the-cloud-is": { doneAt: 3000, right: 8, total: 9 },
+      "checkpoint-1": {
+        open: { kind: "checkpoint", at: 1, steps: [{ ask: "d2-iam-03", order: ["b", "a"], picked: ["a"] }, { ask: "d4-pricing-07", order: ["a", "b"] }] },
+      },
+    },
   };
 
   for (const [label, state] of [["populated", stateA], ["review-schedule", stateB]] as const) {
