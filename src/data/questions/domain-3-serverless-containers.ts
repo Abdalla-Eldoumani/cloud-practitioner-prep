@@ -39,7 +39,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "With Lambda you are responsible only for your code; Lambda runs it on high-availability compute infrastructure and manages the compute resources, including server and operating system maintenance, capacity provisioning, automatic scaling, and logging. AWS does not hand the servers, patching, or operating system back to you, and it does not patch the servers while leaving you to provision and scale capacity.",
+      "With Lambda you are responsible only for your code, and AWS handles the servers, operating system, capacity, scaling, and logging. AWS does not hand the servers, patching, or operating system back to you, and it does not patch the servers while leaving you to provision and scale capacity.",
     reference: {
       label: "What is AWS Lambda: How Lambda works",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
@@ -109,7 +109,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "A standard Lambda function can run for up to 30 minutes at a time, so a five-hour job has to be split into smaller pieces or moved to something made for long work, such as AWS Batch or a container. A function can be started on a schedule, its code can read data from other AWS services such as Amazon S3, and it is billed only while it runs, so nights without a run cost nothing.",
+      "A standard Lambda function runs for at most 30 minutes at a time, so a five-hour job has to be split up or run somewhere else, such as on AWS Batch or in a container. A function can be started on a schedule, its code can read data from other AWS services such as Amazon S3, and it is billed only while it runs, so nights without a run cost nothing.",
     reference: {
       label: "Configure Lambda function timeout",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
@@ -156,7 +156,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS documents API Gateway HTTP requests and EventBridge scheduled rules among the events that trigger Lambda functions. Route 53 resolves DNS and does not invoke functions. Amazon EFS is not a Lambda event source: a function can mount an EFS file system, but writing a file to it does not invoke the function. Amazon EBS is not on the list of services that invoke Lambda either, so writing data to a volume is not a trigger; Amazon S3, not EBS, is the storage service that invokes a function when a new object arrives.",
+      "An HTTP request through API Gateway and a schedule in EventBridge can both trigger a Lambda function. Route 53 resolves DNS and does not invoke functions. Amazon EFS is not a Lambda event source: a function can mount an EFS file system, but writing a file to it does not invoke the function. Amazon EBS is not on the list of services that invoke Lambda either, so writing data to a volume is not a trigger; Amazon S3, not EBS, is the storage service that invokes a function when a new object arrives.",
     reference: {
       label: "Creating event-driven architectures with Lambda",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
@@ -343,7 +343,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes Amazon ECS as a fully managed container orchestration service that makes it easier to deploy, manage, and scale containerized applications. A registry for storing container images is Amazon ECR, AWS's managed Kubernetes service is Amazon EKS, and the serverless compute engine for containers is AWS Fargate, which runs ECS tasks rather than orchestrating them.",
+      "Amazon ECS is a fully managed service for deploying, managing, and scaling containers, which is called orchestration. A registry for storing container images is Amazon ECR, AWS's managed Kubernetes service is Amazon EKS, and the serverless compute engine for containers is AWS Fargate, which runs ECS tasks rather than orchestrating them.",
     reference: {
       label: "Amazon ECS",
       url: "https://aws.amazon.com/ecs/",
@@ -389,7 +389,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that Amazon EKS is certified Kubernetes-conformant, so you can deploy Kubernetes-compatible applications without refactoring and use Kubernetes community tooling and plugins. It is not a proprietary fork, it does not reject open-source plugins, and it does not require converting manifests into ECS task definitions, which are the application blueprints Amazon ECS uses.",
+      "Amazon EKS is certified Kubernetes-conformant, so existing Kubernetes applications, tools, and plugins work on it as they are. It is not a proprietary fork, it does not reject open-source plugins, and it does not require converting manifests into ECS task definitions, which are the application blueprints Amazon ECS uses.",
     reference: {
       label: "What is Amazon EKS: Kubernetes compatibility and support",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
@@ -417,7 +417,7 @@ export const domain3ServerlessContainers: Question[] = [
       d: "AWS Fargate is a serverless compute engine that runs ECS tasks and EKS pods; it works with an orchestrator rather than replacing one.",
     },
     explanation:
-      "Amazon EKS gives a managed Kubernetes control plane and the Kubernetes API and ecosystem, which suits a Kubernetes-standardized organization, while Amazon ECS is AWS's own orchestration for teams that do not need Kubernetes. The reversed pairing is wrong, not all AWS containers run on Kubernetes because ECS does not use it, and AWS Fargate is a compute engine that works with ECS or EKS rather than a replacement for an orchestrator.",
+      "Amazon EKS gives the first team managed Kubernetes, and Amazon ECS gives the second team AWS's own orchestration without Kubernetes. The reversed pairing is wrong, not all AWS containers run on Kubernetes because ECS does not use it, and AWS Fargate is a compute engine that works with ECS or EKS rather than a replacement for an orchestrator.",
     reference: {
       label: "What is Amazon EKS",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
@@ -464,7 +464,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS states you can use AWS Fargate with Amazon ECS or Amazon EKS to run and scale containerized workloads without managing servers. ECR is a container image registry, Amazon EC2 Auto Scaling keeps the right number of EC2 instances in a group, and AWS Lambda runs event-driven functions, so none of them orchestrate containers on Fargate.",
+      "AWS Fargate works with both Amazon ECS and Amazon EKS and runs their containers without servers for you to manage. ECR is a container image registry, Amazon EC2 Auto Scaling keeps the right number of EC2 instances in a group, and AWS Lambda runs event-driven functions, so none of them orchestrate containers on Fargate.",
     reference: {
       label: "AWS Fargate",
       url: "https://aws.amazon.com/fargate/",
@@ -487,7 +487,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes the EC2 launch type as giving server-level, more granular control over the infrastructure that runs container applications, where you manage the cluster of servers. The Fargate launch type removes server management, and there is no Lambda or Lightsail launch type for ECS.",
+      "With the EC2 launch type you manage the cluster of servers yourself, which gives you more control over the infrastructure. The Fargate launch type removes server management, and there is no Lambda or Lightsail launch type for ECS.",
     reference: {
       label: "AWS Overview: AWS Fargate",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
@@ -627,7 +627,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS states that with Elastic Beanstalk you upload your code and it automatically handles deployment, capacity provisioning, load balancing, auto scaling, and health monitoring, while you retain full control over and access to the underlying AWS resources. It does not permanently lock the resources so you cannot view or change them, they run in your own account, and you do not have to wire the load balancer and scaling yourself.",
+      "Elastic Beanstalk takes your code and handles deployment, capacity, load balancing, scaling, and health monitoring, and you keep full access to the resources it creates. It does not permanently lock the resources so you cannot view or change them, they run in your own account, and you do not have to wire the load balancer and scaling yourself.",
     reference: {
       label: "AWS Overview: AWS Elastic Beanstalk",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
@@ -650,7 +650,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states there is no extra cost for Elastic Beanstalk itself; you pay only for the AWS resources used to store and run your application. There is no separate platform fee, per-deployment charge, or per-seat license for the service.",
+      "Elastic Beanstalk itself costs nothing extra, and you pay for the AWS resources that store and run your application. There is no separate platform fee, per-deployment charge, or per-seat license for the service.",
     reference: {
       label: "AWS Elastic Beanstalk",
       url: "https://aws.amazon.com/elasticbeanstalk/",
@@ -697,7 +697,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS Batch dynamically provisions the optimal quantity and type of compute resources based on the volume and requirements of the jobs, and it removes the need to install and manage batch computing software or server clusters. It is not limited to one fixed instance type, does not require manual launching per job, and is not a container image registry, which is the role of Amazon ECR.",
+      "AWS Batch provisions the right amount and type of compute for the jobs, with no batch software or server clusters for you to manage. It is not limited to one fixed instance type, does not require manual launching per job, and is not a container image registry, which is the role of Amazon ECR.",
     reference: {
       label: "AWS Overview: AWS Batch",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
@@ -720,7 +720,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon Lightsail is designed to be the easiest way to launch and manage a virtual private server, with plans that bundle a virtual machine, SSD storage, data transfer, DNS management, and a static IP for a low, predictable price. Elastic Beanstalk deploys application code and charges only for the underlying resources rather than a bundled plan, Amazon EKS is managed Kubernetes, and Outposts is on-premises AWS hardware.",
+      "Lightsail bundles a virtual server with SSD storage, data transfer, DNS management, and a static IP address for a low, predictable price. Elastic Beanstalk deploys application code and charges only for the underlying resources rather than a bundled plan, Amazon EKS is managed Kubernetes, and Outposts is on-premises AWS hardware.",
     reference: {
       label: "AWS Overview: Amazon Lightsail",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
@@ -790,7 +790,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS Outposts is fully managed AWS infrastructure placed in your own data center or facility so you can run native AWS services on-premises with the same APIs and tools, for a consistent hybrid experience. It is not a cloud-only Region and not a serverless function service, and AWS rather than your own staff maintains the hardware.",
+      "AWS Outposts is AWS-managed hardware in your own data center, where you run AWS services with the same APIs and tools. It is not a cloud-only Region and not a serverless function service, and AWS rather than your own staff maintains the hardware.",
     reference: {
       label: "AWS Outposts",
       url: "https://aws.amazon.com/outposts/",
@@ -836,7 +836,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Elastic Beanstalk deploys and manages a web application from uploaded code while letting you retain full control of and access to the underlying resources, which fits a simple app with minimal infrastructure decisions. Lambda is for short event-driven functions rather than an always-on server, EKS adds Kubernetes complexity, and Batch is for batch jobs.",
+      "Elastic Beanstalk deploys and runs a web application from the code you upload, and you can still reach everything it sets up. Lambda is for short event-driven functions rather than an always-on server, EKS adds Kubernetes complexity, and Batch is for batch jobs.",
     reference: {
       label: "AWS Overview: AWS Elastic Beanstalk",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
