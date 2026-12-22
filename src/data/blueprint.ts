@@ -66,7 +66,7 @@ export interface TaskStatement {
 // the link-checker's AWS-host allowlist (docs.aws.amazon.com).
 const EXAM_GUIDE: DocReference = {
   label: "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
-  url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02.html",
+  url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
 };
 
 export const TASK_STATEMENTS: TaskStatement[] = [
