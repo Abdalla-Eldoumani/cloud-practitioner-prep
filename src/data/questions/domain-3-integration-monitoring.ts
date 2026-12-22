@@ -1,18 +1,7 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, application integration and
-// observability cluster. Covers messaging and decoupling (Amazon SQS, Amazon
-// SNS, Amazon EventBridge, AWS Step Functions, Amazon API Gateway) and AWS
-// X-Ray. The CloudWatch and CloudTrail questions the exam guide files under
-// governance and compliance live in domain-2-monitoring-audit.ts; the AWS
-// Health Dashboard questions live in domain-4-support-migration.ts. These are
-// original practice questions written to test exam-guide concepts, not real
-// exam items. Every fact is verified against current AWS documentation; each
-// question cites the page that backs its answer.
-//
-// Ids keep their historical d3-integ- and d1-resil- prefixes deliberately: an
-// id is a stable key in a learner's saved progress, so it survives a move
-// between files and stays put when a question is retagged to another domain.
+// CloudWatch and CloudTrail are in domain-2-monitoring-audit.ts and the Health Dashboard is
+// in domain-4-support-migration.ts, where the exam guide puts them.
 export const domain3IntegrationMonitoring: Question[] = [
   {
     id: "d3-integ-01",
