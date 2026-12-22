@@ -9,27 +9,27 @@ const nodes: DiagramNode[] = [
   {
     id: "load-balancer",
     label: "Load balancer",
-    note: "The single point of contact for clients. It automatically distributes incoming traffic across multiple targets, such as EC2 instances, in one or more Availability Zones, monitors the health of its registered targets, and routes traffic only to the healthy targets.",
+    note: "The single address your clients talk to. It spreads their requests across several targets, such as EC2 instances, and sends them only to the healthy ones.",
   },
   {
     id: "asg",
     label: "Auto Scaling group",
-    note: "Holds the group between a minimum it never goes below and a maximum it never goes above, at a desired capacity it tries to hold. It balances instances evenly across the Availability Zones as the group scales, and replaces terminated or impaired instances to maintain the desired capacity.",
+    note: "Keeps the number of instances between a minimum and a maximum. It spreads them evenly over the Availability Zones and replaces the ones that fail.",
   },
   {
     id: "min-desired-max",
     label: "Minimum, desired, maximum",
-    note: "The minimum is the size the group never drops below, the maximum is the size it never exceeds, and the desired capacity is the number of instances the group ensures it has between them.",
+    note: "The group never drops below the minimum and never grows past the maximum. The desired capacity is the number it tries to hold between them.",
   },
   {
     id: "scaling-policy",
     label: "Scaling policy",
-    note: "A policy on a metric drives dynamic scaling: it scales out to add instances when demand rises and scales in to remove them when demand falls, keeping capacity tracking demand within the minimum and maximum.",
+    note: "Follows a metric. It adds instances when demand rises and removes them when demand falls.",
   },
   {
     id: "register",
     label: "Joining the load balancer",
-    note: "Instances launched by Auto Scaling are automatically registered with the load balancer, and instances that are terminated are automatically de-registered, so traffic always flows to current, healthy capacity.",
+    note: "A new instance is registered with the load balancer automatically. One that is terminated is taken out again.",
   },
 ];
 
@@ -140,7 +140,7 @@ const autoscalingCheck: KnowledgeCheckDatum = {
   ],
   correct: ["floor-target-ceiling"],
   explanation:
-    "The minimum is the floor the group never goes below, the maximum is the ceiling it never goes above, and the desired capacity is the number of instances Auto Scaling ensures it holds between them, replacing impaired instances to keep that capacity. The desired capacity is not a ceiling, the minimum and maximum apply to the whole group rather than one Availability Zone, and a maximum sets an upper bound rather than forcing a constant size.",
+    "The minimum is the lowest number of instances and the maximum is the highest. The desired capacity is the number Auto Scaling tries to hold between them, and it replaces impaired instances to stay there. All three apply to the whole group, not to one Availability Zone, and a maximum does not fix the size.",
   reference: {
     label: "AWS: What is Amazon EC2 Auto Scaling?",
     url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
