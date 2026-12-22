@@ -1,12 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, network protection cluster. Original
-// practice questions covering security groups versus network ACLs, AWS WAF,
-// AWS Shield Standard and Advanced, and AWS Firewall Manager. These are not
-// real exam items. Every fact is verified against current AWS documentation;
-// each question cites the page that backs its answer.
-//
-// A retired id is burned and never reused, so the sequence has gaps.
 export const domain2NetworkProtection: Question[] = [
   {
     id: "d2-netsec-01",
