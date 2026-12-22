@@ -38,12 +38,12 @@ export const domain2MonitoringAudit: Question[] = [
     type: "single",
     topic: "Amazon CloudWatch",
     difficulty: "medium",
-    stem: "A CloudWatch alarm is configured on a metric. What does the alarm do when the metric stays above the configured threshold?",
+    stem: "A CloudWatch alarm watches a metric. What can happen when the metric stays above its threshold?",
     options: [
-      { id: "a", text: "It performs configured actions, such as an SNS notification or Auto Scaling." },
-      { id: "b", text: "It opens an AWS Support case for the affected resource." },
-      { id: "c", text: "It changes state on the console but cannot notify anyone or take any action." },
-      { id: "d", text: "It waits for an operator to approve the alarm before it acts." },
+      { id: "a", text: "It sends a notification or triggers Auto Scaling." },
+      { id: "b", text: "It opens an AWS Support case for the resource." },
+      { id: "c", text: "It changes state on the console and does nothing else." },
+      { id: "d", text: "It waits for an operator to approve it before acting." },
     ],
     correct: ["a"],
     explanation:
@@ -63,11 +63,11 @@ export const domain2MonitoringAudit: Question[] = [
     difficulty: "medium",
     stem: "A team wants to centralize, store, and search log data from AWS services and from their own application running on Amazon EC2. Which TWO statements about Amazon CloudWatch Logs are correct? (Choose two.)",
     options: [
-      { id: "a", text: "It can ingest and store logs from AWS services and from applications and servers." },
-      { id: "b", text: "It organizes log data into log groups and log streams that you can search." },
-      { id: "c", text: "It is the service that records which IAM user made each API call for audit." },
-      { id: "d", text: "It keeps log data forever with no way to set retention." },
-      { id: "e", text: "It replaces the need for any metrics or alarms in CloudWatch." },
+      { id: "a", text: "It stores logs from AWS services and from your own applications." },
+      { id: "b", text: "It arranges logs in log groups and log streams that you can search." },
+      { id: "c", text: "It records which IAM user made each API call." },
+      { id: "d", text: "It keeps logs with no way to set retention." },
+      { id: "e", text: "It replaces the metrics and alarms in CloudWatch." },
     ],
     correct: ["a", "b"],
     explanation:
@@ -203,11 +203,11 @@ export const domain2MonitoringAudit: Question[] = [
     difficulty: "medium",
     stem: "Which TWO statements about AWS CloudTrail Event history are accurate for a new AWS account? (Choose two.)",
     options: [
-      { id: "a", text: "It is available from account creation with no setup." },
-      { id: "b", text: "It provides a viewable, searchable record of the past 90 days of management events." },
-      { id: "c", text: "It must be purchased separately before any events are recorded." },
-      { id: "d", text: "It stores real-time CPU and memory metrics for your instances." },
-      { id: "e", text: "It begins recording only after you launch your first EC2 instance." },
+      { id: "a", text: "It is on from the start without any setup." },
+      { id: "b", text: "It covers the past 90 days of management events." },
+      { id: "c", text: "It has to be purchased before events are recorded." },
+      { id: "d", text: "It stores CPU and memory metrics for your instances." },
+      { id: "e", text: "It starts recording after the first EC2 instance is launched." },
     ],
     correct: ["a", "b"],
     explanation:
@@ -229,8 +229,8 @@ export const domain2MonitoringAudit: Question[] = [
     options: [
       { id: "a", text: "AWS CloudTrail for the account-activity audit, and Amazon CloudWatch for the metrics and alarms." },
       { id: "b", text: "Amazon CloudWatch for the account-activity audit, and AWS CloudTrail for the metrics and alarms." },
-      { id: "c", text: "AWS Config for both the metrics graphs and the API alarms." },
-      { id: "d", text: "AWS CloudTrail for both the activity audit and the CPU and latency graphs." },
+      { id: "c", text: "AWS Config for the account-activity audit, and Amazon Inspector for the metrics and alarms." },
+      { id: "d", text: "AWS CloudTrail for the account-activity audit, and AWS Config for the metrics and alarms." },
     ],
     correct: ["a"],
     distractorRationales: {
@@ -239,7 +239,7 @@ export const domain2MonitoringAudit: Question[] = [
       d: "CloudTrail answers the activity audit, but it records API calls rather than CPU and latency metrics, so it cannot serve the graphs and alarms.",
     },
     explanation:
-      "CloudTrail answers who changed what and when through its record of API activity, while CloudWatch provides the metrics, graphs, and alarms for operational health. The roles are not reversed, AWS Config tracks configuration state rather than serving performance graphs and API alarms, and CloudTrail alone cannot cover both reviews because it records API calls rather than CPU and latency metrics.",
+      "AWS CloudTrail records who did what in the account, and Amazon CloudWatch collects metrics such as CPU and latency and raises alarms on them. Swapping the two gives each service the other's job. AWS Config records how resources are configured rather than who called an API or how a server performs, and Amazon Inspector looks for vulnerabilities.",
     reference: {
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
