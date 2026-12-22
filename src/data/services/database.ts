@@ -8,9 +8,9 @@ export const database: ServiceEntry[] = [
     domain: 3,
     category: "Database",
     purpose:
-      "A fully managed relational database compatible with MySQL and PostgreSQL, built for the cloud for high performance and availability.",
+      "A managed relational database that AWS built, compatible with MySQL and PostgreSQL.",
     whenToUse:
-      "Reach for it when you want a MySQL- or PostgreSQL-compatible relational database with more performance and resilience than a standard engine, fully managed.",
+      "Use it when you want MySQL or PostgreSQL with more performance and availability than the standard engines.",
     reference: {
       label: "What is Amazon Aurora?",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
@@ -30,10 +30,9 @@ export const database: ServiceEntry[] = [
     shortName: "DocumentDB",
     domain: 3,
     category: "Database",
-    purpose:
-      "A fully managed document database service that is compatible with MongoDB for storing and querying JSON-like documents.",
+    purpose: "A managed document database that is compatible with MongoDB.",
     whenToUse:
-      "Reach for it when your application stores data as documents and you want a managed, MongoDB-compatible database to run it.",
+      "Use it for an application that stores JSON-like documents or already runs on MongoDB.",
     reference: {
       label: "What is Amazon DocumentDB?",
       url: "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
@@ -54,9 +53,9 @@ export const database: ServiceEntry[] = [
     domain: 3,
     category: "Database",
     purpose:
-      "A fully managed NoSQL key-value and document database that delivers fast, consistent performance at any scale.",
+      "A serverless NoSQL database for key-value data and documents, fast at any scale.",
     whenToUse:
-      "Reach for it when you need a serverless NoSQL database with predictable low-latency access and no servers to manage.",
+      "Use it for simple lookups that have to stay fast no matter how much traffic there is.",
     reference: {
       label: "What is Amazon DynamoDB?",
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
@@ -78,10 +77,9 @@ export const database: ServiceEntry[] = [
     shortName: "ElastiCache",
     domain: 3,
     category: "Database",
-    purpose:
-      "A fully managed in-memory caching service that works with the Valkey, Memcached, and Redis OSS engines for fast data access.",
+    purpose: "An in-memory cache that runs Valkey, Memcached, or Redis OSS.",
     whenToUse:
-      "Reach for it when you want to cache frequently accessed data in memory to speed up an application and reduce load on a database.",
+      "Use it to keep data you read often in memory, so that the application is faster and the database has less to do.",
     reference: {
       label: "What is Amazon ElastiCache?",
       url: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
@@ -111,10 +109,9 @@ export const database: ServiceEntry[] = [
     shortName: "Neptune",
     domain: 3,
     category: "Database",
-    purpose:
-      "A fully managed graph database service for building applications that work with highly connected data.",
+    purpose: "A managed graph database, for data where the connections matter.",
     whenToUse:
-      "Reach for it when your data is a network of relationships, such as social connections, recommendations, or fraud graphs, and you query those connections.",
+      "Use it for social networks, recommendations, and fraud detection.",
     reference: {
       label: "What is Amazon Neptune?",
       url: "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
@@ -130,9 +127,9 @@ export const database: ServiceEntry[] = [
     domain: 3,
     category: "Database",
     purpose:
-      "A managed relational database service that runs engines such as MySQL, PostgreSQL, MariaDB, Oracle, and SQL Server and handles the administration for you.",
+      "A managed relational database. It runs engines such as MySQL, PostgreSQL, MariaDB, Oracle, and SQL Server.",
     whenToUse:
-      "Reach for it when you need a traditional relational database and want AWS to handle provisioning, patching, and backups instead of running it yourself.",
+      "Use it for a standard SQL database when you want AWS to set it up, patch it, and back it up.",
     reference: {
       label: "What is Amazon RDS?",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
