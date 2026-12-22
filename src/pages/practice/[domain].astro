@@ -18,8 +18,6 @@ const name = domainName(domain);
   domain={domain}
   bare
 >
-  <div class="flex flex-1 flex-col bg-domain-stage">
-    <SetPlayer client:load mode="practice" title={name} domain={domain} count={10} />
-    <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
-  </div>
+  <SetPlayer client:load mode="practice" title={name} domain={domain} count={10} />
+  <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
 </BaseLayout>
