@@ -135,7 +135,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS Security Hub CSPM gives a comprehensive view of security state and aggregates, organizes, and prioritizes findings from services such as GuardDuty, Inspector, and Macie, while running automated checks against security standards and best practices. Detective investigates the root cause of findings, CloudWatch handles metrics and logs broadly, and AWS Config tracks resource configuration, not finding aggregation. The exam guide lists this service as AWS Security Hub.",
+      "Security Hub CSPM collects and prioritizes findings from services such as GuardDuty, Inspector, and Macie, and checks the account against security standards. Detective investigates the root cause of findings, CloudWatch handles metrics and logs broadly, and AWS Config tracks resource configuration, not finding aggregation. The exam guide lists this service as AWS Security Hub.",
     reference: {
       label: "AWS Security Hub CSPM User Guide: introduction",
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
@@ -227,7 +227,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "GuardDuty analyzes data sources such as CloudTrail, VPC Flow Logs, and DNS logs and uses threat intelligence and machine learning to flag malicious or unauthorized activity like anomalous API calls and suspicious traffic. Inspector handles vulnerabilities, Macie handles sensitive data, and Trusted Advisor gives best-practice recommendations rather than detecting malicious activity in logs.",
+      "GuardDuty reads sources such as CloudTrail, VPC Flow Logs, and DNS logs to spot malicious or unauthorized activity, such as unusual API calls. Inspector handles vulnerabilities, Macie handles sensitive data, and Trusted Advisor gives best-practice recommendations rather than detecting malicious activity in logs.",
     reference: {
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
@@ -297,7 +297,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a", "d"],
     explanation:
-      "GuardDuty is threat detection over logs, and Detective is for investigating and finding the root cause of findings. The distractors swap roles: discovering sensitive data in S3 is Macie (not Inspector), vulnerability scanning is Inspector (not Macie), and Security Hub aggregates findings rather than stopping instances.",
+      "GuardDuty is threat detection over logs, and Detective is for investigating and finding the root cause of findings. The wrong answers swap roles: discovering sensitive data in S3 is Macie (not Inspector), vulnerability scanning is Inspector (not Macie), and Security Hub aggregates findings rather than stopping instances.",
     reference: {
       label: "Amazon Detective User Guide: related services",
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
@@ -413,7 +413,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Security Hub CSPM processes finding data using the AWS Security Finding Format (ASFF), a standard format, and correlates findings across providers to help you prioritize them, so you do not have to manage many formats. It does not keep each provider's own format side by side, the shared format is ASFF rather than a CloudTrail event, and the Inspector risk score rates vulnerabilities Inspector itself finds, not findings forwarded from Security Hub CSPM.",
+      "Security Hub CSPM puts all findings into one format, the AWS Security Finding Format (ASFF), and correlates them so that you know which to handle first. It does not keep each provider's own format side by side, the shared format is ASFF rather than a CloudTrail event, and the Inspector risk score rates vulnerabilities Inspector itself finds, not findings forwarded from Security Hub CSPM.",
     reference: {
       label: "AWS Security Hub CSPM User Guide: reduced effort to collect and prioritize findings",
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
@@ -507,7 +507,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon Inspector automatically discovers eligible resources and continually scans them, rescanning in response to changes such as installing a package or when a new CVE that affects a resource is published, so you do not manually schedule or configure assessment scans. It does not run once a day on a fixed schedule that ignores changes, you do not need to manually start each assessment, and it does not wait for a maintenance window that you schedule.",
+      "Inspector finds resources by itself and keeps scanning them, also when a package is installed or a new CVE is published, so nobody has to schedule scans. It does not run once a day on a fixed schedule that ignores changes, you do not need to manually start each assessment, and it does not wait for a maintenance window that you schedule.",
     reference: {
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
@@ -531,7 +531,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Macie discovers and reports sensitive data in S3 objects, and it maintains an inventory of S3 general purpose buckets while evaluating and monitoring them for security and access control, generating a policy finding when, for example, a bucket becomes publicly accessible. Macie reports issues rather than acting for you: it does not encrypt every bucket automatically with a customer managed key, and it never scans EC2 instances for missing operating system patches, which is Inspector's role.",
+      "Macie finds sensitive data in S3 objects and also watches the buckets themselves, for example to tell you when one becomes public. Macie reports issues rather than acting for you: it does not encrypt every bucket automatically with a customer managed key, and it never scans EC2 instances for missing operating system patches, which is Inspector's role.",
     reference: {
       label: "What is Amazon Macie? Evaluate and monitor data for security and access control",
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
@@ -602,7 +602,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Locating sensitive data such as cardholder data in S3 is exactly what Macie does, using machine learning and pattern matching. GuardDuty analyzes logs rather than classifying S3 object contents, Inspector scans compute resources for vulnerabilities, and Security Hub aggregates findings produced by other services rather than discovering sensitive data itself.",
+      "Locating sensitive data such as cardholder data in S3 is what Macie does, using machine learning and pattern matching. GuardDuty analyzes logs rather than classifying S3 object contents, Inspector scans compute resources for vulnerabilities, and Security Hub aggregates findings produced by other services rather than discovering sensitive data itself.",
     reference: {
       label: "What is Amazon Macie?",
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
@@ -649,7 +649,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS lists unauthorized cryptomining and compromised, exfiltrated credentials among the threats GuardDuty detects by analyzing logs and data sources. Finding an unpatched CVE on an EC2 instance or a vulnerable library in a Lambda function is Inspector, and flagging an S3 bucket that contains unencrypted personally identifiable information is Macie, not GuardDuty.",
+      "GuardDuty detects unauthorized cryptomining and stolen credentials by analyzing logs and other data sources. Finding an unpatched CVE on an EC2 instance or a vulnerable library in a Lambda function is Inspector, and flagging an S3 bucket that contains unencrypted personally identifiable information is Macie, not GuardDuty.",
     reference: {
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
@@ -695,7 +695,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon Inspector produces an Inspector risk score that examines the National Vulnerability Database base score and adjusts it for your environment, for example lowering it when there is no open network path to exploit a vulnerability. It is not the NVD base CVSS score applied unchanged, it is not a PII sensitivity score, and a GuardDuty severity level rates detected threats rather than vulnerabilities.",
+      "Inspector takes the base score from the National Vulnerability Database and adjusts it to your environment, for example down when no open network path leads to the weakness. It is not the NVD base CVSS score applied unchanged, it is not a PII sensitivity score, and a GuardDuty severity level rates detected threats rather than vulnerabilities.",
     reference: {
       label: "What is Amazon Inspector? Amazon Inspector Risk score",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
@@ -765,7 +765,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Inspector is a vulnerability management service that finds weaknesses such as unpatched CVEs and unintended network exposure, while GuardDuty is a threat detection service that analyzes logs for active malicious or unauthorized activity. The other options reverse the two services, claim both find sensitive data in S3, or claim both aggregate findings from other services while GuardDuty also runs standard checks, which instead describes Security Hub CSPM.",
+      "Inspector looks for weaknesses, such as unpatched CVEs and unintended network exposure, and GuardDuty reads logs to find malicious activity that is going on. The other options reverse the two services, claim both find sensitive data in S3, or claim both aggregate findings from other services while GuardDuty also runs standard checks, which instead describes Security Hub CSPM.",
     reference: {
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
@@ -811,7 +811,7 @@ export const domain2ThreatDetection: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "GuardDuty is a managed threat detection service that automatically analyzes AWS data sources and logs such as CloudTrail events, VPC Flow Logs, and DNS logs, so the team does not deploy sensors or infrastructure for its foundational detection. It does not depend on installing an agent on every instance, running a log cluster, or exporting logs to an on-premises SIEM.",
+      "GuardDuty's core detection reads logs that AWS already produces, such as CloudTrail events, VPC Flow Logs, and DNS logs, so there is nothing to install for it. It does not depend on installing an agent on every instance, running a log cluster, or exporting logs to an on-premises SIEM.",
     reference: {
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
