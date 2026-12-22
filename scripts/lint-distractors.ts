@@ -1,11 +1,11 @@
-// Option-length parity lint over the typed question bank. A learner who has
-// noticed that the right answer tends to be the longest, most qualified option
-// can pass without knowing the material, and so can one who has noticed it is
-// never the longest or never the shortest. These rules keep every length rank
-// close to chance. Every rule is a hard failure; offending ids print grouped by
-// their source file, and the exit code is 1 if any rule fired, else 0.
+// Test-wise lint over the typed question bank. A learner who has noticed that the
+// right answer tends to be the longest option, or the one that repeats a word from
+// the question, can pass without knowing the material, and their practice score
+// then says nothing about the exam. These rules keep every such shortcut close to
+// chance. Every rule is a hard failure; offending ids print grouped by their
+// source file, and the exit code is 1 if any rule fired, else 0.
 //
-// Rules (lengths are option text character counts):
+// Length rules (option text character counts):
 //   ratio           a single-answer correct option longer than RATIO_LIMIT x
 //                   its longest distractor
 //   single-longest  among four-option single-answer questions, the share whose
@@ -16,6 +16,13 @@
 //                   is the N longest options (no distractor is longer than
 //                   any correct option; a tie at the boundary still sorts the
 //                   correct set to the top), outside MULTI_LONGEST
+//
+// Wording rules (four-option single answers, each scored as a guessing strategy;
+// a strategy right more often than WORDING_LIMIT fails):
+//   echo            pick the one option that repeats a word from the question
+//   punctuation     pick the one option with a comma, colon, semicolon, or bracket
+//   absolutes       drop the options that say always, never, only, all, and so on,
+//                   then guess among the rest
 
 import { globby } from "globby";
 import { pathToFileURL } from "node:url";
@@ -30,6 +37,17 @@ const SINGLE_RANK = { min: 0.18, max: 0.32 };
 // floor keeps "never pick the longest pair" from becoming a rule of thumb.
 const MULTI_LONGEST = { min: 0.03, max: 0.2 };
 const RATIO_LIMIT = 1.5;
+// Chance is 25% on four options. A few points above it is normal, because a right
+// answer about a named topic sometimes has to use the topic's own word.
+const WORDING_LIMIT = 0.4;
+
+const ABSOLUTES =
+  /\b(?:always|never|only|entirely|permanently|exactly|at all|completely|forever|purely|solely|every|all)\b/i;
+const COMMON_WORDS = new Set(
+  "the and for with are from that this its which what who how when where does has have can will would should their they them your you one two aws amazon service services use uses using used into than then per each more most over under between because not any".split(
+    " ",
+  ),
+);
 
 const QUESTION_FILES_GLOB = resolveGlob("../src/data/questions/domain-*.ts");
 
@@ -69,6 +87,41 @@ function printGrouped(title: string, ids: string[], files: Map<string, string>):
   const sorted = [...groups].sort((a, b) => b[1].length - a[1].length);
   for (const [f, list] of sorted) console.log(`  ${f} (${list.length}): ${list.join(", ")}`);
 }
+
+// The words of a text that could carry meaning, cut to a rough stem so that
+// "scaling" and "scales" count as the same word.
+function contentWords(text: string): Set<string> {
+  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return new Set(
+    words
+      .filter((w) => w.length > 2 && !COMMON_WORDS.has(w))
+      .map((w) => w.replace(/(?:ing|ed|es|s|ions?|ity|ly|er|al)$/, "").slice(0, 7)),
+  );
+}
+
+// The options a guessing strategy leaves standing, or null when it does not apply.
+type Strategy = (stem: string, options: string[]) => number[] | null;
+
+const onlyOne = (flags: boolean[]): number[] | null =>
+  flags.filter(Boolean).length === 1 ? [flags.indexOf(true)] : null;
+
+const STRATEGIES: Record<string, Strategy> = {
+  echo: (stem, options) => {
+    const inStem = contentWords(stem);
+    const perOption = options.map(contentWords);
+    const echoes = perOption.map((words, i) => {
+      const elsewhere = new Set(perOption.flatMap((o, j) => (j === i ? [] : [...o])));
+      return [...words].filter((w) => inStem.has(w) && !elsewhere.has(w)).length;
+    });
+    const most = Math.max(...echoes);
+    return most === 0 ? null : onlyOne(echoes.map((n) => n === most));
+  },
+  punctuation: (_stem, options) => onlyOne(options.map((t) => /[,:;(]/.test(t))),
+  absolutes: (_stem, options) => {
+    const plain = options.flatMap((t, i) => (ABSOLUTES.test(t) ? [] : [i]));
+    return plain.length === 0 || plain.length === options.length ? null : plain;
+  },
+};
 
 const pct = (n: number, d: number) => (d === 0 ? "0.0" : ((100 * n) / d).toFixed(1));
 
@@ -143,8 +196,32 @@ async function main(): Promise<void> {
   checkBand("single-shortest", singleShortest, fourOption, SINGLE_RANK, "correct option strictly shortest");
   checkBand("multi-longest", multiLongest, multis, MULTI_LONGEST, "correct set is the N longest options");
 
+  // Score each guessing strategy: how often it is right, on the questions it
+  // applies to. A strategy that leaves several options counts as a guess among them.
+  for (const [rule, strategy] of Object.entries(STRATEGIES)) {
+    let applies = 0;
+    let right = 0;
+    const givenAway: string[] = [];
+    for (const q of questions) {
+      if (q.type !== "single" || q.options.length !== 4) continue;
+      const kept = strategy(q.stem, q.options.map((o) => o.text));
+      if (kept === null) continue;
+      applies++;
+      if (!kept.some((i) => q.correct.includes(q.options[i].id))) continue;
+      right += 1 / kept.length;
+      if (kept.length === 1) givenAway.push(q.id);
+    }
+    console.log(
+      `  wording (4 options): ${rule} strategy right ${pct(right, applies)}% of the ${applies} questions it applies to (limit ${WORDING_LIMIT * 100}%)`,
+    );
+    if (share(right, applies) > WORDING_LIMIT) {
+      failures.push(rule);
+      printGrouped(`[${rule}] the ${rule} strategy gives these away:`, givenAway, files);
+    }
+  }
+
   if (failures.length === 0) {
-    console.log("\nPASS: option lengths give no usable tell.");
+    console.log("\nPASS: neither length nor wording gives the answer away.");
     process.exit(0);
   }
   console.error(`\nFAIL: ${failures.join(", ")}`);
