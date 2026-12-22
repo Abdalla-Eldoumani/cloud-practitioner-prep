@@ -61,7 +61,7 @@ export const domain1Elasticity: Question[] = [
     difficulty: "hard",
     stem: "A team can add servers by hand when traffic grows, but the extra capacity stays running after demand drops at night. Based on how the AWS Well-Architected Framework describes elasticity, what is the system missing?",
     options: [
-      { id: "a", text: "Adding and removing resources automatically to match current demand" },
+      { id: "a", text: "Releasing resources automatically once they are not needed" },
       { id: "b", text: "A larger instance type that can absorb any spike in traffic" },
       { id: "c", text: "A load balancer that spreads requests across the servers it already has" },
       { id: "d", text: "A Multi-AZ deployment of the existing servers" },
@@ -106,8 +106,8 @@ export const domain1Elasticity: Question[] = [
     difficulty: "medium",
     stem: "An application running on a single EC2 instance is running short on CPU and memory. The team stops it and restarts it as a larger instance type with more vCPUs and more memory. Which scaling approach did they use?",
     options: [
-      { id: "a", text: "Vertical scaling, or scaling up" },
-      { id: "b", text: "Horizontal scaling, or scaling out" },
+      { id: "a", text: "Vertical scaling" },
+      { id: "b", text: "Horizontal scaling" },
       { id: "c", text: "Scaling in" },
       { id: "d", text: "Load balancing" },
     ],
@@ -179,10 +179,10 @@ export const domain1Elasticity: Question[] = [
     difficulty: "medium",
     stem: "A finance lead asks how letting capacity shrink at night actually saves money on EC2. What is the correct explanation?",
     options: [
-      { id: "a", text: "You pay for the instances you use, so fewer instances cost less." },
+      { id: "a", text: "Instances that are no longer running are no longer billed." },
       { id: "b", text: "Removing instances lowers the hourly rate of the instances still running." },
       { id: "c", text: "AWS applies an automatic overnight discount to running instances." },
-      { id: "d", text: "Instances that are running but idle are always free." },
+      { id: "d", text: "Instances that are running but idle are not billed." },
     ],
     correct: ["a"],
     explanation:
@@ -267,10 +267,10 @@ export const domain1Elasticity: Question[] = [
     type: "single",
     topic: "Managed elastic services",
     difficulty: "medium",
-    stem: "A team chooses Amazon S3 for object storage specifically so they never have to provision or manage storage capacity as their data grows. Which property of the service are they relying on?",
+    stem: "A team chooses Amazon S3 so that it has nothing to size in advance as its files pile up. Which property of the service is it relying on?",
     options: [
-      { id: "a", text: "Capacity scales with the data, so the customer never provisions storage." },
-      { id: "b", text: "Each bucket is pre-sized to a storage quota the customer sets at creation." },
+      { id: "a", text: "Capacity grows and shrinks with the objects stored." },
+      { id: "b", text: "Each bucket is sized to a quota the customer sets at creation." },
       { id: "c", text: "S3 Intelligent-Tiering moves objects between tiers to free up bucket space." },
       { id: "d", text: "The customer's EBS volumes grow automatically to hold the objects." },
     ],
@@ -315,7 +315,7 @@ export const domain1Elasticity: Question[] = [
     difficulty: "easy",
     stem: "Which phrase best completes the idea: with an elastic cloud architecture, capacity should follow ____.",
     options: [
-      { id: "a", text: "actual demand, growing and shrinking as demand changes" },
+      { id: "a", text: "the load on the application at that moment" },
       { id: "b", text: "the monthly amount set in AWS Budgets" },
       { id: "c", text: "the largest instance type available in the Region" },
       { id: "d", text: "the number of Reserved Instances the account bought in advance" },
@@ -335,12 +335,12 @@ export const domain1Elasticity: Question[] = [
     type: "single",
     topic: "Horizontal vs vertical scaling",
     difficulty: "hard",
-    stem: "An architect notes that one approach to scaling concentrates the whole workload on a single, ever-larger machine, while another spreads it across many machines and so avoids a single point of failure. Which statement correctly contrasts them?",
+    stem: "One approach to scaling puts a workload on a single, ever-larger machine. Another spreads it across many machines. Which statement about the two is correct?",
     options: [
-      { id: "a", text: "Vertical scaling keeps a single point of failure; horizontal scaling avoids it." },
-      { id: "b", text: "Horizontal scaling grows one resource, while vertical scaling adds more resources." },
-      { id: "c", text: "Horizontal scaling avoids that failure point but cannot be automated." },
-      { id: "d", text: "Both keep a single point of failure unless the workload spans two Regions." },
+      { id: "a", text: "The first is vertical scaling and leaves a single point of failure." },
+      { id: "b", text: "The first is horizontal scaling and leaves a single point of failure." },
+      { id: "c", text: "The second is vertical scaling and avoids a single point of failure." },
+      { id: "d", text: "The second is horizontal scaling and cannot be automated." },
     ],
     correct: ["a"],
     distractorRationales: {
@@ -349,7 +349,7 @@ export const domain1Elasticity: Question[] = [
       d: "Spreading requests across multiple smaller resources already avoids a common point of failure without a second Region; only vertical scaling keeps one.",
     },
     explanation:
-      "Vertical scaling enlarges one resource and leaves it as a single point of failure, while horizontal scaling adds multiple smaller resources, which AWS recommends to reduce the impact of a single failure on the workload. Swapping the two definitions is wrong, horizontal scaling can be automated rather than being a manual-only approach, and spreading requests across multiple resources avoids a common point of failure without the workload needing to span two Regions.",
+      "The first approach, one growing machine, is vertical scaling, and the workload still depends on that one machine. The second approach, many machines, is horizontal scaling. It avoids that single point of failure, and it can be automated with EC2 Auto Scaling. The other statements swap the two names or claim that horizontal scaling cannot be automated.",
     reference: {
       label: "AWS Well-Architected Framework: definitions",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
@@ -497,11 +497,11 @@ export const domain1Elasticity: Question[] = [
     difficulty: "medium",
     stem: "A team explains why moving to the cloud increased their agility. Which TWO statements match how AWS describes the speed and agility advantage? (Choose two.)",
     options: [
-      { id: "a", text: "New IT resources are a click away, so they are ready in minutes, not weeks." },
-      { id: "b", text: "Experiments cost less and take less time, so teams can try more ideas." },
-      { id: "c", text: "Agility means running in multiple Regions around the world with a few clicks." },
-      { id: "d", text: "Agility means paying lower prices because of AWS's aggregate usage." },
-      { id: "e", text: "Agility means AWS sizes capacity for you, so you never guess." },
+      { id: "a", text: "New IT resources are ready in minutes rather than weeks." },
+      { id: "b", text: "Experiments cost less, so teams can try more ideas." },
+      { id: "c", text: "Applications run in multiple Regions with a few clicks." },
+      { id: "d", text: "Prices are lower because of AWS's aggregate usage." },
+      { id: "e", text: "Capacity is sized by AWS, so you never guess." },
     ],
     correct: ["a", "b"],
     explanation:
@@ -544,11 +544,11 @@ export const domain1Elasticity: Question[] = [
     difficulty: "medium",
     stem: "On-premises capacity planning tends to fail in two opposite ways that the cloud helps avoid. Which TWO problems does the stop guessing capacity advantage address? (Choose two.)",
     options: [
-      { id: "a", text: "Expensive idle resources from over-provisioning" },
-      { id: "b", text: "Limited capacity when demand exceeds what was provisioned" },
-      { id: "c", text: "High latency for users far from a single data center" },
+      { id: "a", text: "Idle resources from over-provisioning" },
+      { id: "b", text: "Running short when demand exceeds what was provisioned" },
+      { id: "c", text: "High latency for users far from a data center" },
       { id: "d", text: "Staff time spent racking and powering servers" },
-      { id: "e", text: "Weeks of waiting to get resources for a new experiment" },
+      { id: "e", text: "Weeks of waiting to get resources for an experiment" },
     ],
     correct: ["a", "b"],
     explanation:
