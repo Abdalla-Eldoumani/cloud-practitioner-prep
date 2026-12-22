@@ -6,26 +6,20 @@ import sitemap from "@astrojs/sitemap";
 import AstroPWA from "@vite-pwa/astro";
 import tailwindcss from "@tailwindcss/vite";
 
-// Set this to the deployed origin before launch. Sitemap and canonical URLs read from it.
+// The sitemap and the canonical addresses start with this.
 const SITE = process.env.SITE_URL ?? "https://cloud-practitioner-prep.vercel.app";
 
-// https://astro.build/config
 export default defineConfig({
   site: SITE,
-  // Static output: the whole site is prerendered. Quiz state lives in the browser,
-  // so no server runtime is needed and the site hosts anywhere static.
+  // Progress lives in the browser, so there is nothing for a server to do.
   output: "static",
-  // Astro 7 defaults to JSX whitespace rules, which drop the space between
-  // adjacent inline elements. Keep HTML-aware compression so prose renders as
-  // written.
+  // The default in Astro 7 drops the space between a word and a link on the next line.
   compressHTML: true,
   integrations: [
     react(),
     mdx(),
     sitemap({
-      // The app links, the canonical tags, and the service worker precache all
-      // use slashless page URLs; the sitemap publishes the same form so search
-      // engines send visitors to the exact paths the app serves offline.
+      // Without a slash at the end, like every link here and every page of the offline copy.
       serialize(item) {
         const url = new URL(item.url);
         if (url.pathname.length > 1) {
@@ -35,8 +29,8 @@ export default defineConfig({
       },
     }),
     AstroPWA({
-      // prompt, not autoUpdate: a new version never reloads a learner out of an
-      // in-progress timed exam. The reload offer is surfaced; the user decides.
+      // Never autoUpdate: it reloads the page when a new version arrives, even in the middle of a
+      // timed exam.
       registerType: "prompt",
       manifest: {
         name: "Cloud Practitioner Prep",
@@ -46,21 +40,19 @@ export default defineConfig({
         start_url: "/",
         scope: "/",
         display: "standalone",
-        // A manifest holds one static color: the blue of the first day.
+        // A manifest has room for one color: the blue of the first day.
         theme_color: "#abdefd",
         background_color: "#ffffff",
       },
-      // Wires pwa-assets.config.ts: the icon set is generated from favicon.svg.
+      // Drawn from favicon.svg, as set in pwa-assets.config.ts.
       pwaAssets: { config: true },
       workbox: {
-        // The whole static build is precached, including the question bank and
-        // the search index (the two .json files), so everything works offline.
-        // Source maps and the sitemap are deliberately left out.
+        // Everything the site needs to work offline. The .json files are the questions and the
+        // search index.
         globPatterns: ["**/*.{html,js,css,svg,woff2,json}"],
-        // Save each page under the address the links use. (Supplying a transform
-        // replaces the integration's own, which did this.) The 404 page stays off
-        // the list: the host sends it with an error status, and a single error
-        // keeps the worker from ever installing.
+        // Save each page under the address the links use, which the integration would do itself
+        // if there were no transform here. The 404 page is left out: the host sends it with an
+        // error status, and one error keeps the worker from ever installing.
         manifestTransforms: [
           (entries) => ({
             manifest: entries
@@ -68,25 +60,18 @@ export default defineConfig({
               .map((e) => ({ ...e, url: e.url.replace(/(^|\/)index\.html$/, "") || "/" })),
           }),
         ],
-        // No page here changes with its query string, so /catalog?q=... is
-        // served from the same cached copy as /catalog.
+        // /catalog?q=... is the same page as /catalog.
         ignoreURLParametersMatching: [/./],
-        // Every page is cached, so an address that is not in the cache is either
-        // wrong or newer than this visit. Both are the server's to answer: a
-        // fallback page would show home in place of the 404 or the new page.
+        // Every page is saved, so an address that is not here is either wrong or newer than this
+        // visit. Both are for the server to answer.
         navigateFallback: null,
-        // A new deploy revisions the precache; this evicts the prior one so a
-        // returning user is never served a stale build.
         cleanupOutdatedCaches: true,
       },
-      // Dev runs without the service worker; build + preview exercises the real
-      // one. Keeps the SW from caching stale assets during development.
+      // Off in development, where it would keep serving old files.
       devOptions: { enabled: false },
     }),
   ],
   vite: {
-    // Tailwind v4 is wired through its official Vite plugin. The deprecated
-    // @astrojs/tailwind integration is intentionally not used.
     plugins: [tailwindcss()],
   },
   markdown: {
