@@ -1,41 +1,16 @@
-// Migration safety assertion for the persisted progress blob. It exercises the
-// SAME migrateProgress / defaultProgress the app loads progress through (never a
-// reimplementation), so a pass is a guarantee about shipped behavior. The
-// migration is pure over an already-parsed, untrusted value (loadProgress parses
-// raw storage then delegates here), so it is testable without a browser or a DOM
-// shim — this is the gate the plan calls for in place of a unit runner the repo
-// does not have. The v1 -> v2 bump is the phase's top risk: a returning learner
-// must not lose flagged / missed / attempt history the week before the exam.
+// Checks that progress saved by any version of the site still opens, through the same
+// migrateProgress the site loads with. Losing somebody's history the week before their
+// exam is the worst thing this site could do to them.
 //
-// Assertions (all hard failures, collected and reported together):
-//   v1-no-loss     a v1 blob with non-empty completedLessons / flaggedQuestions /
-//                  incorrectQuestions / attempts upgrades to version 2 with every
-//                  one of those four arrays preserved element-for-element, AND the
-//                  new v2 fields seeded (topicStats an object; flashcards.known /
-//                  flashcards.learning arrays). The
-//                  input blob is also asserted unmutated (the merge must copy).
-//   v2-roundtrip   a v2 blob (defaultProgress() with a couple of fields populated)
-//                  loads unchanged: version stays 2 and the populated fields are
-//                  preserved, with the result deep-equal to the input.
-//   corrupt-default a corrupt / absent / unrecognized input ({ version: 99 },
-//                  null, undefined, a bare string, a number) falls back to
-//                  defaultProgress() WITHOUT throwing (the call is wrapped and a
-//                  throw is a hard failure), and the result deep-equals defaults.
-//   v2-missing-reviewSchedule  a v2 blob that predates the additive reviewSchedule
-//                  field (every other v2 field present, reviewSchedule omitted)
-//                  loads with the field SEEDED as an object (not undefined) and
-//                  without throwing — proving the additive field needed no version
-//                  bump, the merge-over-defaults loader seeds it for older blobs.
-//   v2-missing-mockSeen  the same proof for the additive mockSeen field: a v2
-//                  blob with every other v2 field present (INCLUDING
-//                  reviewSchedule, so the two cases stay independent) but mockSeen
-//                  omitted loads with mockSeen SEEDED as an object, version stays
-//                  2, and the union lists survive — no v3 bump.
-//   v2-missing-runs  the same proof for the additive runs field.
+// What fails:
+//   v1-no-loss      a list from version 1 loses an entry, or the saved copy is changed
+//                   in place
+//   v2-roundtrip    current progress comes back different
+//   corrupt-default something that is not progress throws, or is taken for progress
+//   wrong-kind      one value of the wrong kind spoils the rest
+//   v2-missing-*    progress saved before a field existed comes back without it
 //
-// Mirrors check-drill.ts / check-deck.ts: a self-contained tsx CLI that collects
-// every failure, prints a grouped report with counts, then exits 0 (clean) or 1
-// (any failure). Run via `npm run check:migration`.
+// Run with `npm run check:migration`.
 
 import { defaultProgress, migrateProgress } from "../src/lib/progress";
 import type { AttemptSummary, ProgressState } from "../src/lib/types";
@@ -68,10 +43,7 @@ class Reporter {
   }
 }
 
-// Structural deep equality over the JSON-shaped progress state (plain objects,
-// arrays, and primitives — no Dates, Maps, or functions live in ProgressState).
-// Used for the element-for-element array preservation and the "equals defaults"
-// assertions; a stable key sort keeps object comparison order-independent.
+// Compares plain JSON, whatever order the keys are in.
 function deepEqual(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (typeof a !== typeof b) return false;
@@ -93,7 +65,6 @@ function deepEqual(a: unknown, b: unknown): boolean {
   return false;
 }
 
-// A representative attempt summary, the shape the v1 store wrote.
 function attempt(id: string): AttemptSummary {
   return {
     id,
@@ -109,9 +80,7 @@ function attempt(id: string): AttemptSummary {
 function main(): void {
   const report = new Reporter();
 
-  // ---- v1-no-loss: a populated v1 blob upgrades to v2, history intact ----
-  // The four arrays carry real entries so "preserved element-for-element" is a
-  // meaningful claim, not vacuously true over empty arrays.
+  // ---- v1-no-loss ----
   const v1CompletedLessons = ["intro", "ec2"];
   const v1FlaggedQuestions = ["d2-x-01"];
   const v1IncorrectQuestions = ["d3-y-02", "d1-z-03"];
@@ -123,8 +92,6 @@ function main(): void {
     incorrectQuestions: [...v1IncorrectQuestions],
     attempts: v1Attempts.map((a) => ({ ...a })),
   };
-  // A frozen snapshot of the input to prove the migrator copies rather than
-  // mutating the caller's blob (a mutation would corrupt history in place).
   const v1Snapshot = JSON.parse(JSON.stringify(v1Blob));
 
   const upgraded = migrateProgress(v1Blob);
@@ -144,19 +111,17 @@ function main(): void {
   if (!deepEqual(upgraded.attempts, v1Attempts)) {
     report.fail("v1-no-loss", `attempts must be preserved element-for-element; got ${upgraded.attempts.length} attempt(s)`);
   }
-  // New v2 fields must be seeded with safe defaults, not left undefined.
   if (typeof upgraded.topicStats !== "object" || upgraded.topicStats === null) {
     report.fail("v1-no-loss", `topicStats should be seeded as an object on upgrade`);
   }
   if (!upgraded.flashcards || !Array.isArray(upgraded.flashcards.known) || !Array.isArray(upgraded.flashcards.learning)) {
     report.fail("v1-no-loss", `flashcards.known / flashcards.learning should be seeded as arrays on upgrade`);
   }
-  // The input blob must be untouched by the upgrade (the merge copies).
   if (!deepEqual(v1Blob, v1Snapshot)) {
     report.fail("v1-no-loss", `migrateProgress must not mutate its input blob (history corrupted in place)`);
   }
 
-  // ---- v2-roundtrip: a populated v2 blob loads unchanged ----
+  // ---- v2-roundtrip ----
   const v2Blob: ProgressState = {
     ...defaultProgress(),
     completedLessons: ["intro"],
@@ -174,10 +139,7 @@ function main(): void {
     report.fail("v2-roundtrip", `a v2 blob must load unchanged (populated fields preserved)`);
   }
 
-  // ---- corrupt-default: unrecognized / absent input -> defaults, no throw ----
-  // Each case is the kind of thing a hand-edited or stale blob deserializes to.
-  // null / undefined model an absent blob; { version: 99 } an unknown future
-  // version; the primitives model a non-object JSON payload. None may throw.
+  // ---- corrupt-default ----
   const corruptCases: Array<{ label: string; input: unknown }> = [
     { label: "{ version: 99 }", input: { version: 99 } },
     { label: "null", input: null },
@@ -200,7 +162,7 @@ function main(): void {
     }
   }
 
-  // ---- wrong-kind: a file someone edited, with values of the wrong kind ----
+  // ---- wrong-kind ----
   {
     const edited = {
       version: 2,
@@ -226,12 +188,7 @@ function main(): void {
     }
   }
 
-  // ---- v2-missing-reviewSchedule: an older v2 blob without the additive field ----
-  // A hand-built v2 blob from before reviewSchedule existed: every other v2 field
-  // present, the new field omitted. The additive field stays on version: 2, so
-  // this must load through the same merge-over-defaults path with reviewSchedule
-  // seeded as an object (never undefined), and must not throw. This is the proof
-  // that no v3 bump was needed.
+  // ---- v2-missing-reviewSchedule ----
   const v2NoSchedule = {
     version: 2,
     completedLessons: ["intro"],
@@ -240,7 +197,6 @@ function main(): void {
     attempts: [],
     topicStats: {},
     flashcards: { known: [], learning: [] },
-    // reviewSchedule intentionally omitted
   };
   let seededLoad: ProgressState | undefined;
   try {
@@ -255,13 +211,12 @@ function main(): void {
     if (seededLoad.version !== 2) {
       report.fail("v2-missing-reviewSchedule", `version should stay 2 (no v3 bump), got ${seededLoad.version}`);
     }
-    // The pre-existing fields must still survive the merge untouched.
     if (!deepEqual(seededLoad.flaggedQuestions, ["d2-x-01"]) || !deepEqual(seededLoad.incorrectQuestions, ["d3-y-02"])) {
       report.fail("v2-missing-reviewSchedule", `the union lists must be preserved while the new field is seeded`);
     }
   }
 
-  // ---- v2-missing-runs: progress saved before the runs existed ----
+  // ---- v2-missing-runs ----
   {
     const { runs: _runs, ...older } = {
       ...defaultProgress(),
@@ -277,14 +232,7 @@ function main(): void {
     }
   }
 
-  // ---- v2-missing-mockSeen: an older v2 blob without the additive field ----
-  // The direct sibling of v2-missing-reviewSchedule for the mockSeen field. A
-  // hand-built v2 blob with every other v2 field present — INCLUDING
-  // reviewSchedule, so this case is independent of the one above — but mockSeen
-  // omitted. mockSeen is additive on version: 2, so this must load through the
-  // same merge-over-defaults path with mockSeen seeded as an object (never
-  // undefined), version unchanged, and must not throw. This is the proof that the
-  // mock seen-count field needed no v3 bump.
+  // ---- v2-missing-mockSeen ----
   const v2NoMockSeen = {
     version: 2,
     completedLessons: ["intro"],
@@ -294,7 +242,6 @@ function main(): void {
     topicStats: {},
     flashcards: { known: [], learning: [] },
     reviewSchedule: { "d3-y-02": { box: 0, due: 0, lastReviewed: 0 } },
-    // mockSeen intentionally omitted
   };
   let seededMockSeen: ProgressState | undefined;
   try {
@@ -309,8 +256,6 @@ function main(): void {
     if (seededMockSeen.version !== 2) {
       report.fail("v2-missing-mockSeen", `version should stay 2 (no v3 bump), got ${seededMockSeen.version}`);
     }
-    // The pre-existing fields (and the independently-present reviewSchedule) must
-    // still survive the merge untouched.
     if (!deepEqual(seededMockSeen.flaggedQuestions, ["d2-x-01"]) || !deepEqual(seededMockSeen.incorrectQuestions, ["d3-y-02"])) {
       report.fail("v2-missing-mockSeen", `the union lists must be preserved while mockSeen is seeded`);
     }
