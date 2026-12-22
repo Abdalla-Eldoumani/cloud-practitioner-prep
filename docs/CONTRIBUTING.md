@@ -40,6 +40,7 @@ Content is validated separately, by one check per concern:
 npm run lint:content    # the question bank: floors, duplicate stems, option wording
 npm run lint:distractors  # length and wording: no shortcut finds the right answer
 npm run lint:coverage   # every task statement and in-scope service is taught and asked
+npm run check:runs      # the cards of the seven days, and the rules that play them
 npm run lint:catalog    # the service catalog
 npm run lint:links      # every AWS reference URL (lint:links:live fetches each one)
 npm run lint:shuffle    # answer-option position fairness
@@ -100,6 +101,22 @@ per-domain topic files (for example `domain-3-storage.ts`).
    "option B" means nothing on screen, and the content lint rejects it.
 7. Run `npm run check`, `npm run lint:content`, `npm run lint:distractors`, and
    `npm run lint:coverage`.
+
+## Changing a run
+
+The cards of the seven days are in `src/data/runs/day-N.ts`.
+
+1. Write the front for somebody who has never heard of the service and will give
+   it ten seconds. One idea, sixty words at most, ordinary words first and the AWS
+   name after.
+2. Pick a question for the back that the front has just made answerable. If the
+   answer needs something that is on no card, change the card or the question.
+3. Set `source` to the AWS page you checked the front against.
+4. A question belongs to one run only. Give every new one a line in
+   `src/data/clues.ts` with the words in its stem that decide the answer.
+5. Run `npm run check:runs`.
+
+If you reword a question, run it too: it fails when a clue no longer matches.
 
 ## Adding a lesson
 
