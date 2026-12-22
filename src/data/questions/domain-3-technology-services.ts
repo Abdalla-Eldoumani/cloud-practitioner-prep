@@ -131,7 +131,7 @@ export const domain3: Question[] = [
     difficulty: "medium",
     stem: "An organization runs all of its workloads in its own data center, using virtualization and resource management tools to raise utilization, with no public cloud involved. AWS sometimes calls this model by which name?",
     options: [
-      { id: "a", text: "Private cloud (on-premises)" },
+      { id: "a", text: "Private cloud" },
       { id: "b", text: "Hybrid cloud" },
       { id: "c", text: "Fully cloud-based deployment" },
       { id: "d", text: "Serverless deployment" },
@@ -225,11 +225,11 @@ export const domain3: Question[] = [
     difficulty: "hard",
     stem: "A retailer is deciding how to deploy. Which TWO scenarios are the strongest fit for a hybrid deployment? (Choose two.)",
     options: [
-      { id: "a", text: "A workload that keeps sensitive data on existing on-premises servers while processing in the cloud." },
-      { id: "b", text: "An organization mid-migration that needs its data center and the cloud connected while it gradually moves workloads." },
-      { id: "c", text: "A brand-new application with no existing infrastructure that the team wants to build entirely on cloud services." },
-      { id: "d", text: "A workload that must run completely offline with no connection to any external network." },
-      { id: "e", text: "A static marketing site with no servers of any kind." },
+      { id: "a", text: "An application that keeps its data on premises and runs its analysis in the cloud." },
+      { id: "b", text: "A company that is moving to AWS in stages and needs both sites connected." },
+      { id: "c", text: "A new application with no existing infrastructure, built on cloud services." },
+      { id: "d", text: "A workload that must run offline with no outside connection." },
+      { id: "e", text: "A static marketing site with no servers of its own." },
     ],
     correct: ["a", "b"],
     explanation:
@@ -270,15 +270,15 @@ export const domain3: Question[] = [
     difficulty: "hard",
     stem: "A hospital is choosing between deployment models. Which TWO statements about the on-premises (private cloud) model, in AWS terms, are correct? (Choose two.)",
     options: [
-      { id: "a", text: "It deploys resources on-premises with virtualization and resource management tools." },
-      { id: "b", text: "It can provide dedicated resources but does not deliver many of the benefits of cloud computing." },
-      { id: "c", text: "It runs every part of the application on AWS-managed services in the cloud." },
-      { id: "d", text: "It is the same as a hybrid deployment connecting the cloud with non-cloud resources." },
-      { id: "e", text: "It removes upfront hardware costs because you pay only for what you use." },
+      { id: "a", text: "It runs resources on premises with virtualization tools." },
+      { id: "b", text: "It can provide dedicated resources but lacks many cloud benefits." },
+      { id: "c", text: "It runs each part of the application in the AWS Cloud." },
+      { id: "d", text: "It connects cloud resources with resources that are not in the cloud." },
+      { id: "e", text: "It has no upfront hardware cost." },
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS describes the on-premises (private cloud) model as deploying resources on-premises with virtualization and resource management tools, providing dedicated resources but not many of the benefits of cloud computing, so both of those are correct. A cloud deployment runs in the cloud, hybrid spans both environments, and paying only for what you use with no upfront hardware investment is a benefit of cloud computing rather than of on-premises deployment.",
+      "An on-premises or private cloud deployment runs resources in your own data center with virtualization and resource management tools. AWS notes that it can provide dedicated resources but does not deliver many of the benefits of cloud computing. Running each part of the application in the AWS Cloud is a cloud-based deployment, and one that connects cloud resources with resources outside the cloud is hybrid. The company still buys the hardware, so the upfront cost stays.",
     reference: {
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
