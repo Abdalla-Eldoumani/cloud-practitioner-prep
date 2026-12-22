@@ -16,7 +16,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes elasticity as adding or removing resources automatically so they closely match the current demand, so capacity grows for the spike and shrinks afterward. High availability and fault tolerance keep a workload running through failures rather than matching capacity to demand, and economies of scale is the advantage that lowers pay-as-you-go prices because AWS aggregates usage from many customers.",
+      "Elasticity means resources are added and removed automatically to match demand, so capacity grows for the spike and shrinks afterward. High availability and fault tolerance keep a workload running through failures rather than matching capacity to demand, and economies of scale is the advantage that lowers pay-as-you-go prices because AWS aggregates usage from many customers.",
     reference: {
       label: "REL07: design your workload to adapt to changes in demand",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
@@ -60,7 +60,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The Well-Architected Framework describes a scalable workload as providing elasticity to add or remove resources automatically so they closely match the current demand, and this system adds capacity by hand and never removes it. A larger instance type is still a fixed size chosen by hand, a load balancer spreads requests across the servers it already has without changing how many there are, and a Multi-AZ deployment improves availability rather than matching capacity to demand.",
+      "An elastic system also removes resources automatically when demand falls. This one adds capacity by hand and never takes it away. A larger instance type is still a fixed size chosen by hand, a load balancer spreads requests across the servers it already has without changing how many there are, and a Multi-AZ deployment improves availability rather than matching capacity to demand.",
     reference: {
       label: "REL07: design your workload to adapt to changes in demand",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
@@ -133,7 +133,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Stop guessing capacity means you can access as much or as little capacity as you need and scale up and down with only a few minutes notice, ending the cycle of idle or insufficient resources. Trading variable expense for fixed expense reverses the actual cost shift, stop spending money running and maintaining data centers is about leaving the racking and powering of servers to AWS, and massive economies of scale is about lower pay-as-you-go prices; neither of those two addresses capacity guesswork.",
+      "Stop guessing capacity means you use as much or as little as you need and scale within minutes, so you have neither idle resources nor too few. Trading variable expense for fixed expense reverses the actual cost shift, stop spending money running and maintaining data centers is about leaving the racking and powering of servers to AWS, and massive economies of scale is about lower pay-as-you-go prices; neither of those two addresses capacity guesswork.",
     reference: {
       label: "Six advantages of cloud computing: stop guessing capacity",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -156,7 +156,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS describes a scalable workload as providing elasticity to add or remove resources automatically so that they closely match the current demand, so resources are both added as demand rises and removed as it falls. Moving to a larger instance type by hand is a manual resize, keeping a standby copy in a second Region is a disaster recovery approach, and spreading requests across a fixed fleet is load balancing, none of which changes capacity with demand.",
+      "Elasticity works in both directions. Resources are added automatically as demand rises and removed automatically as it falls. Moving to a larger instance type by hand is a manual resize, keeping a standby copy in a second Region is a disaster recovery approach, and spreading requests across a fixed fleet is load balancing, none of which changes capacity with demand.",
     reference: {
       label: "REL07: design your workload to adapt to changes in demand",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
@@ -201,7 +201,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Elasticity is adding or removing resources automatically so they closely match demand as it rises and falls, exactly what an Auto Scaling group does during and after a surge. Manually resizing a server, buying ahead once a year, and merely being designed to grow show scalability or planning, not the automatic two-way response that defines elasticity.",
+      "Elasticity is adding or removing resources automatically so they closely match demand as it rises and falls, which is what an Auto Scaling group does during and after a surge. Manually resizing a server, buying ahead once a year, and merely being designed to grow show scalability or planning, not the automatic two-way response that defines elasticity.",
     reference: {
       label: "REL07: design your workload to adapt to changes in demand",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
@@ -385,7 +385,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The Well-Architected Framework describes elasticity as adding or removing resources automatically so they closely match the current demand, so adding servers by hand through the console is not elastic, and nothing removes them when demand falls. Elasticity is not limited to storage, it does not require running in two AWS Regions, and buying Reserved Instances for the expected peak is a pricing commitment rather than a way to match capacity to demand.",
+      "Elasticity means resources are added and removed automatically to match demand, and here somebody adds them by hand and nothing removes them. Elasticity is not limited to storage, it does not require running in two AWS Regions, and buying Reserved Instances for the expected peak is a pricing commitment rather than a way to match capacity to demand.",
     reference: {
       label: "REL07: design your workload to adapt to changes in demand",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
@@ -429,7 +429,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Monitoring demand and automating the addition or removal of resources keeps capacity at the optimal level, avoiding both over-provisioning and under-provisioning that leads to resource saturation, so neither idle capacity nor saturation remains as a risk. Single points of failure are addressed by a different principle, scaling horizontally, rather than by matching capacity to demand.",
+      "When capacity follows demand automatically, you have neither too much, which is over-provisioning, nor too little, which is under-provisioning. Neither idle capacity nor saturation remains a risk. Single points of failure are addressed by a different principle, scaling horizontally, rather than by matching capacity to demand.",
     reference: {
       label: "Reliability pillar: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
@@ -474,7 +474,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS describes elasticity as adding or removing resources automatically so they closely match the current demand, so both automatic expansion on rising demand and automatic release on falling demand are required. Spreading requests across existing instances is load balancing, replacing an unhealthy instance is a fault tolerance behavior that keeps the same capacity, and a standby copy in a second Region is a disaster recovery approach; none of them changes capacity with demand.",
+      "An elastic workload gets more resources automatically when demand rises and gives them back automatically when it falls. Spreading requests across existing instances is load balancing, replacing an unhealthy instance is a fault tolerance behavior that keeps the same capacity, and a standby copy in a second Region is a disaster recovery approach; none of them changes capacity with demand.",
     reference: {
       label: "REL07: design your workload to adapt to changes in demand",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
@@ -497,7 +497,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS frames agility as new resources being a click away, cutting provisioning time from weeks to minutes, and as a sharp drop in the cost and time to experiment and develop. Running in multiple Regions with a few clicks describes going global in minutes, lower prices from aggregate usage describe economies of scale, and never having to guess capacity is the stop guessing capacity advantage, which still leaves sizing to you, so none of them defines agility.",
+      "Agility means getting new resources in minutes instead of weeks, and running experiments that cost less, so that teams can try more ideas. Running in multiple Regions with a few clicks describes going global in minutes, lower prices from aggregate usage describe economies of scale, and never having to guess capacity is the stop guessing capacity advantage, which still leaves sizing to you, so none of them defines agility.",
     reference: {
       label: "Six advantages of cloud computing: increase speed and agility",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
