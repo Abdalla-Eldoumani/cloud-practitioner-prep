@@ -1,30 +1,26 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import QuizEngine from "@/components/quiz/QuizEngine.tsx";
+import SetPlayer from "@/components/quiz/SetPlayer.tsx";
 import { ALL_QUESTIONS } from "@/data/questions";
+import { ALL_RUNS } from "@/data/runs";
+import { WARM_UP_SIZE, weekCards } from "@/lib/plan";
+
+const bank = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
 ---
 
 <BaseLayout
-  title="Review queue"
-  description="Your AWS Cloud Practitioner review queue: the questions you flagged or missed, scheduled with spaced repetition so you revisit them at the right time."
+  title="Your mistakes"
+  description="The AWS Cloud Practitioner questions you got wrong, brought back on later days until you get them right."
+  bare
 >
-  <header class="mx-auto max-w-2xl">
-    <a
-      href="/practice"
-      class="t-mono-sm uppercase transition-colors hover:text-ink-1" style="color: var(--kicker-ink)"
-    >
-      Back to practice
-    </a>
-    <h1 class="t-page mt-3 text-ink-1">
-      Review queue
-    </h1>
-    <p class="t-body mt-2 text-ink-2">
-      The questions you flagged or missed, with the explanation each time. Clear
-      one once it sticks.
-    </p>
-  </header>
-
-  <div class="mx-auto mt-8 max-w-2xl">
-    <QuizEngine client:load pool={ALL_QUESTIONS} mode="review" />
+  <div class="flex flex-1 flex-col bg-ground-2">
+    <SetPlayer
+      client:load
+      mode="review"
+      title="Your mistakes"
+      count={WARM_UP_SIZE}
+      week={weekCards(ALL_RUNS, bank)}
+    />
+    <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
   </div>
 </BaseLayout>
