@@ -1,15 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 1: Cloud Concepts, migration and the AWS Cloud Adoption Framework.
-// Original practice questions on the CAF perspectives, the migration strategies
-// (the 7 Rs), and the migration tooling the exam names, including the AWS Snow
-// Family for offline bulk transfer and edge processing. These are not real exam
-// items. Every fact is verified against current AWS documentation; each question
-// cites the page that backs its answer.
-//
-// Ids keep their historical d4-supportmig- and d3-db- prefixes deliberately: an
-// id is a stable key in a learner's saved progress, so it survives a move
-// between files and stays put when a question is retagged to another domain.
 export const domain1MigrationCaf: Question[] = [
   {
     id: "d4-supportmig-20",
