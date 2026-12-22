@@ -386,7 +386,7 @@ export const domain3Ec2: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS lists AMIs and security groups among the high-level features of EC2: AMIs are templates packaging the OS and software, and a security group is a virtual firewall controlling instance traffic. A managed relational database is Amazon RDS, object storage is Amazon S3, and a content delivery network is Amazon CloudFront, none of which are EC2 features.",
+      "An AMI is a template with an operating system and software, and a security group is a virtual firewall for an instance. Both are features of EC2. A managed relational database is Amazon RDS, object storage is Amazon S3, and a content delivery network is Amazon CloudFront, none of which are EC2 features.",
     reference: {
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
