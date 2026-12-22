@@ -277,10 +277,10 @@ export const domain2IamAdvanced: Question[] = [
     explanation:
       "IAM Identity Center lets you connect an existing identity provider or Active Directory and synchronize users and groups, or create and manage users directly in its own directory. It does not require re-creating IAM users per account, it is not limited to IAM users that already exist in the management account, and it is not restricted to social logins.",
     reference: {
-      label: "What is IAM Identity Center?",
-      url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+      label: "Manage your identity source",
+      url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["IAM Identity Center"],
   },
   {
