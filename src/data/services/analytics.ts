@@ -8,9 +8,9 @@ export const analytics: ServiceEntry[] = [
     domain: 3,
     category: "Analytics",
     purpose:
-      "A serverless, interactive query service that analyzes data directly in Amazon S3 using standard SQL.",
+      "Runs standard SQL queries directly on data in Amazon S3. It is serverless.",
     whenToUse:
-      "Reach for it when you want to run SQL queries over data sitting in Amazon S3 without setting up or managing any servers.",
+      "Use it to ask questions of files that are already in S3, with no database to set up.",
     reference: {
       label: "What is Amazon Athena?",
       url: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
@@ -31,9 +31,9 @@ export const analytics: ServiceEntry[] = [
     domain: 3,
     category: "Analytics",
     purpose:
-      "A managed big data platform for running open-source frameworks such as Apache Spark and Apache Hadoop to process large datasets.",
+      "Runs open-source big data frameworks, such as Apache Spark and Apache Hadoop, on managed clusters.",
     whenToUse:
-      "Reach for it when you need to process very large datasets with big data frameworks like Spark or Hadoop without managing the clusters yourself.",
+      "Use it to process very large datasets with Spark or Hadoop without looking after the clusters yourself.",
     reference: {
       label: "What is Amazon EMR?",
       url: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
@@ -55,9 +55,9 @@ export const analytics: ServiceEntry[] = [
     domain: 3,
     category: "Analytics",
     purpose:
-      "A serverless data integration service that discovers, prepares, and combines data for analytics, including extract, transform, and load work.",
+      "Finds, prepares, and moves data for analysis. This is called ETL: extract, transform, and load. It is serverless.",
     whenToUse:
-      "Reach for it when you need to catalog your data and run ETL jobs to clean and move it between stores without provisioning servers.",
+      "Use it to catalog your data, clean it, and move it from one store to another.",
     reference: {
       label: "What is AWS Glue?",
       url: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
@@ -78,10 +78,9 @@ export const analytics: ServiceEntry[] = [
     shortName: "Kinesis",
     domain: 3,
     category: "Analytics",
-    purpose:
-      "A service for collecting, processing, and analyzing streaming data in real time.",
+    purpose: "Collects, processes, and analyzes streaming data in real time.",
     whenToUse:
-      "Reach for it when you need to ingest and process continuous streams of data, such as logs, clickstreams, or telemetry, as they arrive.",
+      "Use it for data that never stops arriving, such as logs, clicks, or sensor readings.",
     reference: {
       label: "What is Amazon Kinesis Data Streams?",
       url: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
@@ -101,10 +100,9 @@ export const analytics: ServiceEntry[] = [
     shortName: "OpenSearch",
     domain: 3,
     category: "Analytics",
-    purpose:
-      "A managed service to deploy and run OpenSearch for search, log analytics, and observability on your data.",
+    purpose: "Runs OpenSearch for you, for searching text and analyzing logs.",
     whenToUse:
-      "Reach for it when you want to search, explore, and visualize logs or other data, such as for application monitoring and troubleshooting.",
+      "Use it to search through documents, or through logs when you monitor and troubleshoot an application.",
     reference: {
       label: "What is Amazon OpenSearch Service?",
       url: "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
@@ -125,9 +123,9 @@ export const analytics: ServiceEntry[] = [
     domain: 3,
     category: "Analytics",
     purpose:
-      "A service for exploring business data and building interactive dashboards and reports. The exam guide called it Amazon QuickSight until October 2026, and the dashboard part is now named Quick Sight.",
+      "Explores business data and builds interactive dashboards. The exam guide called it Amazon QuickSight until October 2026, and the dashboard part is now named Quick Sight.",
     whenToUse:
-      "Reach for it when you want to turn your data into dashboards and reports that people across an organization can explore.",
+      "Use it when people across a company want to see their data in charts and reports.",
     reference: {
       label: "Quick Sight, the dashboard part of Amazon Quick",
       url: "https://docs.aws.amazon.com/quick/latest/userguide/quick-bi.html",
@@ -157,9 +155,9 @@ export const analytics: ServiceEntry[] = [
     domain: 3,
     category: "Analytics",
     purpose:
-      "A fully managed, petabyte-scale cloud data warehouse for running analytics across large amounts of structured data.",
+      "A managed data warehouse. It runs analytics over very large amounts of structured data.",
     whenToUse:
-      "Reach for it when you need to run complex analytical queries over large volumes of structured data in a data warehouse.",
+      "Use it for reports and complex SQL queries over years of business data.",
     reference: {
       label: "What is Amazon Redshift?",
       url: "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
