@@ -13,14 +13,12 @@ const bank = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
   description="The AWS Cloud Practitioner questions you got wrong, brought back on later days until you get them right."
   bare
 >
-  <div class="flex flex-1 flex-col bg-ground-2">
-    <SetPlayer
-      client:load
-      mode="review"
-      title="Your mistakes"
-      count={WARM_UP_SIZE}
-      week={weekCards(ALL_RUNS, bank)}
-    />
-    <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
-  </div>
+  <SetPlayer
+    client:load
+    mode="review"
+    title="Your mistakes"
+    count={WARM_UP_SIZE}
+    week={weekCards(ALL_RUNS, bank)}
+  />
+  <noscript><p class="wrap pb-10">Practice needs JavaScript.</p></noscript>
 </BaseLayout>
