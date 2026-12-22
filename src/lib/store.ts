@@ -10,15 +10,8 @@ import { clearProgress, defaultProgress, loadProgress, saveProgress } from "./pr
 import { MAX_BOX, nextEntry } from "./review";
 import { normalizeTopic } from "./topics";
 
-// Re-exported so existing importers keep `import { normalizeTopic } from
-// "./store"` working. The definition lives in the store-free `topics.ts` so the
-// pure assembly layer (exam.ts) can share the exact same key function without
-// pulling nanostores into it.
 export { normalizeTopic };
 
-// Single source of truth for client-side progress. Islands subscribe via
-// @nanostores/react useStore, so a change in one island (mark a lesson done)
-// updates every other island reading the same atom.
 export const $progress = atom<ProgressState>(loadProgress());
 
 function commit(next: ProgressState): void {
@@ -71,8 +64,6 @@ export function recordAttempt(
   });
 }
 
-// One question's outcome in a sitting: which topic/domain it belongs to, and
-// whether it was answered correctly.
 export interface QuestionResult {
   questionId: string;
   topic: string;
@@ -80,10 +71,6 @@ export interface QuestionResult {
   correct: boolean;
 }
 
-// Fold a sitting's per-question outcomes into the rolling per-topic accuracy.
-// Called alongside recordAttempt at finish; the attempt summary stays its job.
-// One commit through commit() so it persists via the same localStorage path and
-// no progress is duplicated in component state.
 export function recordQuestionResults(results: QuestionResult[]): void {
   if (results.length === 0) return;
   const cur = $progress.get();
@@ -94,7 +81,6 @@ export function recordQuestionResults(results: QuestionResult[]): void {
     const key = normalizeTopic(r.topic);
     const prev = topicStats[key] ?? { topic: r.topic, seen: 0, correct: 0 };
     topicStats[key] = {
-      // Keep the first-seen human-readable label, not a later casing variant.
       topic: prev.topic,
       seen: prev.seen + 1,
       correct: prev.correct + (r.correct ? 1 : 0),
@@ -105,11 +91,6 @@ export function recordQuestionResults(results: QuestionResult[]): void {
   commit({ ...cur, topicStats });
 }
 
-// Self-grade one flashcard: move its id into `flashcards.known` or
-// `flashcards.learning`, removing it from the other so the two stay disjoint (a
-// forged duplicate cannot double-count), and stamp `lastSeen[cardId]` for the
-// later review schedule. One commit through commit(), so it persists via the
-// same localStorage path and degrades to memory in private mode like the rest.
 export function setFlashcardStatus(
   cardId: string,
   status: "known" | "learning",
@@ -132,13 +113,7 @@ export function setFlashcardStatus(
   });
 }
 
-// Record that a finished mock drew these questions: bump each id's mockSeen
-// count by one through commit(), so the next sitting's LRU draw prefers
-// never-seen questions. Called once per FINISHED exam (the exam island wires it
-// into finish(), gated to mode === "exam") — an abandoned exam leaves
-// mockSeen untouched, so its questions stay fresh. An empty list is a no-op; a
-// missing count starts at 0. One commit, same localStorage path, memory
-// fallback in private mode like every other mutation.
+// Only a finished mock counts. The questions of one you walked away from stay fresh.
 export function recordMockSeen(questionIds: string[]): void {
   if (questionIds.length === 0) return;
   const cur = $progress.get();
@@ -224,12 +199,8 @@ export function askAgain(questionId: string): void {
   });
 }
 
-// Clearing from review removes a question from both lists, because the review
-// set is the union of missed and flagged. Dropping only one would leave a
-// question the reader marked as understood still sitting in the queue. Drop its
-// schedule entry too: the entry only has meaning while the question is in the
-// union, so keeping it would leak a stale id and grow the persisted blob without
-// bound (a question is gone from review, yet still carries a box and due date).
+// A question can be on both lists, and it has to leave both to leave the review. Its
+// schedule goes too, or saved progress would grow forever.
 export function clearMissed(questionId: string): void {
   const cur = $progress.get();
   const reviewSchedule = { ...(cur.reviewSchedule ?? {}) };
