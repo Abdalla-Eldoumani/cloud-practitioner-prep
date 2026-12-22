@@ -134,7 +134,7 @@ function Checkpoint({ day, runs, week, loaded }: Props & { loaded: LoadedBank })
           <Stem question={question} />
           <Options question={question} order={step.order!} picked={step.picked ?? []} revealed={false} onPick={pick} />
         </article>
-        <div className="-ml-3.5 mt-7 flex items-center gap-1">
+        <div className="stage-foot">
           {at > 0 && (
             <button type="button" onClick={() => show(at - 1)} className="btn btn-quiet">
               Back
