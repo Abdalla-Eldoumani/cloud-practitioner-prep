@@ -1,6 +1,6 @@
 ---
 title: "Developer, Business, Desktop, and IoT Services"
-description: "The in-scope services that fit no other group: CodeBuild, CodePipeline, X-Ray, Connect, SES, WorkSpaces, AppStream 2.0, Amplify, and IoT Core."
+description: "One line each for the services that fit no other group: CodeBuild, CodePipeline, X-Ray, Connect, SES, WorkSpaces, AppStream 2.0, Amplify, and IoT Core."
 domain: 3
 order: 8
 services:
@@ -20,70 +20,62 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-The exam has one task statement for everything that does not fit under compute,
-storage, databases, networking, or AI. You do not need to know how these services
-work inside. You need to read one sentence about a company's problem and name the
-service, so learn one line for each.
+These are the services on the exam's list that do not fit under compute, storage, databases,
+networking, or AI. A question gives you one sentence about a company's problem, and you name the
+service. One line for each is enough.
 
 ## Tools for building and fixing software
 
-- AWS CodeBuild compiles your code, runs its tests, and produces files that are ready
-  to deploy. You do not run any build servers.
-- AWS CodePipeline runs the steps of a release in order, every time the code changes:
-  get the code, build it, test it, deploy it. CodeBuild is often one of those steps.
-- AWS X-Ray follows a request through every part of an application, so you can see
-  which part is slow or failing.
+- **AWS CodeBuild** compiles your code, runs its tests, and produces files that are ready to deploy.
+  You do not run any build servers.
+- **AWS CodePipeline** runs the steps of a release in order, every time the code changes: get the
+  code, build it, test it, deploy it. CodeBuild is often one of those steps.
+- **AWS X-Ray** follows a request through every part of an application, so you can see which part is
+  slow or failing.
 
 <Callout type="tip" title="Build, release, or troubleshoot">
-One step that compiles and tests: CodeBuild. The whole path from a code change to
-production: CodePipeline. Finding out why a running application is slow: X-Ray.
+One step that compiles and tests: CodeBuild. The whole path from a code change to production:
+CodePipeline. Finding out why a running application is slow: X-Ray.
 </Callout>
 
 ## Tools for talking to customers
 
-- Amazon Connect is a contact center in the cloud: phone, chat, and routing callers to
-  agents. AWS now calls it Amazon Connect Customer.
-- Amazon Simple Email Service (Amazon SES) sends and receives email from your own
-  domain, such as order confirmations and newsletters.
+- **Amazon Connect** is a contact center in the cloud: phone, chat, and routing callers to agents.
+  AWS now calls it Amazon Connect Customer.
+- **Amazon Simple Email Service (Amazon SES)** sends and receives email from your own domain, such
+  as order confirmations and newsletters.
 
 <Callout type="tip" title="SES or SNS">
-Amazon SNS pushes a short notification to everyone subscribed to a topic, for example
-an alert to the engineers on call. Amazon SES sends real emails to customers, with
-your address, layout, and branding.
+Amazon SNS pushes a short notification to everyone subscribed to a topic, for example an alert to
+the engineers on call. Amazon SES sends full emails to customers, with your address, layout, and
+branding.
 </Callout>
 
 ## Desktops and applications for staff
 
 These run on AWS and show their screen on the user's own device.
 
-- Amazon WorkSpaces gives each person a full virtual desktop, Windows or Linux.
-- Amazon AppStream 2.0 streams one application instead of a whole desktop, so someone
-  can use a heavy program from a web browser without installing it. AWS now calls it
-  Amazon WorkSpaces Applications.
-- Amazon WorkSpaces Secure Browser gives people a browser that runs on AWS, for
-  reaching internal websites and online tools without leaving data on their device. It
-  stopped taking new customers on October 29, 2026 but is still on the exam list.
+- **Amazon WorkSpaces** gives each person a full virtual desktop, Windows or Linux.
+- **Amazon AppStream 2.0** streams one application instead of a whole desktop, so someone can use a
+  heavy program from a web browser without installing it. AWS now calls it Amazon WorkSpaces
+  Applications.
+- **Amazon WorkSpaces Secure Browser** gives people a browser that runs on AWS, for reaching
+  internal websites and online tools without leaving data on their device. It stopped taking new
+  customers on October 29, 2026 but is still on the exam list.
 
 <Callout type="tip" title="How much of the computer do they need?">
-The whole desktop: WorkSpaces. One application: AppStream 2.0. Only a browser:
-WorkSpaces Secure Browser.
+The whole desktop: WorkSpaces. One application: AppStream 2.0. Only a browser: WorkSpaces Secure
+Browser.
 </Callout>
 
 ## Web and mobile apps
 
-AWS Amplify builds and hosts the front end of a web or mobile app, and can add a
-database and user sign-in. Developers push their code and Amplify puts it online,
-without setting up the servers behind it.
+**AWS Amplify** builds and hosts the front end of a web or mobile app, and can add a database and
+user sign-in. Developers push their code and Amplify puts it online. They do not set up the servers
+behind it.
 
 ## Connected devices
 
-AWS IoT Core connects devices, such as sensors, machines, and vehicles, to AWS. It
-receives their messages securely and passes them on to other AWS services, like Lambda
-or S3. If a scenario has thousands of devices sending readings, start with IoT Core.
-
-## What to take away
-
-CodeBuild builds, CodePipeline runs the release, and X-Ray finds the slow part. Amazon
-Connect is the call center and SES is the email. WorkSpaces is a desktop, AppStream 2.0
-is one application, and Secure Browser is a browser. Amplify hosts web and mobile apps,
-and IoT Core connects devices.
+**AWS IoT Core** connects devices, such as sensors, machines, and vehicles, to AWS. It receives
+their messages securely and passes them on to other AWS services, like Lambda or S3. If a scenario
+has thousands of devices sending readings, start with IoT Core.
