@@ -1,0 +1,57 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import RunPlayer from "@/components/run/RunPlayer.tsx";
+import { CLUES } from "@/data/clues";
+import { ALL_QUESTIONS } from "@/data/questions";
+import { ALL_RUNS } from "@/data/runs";
+import { weekCards } from "@/lib/plan";
+import { runMinutes } from "@/lib/run";
+import type { Run } from "@/lib/types";
+
+export function getStaticPaths() {
+  return ALL_RUNS.map((run) => ({ params: { slug: run.slug }, props: { run } }));
+}
+
+const { run } = Astro.props as { run: Run };
+const bank = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
+const ids = [...run.cards.flatMap((c) => c.ask ?? []), ...run.again, ...run.test];
+const lesson = run.lesson ? await getEntry("lessons", run.lesson) : undefined;
+const promise = `After this you can ${run.promise}.`;
+---
+
+<BaseLayout
+  title={run.title}
+  description={`${run.cards.length} cards and ${ids.length - run.test.length} questions for the AWS Cloud Practitioner exam. ${promise}`}
+  domain={run.domain}
+  bare
+>
+  {/* A half-finished run opens on the card it was left at. Hide the first card
+      until then, so it does not flash by. */}
+  <script is:inline define:vars={{ slug: run.slug }}>
+    try {
+      const saved = JSON.parse(localStorage.getItem("ccp-prep:progress:v1") ?? "{}");
+      if (saved.runs?.[slug]?.open) {
+        document.documentElement.dataset.resume = "";
+        setTimeout(() => delete document.documentElement.dataset.resume, 3000);
+      }
+    } catch {}
+  </script>
+  <div class="resuming flex flex-1 flex-col bg-domain-stage">
+    <RunPlayer
+      client:load
+      run={run}
+      bank={Object.fromEntries(ids.map((id) => [id, bank[id]]))}
+      clues={Object.fromEntries(ids.map((id) => [id, CLUES[id] ?? []]))}
+      week={weekCards(ALL_RUNS, bank)}
+      minutes={runMinutes(run, bank)}
+      lesson={lesson && { title: lesson.data.title, href: `/learn/${lesson.id}` }}
+    />
+    <noscript>
+      <p class="wrap pb-10">
+        Flipping the cards needs JavaScript.
+        {lesson && <a class="link" href={`/learn/${lesson.id}`}>The lesson on this</a>} does not.
+      </p>
+    </noscript>
+  </div>
+</BaseLayout>
