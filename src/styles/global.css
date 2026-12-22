@@ -192,15 +192,34 @@ body[data-domain] {
 
 @layer base {
   html {
-    background: var(--ground-0);
     color: var(--ink-1);
   }
+  /* Room for a scrollbar is kept from the start on these pages. Without it a card
+     moves sideways when its answer makes the page longer than the window. A dialog
+     gets the room back, because its backdrop cannot cover it. */
+  html:has(.stage-bar) {
+    scrollbar-gutter: stable;
+  }
+  html:has([aria-modal="true"]:not([hidden])) {
+    scrollbar-gutter: auto;
+  }
+  html:has(.stage-foot) {
+    scroll-padding-bottom: 5.25rem;
+  }
 
+  /* --ground is the colour behind the cards. A page that is one thing to do takes
+     its domain's colour, or grey when it mixes domains. */
   body {
+    --ground: var(--ground-0);
+    background: var(--ground);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+  }
+
+  body.on-stage {
+    --ground: var(--domain-stage, var(--ground-2));
   }
 
   h1,
@@ -404,18 +423,40 @@ body[data-domain] {
     inset: 8px 8px -8px;
     z-index: -1;
     border-radius: var(--radius-card);
-    background: color-mix(in oklab, var(--paper) 76%, var(--under, var(--ground-0)));
+    background: color-mix(in oklab, var(--paper) 76%, var(--ground));
     box-shadow: 0 1px 0 var(--edge);
   }
   .stack::after {
     inset: 16px 16px -16px;
     z-index: -2;
-    background: color-mix(in oklab, var(--paper) 55%, var(--under, var(--ground-0)));
+    background: color-mix(in oklab, var(--paper) 55%, var(--ground));
   }
   .stack[data-left="1"]::after,
   .stack[data-left="0"]::before,
   .stack[data-left="0"]::after {
     display: none;
+  }
+
+  /* The buttons under a card. They stay on screen while a long card scrolls past,
+     so going on never takes a scroll. */
+  .stage-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 1rem -0.75rem 0;
+    padding: 1rem 0.75rem 0.75rem 0;
+  }
+  /* Its words line up with the edge of the card. */
+  .stage-foot > .btn-quiet:first-child {
+    padding-left: 0.75rem;
+  }
+  @media (min-height: 30rem) {
+    .stage-foot {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      background: linear-gradient(transparent, var(--ground) 1rem);
+    }
   }
 
   .card-title {
