@@ -14,8 +14,6 @@ const bank = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
   description={`A full AWS Cloud Practitioner mock exam: ${EXAM.questionCount} original questions in ${EXAM.timeLimitSeconds / 60} minutes, weighted like the real one, with an explanation for every answer.`}
   bare
 >
-  <div class="flex flex-1 flex-col bg-ground-2">
-    <ExamRoom client:load week={weekCards(ALL_RUNS, bank)} />
-    <noscript><p class="wrap pb-10">The exam needs JavaScript.</p></noscript>
-  </div>
+  <ExamRoom client:load week={weekCards(ALL_RUNS, bank)} />
+  <noscript><p class="wrap pb-10">The exam needs JavaScript.</p></noscript>
 </BaseLayout>
