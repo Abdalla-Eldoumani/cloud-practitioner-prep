@@ -34,10 +34,10 @@ export const domain2Encryption: Question[] = [
     explanation:
       "Encryption at rest protects data while it is stored, such as objects in S3 or data on EBS volumes. Encryption in transit protects data while it moves from one system to another over a network. Stored data and moving data are distinct states, so the first is at rest and the second is in transit. Tokenization and hashing are different techniques, not the names for these two encryption states, and the fact that both protections rely on stored keys does not make the network case encryption at rest.",
     reference: {
-      label: "AWS Well-Architected: Protecting data in transit",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-in-transit.html",
+      label: "SEC09: protecting data in transit",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d2-enc-02",
@@ -56,10 +56,10 @@ export const domain2Encryption: Question[] = [
     explanation:
       "Transport Layer Security encrypts data in transit so its confidentiality and integrity are protected as it travels between systems. At-rest disk encryption protects stored data, not data on the wire; plain HTTP sends the payload unencrypted unless TLS is added on top as HTTPS; and DNSSEC signing in Route 53 lets resolvers check that a DNS response is authentic and untampered, but it does not encrypt the application's data.",
     reference: {
-      label: "AWS Well-Architected: SEC09-BP02 Enforce encryption in transit",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_protect_data_transit_encrypt.html",
+      label: "SEC09-BP02: enforce encryption in transit",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09-bp02.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
   },
   {
     id: "d2-enc-03",
@@ -694,10 +694,10 @@ export const domain2Encryption: Question[] = [
     explanation:
       "An ACM certificate enables TLS, which protects data while it moves over the network, so that is encryption in transit; SSE-KMS encrypts objects stored in Amazon S3, so that is encryption at rest. The other options misassign one or both protections.",
     reference: {
-      label: "AWS Well-Architected: Protecting data in transit",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-in-transit.html",
+      label: "SEC09: protecting data in transit",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     services: ["ACM", "S3", "KMS"],
   },
   {
