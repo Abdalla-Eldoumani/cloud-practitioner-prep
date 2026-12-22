@@ -1,18 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3, task statement 3.2: the AWS global infrastructure cluster. Original
-// practice questions written to test the exam-guide concepts: Regions,
-// Availability Zones, edge locations and Amazon CloudFront, AWS Local Zones,
-// how to choose a Region, and the high-availability and disaster-recovery
-// patterns built on multiple Availability Zones and Regions.
-// These are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
-//
-// Ids keep their historical d1-global-, d1-resil-, and d1-elast- prefixes
-// deliberately: an id is a stable key in a learner's saved progress, so it
-// survives a move between files. Questions written after that move take the
-// d3-global- prefix. A retired id is burned and never reused, so the sequences
-// have gaps.
 export const domain3Global: Question[] = [
   {
     id: "d1-global-01",
