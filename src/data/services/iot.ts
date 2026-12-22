@@ -8,9 +8,9 @@ export const iot: ServiceEntry[] = [
     domain: 3,
     category: "Internet of Things",
     purpose:
-      "A managed service that lets internet-connected devices connect to the AWS cloud securely and exchange messages with applications and other devices.",
+      "Connects devices to AWS securely and passes their messages on to applications.",
     whenToUse:
-      "Reach for it when you have connected devices, such as sensors or equipment, that need to send data to the cloud and receive commands at scale.",
+      "Use it for sensors, machines, or vehicles that send data to the cloud and receive commands.",
     reference: {
       label: "What is AWS IoT Core?",
       url: "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
