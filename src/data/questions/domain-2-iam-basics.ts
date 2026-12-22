@@ -854,4 +854,27 @@ export const domain2IamBasics: Question[] = [
     lastVerified: "2026-10-03",
     services: ["IAM"],
   },
+  {
+    id: "d2-iam-37",
+    domain: 2,
+    type: "single",
+    topic: "IAM policy types",
+    difficulty: "medium",
+    stem: "A team attached an AWS managed policy for Amazon S3 to its application's role. A review finds that the policy allows far more than the application uses. What should replace it?",
+    options: [
+      { id: "a", text: "A customer managed policy written for the application" },
+      { id: "b", text: "A second AWS managed policy attached to the same role" },
+      { id: "c", text: "The same AWS managed policy, attached to an IAM group" },
+      { id: "d", text: "An account password policy with stricter settings" },
+    ],
+    correct: ["a"],
+    explanation:
+      "A customer managed policy is one you create for a specific use case and can change whenever you like, so it can hold only the actions the application needs. A second AWS managed policy adds permissions and takes none away, attaching the same policy to an IAM group leaves its permissions as broad as before, and an account password policy sets rules for sign-in passwords, not for what a role may do.",
+    reference: {
+      label: "Choose between managed policies and inline policies",
+      url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+    },
+    lastVerified: "2026-12-22",
+    services: ["IAM"],
+  },
 ];
