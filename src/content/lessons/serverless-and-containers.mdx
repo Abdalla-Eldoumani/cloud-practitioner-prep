@@ -16,7 +16,7 @@ services:
   - AWS Batch
   - Amazon Lightsail
   - AWS Outposts
-updated: 2026-07-29
+updated: 2026-12-22
 draft: false
 ---
 
@@ -44,11 +44,16 @@ Pricing follows that model. You pay per use: for the number of requests your
 functions handle and for the compute time they consume while running, rather than
 for a server reserved by the hour.
 
-Two limits shape what belongs in a function. A single invocation runs for at most
-15 minutes, so work that takes longer belongs on containers, on EC2, or in a Step
-Functions workflow. Memory is a setting you choose, from 128 MB to 10,240 MB, and
-Lambda allocates CPU in proportion, so raising memory also raises processing
-power.
+Two limits shape what belongs in a function. A standard function runs for at most
+30 minutes at a time, so work that takes longer belongs on containers, on AWS Batch,
+on EC2, or in a Step Functions workflow. Memory is a setting you choose, from 128 MB
+to 10,240 MB, and Lambda allocates CPU in proportion, so raising memory also raises
+processing power.
+
+<Callout type="note" title="Older material says 15 minutes">
+AWS raised the limit from 15 minutes to 30. The exam cares about the idea, not the
+number: Lambda is for short work, and a job that runs for hours belongs somewhere else.
+</Callout>
 
 <Callout type="key" title="The serverless trade">
 Serverless does not mean there are no servers. It means AWS manages them and you
