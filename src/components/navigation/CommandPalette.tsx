@@ -79,8 +79,6 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  useModalDialog({ open, dialogRef, initialFocusRef: inputRef });
-
   useEffect(() => {
     if (!open || state === "ready") return;
     setState("loading");
@@ -139,6 +137,7 @@ export default function CommandPalette() {
     setDeferredQuery("");
     setActiveIndex(0);
   }, []);
+  useModalDialog({ open, onClose: closePalette, dialogRef, initialFocusRef: inputRef });
 
   // Closed first, so that the page can scroll if the reader comes back to it.
   const activate = useCallback(
@@ -203,15 +202,11 @@ export default function CommandPalette() {
           e.preventDefault();
           activate(results[activeIndex]);
           break;
-        case "Escape":
-          e.preventDefault();
-          closePalette();
-          break;
         default:
           break;
       }
     },
-    [results, activeIndex, activate, closePalette],
+    [results, activeIndex, activate],
   );
 
   // Focus never leaves the text field, so nothing else scrolls the list.
