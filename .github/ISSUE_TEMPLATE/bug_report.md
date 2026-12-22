@@ -1,31 +1,23 @@
 ---
 name: Bug report
-about: Something on the site is broken or behaves unexpectedly
+about: Something on the site is broken
 title: ""
 labels: bug
 ---
 
 ## What happened
 
-A clear description of the problem.
+## How to make it happen again
 
-## Steps to reproduce
-
-1. Go to '...'
-2. Click '...'
-3. See the issue
+1.
+2.
 
 ## What you expected
 
-What should have happened instead.
+## Where
 
-## Environment
-
-- Page or URL:
+- Page:
 - Browser and version:
-- Device (desktop, phone, or tablet):
+- Phone, tablet, or computer:
 
-## Screenshots and console
-
-If it helps, add a screenshot. Any errors in the browser developer tools console
-are useful too.
+A screenshot helps.
