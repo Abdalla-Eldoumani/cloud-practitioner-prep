@@ -7,10 +7,9 @@ export const developerTools: ServiceEntry[] = [
     shortName: "CLI",
     domain: 3,
     category: "Developer Tools",
-    purpose:
-      "A unified command line tool for managing AWS services and resources from a terminal or script.",
+    purpose: "Controls AWS from a terminal or a script.",
     whenToUse:
-      "Reach for it when you want to control AWS from a terminal or automate tasks in scripts instead of clicking through the console.",
+      "Use it to automate a task instead of clicking through the console.",
     reference: {
       label: "What is the AWS Command Line Interface?",
       url: "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
@@ -31,9 +30,9 @@ export const developerTools: ServiceEntry[] = [
     domain: 3,
     category: "Developer Tools",
     purpose:
-      "A fully managed continuous integration service that compiles source code, runs tests, and produces deployable software packages.",
+      "Compiles your source code, runs its tests, and produces software that is ready to deploy.",
     whenToUse:
-      "Reach for it when you need to build and test your code automatically without provisioning and managing your own build servers.",
+      "Use it to build and test code automatically without running your own build servers.",
     reference: {
       label: "What is AWS CodeBuild?",
       url: "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
@@ -54,9 +53,9 @@ export const developerTools: ServiceEntry[] = [
     domain: 3,
     category: "Developer Tools",
     purpose:
-      "A fully managed continuous delivery service that automates the build, test, and deploy phases of a release pipeline.",
+      "Automates a release: every code change goes through build, test, and deploy steps.",
     whenToUse:
-      "Reach for it when you want to automate your release process so every code change flows through build, test, and deployment stages on its own.",
+      "Use it to get changes into production without doing each step by hand.",
     reference: {
       label: "What is AWS CodePipeline?",
       url: "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
@@ -77,9 +76,8 @@ export const developerTools: ServiceEntry[] = [
     domain: 3,
     category: "Developer Tools",
     purpose:
-      "A service that helps developers analyze and debug applications by tracing requests as they travel across services.",
-    whenToUse:
-      "Reach for it when you need to see how a request moves through a distributed application and find where errors or slowdowns happen.",
+      "Traces requests as they travel through the services of an application.",
+    whenToUse: "Use it to find out where a request is slow or fails.",
     reference: {
       label: "What is AWS X-Ray?",
       url: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
