@@ -9,9 +9,9 @@ export const migrationTransfer: ServiceEntry[] = [
     domain: 3,
     category: "Migration and Transfer",
     purpose:
-      "A service that gathers information about your on-premises servers and applications to help you plan a migration to AWS.",
+      "Collects information about your on-premises servers and applications before a migration.",
     whenToUse:
-      "Reach for it at the start of a migration when you need to inventory your existing data center and understand server usage and dependencies before moving. AWS retires the service on March 31, 2027 and points customers to AWS Transform, but it is still on the exam's in-scope list.",
+      "Use it at the start of a move, to find out what you have and what depends on what. AWS retires it on March 31, 2027 and points customers to AWS Transform, but it is still on the exam's in-scope list.",
     reference: {
       label: "What is AWS Application Discovery Service?",
       url: "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
@@ -32,9 +32,9 @@ export const migrationTransfer: ServiceEntry[] = [
     domain: 3,
     category: "Migration and Transfer",
     purpose:
-      "A service that automates the rehosting, or lift and shift, of your servers to AWS by converting them into native Amazon EC2 instances. AWS now documents it as AWS Transform MGN; the exam guide uses the earlier name.",
+      "Moves whole servers to AWS as they are, which is called rehosting, or lift and shift. AWS now calls it AWS Transform MGN; the exam guide uses the earlier name.",
     whenToUse:
-      "Reach for it when you want to move existing applications to AWS with minimal changes by lifting and shifting whole servers rather than rebuilding them.",
+      "Use it to move existing applications with as few changes as possible.",
     reference: {
       label: "AWS Transform MGN (formerly AWS Application Migration Service)",
       url: "https://aws.amazon.com/application-migration-service/",
@@ -57,9 +57,9 @@ export const migrationTransfer: ServiceEntry[] = [
     domain: 3,
     category: "Migration and Transfer",
     purpose:
-      "A service that migrates relational databases, data warehouses, NoSQL databases, and other data stores to AWS, either as a one-time move or by replicating ongoing changes to keep source and target in sync.",
+      "Moves databases to AWS, either once or by copying ongoing changes until you switch over.",
     whenToUse:
-      "Reach for it when you need to move a database to AWS, whether to the same engine or a different one, while keeping the application running through the move.",
+      "Use it to move a database while the application keeps running, to the same engine or a different one.",
     reference: {
       label: "What is AWS Database Migration Service?",
       url: "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
@@ -80,9 +80,8 @@ export const migrationTransfer: ServiceEntry[] = [
     domain: 3,
     category: "Migration and Transfer",
     purpose:
-      "A service that builds a data-driven business case for migrating to AWS by analyzing your current on-premises footprint and projecting costs on AWS.",
-    whenToUse:
-      "Reach for it when you need to justify a migration with cost projections, comparing what you spend on-premises today against an estimated AWS cost.",
+      "Compares what you spend on premises today with what AWS would cost.",
+    whenToUse: "Use it to make the business case for a move.",
     reference: {
       label: "Migration Evaluator",
       url: "https://aws.amazon.com/migration-evaluator/",
@@ -103,9 +102,9 @@ export const migrationTransfer: ServiceEntry[] = [
     domain: 3,
     category: "Migration and Transfer",
     purpose:
-      "A service that gives you a single place to discover, plan, and track the progress of application migrations across multiple AWS migration tools.",
+      "One place to plan a migration and track each application as it moves.",
     whenToUse:
-      "Reach for it when a migration spans several tools and you want one dashboard to follow the status of each application as it moves to AWS. AWS retires Migration Hub on March 31, 2027 and points customers to AWS Transform, but it is still on the exam's in-scope list.",
+      "Use it when a move involves several tools. AWS retires it on March 31, 2027 and points customers to AWS Transform, but it is still on the exam's in-scope list.",
     reference: {
       label: "What is AWS Migration Hub?",
       url: "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html",
@@ -125,10 +124,9 @@ export const migrationTransfer: ServiceEntry[] = [
     shortName: "SCT",
     domain: 3,
     category: "Migration and Transfer",
-    purpose:
-      "A tool that converts a database schema from one database engine to another, so you can move a database to a different engine on AWS.",
+    purpose: "Converts a database schema from one engine to another.",
     whenToUse:
-      "Reach for it alongside a database migration when the source and target run different database engines and the schema must be converted to fit the new engine.",
+      "Use it together with AWS DMS when the old and the new database run different engines.",
     reference: {
       label: "What is the AWS Schema Conversion Tool?",
       url: "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
