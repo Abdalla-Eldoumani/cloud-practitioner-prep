@@ -1,14 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, scaling and load balancing cluster.
-// Original practice questions on Amazon EC2 Auto Scaling and Elastic Load
-// Balancing, written to test the exam-guide concepts. These are not real exam
-// items. Every fact is verified against current AWS documentation; each
-// question cites the page that backs its answer.
-//
-// Ids keep their historical d3-scale-, d1-elast-, and d1-resil- prefixes
-// deliberately: an id is a stable key in a learner's saved progress, so it
-// survives a move between files.
 export const domain3ScalingElb: Question[] = [
   {
     id: "d3-scale-01",
