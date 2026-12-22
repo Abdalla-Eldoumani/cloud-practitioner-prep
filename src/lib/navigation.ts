@@ -199,7 +199,7 @@ export const EXAM_DAY_CITATIONS: { id: string; url: string; label: string }[] = 
   },
   {
     id: "exam-guides",
-    url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/",
+    url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
     label: "AWS Certification — Exam Guides",
   },
 ];
