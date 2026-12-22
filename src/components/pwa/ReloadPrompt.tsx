@@ -61,35 +61,20 @@ export default function ReloadPrompt() {
 
   return (
     // A polite live region, not a dialog: it announces itself once when it
-    // appears and never moves focus. The accessible name and the visible text
-    // both state the update, so the affordance is meaningful without color.
-    // The only transition is opacity/transform, which the global reduced-motion
-    // rule collapses, leaving the card fully usable with no animation.
+    // appears and never moves focus.
     <div
       role="status"
       aria-live="polite"
-      aria-label="Update available"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm rounded-r3 border border-line-2 bg-ground-1 p-4 text-ink-1 sm:left-auto sm:right-4 sm:mx-0" style={{ boxShadow: "var(--shadow-float)" }}
+      className="card card-outlined deal fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm p-5 sm:left-auto sm:right-5 sm:mx-0"
     >
-      <p className="text-sm font-semibold">A new version is available.</p>
-      <p className="t-body-sm mt-1 text-ink-2">
-        Reload to get the latest lessons and questions.
-      </p>
-      <div className="mt-3 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={reload}
-          className="btn-primary px-3.5 py-1.5 text-[13.5px]"
-        >
+      <p className="t-sub">There&apos;s a newer version.</p>
+      <p className="mt-1 text-ink-2">Reloading keeps your progress. In an exam, finish first.</p>
+      <div className="mt-4 flex gap-2">
+        <button type="button" onClick={reload} className="btn btn-primary">
           Reload
         </button>
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Dismiss update notice"
-          className="btn-secondary px-3.5 py-1.5 text-[13.5px]"
-        >
-          Dismiss
+        <button type="button" onClick={dismiss} className="btn btn-quiet">
+          Later
         </button>
       </div>
     </div>
