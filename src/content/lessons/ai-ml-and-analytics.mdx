@@ -19,10 +19,11 @@ services:
   - Amazon Textract
   - Amazon Athena
   - AWS Glue
-  - Amazon QuickSight
+  - Amazon Quick
   - Amazon Kinesis
   - Amazon EMR
-updated: 2026-07-29
+  - Amazon OpenSearch Service
+updated: 2026-12-22
 draft: false
 ---
 
@@ -101,34 +102,34 @@ Analytics turns stored data into answers. The exam expects the purpose of each:
 - AWS Glue is a serverless data integration service for extract, transform, and
   load work, discovering and preparing data and moving it into data lakes and
   warehouses.
-- Amazon QuickSight, now Amazon Quick Sight within Amazon Quick, is the managed
-  business intelligence service for building dashboards and visualizations from
-  your data.
+- Amazon Quick is the service for exploring business data and building dashboards. It
+  was called Amazon QuickSight, and the dashboard part is now Quick Sight.
 - Amazon Kinesis collects, processes, and analyzes real-time streaming data, such
   as logs, clickstreams, and video.
 - Amazon EMR is a managed big data platform for running open-source frameworks
   like Apache Spark and Apache Hive at scale.
+- Amazon Redshift is the data warehouse, for running SQL over large amounts of
+  structured data collected from many systems.
+- Amazon OpenSearch Service runs managed OpenSearch clusters. Use it to search
+  through text and to analyze logs in near real time.
 
 <Callout type="note" title="Match the analytics job to the service">
 Query S3 with SQL, use Athena. Prepare and move data with ETL, use Glue. Build
-dashboards, use QuickSight. Process data as it streams in, use Kinesis. Run
-big-data frameworks like Spark, use EMR.
+dashboards, use Quick. Process data as it streams in, use Kinesis. Run big-data
+frameworks like Spark, use EMR. Search text and logs, use OpenSearch Service.
 </Callout>
 
-<Callout type="note" title="What AWS has changed since the exam guide was written">
-Two names in this lesson are moving. Amazon QuickSight has become Amazon Quick
-Sight, a feature inside Amazon Quick, and existing QuickSight APIs, SDKs, and
-integrations keep working unchanged. Amazon Q Business closes to new customers on
-July 31, 2026; it stays fully supported for existing customers, and AWS points
-new generative AI work at Amazon Quick. Both Amazon QuickSight and Amazon Q are
-still named on the exam's in-scope service list, so learn them as written here
-and treat the changes as context rather than as answers.
+<Callout type="note" title="Names that changed">
+The exam guide now says Amazon Quick where it used to say Amazon QuickSight. Older
+practice tests use the old name for the same dashboard service. Amazon Q is still on
+the exam's in-scope list, but Amazon Q Business no longer accepts new customers, and
+AWS points them to Amazon Quick.
 </Callout>
 
 ## What to take away
 
 Sort each service into its group. SageMaker AI is for building your own models.
 The ready-made AI services apply ML to one task through an API. Bedrock and
-Amazon Q are the generative AI offerings. Athena, Glue, QuickSight, Kinesis, and
-EMR are the analytics tools. The exam asks for the purpose, not the
-implementation.
+Amazon Q are the generative AI offerings. Athena, Glue, Quick, Kinesis, EMR,
+Redshift, and OpenSearch Service are the analytics tools. The exam asks for the
+purpose, not the implementation.
