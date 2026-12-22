@@ -26,7 +26,7 @@ interface Props {
   bare?: boolean;
 }
 
-// The most recent verification stamp across the lesson bank.
+// The footer says when the newest of the lessons was last checked.
 const lessons = await getCollection("lessons");
 const checked = new Date(Math.max(...lessons.map((l) => new Date(l.data.updated).getTime())));
 const checkedLabel = checked.toLocaleDateString("en-US", {
@@ -50,11 +50,7 @@ const siteName = "Cloud Practitioner Prep";
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const year = new Date().getFullYear();
 
-// Canonical and og:url resolve against the configured site. Astro.site is set
-// in astro.config.mjs; the build warns if it is missing. The path is
-// canonicalized without a trailing slash because every internal link and the
-// service worker's precache use the slashless form; publishing the same form
-// keeps an indexed URL on the exact path the app serves offline.
+// Without a slash at the end, like every link here and every page of the offline copy.
 const pagePath =
   Astro.url.pathname.length > 1
     ? Astro.url.pathname.replace(/\/+$/, "")
@@ -63,11 +59,8 @@ const canonical = Astro.site ? new URL(pagePath, Astro.site).href : pagePath;
 const ogImage =
   image && Astro.site ? new URL(image, Astro.site).href : image;
 
-// Structured data. The site-wide graph (a WebSite with a catalog search action
-// and the publishing Organization) renders on every page; individual pages may
-// pass page-specific JSON-LD (a Course, an FAQ, breadcrumbs) via the jsonLd
-// prop. URLs are built by string join so the search-action template braces are
-// not percent-encoded the way new URL() would encode them.
+// For search engines. The addresses are joined by hand, because new URL() would escape the
+// braces in the search address.
 const siteUrl = Astro.site?.href ?? `${Astro.url.origin}/`;
 const orgId = `${siteUrl}#org`;
 const siteJsonLd = {
@@ -141,12 +134,7 @@ const [barLight, barDark] = BAR[domain ?? 0];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {/*
-      The PWA manifest, theme color, and Apple touch icon are linked explicitly.
-      The build emits manifest.webmanifest + the icons, but the integration's
-      automatic head injection does not run on this Astro version, so these tags
-      are declared here to make the app installable.
-    */}
+    {/* The offline integration cannot add these tags itself on this version of Astro. */}
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={barLight} />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={barDark} />
@@ -353,31 +341,11 @@ const [barLight, barDark] = BAR[domain ?? 0];
       )
     }
 
-    {/*
-      The command palette and the shortcuts help, mounted once for every page so
-      Cmd/Ctrl+K and "?" work site-wide. client:idle (not load): the palette is
-      not needed at first paint, and the inline trigger below covers any keypress
-      that lands before the island hydrates by dispatching an event the island
-      replays on mount.
-    */}
     <CommandPalette client:idle />
-
-    {/* The build cannot add its own <head> tags on this Astro version, so the
-        manifest link and the icons are written out above. */}
     <ReloadPrompt client:idle quiet={bare} />
 
-    {/*
-      The global keyboard trigger. Runs on every page regardless of island
-      hydration: it owns Cmd/Ctrl+K (open the palette) and "?" (open the help),
-      dispatching a window event the island listens for. It is the only thing
-      guaranteed present before hydration, so the shortcut never depends on the
-      React island having loaded yet.
-
-      Guards: "?" only fires when focus is NOT in a text field, so typing "?"
-      into the palette's own search (or any input) inserts a literal "?" instead
-      of reopening the help. Only the handled keys are preventDefault'd; the
-      browser's native find (Ctrl/Cmd+F) is never bound or intercepted.
-    */}
+    {/* Ctrl+K and "?" have to work before the search has loaded, so this script catches the
+        keys and leaves word for it. */}
     <script is:inline>
       (function () {
         function isTypingTarget(el) {
@@ -390,11 +358,7 @@ const [barLight, barDark] = BAR[domain ?? 0];
             el.isContentEditable === true
           );
         }
-        // A latch for the open intent. If a shortcut is pressed before the
-        // client:idle island has hydrated and subscribed, the event alone would
-        // be missed, so the latest intent is also recorded on a global the island
-        // reads once on mount. The island clears it after replaying, so it only
-        // ever fires for a keypress that genuinely preceded hydration.
+        // Nobody hears the event until the search has loaded. It reads the global then.
         function signal(name) {
           window.__ccpPaletteIntent = name;
           window.dispatchEvent(new CustomEvent(name));
@@ -427,13 +391,7 @@ const [barLight, barDark] = BAR[domain ?? 0];
       })();
     </script>
 
-    {/*
-      Header controls that reuse the palette's open signal, and the mobile
-      menu. The sheet is plain DOM state: hidden attribute, an
-      aria-expanded mirror on the opener, a scroll lock on the root element,
-      and Escape to close. Links inside close it on activation so navigation
-      feels immediate even when the next page is instant.
-    */}
+    {/* The search button, and the menu on phones. */}
     <script is:inline>
       (function () {
         function openPalette() {
