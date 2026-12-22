@@ -567,10 +567,10 @@ export const domain3IntegrationMonitoring: Question[] = [
     explanation:
       "AWS recommends Amazon SQS to integrate and decouple distributed systems: the queue sits between producer and consumer so a slowdown or failure in one does not directly break the other. Auto Scaling manages instance capacity, Elastic Load Balancing distributes incoming traffic across targets rather than holding messages in a queue, and CloudFront is a content delivery network, none of which is a decoupling queue.",
     reference: {
-      label: "Reliability Pillar: implement loosely coupled dependencies",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_loosely_coupled_system.html",
+      label: "REL04-BP02: implement loosely coupled dependencies",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["SQS"],
   },
 ];
