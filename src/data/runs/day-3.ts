@@ -18,7 +18,7 @@ export const DAY_3: Run[] = [
         title: "Locked on the shelf, locked on the road.",
         text: [
           "Encryption **at rest** protects data sitting on a disk or in a bucket. Encryption **in transit** protects it while it travels over a network.",
-          "The exam likes to give you one of each and ask which is which.",
+          "A question often gives you one of each and asks which is which.",
         ],
         source: `${DOCS}wellarchitected/latest/framework/sec09.html`,
         ask: "d2-enc-29",
