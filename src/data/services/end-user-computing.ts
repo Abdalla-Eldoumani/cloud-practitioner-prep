@@ -10,9 +10,9 @@ export const endUserComputing: ServiceEntry[] = [
     domain: 3,
     category: "End User Computing",
     purpose:
-      "A fully managed application streaming service that delivers desktop applications to users through a web browser. AWS has renamed the service Amazon WorkSpaces Applications; the CLF-C02 exam guide still lists it as Amazon AppStream 2.0.",
+      "Streams a desktop application to a web browser. AWS has renamed it Amazon WorkSpaces Applications, but the CLF-C02 exam guide still lists it as Amazon AppStream 2.0.",
     whenToUse:
-      "Reach for it when you want users to run a desktop application from a browser, with the application hosted in AWS instead of installed on each device.",
+      "Use it when people need one program and you do not want to install it on every device.",
     reference: {
       label: "What Is Amazon WorkSpaces Applications? (formerly Amazon AppStream 2.0)",
       url: "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
@@ -34,10 +34,9 @@ export const endUserComputing: ServiceEntry[] = [
     shortName: "WorkSpaces",
     domain: 3,
     category: "End User Computing",
-    purpose:
-      "A fully managed service that provides cloud-based virtual desktops to users on demand.",
+    purpose: "Virtual desktops in the cloud, one for each person.",
     whenToUse:
-      "Reach for it when you need to give users a full virtual desktop they can reach from many devices, without buying and maintaining physical computers.",
+      "Use it to give people a full desktop they can open from many devices.",
     reference: {
       label: "What is Amazon WorkSpaces?",
       url: "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
@@ -58,9 +57,9 @@ export const endUserComputing: ServiceEntry[] = [
     domain: 3,
     category: "End User Computing",
     purpose:
-      "A managed service that lets users access internal websites and software-as-a-service applications from a secure browser running in AWS.",
+      "A browser that runs on AWS, for internal websites and online applications.",
     whenToUse:
-      "Reach for it when you want users to reach internal or SaaS web applications through a browser without managing the browser fleet or keeping the data on their devices. It closed to new customers on October 29, 2026 but is still on the exam's in-scope list.",
+      "Use it when people only need a browser and no data should stay on their device. It closed to new customers on October 29, 2026 but is still on the exam's in-scope list.",
     reference: {
       label: "What is Amazon WorkSpaces Secure Browser?",
       url: "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html",
