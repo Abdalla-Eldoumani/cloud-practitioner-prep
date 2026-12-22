@@ -454,9 +454,9 @@ export const domain3OtherServices: Question[] = [
     type: "single",
     topic: "Database migration",
     difficulty: "medium",
-    stem: "A company is moving an Oracle database to Amazon Aurora PostgreSQL. Which tool rewrites the table definitions so that they suit the new engine?",
+    stem: "A company is moving an Oracle database to Amazon Aurora PostgreSQL. What rewrites the table definitions so that they suit the new engine?",
     options: [
-      { id: "a", text: "AWS Schema Conversion Tool (AWS SCT)" },
+      { id: "a", text: "AWS Schema Conversion Tool" },
       { id: "b", text: "AWS Application Migration Service" },
       { id: "c", text: "Amazon Athena" },
       { id: "d", text: "AWS Application Discovery Service" },
