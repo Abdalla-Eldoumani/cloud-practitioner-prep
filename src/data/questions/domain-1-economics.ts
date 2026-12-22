@@ -16,7 +16,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS frames trading fixed expense for variable expense as paying only when you consume computing resources instead of investing heavily in data centers and servers before you know how you will use them. Going global, economies of scale, and speed and agility are separate advantages that do not describe the shift from buying hardware upfront to paying for consumption.",
+      "Trading fixed expense for variable expense means paying for computing resources as you use them, not investing in servers before you know how you will use them. Going global, economies of scale, and speed and agility are separate advantages that do not describe the shift from buying hardware upfront to paying for consumption.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -38,7 +38,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes massive economies of scale as achieving a lower variable cost than you can get on your own, because usage from hundreds of thousands of customers is aggregated and providers pass the savings on as lower pay-as-you-go prices. Stopping guessing on capacity, trading fixed for variable expense, and global reach are different advantages that do not turn on aggregated demand lowering the unit price.",
+      "AWS adds up the usage of hundreds of thousands of customers, so its costs are lower than yours could be, and it passes the savings on in its prices. Stopping guessing on capacity, trading fixed for variable expense, and global reach are different advantages that do not turn on aggregated demand lowering the unit price.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -60,7 +60,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Stop guessing capacity is AWS wording for eliminating guesses about infrastructure needs: instead of sitting on idle resources or hitting limits, you access as much or as little capacity as you need and scale up and down with a few minutes' notice. Economies of scale, stopping spending money running and maintaining data centers, and the fixed-to-variable expense shift are distinct advantages and do not describe scaling to match demand.",
+      "Stop guessing capacity means you use as much or as little as you need and scale within minutes, so nothing sits idle and nothing runs out. Economies of scale, stopping spending money running and maintaining data centers, and the fixed-to-variable expense shift are distinct advantages and do not describe scaling to match demand.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -82,7 +82,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes increasing speed and agility as new IT resources being only a click away, reducing the time to make them available from weeks to minutes, which lowers the cost and time to experiment and develop. Stopping guessing capacity is about matching demand, going global is about geographic reach, and economies of scale is about unit price, so none of those fit reducing provisioning time.",
+      "New resources are a click away, so a team waits minutes instead of weeks and can try ideas at lower cost. Stopping guessing capacity is about matching demand, going global is about geographic reach, and economies of scale is about unit price, so none of those fit reducing provisioning time.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -104,7 +104,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that stopping spending money running and maintaining data centers lets you focus on projects that differentiate your business and on your customers, rather than the heavy lifting of racking, stacking, and powering servers. Trading fixed for variable expense is about the billing model, speed and agility is about provisioning time, and going global is about reach, so they do not capture shifting focus away from data center operations.",
+      "When AWS runs the data centers, you can put your effort into your customers and your own projects instead of racking, stacking, and powering servers. Trading fixed for variable expense is about the billing model, speed and agility is about provisioning time, and going global is about reach, so they do not capture shifting focus away from data center operations.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -126,7 +126,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes going global in minutes as easily deploying your application in multiple Regions around the world with a few clicks, which provides lower latency and a better experience for customers at minimal cost. Stopping guessing capacity, economies of scale, and speed and agility are different advantages and do not specifically describe reaching customers in new geographies quickly.",
+      "Go global in minutes means deploying the application in several Regions with a few clicks, so customers there get lower latency at minimal cost. Stopping guessing capacity, economies of scale, and speed and agility are different advantages and do not specifically describe reaching customers in new geographies quickly.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -153,7 +153,7 @@ export const domain1Economics: Question[] = [
       d: "Pay-as-you-go costs rise and fall with usage; they do not become one fixed upfront purchase.",
     },
     explanation:
-      "AWS states that a key benefit of cloud computing is the opportunity to replace upfront capital infrastructure expenses with low variable costs that scale with your business, which is the shift from capital expenditure to operational expenditure. The reverse direction is wrong, a prepaid commitment still fixes spending before usage is known instead of letting costs rise and fall, and pay-as-you-go costs vary with usage rather than becoming one fixed upfront purchase.",
+      "Paying for what you use instead of buying servers up front turns capital expenditure into operational expenditure. The reverse direction is wrong, a prepaid commitment still fixes spending before usage is known instead of letting costs rise and fall, and pay-as-you-go costs vary with usage rather than becoming one fixed upfront purchase.",
     reference: {
       label: "Overview of Amazon Web Services: introduction",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
@@ -198,7 +198,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS defines cloud computing as the on-demand delivery of IT resources over the internet with pay-as-you-go pricing. Hosting servers you buy in a provider's facility under an annual contract still means purchasing the hardware and paying on a fixed term, a flat unlimited monthly subscription is not consumption-based, and a leasing model that requires a three-year contract is the opposite of on-demand, so none match the AWS definition.",
+      "This is how AWS defines cloud computing. The definition has three parts: on demand, over the internet, and pay as you go. Hosting servers you buy in a provider's facility under an annual contract still means purchasing the hardware and paying on a fixed term, a flat unlimited monthly subscription is not consumption-based, and a leasing model that requires a three-year contract is the opposite of on-demand, so none match the AWS definition.",
     reference: {
       label: "What is cloud computing?",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
@@ -264,7 +264,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS attributes its lower prices to massive economies of scale: because usage from hundreds of thousands of customers is aggregated, AWS achieves higher economies of scale that translate into lower pay-as-you-go prices. Paying only for what you use instead of buying upfront is the separate fixed-to-variable expense advantage, which changes when you pay rather than the unit price; deploying to Regions worldwide in a few clicks is the go global in minutes advantage; and no multi-year contract is required to use AWS.",
+      "AWS adds up the usage of hundreds of thousands of customers, and these economies of scale let it charge lower pay-as-you-go prices. Paying only for what you use instead of buying upfront is the separate fixed-to-variable expense advantage, which changes when you pay rather than the unit price; deploying to Regions worldwide in a few clicks is the go global in minutes advantage; and no multi-year contract is required to use AWS.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -286,7 +286,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Moving to AWS removes much of the cost of buying, powering, cooling, and maintaining your own servers, because AWS does the heavy lifting of data center operations, which lowers total cost of ownership. Application code stays the customer's to write, controlling who can access data remains a customer responsibility under the shared responsibility model, and AWS still bills for data transferred out to the internet, so internet bandwidth does not stop being a cost.",
+      "AWS buys, powers, cools, and maintains the servers, so you no longer carry those costs, and your total cost of ownership falls. Application code stays the customer's to write, controlling who can access data remains a customer responsibility under the shared responsibility model, and AWS still bills for data transferred out to the internet, so internet bandwidth does not stop being a cost.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -309,7 +309,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Trading fixed expense for variable expense and going global in minutes are two of the six advantages AWS lists, alongside economies of scale, stop guessing capacity, increase speed and agility, and stop spending money running and maintaining data centers. Locking in fixed prices with long-term contracts is not on the list, trading variable expense for fixed expense reverses the real advantage, and AWS does not take on all security responsibility: under the shared responsibility model the customer stays responsible for security in the cloud.",
+      "Trading fixed expense for variable expense and going global in minutes are two of the six advantages AWS lists. The other four are economies of scale, stop guessing capacity, increase speed and agility, and stop spending money running and maintaining data centers. Locking in fixed prices with long-term contracts is not on the list, trading variable expense for fixed expense reverses the real advantage, and AWS does not take on all security responsibility: under the shared responsibility model the customer stays responsible for security in the cloud.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -332,7 +332,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a", "b", "c"],
     explanation:
-      "AWS ties scaling with a few minutes' notice to stop guessing capacity, provisioning in minutes instead of weeks to increase speed and agility, and multi-Region deployment with a few clicks to go global in minutes. Lower latency for users on other continents belongs to go global in minutes, not stop guessing capacity, and a lower variable cost from aggregated usage is benefit from massive economies of scale, not increase speed and agility, so those two pairings are wrong.",
+      "Scaling within minutes is stop guessing capacity, getting resources in minutes instead of weeks is speed and agility, and several Regions with a few clicks is go global in minutes. Lower latency for users on other continents belongs to go global in minutes, not stop guessing capacity, and a lower variable cost from aggregated usage is benefit from massive economies of scale, not increase speed and agility, so those two pairings are wrong.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -377,7 +377,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes the benefit as replacing upfront capital infrastructure expenses with low variable costs that scale with your business, so you spin up resources without procuring hardware in advance. The cloud does not turn variable costs into one capital purchase, it is not a monthly lease on dedicated servers held for you, and bills vary with usage rather than becoming fixed.",
+      "Capital expenses up front become low variable costs that grow and shrink with your business, and no hardware has to be bought in advance. The cloud does not turn variable costs into one capital purchase, it is not a monthly lease on dedicated servers held for you, and bills vary with usage rather than becoming fixed.",
     reference: {
       label: "Overview of Amazon Web Services: introduction",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
@@ -422,7 +422,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Adopting a consumption model and implementing granular cost allocation are two of the five cost optimization design principles: run only what demand calls for, and know what each part of a workload costs. Scaling horizontally to increase aggregate workload availability and automatically recovering from failure are reliability design principles, and implementing a strong identity foundation is a security design principle.",
+      "Adopting a consumption model and implementing granular cost allocation are two of the five cost optimization principles. The first means running only what demand calls for, and the second means knowing what each part of a workload costs. Scaling horizontally to increase aggregate workload availability and automatically recovering from failure are reliability design principles, and implementing a strong identity foundation is a security design principle.",
     reference: {
       label: "Cost optimization pillar: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
@@ -444,7 +444,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes stop guessing capacity as eliminating the dilemma where a capacity decision made before deployment leaves you with idle resources or limited capacity, because in the cloud you access as much or as little as you need and scale on demand. The fixed-to-variable expense shift, speed and agility, and stopping spending money running and maintaining data centers are separate advantages that do not directly address the over- or under-provisioning trade-off.",
+      "Stop guessing capacity means you do not have to fix capacity before you deploy, so you end up with neither idle resources nor too few. The fixed-to-variable expense shift, speed and agility, and stopping spending money running and maintaining data centers are separate advantages that do not directly address the over- or under-provisioning trade-off.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -489,7 +489,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that aggregating usage from hundreds of thousands of customers produces higher economies of scale, which translates into lower pay-as-you-go prices than a customer could get on its own. Economies of scale do not require paying upfront for all usage, do not give every customer dedicated hardware for free (Dedicated Instances carry their own fees), and do not impose a single flat fee on everyone.",
+      "AWS adds up the usage of hundreds of thousands of customers, so its pay-as-you-go prices are lower than a customer could get alone. Economies of scale do not require paying upfront for all usage, do not give every customer dedicated hardware for free (Dedicated Instances carry their own fees), and do not impose a single flat fee on everyone.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -511,7 +511,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Granular cost allocation means designing a workload so that each cost can be traced to the component, team, or product that caused it, which lets every owner see and improve their own spend. Adopting a consumption model is about running only what demand calls for, using managed services and automation is about handing over infrastructure work, and measuring business outcomes relative to costs weighs value against spend rather than assigning spend to an owner.",
+      "Granular cost allocation means you can trace each cost to the component, team, or product that caused it, so that each owner can see and lower their own. Adopting a consumption model is about running only what demand calls for, using managed services and automation is about handing over infrastructure work, and measuring business outcomes relative to costs weighs value against spend rather than assigning spend to an owner.",
     reference: {
       label: "Cost optimization pillar: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html",
@@ -579,7 +579,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS performs the heavy lifting of data center operations, so moving to the cloud most directly reduces the costs of buying servers and the power, cooling, and physical maintenance to keep them running, which lowers total cost of ownership. Developing and testing application code and managing which users can access data remain the customer's work under the shared responsibility model, and AWS still bills for data sent out to the internet, so those costs are not removed by the move.",
+      "AWS powers, cools, and maintains the server rooms, so those costs go away when you move. Developing and testing application code and managing which users can access data remain the customer's work under the shared responsibility model, and AWS still bills for data sent out to the internet, so those costs are not removed by the move.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -623,7 +623,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The six advantages AWS lists are trading fixed expense for variable expense, massive economies of scale, stop guessing capacity, increase speed and agility, stop spending money running and maintaining data centers, and go global in minutes. A guarantee that every workload passes compliance audits is not among them; the cloud supports compliance but does not promise automatic audit passes.",
+      "AWS supports compliance but does not promise that every workload passes an audit, so that is not one of the six advantages. They are trading fixed expense for variable expense, massive economies of scale, stop guessing capacity, increase speed and agility, stop spending money running and maintaining data centers, and go global in minutes.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -667,7 +667,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "With the cloud consumption model you access as much or as little capacity as you need and scale up and down with demand, so you pay for what you use instead of for idle peak capacity provisioned in advance. The cloud does not require paying for peak continuously, AWS bills a running instance for every second it runs even when it sits idle, so the saving comes from scaling in, and it does not bill a fixed fee independent of usage.",
+      "You use as much or as little capacity as you need and pay for that, not for idle capacity you bought for the peak. The cloud does not require paying for peak continuously, AWS bills a running instance for every second it runs even when it sits idle, so the saving comes from scaling in, and it does not bill a fixed fee independent of usage.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
@@ -712,7 +712,7 @@ export const domain1Economics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes the cloud as letting you trade fixed expenses such as data centers and servers for variable expenses, paying only for IT as you consume it. A prepaid multi-year lease is still a fixed expense, the shift moves away from fixed expense rather than toward it, and pay-as-you-go bills vary with usage.",
+      "In the cloud you pay for IT as you use it, so fixed expenses such as data centers and servers become variable ones. A prepaid multi-year lease is still a fixed expense, the shift moves away from fixed expense rather than toward it, and pay-as-you-go bills vary with usage.",
     reference: {
       label: "What is cloud computing: fixed to variable expense",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
@@ -762,7 +762,7 @@ export const domain1Economics: Question[] = [
       d: "Shared tenancy places the instance on hardware used by other accounts, which per-socket licensing cannot account for.",
     },
     explanation:
-      "An Amazon EC2 Dedicated Host is a physical server fully dedicated to your use that provides visibility of the number of sockets and physical cores, and AWS documents comprehensive Bring Your Own License support on Dedicated Hosts for existing per-socket, per-core, or per-VM licenses. Dedicated Instances run on hardware dedicated to a single account but give no visibility of sockets and cores and carry only partial license support, Spot Instances are spare capacity AWS can reclaim rather than a licensing option, and shared tenancy puts the workload on hardware other accounts also use.",
+      "A Dedicated Host is a physical server for you alone, and it shows you the sockets and cores that per-socket, per-core, and per-VM licenses are counted by. Dedicated Instances run on hardware dedicated to a single account but give no visibility of sockets and cores and carry only partial license support, Spot Instances are spare capacity AWS can reclaim rather than a licensing option, and shared tenancy puts the workload on hardware other accounts also use.",
     reference: {
       label: "Amazon EC2 Dedicated Hosts",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
@@ -791,7 +791,7 @@ export const domain1Economics: Question[] = [
       e: "Spot Instances are discounted spare capacity AWS can reclaim, and AWS does not document them as a licensing option.",
     },
     explanation:
-      "AWS documents per-host billing and visibility of the number of sockets and physical cores as Dedicated Host capabilities, which is why Dedicated Hosts carry comprehensive Bring Your Own License support, and it documents per-instance billing with no visibility or control over placement for Dedicated Instances. Keeping instances launching onto the same physical server over time is host affinity, a Dedicated Host capability that Dedicated Instances do not support. A Dedicated Host does not remove the need to hold a license; it lets you use the licenses you already own, subject to your license terms. Spot Instances are spare capacity offered at a discount that AWS can reclaim, not a licensing option.",
+      "A Dedicated Host is billed per host and shows its sockets and cores for licensing, while a Dedicated Instance is billed per instance and hides where it runs. Keeping instances launching onto the same physical server over time is host affinity, a Dedicated Host capability that Dedicated Instances do not support. A Dedicated Host does not remove the need to hold a license; it lets you use the licenses you already own, subject to your license terms. Spot Instances are spare capacity offered at a discount that AWS can reclaim, not a licensing option.",
     reference: {
       label: "Amazon EC2 Dedicated Hosts: differences from Dedicated Instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
@@ -819,7 +819,7 @@ export const domain1Economics: Question[] = [
       d: "Spreading across zones changes where the workload runs, not how well the resource fits the workload.",
     },
     explanation:
-      "AWS defines right sizing as the process of matching instance types and sizes to your workload performance and capacity requirements at the lowest possible cost, and describes it as an ongoing process of analyzing deployed instances to find opportunities to eliminate or downsize them without compromising performance. Choosing instance types on the lowest hourly price alone ignores the workload's performance and capacity requirements, a three-year Reserved Instance commitment is a pricing decision that leaves the size of what you run unchanged, and spreading instances across more Availability Zones improves availability rather than fitting the resource to the work.",
+      "Right sizing means matching instance types and sizes to what the workload needs, at the lowest possible cost. It is ongoing work: you keep looking for instances to downsize or remove without hurting performance. Choosing instance types on the lowest hourly price alone ignores the workload's performance and capacity requirements, a three-year Reserved Instance commitment is a pricing decision that leaves the size of what you run unchanged, and spreading instances across more Availability Zones improves availability rather than fitting the resource to the work.",
     reference: {
       label: "AWS Cost Optimization: right sizing",
       url: "https://aws.amazon.com/aws-cost-management/aws-cost-optimization/right-sizing/",
@@ -847,7 +847,7 @@ export const domain1Economics: Question[] = [
       d: "Tenancy does not gate resizing; the instructions depend on the root volume and instance type compatibility.",
     },
     explanation:
-      "AWS states that as your needs change you might find an instance over-utilized because the type is too small, or under-utilized because it is too large, and that you can resize it by changing its instance type, after which you start paying the rate of the new instance type. The type is therefore not fixed for the life of the instance, no Reserved Instance purchase is required first, and resizing is not limited to instances on Dedicated Hosts: which procedure you follow depends on the root volume and on whether the new type is compatible with the instance's configuration.",
+      "When an instance turns out too small or too large, you change its instance type, and from then on you pay the rate of the new type. The type is therefore not fixed for the life of the instance, no Reserved Instance purchase is required first, and resizing is not limited to instances on Dedicated Hosts: which procedure you follow depends on the root volume and on whether the new type is compatible with the instance's configuration.",
     reference: {
       label: "Amazon EC2 instance type changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
@@ -875,7 +875,7 @@ export const domain1Economics: Question[] = [
       d: "Automating provisioning does not move any customer responsibility to AWS.",
     },
     explanation:
-      "With CloudFormation you write a template describing the resources you want, CloudFormation provisions and configures them and figures out what depends on what, and the resulting stack lets you manage that collection of resources as a single unit, so deleting the stack deletes everything in it. Watching CPU usage and alarming on a threshold is what Amazon CloudWatch alarms do, recording the actions users take as auditable events is what AWS CloudTrail does, and automating provisioning does not shift responsibility for your data, which stays with the customer.",
+      "CloudFormation creates everything in the template as one stack, so you can update or delete all of it as a single unit. Watching CPU usage and alarming on a threshold is what Amazon CloudWatch alarms do, recording the actions users take as auditable events is what AWS CloudTrail does, and automating provisioning does not shift responsibility for your data, which stays with the customer.",
     reference: {
       label: "What is CloudFormation?",
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
@@ -904,7 +904,7 @@ export const domain1Economics: Question[] = [
       e: "Guest operating system patching stays with the customer regardless of how the resource was provisioned.",
     },
     explanation:
-      "AWS states that automation permits you to create and replicate your workloads at low cost and avoid the expense of manual effort, and that you can track changes to your automation, audit the impact, and revert to previous parameters when necessary. AWS does not bill an automated workload at a lower hourly rate than a manually created one, AWS does not pick instance sizes for you because automation provisions the resources and properties you define, and automation does not transfer patching of guest operating systems to AWS.",
+      "With automation you can copy a workload at low cost without manual work, and you can track every change and go back to an earlier setting. AWS does not bill an automated workload at a lower hourly rate than a manually created one, AWS does not pick instance sizes for you because automation provisions the resources and properties you define, and automation does not transfer patching of guest operating systems to AWS.",
     reference: {
       label: "AWS Well-Architected Framework: design principles",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
@@ -958,7 +958,7 @@ export const domain1Economics: Question[] = [
       d: "AWS does not frame the advantage in licensing terms at all.",
     },
     explanation:
-      "AWS words the first advantage as trade fixed expense for variable expense: instead of investing heavily in data centers and servers before you know how you are going to use them, you pay only when you consume computing resources and only for how much you consume. Stating it as trading variable expense for fixed expense, or as trading operating expense for capital expense, reverses the direction and describes the on-premises model. AWS does not describe the advantage as trading licensing costs for subscription costs.",
+      "Paying only when you use computing resources, instead of investing in servers up front, is trading fixed expense for variable expense. Stating it as trading variable expense for fixed expense, or as trading operating expense for capital expense, reverses the direction and describes the on-premises model. AWS does not describe the advantage as trading licensing costs for subscription costs.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
