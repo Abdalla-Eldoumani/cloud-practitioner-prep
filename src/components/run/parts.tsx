@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode, type Ref } from "react";
 import { markClues, splitExplanation } from "@/lib/run";
 import type { Question } from "@/lib/types";
 
@@ -85,12 +85,15 @@ export function Options({ question, order, picked, revealed, onPick }: OptionsPr
               aria-checked={chosen}
               aria-disabled={revealed || undefined}
               onClick={() => !revealed && onPick(id)}
-              className={`flex w-full items-center gap-3.5 rounded-[7px] border-[1.5px] px-3.5 py-3 text-left leading-snug transition-colors ${revealed ? "cursor-default" : ""} ${row}`}
+              className={`relative flex w-full items-center gap-3.5 rounded-[7px] border-[1.5px] px-3.5 py-3 text-left leading-snug transition-colors ${revealed ? "cursor-default" : ""} ${row}`}
             >
               <span className={`${KEY} ${key}`}>{right ? <Tick /> : wrong ? <Cross /> : i + 1}</span>
               <span className="flex-1">{option.text}</span>
+              {/* On the border, so the answer does not wrap anew when this appears. */}
               {note && (
-                <span className={`t-small shrink-0 font-display font-bold ${right ? "text-ok" : "text-err"}`}>
+                <span
+                  className={`absolute -top-[0.8rem] right-3 rounded-[4px] px-2 font-display text-[0.875rem] font-bold leading-[1.4rem] text-paper ${right ? "bg-ok" : "bg-err"}`}
+                >
                   {note}
                 </span>
               )}
@@ -102,22 +105,29 @@ export function Options({ question, order, picked, revealed, onPick }: OptionsPr
   );
 }
 
+// On a phone the answers fill the screen, so the reason is brought up from below.
+export function bringUp(el: Element | null) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+}
+
 // What stands under an answered question: why the right answer is right, the rest
 // on request, and the way out to AWS.
 interface WhyProps {
+  ref?: Ref<HTMLParagraphElement>;
   question: Question;
   // Offered after a right answer, for when it was a guess.
   onGuess?: () => void;
   children?: ReactNode;
 }
 
-export function Why({ question, onGuess, children }: WhyProps) {
+export function Why({ ref, question, onGuess, children }: WhyProps) {
   const [why, rest] = splitExplanation(question.explanation);
   const [guessed, setGuessed] = useState(false);
   const report = `${ISSUES}?title=${encodeURIComponent(`Mistake in ${question.id}`)}`;
   return (
     <>
-      <p>{why}</p>
+      <p ref={ref}>{why}</p>
       <div className="t-small mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink-2">
         {rest && (
           <details className="open:basis-full">
@@ -173,7 +183,7 @@ const MARK_LABEL: Record<Mark, string> = {
 // small cards are buttons, so any card you have seen is one tap away.
 export function StageBar({ title, steps }: { title: string; steps?: Steps }) {
   return (
-    <header className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pt-3 sm:px-6 sm:pt-4">
+    <header className="stage-bar flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pt-3 sm:px-6 sm:pt-4">
       <a
         href="/"
         aria-label="Leave. Your place is kept."
