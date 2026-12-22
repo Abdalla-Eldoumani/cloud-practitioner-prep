@@ -1,11 +1,6 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, AI/ML, analytics, and ways to access
-// AWS. Original practice questions written to test the exam-guide concepts.
-// These are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer. Service
-// names in the generative AI and ML space change often, so each was checked at
-// authoring time against the official product or documentation page.
+// Names in this area change often. Check the product page before adding to it.
 export const domain3AimlAnalytics: Question[] = [
   {
     id: "d3-aiml-01",
