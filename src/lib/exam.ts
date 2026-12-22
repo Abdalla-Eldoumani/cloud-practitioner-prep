@@ -155,7 +155,8 @@ export function buildDrill(
   const ranked = rankWeakTopics(progress.topicStats ?? {}, {
     minSeen: DRILL_MIN_SEEN,
   });
-  const weak = ranked.slice(0, DRILL_TOPIC_COUNT);
+  // A topic with no miss in it is not weak, however short the list is.
+  const weak = ranked.filter((t) => t.accuracy < 1).slice(0, DRILL_TOPIC_COUNT);
   const weakKeys = new Set(weak.map((t) => t.key));
 
   // Questions whose topic is in the weak set, missed ones first so the drill
