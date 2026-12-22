@@ -50,6 +50,9 @@ export const HISTORICAL_MARKERS: RegExp[] = [
   // now carry the historical-reference banner, and pricing facts must come from
   // the current pricing pages instead.
   /\/how-aws-pricing-works\//i,
+  // The six pillar whitepapers were folded into the single Well-Architected
+  // Framework document in November 2026 and are kept for historical reference.
+  /\/wellarchitected\/latest\/(?:operational-excellence|security|reliability|performance-efficiency|cost-optimization|sustainability)-pillar\//i,
 ];
 
 // Option-letter / ordinal references to answer positions are banned in
