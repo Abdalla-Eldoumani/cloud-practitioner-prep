@@ -75,6 +75,8 @@ All notable changes to this project are documented here. The format follows
   35 percent to 12, and chance is 10.
 - `lint:distractors` now plays those guessing strategies against the bank and fails
   if one of them works.
+- Vite and the build tools under it are past two critical and four high security
+  advisories. None of that code reaches the browser.
 
 ### Fixed
 
