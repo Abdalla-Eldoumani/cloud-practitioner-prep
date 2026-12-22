@@ -4,23 +4,11 @@ import { filterCommands } from "@/lib/navigation";
 import { useModalDialog } from "./useModalDialog";
 import ShortcutsHelp from "./ShortcutsHelp";
 
-// The keyboard command palette: a single hand-rolled modal dialog (no
-// command-palette dependency) mounted once by the layout and opened from
-// anywhere with Cmd/Ctrl+K. It searches one combined list of pages, runs, lessons,
-// and services through the ONE shared substring matcher
-// (filterCommands) and navigates to a chosen entry's authored href. The same
-// island also owns the "?" shortcuts overlay, so both global shortcuts are
-// wired in one place.
+// The search (Ctrl+K or Cmd+K) and the list of keyboard shortcuts (?), in one island because
+// both answer to keys pressed anywhere on the site.
 //
-// Accessibility is the bar here: role="dialog" aria-modal with an accessible
-// name, focus moves into the search input on open and is trapped, Escape / a
-// backdrop click / navigating all close and return focus to the opener, and
-// background scroll is locked and restored exactly (the shared useModalDialog
-// hook owns the trap + scroll lock + focus return). The results are a
-// combobox-controlled listbox: arrow keys move a VISIBLE highlight via
-// aria-activedescendant while the input keeps DOM focus, the active index is
-// clamped (no wrap), Enter activates, and a polite live region announces the
-// result count.
+// Focus stays in the text field. The arrows move a highlight through the results, which
+// screen readers follow through aria-activedescendant.
 
 // The search index is a file of its own, fetched when the search opens for the
 // first time, so no page carries it.
@@ -38,20 +26,13 @@ function loadIndex(): Promise<CommandItem[]> {
   return index;
 }
 
-// The CustomEvents the layout's inline script dispatches. Named constants so the
-// island and the layout cannot drift on the string.
+// Sent by the inline script in the layout.
 const OPEN_PALETTE_EVENT = "ccp:open-palette";
 const OPEN_HELP_EVENT = "ccp:open-help";
 
-// Debounce the query before it drives the filter and the live-region count, so
-// typing stays smooth and the announcement is not chatty (the catalog idiom).
-// The input value updates immediately; only the derived results and the count
-// lag by this interval.
+// Long enough that the number of results is not read out after every letter.
 const DEBOUNCE_MS = 180;
 
-// The human label for each group, shown as a section heading and used to order
-// the combined list, so the roving highlight moves through it in a predictable
-// order.
 const GROUP_LABEL: Record<CommandItem["group"], string> = {
   navigate: "Pages",
   run: "Runs",
@@ -60,8 +41,6 @@ const GROUP_LABEL: Record<CommandItem["group"], string> = {
 };
 const GROUP_ORDER: CommandItem["group"][] = ["navigate", "run", "lesson", "service"];
 
-// The display text for one result row, rendered as JSX text only (never
-// innerHTML).
 function primaryText(item: CommandItem): string {
   switch (item.group) {
     case "navigate":
@@ -74,10 +53,6 @@ function primaryText(item: CommandItem): string {
   }
 }
 
-// A stable id for an item, used for the React key and the option's DOM id so
-// aria-activedescendant can point at it. Discriminate on `group` because the
-// union members carry different identity fields (a lesson is keyed by slug, a
-// nav target and a service by id).
 function itemKey(item: CommandItem): string {
   switch (item.group) {
     case "navigate":
@@ -97,17 +72,13 @@ export default function CommandPalette() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [deferredQuery, setDeferredQuery] = useState("");
-  // The roving highlight: an index into the flat filtered list. Movement clamps
-  // at the ends (no wrap), mirroring the flashcard navigation choice.
+  // The highlighted row, counted through all the groups.
   const [activeIndex, setActiveIndex] = useState(0);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  // Share the trap, the scroll lock (snapshot + restore), and the focus return
-  // with the help overlay; focus lands in the search input when the palette
-  // opens.
   useModalDialog({ open, dialogRef, initialFocusRef: inputRef });
 
   useEffect(() => {
@@ -124,28 +95,22 @@ export default function CommandPalette() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Debounce the query into deferredQuery; the input itself stays immediate.
   useEffect(() => {
     const id = window.setTimeout(() => setDeferredQuery(query), DEBOUNCE_MS);
     return () => window.clearTimeout(id);
   }, [query]);
 
-  // The filtered, flat result list through the ONE shared matcher. Order is
-  // preserved (filterCommands is stable), so the activeIndex maps directly.
   const results = useMemo(
     () => filterCommands(deferredQuery, items),
     [deferredQuery, items],
   );
 
-  // Reset the highlight to the top whenever the filtered list changes, so the
-  // active option is always a real, visible row.
   useEffect(() => {
     setActiveIndex(0);
   }, [results]);
 
-  // Group the flat results for rendering while remembering each row's flat index
-  // (the index the highlight and Enter act on), so the visual grouping never
-  // desyncs from the roving order.
+  // Each row keeps its number in the whole list, which is what the highlight and Enter go
+  // by.
   const grouped = useMemo(() => {
     const out: {
       group: CommandItem["group"];
@@ -168,8 +133,6 @@ export default function CommandPalette() {
     ? `cmdp-option-${itemKey(activeItem)}`
     : undefined;
 
-  // Close the palette: clears the scroll lock + returns focus via the hook
-  // teardown, and resets the query so the next open starts clean.
   const closePalette = useCallback(() => {
     setOpen(false);
     setQuery("");
@@ -177,9 +140,7 @@ export default function CommandPalette() {
     setActiveIndex(0);
   }, []);
 
-  // Navigate to an item's authored href. Close first (so the scroll lock lifts
-  // and focus returns) and then assign — the destination is a build-time,
-  // gate-checked href, never a user string.
+  // Closed first, so that the page can scroll if the reader comes back to it.
   const activate = useCallback(
     (item: CommandItem | undefined) => {
       if (!item) return;
@@ -189,11 +150,6 @@ export default function CommandPalette() {
     [closePalette],
   );
 
-  // Wire the two global CustomEvents. The layout's inline script dispatches
-  // these so the shortcuts work before/without hydration; once hydrated the
-  // island handles them. A second open request while already open is a no-op
-  // (Escape is the canonical close). Opening one dialog closes the other so they
-  // stay mutually exclusive.
   useEffect(() => {
     function onOpenPalette() {
       setHelpOpen(false);
@@ -206,10 +162,7 @@ export default function CommandPalette() {
     window.addEventListener(OPEN_PALETTE_EVENT, onOpenPalette);
     window.addEventListener(OPEN_HELP_EVENT, onOpenHelp);
 
-    // Replay a keypress that landed before this island hydrated: the inline
-    // trigger records its last open intent on a global, which the dispatched
-    // event would have missed because no listener was attached yet. Read it once
-    // on mount, then clear it so it never reopens on a later remount.
+    // A key pressed before this had loaded is waiting in a global.
     const pending = (
       window as Window & { __ccpPaletteIntent?: string }
     ).__ccpPaletteIntent;
@@ -227,11 +180,6 @@ export default function CommandPalette() {
     };
   }, []);
 
-  // The keyboard map on the search input. Arrows move the highlight (clamped, no
-  // wrap) WITHOUT moving DOM focus off the input — the combobox + listbox +
-  // aria-activedescendant pattern — Enter activates the active option, and
-  // Escape closes. The e.repeat guard mirrors the flashcard idiom so a held key
-  // does not stampede the highlight.
   const onInputKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
       switch (e.key) {
@@ -266,9 +214,7 @@ export default function CommandPalette() {
     [results, activeIndex, activate, closePalette],
   );
 
-  // Keep the active option scrolled into view as the highlight moves, since the
-  // list (not the input) is the scroll container and DOM focus never leaves the
-  // input to do this for us.
+  // Focus never leaves the text field, so nothing else scrolls the list.
   useEffect(() => {
     if (!open || !activeId) return;
     const el = listRef.current?.querySelector<HTMLElement>(`#${CSS.escape(activeId)}`);
