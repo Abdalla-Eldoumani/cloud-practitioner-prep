@@ -63,3 +63,19 @@ export function orderReviewQueue(
     return (ea?.lastReviewed ?? 0) - (eb?.lastReviewed ?? 0); // oldest touch first
   });
 }
+
+// The questions a new day should open with: due before midnight, and not graded
+// yet today. Counting "due tonight" as due matters in a one-week plan, where a
+// question missed at nine in the evening would otherwise skip the next morning.
+export function dueToday(
+  ids: readonly string[],
+  schedule: Record<string, ReviewEntry>,
+  now = Date.now(),
+): string[] {
+  const morning = new Date(now).setHours(0, 0, 0, 0);
+  const midnight = new Date(now).setHours(24, 0, 0, 0);
+  return ids.filter((id) => {
+    const entry = schedule[id];
+    return !entry || (entry.due < midnight && entry.lastReviewed < morning);
+  });
+}
