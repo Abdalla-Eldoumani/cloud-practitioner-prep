@@ -269,15 +269,15 @@ export const domain3AimlAnalytics: Question[] = [
     difficulty: "hard",
     stem: "A company is comparing the two main forms of Amazon Q, a generative AI assistant. Which TWO statements correctly match an Amazon Q offering to its focus? (Choose two.)",
     options: [
-      { id: "a", text: "Amazon Q Developer helps build and operate software, including coding." },
-      { id: "b", text: "Amazon Q Business answers questions using a company's own content, data, and systems." },
-      { id: "c", text: "Amazon Q Developer answers questions from a company's HR documents." },
-      { id: "d", text: "Amazon Q Business is the assistant for troubleshooting AWS resources." },
-      { id: "e", text: "Amazon Q Business is the assistant for writing and debugging application code." },
+      { id: "a", text: "Amazon Q Developer helps write and debug code." },
+      { id: "b", text: "Amazon Q Business answers questions from a company's own documents." },
+      { id: "c", text: "Amazon Q Developer answers questions about a company's HR documents." },
+      { id: "d", text: "Amazon Q Business troubleshoots AWS resources." },
+      { id: "e", text: "Amazon Q Business writes and debugs application code." },
     ],
     correct: ["a", "b"],
     explanation:
-      "Amazon Q Developer assists with building, operating, and transforming software, and Amazon Q Business answers questions over a company's own content and systems, so both pairings are correct. Answering questions from a company's HR documents is Amazon Q Business work rather than Amazon Q Developer, while troubleshooting AWS resources and help writing and debugging application code both come from Amazon Q Developer rather than Amazon Q Business.",
+      "Amazon Q Developer helps with building and operating software, such as writing and debugging code, and Amazon Q Business answers questions from a company's own documents and systems. Questions about HR documents are therefore a job for Amazon Q Business and not Amazon Q Developer. Amazon Q Developer is the one that troubleshoots AWS resources and debugs application code, not Amazon Q Business.",
     reference: {
       label: "Amazon Q",
       url: "https://aws.amazon.com/q/",
@@ -501,7 +501,7 @@ export const domain3AimlAnalytics: Question[] = [
     type: "single",
     topic: "Infrastructure as code",
     difficulty: "hard",
-    stem: "A developer prefers to define cloud infrastructure using a general-purpose programming language such as TypeScript or Python, with loops and reusable components, and then have it provisioned through AWS CloudFormation. Which AWS tool enables this approach?",
+    stem: "A developer wants to describe infrastructure in TypeScript, with loops and reusable pieces, and have AWS CloudFormation create it. Which AWS tool does this?",
     options: [
       { id: "a", text: "AWS Cloud Development Kit (AWS CDK)" },
       { id: "b", text: "AWS Infrastructure Composer" },
@@ -766,11 +766,11 @@ export const domain3AimlAnalytics: Question[] = [
     difficulty: "medium",
     stem: "A company is reviewing the documented ways to interact with AWS services. Which TWO of the following are valid ways to access and manage AWS? (Choose two.)",
     options: [
-      { id: "a", text: "The AWS Management Console, a web-based interface" },
-      { id: "b", text: "The AWS Command Line Interface (AWS CLI)" },
+      { id: "a", text: "The AWS Management Console" },
+      { id: "b", text: "The AWS Command Line Interface" },
       { id: "c", text: "The AWS Pricing Calculator" },
       { id: "d", text: "The AWS Well-Architected Framework" },
-      { id: "e", text: "Signing in to the physical hosts that run your instances" },
+      { id: "e", text: "The physical hosts that run your instances" },
     ],
     correct: ["a", "b"],
     explanation:
