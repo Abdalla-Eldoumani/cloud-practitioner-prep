@@ -9,16 +9,11 @@ import {
   type SavedExam,
 } from "@/lib/exam-save";
 
-// While a mock attempt lives in storage, the home and practice pages say so. The
-// timer keeps counting here because the real one does: leaving the page mid-exam
-// never pauses the clock. Renders nothing when no attempt is saved, which is
-// almost always.
+// Shown while a mock exam is unfinished. Its clock goes on, as the real one would.
 export default function ResumeExamBanner({ className = "" }: { className?: string }) {
   const [saved, setSaved] = useState<SavedExam | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
-  // Read after mount: localStorage is a client concern and the banner must
-  // render nothing during hydration either way.
   useEffect(() => {
     setSaved(readSavedExam());
   }, []);
