@@ -5,13 +5,9 @@ import {
   type ResolvedCategory,
 } from "@/components/diagrams/core-services-columns";
 
-// Resolve the core-services map from the verified catalog AT BUILD TIME. The lesson
-// calls buildCoreServicesGroups() in its (server-rendered) body and passes the plain
-// result to the catalog-free <CoreServicesDiagram> island as a prop — so every name
-// + category is catalog-sourced (a label can never drift from or invent beyond the
-// catalog), a non-resolving id or a mixed-category column throws here and fails the
-// build, and the ~113-entry service catalog is NEVER bundled to the browser (only
-// the ten resolved { id, name, note } reach the client as serialized props).
+// Look the drawing's services up in the catalog while the site is built. An id
+// that does not exist, or a row that mixes two categories, stops the build. Only
+// the names and notes below reach the browser, never the catalog.
 
 function resolveEntry(id: string) {
   const entry = serviceById(id);
@@ -33,20 +29,17 @@ function resolveGroup(ids: CategoryColumn): ResolvedCategory {
       );
     }
   }
-  // The note names the SAME catalog category shown in the header, so the callout and
-  // the column header can never disagree.
   return {
     category,
     services: entries.map((entry) => ({
       id: entry.id,
       name: entry.name,
-      note: `${entry.category}: ${entry.purpose}`,
+      note: entry.purpose,
     })),
   };
 }
 
-// The resolved category columns. Call this in the lesson body and pass the result to
-// <CoreServicesDiagram groups={...} />. Build-time only — never imported by the island.
+// Called in the lesson, and passed to the drawing as a prop.
 export function buildCoreServicesGroups(): ResolvedCategory[] {
   return CATEGORY_COLUMNS.map(resolveGroup);
 }
