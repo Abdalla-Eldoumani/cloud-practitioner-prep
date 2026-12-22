@@ -123,7 +123,7 @@ export default function Flashcards({ services }: { services: ServiceCard[] }) {
       />
       <Stage>
         <h1 className="sr-only">{TITLE}</h1>
-        <div className="stack min-h-90 sm:min-h-96" data-left={Math.min(2, Math.max(0, hand.length - 1 - at))} style={{ "--under": "var(--ground-2)" } as React.CSSProperties}>
+        <div className="stack min-h-90 sm:min-h-96" data-left={Math.min(2, Math.max(0, hand.length - 1 - at))}>
           {card &&
             (turned ? (
               <article key={`back-${at}`} className="card card-outlined flip" aria-live="polite">
@@ -145,21 +145,16 @@ export default function Flashcards({ services }: { services: ServiceCard[] }) {
               </article>
             ))}
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-2">
+        <div className="stage-foot">
           {at > 0 && !turned && (
-            <button type="button" onClick={() => show(at - 1)} className="btn btn-quiet -ml-3.5">
+            <button type="button" onClick={() => show(at - 1)} className="btn btn-quiet">
               Back
             </button>
-          )}
-          {card && turned && (
-            <a className="link t-small text-ink-2" href={card.reference.url} rel="noopener" target="_blank">
-              AWS on this
-            </a>
           )}
           <span className="flex-1" />
           {turned ? (
             <>
-              <button type="button" onClick={() => mark(false)} className="btn btn-secondary">
+              <button type="button" onClick={() => mark(false)} className="btn btn-secondary mr-1">
                 Not yet
               </button>
               <button ref={main} type="button" onClick={() => mark(true)} className="btn btn-primary">
@@ -172,6 +167,13 @@ export default function Flashcards({ services }: { services: ServiceCard[] }) {
             </button>
           )}
         </div>
+        {card && turned && (
+          <p className="t-small mt-5 text-ink-2">
+            <a className="link" href={card.reference.url} rel="noopener" target="_blank">
+              AWS on this
+            </a>
+          </p>
+        )}
         {at === 0 && !turned && (
           <p className="mt-7 max-w-[34rem] text-ink-2">
             Say what it does before you look. The ones you don&apos;t know come up first next time.
