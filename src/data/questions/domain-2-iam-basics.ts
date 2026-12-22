@@ -1,10 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, IAM basics cluster. Original practice
-// questions written to test the exam-guide concepts: the AWS account root user,
-// IAM users, IAM user groups, and IAM policy structure and evaluation. These
-// are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
 export const domain2IamBasics: Question[] = [
   {
     id: "d2-iam-01",
