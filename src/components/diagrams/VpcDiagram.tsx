@@ -115,9 +115,6 @@ export default function VpcDiagram() {
   );
 }
 
-// The inline knowledge-check datum the lesson embeds after the diagram. Single
-// answer, stable content-named option ids, no option-letter or positional
-// phrasing; the explanation names option CONTENT. Traces to the VPC user guide.
 const vpcCheck: KnowledgeCheckDatum = {
   prompt: "What actually makes a subnet in a VPC public rather than private?",
   options: [
