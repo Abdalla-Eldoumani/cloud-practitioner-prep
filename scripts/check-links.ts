@@ -1,6 +1,7 @@
 // Reference link-checker (the broken / non-AWS-host / historical-reference
-// guard). Collects every reference URL in the question bank plus every link in
-// the lesson MDX, dedupes, and checks each distinct URL.
+// guard). Collects every reference URL in the question bank, the catalog and the
+// run cards, plus every link in the lesson MDX, dedupes, and checks each distinct
+// URL.
 //
 // Offline by default: structural checks only, no network. A malformed URL, a
 // non-AWS host, or a historical-reference path fails the check. The host
@@ -27,6 +28,7 @@ import {
   extractMdxLinks,
   parseUrl,
   questionRefUrls,
+  runRefUrls,
 } from "./content-lib";
 
 interface Failure {
@@ -48,6 +50,7 @@ async function main(): Promise<void> {
   const all = [
     ...questionRefUrls(),
     ...catalogRefUrls(),
+    ...runRefUrls(),
     ...(await extractMdxLinks()),
   ];
   const distinct = [...new Set(all)].sort();
