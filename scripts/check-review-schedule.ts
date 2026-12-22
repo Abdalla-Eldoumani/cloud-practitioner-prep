@@ -16,8 +16,11 @@
 //                  then oldest lastReviewed.
 //   never-lose-id  the queue over a set including never-scheduled ids is a
 //                  permutation of the input: same length, same membership (Set
-//                  equality), no id dropped or duplicated — a flagged/missed
-//                  question is always served.
+//                  equality), no id dropped or duplicated, so a flagged or
+//                  missed question is always served.
+//   queue          through the store: a miss joins the list, two right answers on
+//                  one day count once, right on three days takes it off, and a
+//                  lucky guess comes back the next day.
 //
 // Mirrors check-migration.ts / check-drill.ts: a self-contained tsx CLI that
 // collects every failure, prints a grouped report with counts, then exits 0
@@ -26,9 +29,11 @@
 import {
   MAX_BOX,
   REVIEW_INTERVALS_MS,
+  dueToday,
   nextEntry,
   orderReviewQueue,
 } from "../src/lib/review";
+import { $progress, askAgain, noteAnswers } from "../src/lib/store";
 import type { ReviewEntry } from "../src/lib/types";
 
 // A fixed clock so every `due` is exact and reproducible.
@@ -48,7 +53,7 @@ class Reporter {
 
   print(): void {
     if (this.failures.size === 0) {
-      console.log("\nPASS: a correct review promotes (capped at MAX_BOX), a wrong review resets to box 0 due now, the queue orders due -> box -> lastReviewed, and no id is ever lost.");
+      console.log("\nPASS: a correct review promotes (capped at MAX_BOX), a wrong review resets to box 0 due now, the queue orders due -> box -> lastReviewed, no id is ever lost, and a question leaves the list after three good days.");
       return;
     }
     let total = 0;
@@ -156,6 +161,40 @@ function main(): void {
   if (orderReviewQueue([], schedule, NOW).length !== 0) {
     report.fail("never-lose-id", `an empty id list should order to an empty queue`);
   }
+
+  // ---- queue: what an answer does to the list of mistakes ----
+  // The store reads the clock itself, so the clock is moved under it.
+  const realNow = Date.now;
+  let clock = new Date(2027, 0, 4, 9).getTime();
+  Date.now = () => clock;
+  const grade = (correct: boolean) => noteAnswers([{ questionId: "q", correct }]);
+  const box = () => $progress.get().reviewSchedule?.q?.box;
+  const listed = () => $progress.get().incorrectQuestions.includes("q");
+  const expect = (ok: boolean, detail: string) => {
+    if (!ok) report.fail("queue", detail);
+  };
+
+  grade(true);
+  expect(!listed() && box() === undefined, "a right answer to a question that was never missed joined the list");
+  grade(false);
+  expect(listed() && box() === 0, "a miss did not join the list");
+  grade(true);
+  grade(true);
+  expect(box() === 1, `two right answers on one day should count once, got box ${box()}`);
+  clock += 86_400_000;
+  grade(true);
+  expect(listed() && box() === 2, "right on a second day should keep it on the list, one step further");
+  clock += 86_400_000;
+  grade(true);
+  expect(!listed() && box() === undefined, "right on a third day should take it off the list");
+
+  askAgain("guess");
+  const waiting = () => $progress.get().reviewSchedule ?? {};
+  expect(dueToday(["guess"], waiting()).length === 0, "a guess came back the same day");
+  clock += 86_400_000;
+  expect(dueToday(["guess"], waiting()).length === 1, "a guess did not come back the next day");
+  expect($progress.get().flaggedQuestions.includes("guess"), "a guess is not on the list");
+  Date.now = realNow;
 
   console.log(`Review schedule: exercised nextEntry / orderReviewQueue / MAX_BOX (=${MAX_BOX}) against a fixed clock.`);
   report.print();
