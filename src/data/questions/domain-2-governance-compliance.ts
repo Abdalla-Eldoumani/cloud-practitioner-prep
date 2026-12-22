@@ -1,13 +1,7 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, governance and compliance cluster.
-// Covers AWS Artifact, AWS compliance programs, AWS Config, AWS CloudTrail,
-// AWS Organizations and service control policies, AWS Control Tower, and
-// account isolation as a security boundary. The consolidated-billing questions
-// the exam guide files under Domain 4 live in domain-4-cost-tools.ts. Original
-// practice questions written to test exam-guide concepts; these are not real
-// exam items. Every fact is verified against current AWS documentation, and
-// each question cites the page that backs its answer.
+// Consolidated billing is in domain-4-cost-tools.ts, because the exam guide puts it in that
+// domain.
 export const domain2GovernanceCompliance: Question[] = [
   {
     id: "d2-gov-01",
