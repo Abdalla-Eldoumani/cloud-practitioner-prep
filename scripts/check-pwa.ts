@@ -1,67 +1,28 @@
-// Structural gate for the installable-offline-updatable build contract. It
-// asserts over the BUILT `dist/` (plus two source files) that the app ships a
-// valid web manifest with the install-critical icons that actually exist, a
-// service worker whose Workbox precache covers every offline surface, and the
-// prompt-mode update lifecycle wired end to end (the config choice + the mounted
-// reload affordance). It makes NO network call — it reads files and asserts
-// structure — so it needs no system CA; but because it reads the built output,
-// it runs AFTER `npm run build`.
+// Checks that the built site can be installed, works offline, and asks before it updates.
+// It reads dist/, so it runs after `npm run build`, and a missing dist/ is a failure.
 //
-// Unlike the content gates, an EMPTY input here is a FAILURE, not a clean pass:
-// the build is this gate's precondition. If `dist/` (or the manifest) is absent,
-// the `dist-present` rule fails loudly and tells the runner to build first — a
-// missing build can never silently pass.
+// What fails:
+//   dist-present          no build to look at
+//   manifest-valid        a manifest without what a browser needs to offer an install
+//   icons-exist           no 192, 512, or maskable icon, or one that is not on disk
+//   sw-emitted            no worker
+//   precache-covers       pages, scripts, styles, or fonts missing from the saved files
+//   precache-answers      the 404 page among the saved files. The host sends it with an
+//                         error status, and one error stops the install.
+//   register-type-prompt  a worker that takes over on its own instead of asking
+//   cleanup-outdated      a worker that keeps the files of old versions
+//   links-with-a-query    a worker that does not know /catalog?q=... is /catalog, or that
+//                         answers an unknown address with a saved page
+//   island-mounted        no notice about new versions in the layout
+//   manifest-linked       pages that do not link the manifest
 //
-// Rules (each a named hard-failure group; collected, grouped-printed, exit 0/1):
-//   dist-present          dist/ exists with an index.html AND a manifest is
-//                         found; otherwise fail "run build first" and exit 1.
-//   manifest-valid        the manifest parses as JSON (a parse error is a
-//                         reported failure, never an uncaught throw) and carries
-//                         non-empty name / short_name / start_url / scope /
-//                         display / theme_color / background_color + a non-empty
-//                         icons array.
-//   icons-exist           the icons set includes a 192, a 512, and a maskable,
-//                         and EVERY icons[].src resolves to a real file on disk
-//                         under dist/ (resolved from the manifest, so it holds
-//                         regardless of which icon-generation path the build
-//                         took).
-//   sw-emitted            dist/sw.js exists AND a dist/workbox-*.js runtime
-//                         sibling exists.
-//   precache-covers       the precache entry list (the {url,revision} entries in
-//                         sw.js / the workbox sibling) references at least one
-//                         .html, one .js (an island chunk), one .css, and one
-//                         .woff2 — so no named surface is left uncached. A
-//                         missing class fails (e.g. no .woff2 -> offline fonts
-//                         missing); an undiscoverable list is itself a failure.
-//   precache-answers      the 404 page is not on that list. The host sends it with
-//                         an error status, and one error stops the install.
-//   register-type-prompt  astro.config.mjs declares registerType 'prompt' (NOT
-//                         autoUpdate), and the emitted sw.js reflects prompt mode:
-//                         it carries the SKIP_WAITING message handshake (client-
-//                         triggered activation) and does NOT clientsClaim at
-//                         install (autoUpdate's unconditional take-over).
-//   cleanup-outdated      astro.config.mjs configures cleanupOutdatedCaches AND
-//                         the emitted sw.js calls it (stale precaches are evicted
-//                         after a new deploy).
-//   links-with-a-query    the worker ignores query strings and has no fallback
-//                         page, so a search result (/catalog?q=...) opens the
-//                         catalog and an unknown address reaches the server.
-//   island-mounted        src/layouts/BaseLayout.astro imports ReloadPrompt from
-//                         "@/components/pwa/ReloadPrompt" AND mounts it with a
-//                         client directive, so the prompt-mode reload UX is wired
-//                         (the user-facing half of the lifecycle).
-//
-// Mirrors check-diagrams.ts / check-nav.ts: a self-contained tsx CLI reusing the
-// Reporter + the resolveGlob Windows fix. Run via `npm run check:pwa` AFTER
-// `npm run build` (sandbox OFF, as a script file — it prints nothing under the
-// default sandbox; it makes no network call, so no --use-system-ca).
+// Run with `npm run check:pwa`.
 
 import { globby } from "globby";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// Resolve a path relative to this module into a glob globby accepts on every
-// platform (the Windows backslash/drive-letter fix mirrored from content-lib.ts).
+// globby wants forward slashes, on Windows too.
 function resolveGlob(relative: string): string {
   return fileURLToPath(new URL(relative, import.meta.url)).replace(/\\/g, "/");
 }
@@ -75,9 +36,6 @@ const MANIFEST_JSON = `${DIST_ROOT}/manifest.json`;
 const ASTRO_CONFIG = resolveGlob("../astro.config.mjs");
 const BASE_LAYOUT = resolveGlob("../src/layouts/BaseLayout.astro");
 
-// The manifest fields an installable PWA must carry, each non-empty. name +
-// icons drive the install prompt; start_url/scope/display make it launch as an
-// app; the colors theme the splash + OS chrome.
 const REQUIRED_MANIFEST_FIELDS = [
   "name",
   "short_name",
@@ -131,13 +89,7 @@ class Reporter {
   }
 }
 
-// Pull the precached URL list out of the service worker (and any workbox
-// sibling). vite-plugin-pwa injects the precache as `precacheAndRoute([{ url,
-// revision }, ...])` inlined in sw.js; read both files and collect every `url:`
-// string literal across them, so the assertion holds whether the list is in
-// sw.js or a sibling chunk. Returns the raw url strings (some are extensionless
-// routes served via directoryIndex; the class check below only needs the
-// extensioned assets to be present).
+// The list is written into sw.js or a file next to it, as { url, revision } pairs.
 function precacheUrls(sources: string[]): string[] {
   const urls: string[] = [];
   const re = /url\s*:\s*"((?:[^"\\]|\\.)*)"/g;
@@ -152,10 +104,7 @@ function precacheUrls(sources: string[]): string[] {
 async function main(): Promise<void> {
   const report = new Reporter();
 
-  // ---- dist-present: the non-silent-pass guard ----
-  // Locate the manifest robustly: the integration default is a .webmanifest, but
-  // a manifest.json is the other legal name. Glob the former, fall back to the
-  // latter.
+  // ---- dist-present ----
   const webmanifests = await globby(MANIFEST_WEBMANIFEST_GLOB);
   let manifestPath: string | undefined = webmanifests[0];
   if (!manifestPath && existsSync(MANIFEST_JSON)) manifestPath = MANIFEST_JSON;
@@ -169,7 +118,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  // ---- manifest-valid: parses + required fields non-empty ----
+  // ---- manifest-valid ----
   let manifest: Manifest | undefined;
   try {
     manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest;
@@ -200,7 +149,7 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- icons-exist: 192 + 512 + maskable, every src present on disk ----
+  // ---- icons-exist ----
   if (icons.length > 0) {
     const sizesSet = new Set<string>();
     let hasMaskable = false;
@@ -212,9 +161,6 @@ async function main(): Promise<void> {
       ) {
         hasMaskable = true;
       }
-      // Every referenced src must resolve to a real file under dist/. Resolving
-      // from the manifest (the source of truth) makes this robust to whichever
-      // icon-generation path the build took.
       if (typeof icon.src !== "string" || icon.src.trim() === "") {
         report.fail("icons-exist", "an icon entry has no src");
         continue;
@@ -243,7 +189,7 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- sw-emitted: the generated worker + its runtime sibling ----
+  // ---- sw-emitted ----
   const swExists = existsSync(SW_PATH);
   if (!swExists) {
     report.fail("sw-emitted", "dist/sw.js was not emitted");
@@ -253,7 +199,7 @@ async function main(): Promise<void> {
     report.fail("sw-emitted", "no dist/workbox-*.js runtime sibling was emitted");
   }
 
-  // ---- precache-covers: every offline surface class is precached ----
+  // ---- precache-covers ----
   const swSource = swExists ? readFileSync(SW_PATH, "utf8") : "";
   const workboxSource = workboxFiles
     .map((f) => readFileSync(f, "utf8"))
@@ -266,20 +212,8 @@ async function main(): Promise<void> {
       "no precache entry list found in sw.js or the workbox sibling (the precache must be discoverable)",
     );
   } else {
-    // The four classes a fully-offline lesson page needs: the page itself, the
-    // island JS that carries the baked-in bank/catalog/diagram data, the
-    // stylesheet, and the fonts. A glob regression that drops a class would
-    // leave that surface broken offline, so each is asserted.
-    //
-    // Hashed assets (js/css/woff2) carry their extension in the precache URL, so
-    // a suffix match finds them. HTML is the exception: Workbox precaches each
-    // route as an EXTENSIONLESS url ("/", "about", "cheat-sheet/4") and resolves
-    // it to the page via a `directoryIndex` of index.html — so a literal
-    // "...html" url need not appear even though every page is precached. The
-    // HTML surface is therefore covered when either a "...html" url is present
-    // OR the SW declares an index.html directoryIndex (which only an HTML-route
-    // precache emits) alongside the root entry. Grounding the HTML check in this
-    // real emitted shape keeps it from a false failure on a fully-precached build.
+    // Pages are saved without an extension ("about", "cheat-sheet/4") and found through
+    // directoryIndex, so they cannot be looked for by name like the rest.
     const assetClasses: Array<[string, RegExp]> = [
       [".js", /\.js$/],
       [".css", /\.css$/],
@@ -313,9 +247,7 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- register-type-prompt + cleanup-outdated: the config source ----
-  // The config is the source of truth for the lifecycle choice; the emitted SW
-  // corroborates it. Keep the source assertions tolerant of quoting/spacing.
+  // ---- register-type-prompt, cleanup-outdated ----
   let configSource = "";
   try {
     configSource = readFileSync(ASTRO_CONFIG, "utf8");
@@ -345,12 +277,8 @@ async function main(): Promise<void> {
       );
     }
   }
-  // The emitted SW must reflect prompt mode: a SKIP_WAITING message handshake
-  // (the worker activates only when the client posts SKIP_WAITING, i.e. when the
-  // reload prompt is accepted) and NOT a clientsClaim (autoUpdate's install-time
-  // unconditional take-over). Grounding this in the real sw.js makes the rule
-  // bite a build that silently flipped to autoUpdate even if the config text
-  // looked right.
+  // The built worker has to agree with the config: it waits for a SKIP_WAITING message and
+  // does not claim open pages.
   if (swSource) {
     if (!/SKIP_WAITING/.test(swSource)) {
       report.fail(
@@ -378,7 +306,7 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- island-mounted: BaseLayout imports + mounts ReloadPrompt ----
+  // ---- island-mounted ----
   let layoutSource = "";
   try {
     layoutSource = readFileSync(BASE_LAYOUT, "utf8");
@@ -389,8 +317,6 @@ async function main(): Promise<void> {
     );
   }
   if (layoutSource) {
-    // The import binds ReloadPrompt from the pwa component path (tolerant of a
-    // .tsx suffix on the specifier).
     const importRe =
       /import\s+ReloadPrompt\b[^;]*from\s+["']@\/components\/pwa\/ReloadPrompt(?:\.tsx)?["']/;
     if (!importRe.test(layoutSource)) {
@@ -399,7 +325,6 @@ async function main(): Promise<void> {
         'BaseLayout.astro does not import ReloadPrompt from "@/components/pwa/ReloadPrompt"',
       );
     }
-    // The mount with a client directive (client:idle / client:load / ...).
     if (!/<ReloadPrompt\b[^>]*\bclient:/.test(layoutSource)) {
       report.fail(
         "island-mounted",
@@ -408,13 +333,9 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- manifest-linked: the manifest <link> reaches the built HTML ----
-  // The manifest FILE existing in dist/ is not enough — a browser only discovers
-  // it (and offers install) when the page <head> links it. The integration's
-  // automatic head injection does not run on this Astro version, so BaseLayout
-  // declares the tags explicitly; assert they actually reach the built HTML so a
-  // regression (or a future integration change that drops them) fails here, not
-  // silently in the browser. index.html stands for every page (one shared layout).
+  // ---- manifest-linked ----
+  // The integration does not add its tags to the head on this version of Astro, so the
+  // layout does. Every page shares the layout, so one page is enough to look at.
   const indexHtml = readFileSync(DIST_INDEX, "utf8");
   const manifestLinkRe = /<link\b[^>]*\brel=["']manifest["'][^>]*>/i;
   if (!manifestLinkRe.test(indexHtml)) {
