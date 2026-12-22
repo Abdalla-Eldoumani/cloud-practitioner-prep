@@ -4,7 +4,6 @@ import { normalizeTopic, rankWeakTopics } from "./topics";
 
 // The drill check imports these from here.
 export { rankWeakTopics } from "./topics";
-export type { WeakTopic, WeakTopicOptions } from "./topics";
 
 // Fisher-Yates, on a copy.
 export function shuffle<T>(items: readonly T[]): T[] {
