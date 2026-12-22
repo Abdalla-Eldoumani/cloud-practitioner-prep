@@ -1,18 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <style>
-    .bg { fill: #171511; }
-    .ring { stroke: #ede7da; }
-    .dot { fill: #ede7da; }
-    .tick { stroke: #7fa3b0; }
-    @media (prefers-color-scheme: light) {
-      .bg { fill: #efeade; }
-      .ring { stroke: #211d13; }
-      .dot { fill: #211d13; }
-      .tick { stroke: #497384; }
+    @media (prefers-color-scheme: dark) {
+      .back { fill: #858e9e; }
     }
   </style>
-  <rect class="bg" width="56" height="56" rx="12"></rect>
-  <circle class="ring" cx="28" cy="28" r="14" fill="none" stroke-width="3"></circle>
-  <circle class="dot" cx="28" cy="28" r="4.6"></circle>
-  <path class="tick" d="M28 6v7M28 43v7M6 28h7M43 28h7" fill="none" stroke-width="2.5" stroke-linecap="round"></path>
+  <rect class="back" x="9" y="13" width="37" height="30" rx="3.5" fill="#15181f" />
+  <rect x="3.75" y="6.75" width="35.5" height="28.5" rx="2.5" fill="#fff" stroke="#15181f" stroke-width="3.5" />
+  <path d="M5.5 15.5h32" stroke="#e5564a" stroke-width="3" />
+  <path d="M12 25.5h17" stroke="#ffe94a" stroke-width="8" stroke-linecap="round" />
 </svg>
