@@ -359,7 +359,7 @@ export const domain2NetworkProtection: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS WAF protects resources that handle web requests, including Amazon CloudFront distributions and Application Load Balancers (along with API Gateway REST APIs, AppSync, Cognito user pools, App Runner, Verified Access, and Amplify). EBS volumes and Glacier vaults are storage, not web request entry points, and an EC2 instance is not one of the resource types WAF protects, even when it runs a web server.",
+      "AWS WAF protects resources that handle web requests, including Amazon CloudFront distributions, Application Load Balancers, and API Gateway REST APIs. EBS volumes and Glacier vaults are storage, not web request entry points, and an EC2 instance is not one of the resource types WAF protects, even when it runs a web server.",
     reference: {
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
