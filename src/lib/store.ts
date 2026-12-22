@@ -1,13 +1,13 @@
 import { atom } from "nanostores";
 import type {
   AttemptResult,
-  Confidence,
   Domain,
   ProgressState,
   RunSession,
 } from "./types";
-import { loadProgress, saveProgress } from "./progress";
-import { nextEntry } from "./review";
+import { clearSavedExam } from "./exam-save";
+import { clearProgress, defaultProgress, loadProgress, saveProgress } from "./progress";
+import { MAX_BOX, nextEntry } from "./review";
 import { normalizeTopic } from "./topics";
 
 // Re-exported so existing importers keep `import { normalizeTopic } from
@@ -26,20 +26,25 @@ function commit(next: ProgressState): void {
   saveProgress(next);
 }
 
+// Erase everything the site has kept, except whether you like it dark.
+export function startOver(): void {
+  clearProgress();
+  clearSavedExam();
+  try {
+    localStorage.removeItem("ccp-prep:stage");
+    localStorage.removeItem("ccp-prep:exam-day-checks");
+  } catch {
+    // Without storage there is nothing to remove.
+  }
+  $progress.set(defaultProgress());
+}
+
 export function markLessonComplete(slug: string, done = true): void {
   const cur = $progress.get();
   const set = new Set(cur.completedLessons);
   if (done) set.add(slug);
   else set.delete(slug);
   commit({ ...cur, completedLessons: [...set] });
-}
-
-export function toggleFlag(questionId: string, flagged: boolean): void {
-  const cur = $progress.get();
-  const set = new Set(cur.flaggedQuestions);
-  if (flagged) set.add(questionId);
-  else set.delete(questionId);
-  commit({ ...cur, flaggedQuestions: [...set] });
 }
 
 export function recordAttempt(
@@ -66,18 +71,16 @@ export function recordAttempt(
   });
 }
 
-// One question's outcome in a sitting: which topic/domain it belongs to, whether
-// it was answered correctly, and the pre-reveal confidence if one was captured.
+// One question's outcome in a sitting: which topic/domain it belongs to, and
+// whether it was answered correctly.
 export interface QuestionResult {
   questionId: string;
   topic: string;
   domain: Domain;
   correct: boolean;
-  confidence?: Confidence;
 }
 
-// Fold a sitting's per-question outcomes into the v2 store: accumulate rolling
-// per-topic accuracy and record the latest pre-reveal confidence per question.
+// Fold a sitting's per-question outcomes into the rolling per-topic accuracy.
 // Called alongside recordAttempt at finish; the attempt summary stays its job.
 // One commit through commit() so it persists via the same localStorage path and
 // no progress is duplicated in component state.
@@ -85,7 +88,6 @@ export function recordQuestionResults(results: QuestionResult[]): void {
   if (results.length === 0) return;
   const cur = $progress.get();
   const topicStats = { ...cur.topicStats };
-  const confidenceByQuestion = { ...(cur.confidenceByQuestion ?? {}) };
   const now = Date.now();
 
   for (const r of results) {
@@ -98,12 +100,9 @@ export function recordQuestionResults(results: QuestionResult[]): void {
       correct: prev.correct + (r.correct ? 1 : 0),
       lastSeen: now,
     };
-    if (r.confidence !== undefined) {
-      confidenceByQuestion[r.questionId] = r.confidence;
-    }
   }
 
-  commit({ ...cur, topicStats, confidenceByQuestion });
+  commit({ ...cur, topicStats });
 }
 
 // Self-grade one flashcard: move its id into `flashcards.known` or
@@ -130,21 +129,6 @@ export function setFlashcardStatus(
   commit({
     ...cur,
     flashcards: { known: [...known], learning: [...learning], lastSeen },
-  });
-}
-
-// Grade one question in the review queue: advance its Leitner schedule entry via
-// the pure nextEntry (correct promotes to a longer interval, wrong resets to box
-// 0). One commit through commit(), so it persists via the same localStorage path
-// and degrades to memory in private mode like every other mutation. The review
-// flow calls this at reveal, where it knows the selected answer.
-export function reviewQuestion(questionId: string, correct: boolean): void {
-  const cur = $progress.get();
-  const schedule = cur.reviewSchedule ?? {};
-  const next = nextEntry(schedule[questionId], correct);
-  commit({
-    ...cur,
-    reviewSchedule: { ...schedule, [questionId]: next },
   });
 }
 
@@ -199,20 +183,45 @@ export function finishRun(
 }
 
 // Put misses in the review queue, and move questions already in it along when
-// they are answered. This leaves topicStats alone on purpose: an answer given
-// seconds after reading the card says nothing about exam day, and readiness is
-// computed from topicStats.
+// they are answered. Right on three different days takes one off the list.
+// This leaves topicStats alone on purpose: an answer given seconds after reading
+// the card says nothing about exam day, and readiness is computed from topicStats.
 export function noteAnswers(results: readonly { questionId: string; correct: boolean }[]): void {
   const cur = $progress.get();
   const missed = new Set(cur.incorrectQuestions);
   const flagged = new Set(cur.flaggedQuestions);
   const schedule = { ...(cur.reviewSchedule ?? {}) };
-  for (const { questionId, correct } of results) {
-    if (!correct) missed.add(questionId);
-    else if (!missed.has(questionId) && !flagged.has(questionId)) continue;
-    schedule[questionId] = nextEntry(schedule[questionId], correct);
+  const now = Date.now();
+  const morning = new Date(now).setHours(0, 0, 0, 0);
+  for (const { questionId: id, correct } of results) {
+    const entry = schedule[id];
+    if (!correct) missed.add(id);
+    else if (!missed.has(id) && !flagged.has(id)) continue;
+    else if (entry && entry.box > 0 && entry.lastReviewed >= morning) continue;
+    schedule[id] = nextEntry(entry, correct, now);
+    if (schedule[id].box === MAX_BOX) {
+      missed.delete(id);
+      flagged.delete(id);
+      delete schedule[id];
+    }
   }
-  commit({ ...cur, incorrectQuestions: [...missed], reviewSchedule: schedule });
+  commit({
+    ...cur,
+    incorrectQuestions: [...missed],
+    flaggedQuestions: [...flagged],
+    reviewSchedule: schedule,
+  });
+}
+
+// For an answer that was right by luck: queue the question for another day.
+export function askAgain(questionId: string): void {
+  const cur = $progress.get();
+  const flagged = new Set(cur.flaggedQuestions).add(questionId);
+  commit({
+    ...cur,
+    flaggedQuestions: [...flagged],
+    reviewSchedule: { ...cur.reviewSchedule, [questionId]: nextEntry(undefined, true) },
+  });
 }
 
 // Clearing from review removes a question from both lists, because the review
