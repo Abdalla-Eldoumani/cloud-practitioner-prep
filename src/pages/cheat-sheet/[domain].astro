@@ -41,7 +41,7 @@ interface DomainSheet {
 // AWS-host allowlist. Links each sheet back to the blueprint it summarizes.
 const EXAM_GUIDE: DocReference = {
   label: "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
-  url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+  url: "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02.html",
 };
 
 const SHEETS: Record<Domain, DomainSheet> = {
@@ -112,6 +112,26 @@ const SHEETS: Record<Domain, DomainSheet> = {
         ],
       },
       {
+        heading: "Cloud economics",
+        facts: [
+          {
+            term: "On-premises costs",
+            detail:
+              "Building, power, cooling, spare capacity, hardware replacement, and staff. Mostly fixed: you pay whether or not anyone uses the system.",
+          },
+          {
+            term: "BYOL vs license included",
+            detail:
+              "Bring Your Own License reuses licenses you already own. License included means the AWS price covers the license as you use it.",
+          },
+          {
+            term: "Rightsizing",
+            detail:
+              "Matching resource size to what the workload really uses. AWS Compute Optimizer recommends sizes and points out idle resources.",
+          },
+        ],
+      },
+      {
         heading: "Well-Architected Framework: the six pillars",
         facts: [
           {
@@ -172,17 +192,27 @@ const SHEETS: Record<Domain, DomainSheet> = {
           {
             term: "AWS CAF, six perspectives",
             detail:
-              "Business, People, Governance (business side); Platform, Security, Operations (technical side).",
+              "Business, People, Governance, Platform, Security, Operations.",
+          },
+          {
+            term: "AWS CAF, business outcomes",
+            detail:
+              "Reduced business risk, improved ESG performance, increased revenue, increased operational efficiency.",
           },
           {
             term: "7 Rs",
             detail:
-              "Retire, Retain, Rehost (lift and shift), Relocate (hypervisor level), Repurchase (often to SaaS), Replatform (lift and reshape), Refactor (re-architect).",
+              "Retire, Retain, Rehost (lift and shift), Relocate (move the platform as it is), Repurchase (often to SaaS), Replatform (lift and reshape), Refactor (re-architect).",
           },
           {
-            term: "Migration tools",
+            term: "Tools to plan a move",
             detail:
-              "Migration Hub tracks a migration; Application Migration Service rehosts servers; DMS migrates databases; Snow Family ships data offline; DataSync transfers data online.",
+              "Migration Evaluator builds the business case; Application Discovery Service finds out what you run today; Migration Hub tracks each application.",
+          },
+          {
+            term: "Tools to make the move",
+            detail:
+              "Application Migration Service rehosts servers; DMS moves databases while they stay in use; SCT converts the schema when the engine changes.",
           },
         ],
       },
@@ -199,9 +229,14 @@ const SHEETS: Record<Domain, DomainSheet> = {
           "Reliability asks whether the workload keeps doing its job when something fails; Performance Efficiency asks whether it uses resources well.",
       },
       {
-        title: "Snow Family vs DataSync",
+        title: "DMS vs SCT",
         detail:
-          "Snow Family ships physical devices for offline transfer when the network is too slow or limited; DataSync is online transfer over a good network. The deciding factor is the network.",
+          "Same database engine on both sides: DMS alone. Different engines: SCT converts the schema and DMS moves the data.",
+      },
+      {
+        title: "Rehost vs Replatform vs Refactor",
+        detail:
+          "Rehost changes nothing, Replatform makes a small improvement on the way, Refactor redesigns the application.",
       },
     ],
   },
@@ -214,9 +249,10 @@ const SHEETS: Record<Domain, DomainSheet> = {
       "data-protection-kms-acm",
       "network-and-app-protection",
       "detect-investigate-respond",
+      "governance-and-compliance",
     ],
     intro:
-      "Who secures what, identity and access, data protection, network defenses, and the services that detect and investigate.",
+      "Who secures what, identity and access, data protection, network defenses, the services that detect and investigate, and governance across accounts.",
     sections: [
       {
         heading: "Shared Responsibility Model",
@@ -270,6 +306,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             detail:
               "Centralizes workforce access across accounts and apps; the current name for the former AWS SSO.",
           },
+          {
+            term: "Cognito / Directory Service",
+            detail:
+              "Cognito signs in the users of your own web and mobile apps. Directory Service runs managed Microsoft Active Directory.",
+          },
         ],
       },
       {
@@ -295,6 +336,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             detail:
               "Stores credentials out of your code and rotates them on a schedule; uses KMS underneath.",
           },
+          {
+            term: "AWS CloudHSM",
+            detail:
+              "Your own single-tenant hardware security module, for when a rule says you must control the hardware that holds the keys.",
+          },
         ],
       },
       {
@@ -319,6 +365,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             term: "AWS Shield",
             detail:
               "DDoS protection. Standard is automatic and free; Advanced is a paid subscription with expanded, application-layer coverage and a response team.",
+          },
+          {
+            term: "AWS Firewall Manager",
+            detail:
+              "Applies WAF, Shield, and security group rules across many accounts from one place.",
           },
         ],
       },
@@ -360,6 +411,36 @@ const SHEETS: Record<Domain, DomainSheet> = {
           },
         ],
       },
+      {
+        heading: "Governance and compliance",
+        facts: [
+          {
+            term: "AWS Artifact",
+            detail:
+              "Free downloads of AWS's own audit reports (SOC, PCI, ISO), and where you accept agreements such as the BAA.",
+          },
+          {
+            term: "AWS Organizations and SCPs",
+            detail:
+              "Groups accounts into units. A service control policy sets the most an account can do; it never grants permission.",
+          },
+          {
+            term: "AWS Control Tower",
+            detail:
+              "Sets up a new multi-account environment with rules already switched on.",
+          },
+          {
+            term: "Service Catalog / RAM / License Manager",
+            detail:
+              "Approved setups people can launch themselves; sharing one resource with other accounts; tracking software licenses.",
+          },
+          {
+            term: "Where to read about security",
+            detail:
+              "AWS Security Center, AWS Security Blog, and AWS Knowledge Center.",
+          },
+        ],
+      },
     ],
     comparisons: [
       {
@@ -397,9 +478,10 @@ const SHEETS: Record<Domain, DomainSheet> = {
       "ai-ml-and-analytics",
       "messaging-and-integration",
       "monitoring-cloudwatch-cloudtrail",
+      "developer-business-and-iot-services",
     ],
     intro:
-      "Compute, scaling, serverless and containers, databases, networking, storage, AI/ML and analytics, integration, and monitoring.",
+      "Compute, scaling, serverless and containers, databases, networking, storage, AI/ML and analytics, integration, monitoring, and the services that fit nowhere else.",
     sections: [
       {
         heading: "Compute: Amazon EC2",
@@ -476,6 +558,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             detail:
               "Serverless compute engine for containers; runs ECS or EKS tasks with no EC2 instances to manage.",
           },
+          {
+            term: "Beanstalk / Lightsail / Batch / Outposts",
+            detail:
+              "Beanstalk deploys your code for you; Lightsail is a simple server at a fixed monthly price; Batch runs large job queues; Outposts puts AWS hardware in your building.",
+          },
         ],
       },
       {
@@ -506,6 +593,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             detail:
               "Cloud data warehouse for SQL analytics over large datasets, distinct from RDS's transactional traffic.",
           },
+          {
+            term: "Neptune / DocumentDB",
+            detail:
+              "Neptune is the graph database, for highly connected data. DocumentDB is the document database, compatible with MongoDB.",
+          },
         ],
       },
       {
@@ -534,6 +626,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             term: "Hybrid links",
             detail:
               "Direct Connect is a dedicated private line bypassing the internet; Site-to-Site VPN is an encrypted IPsec tunnel over the internet.",
+          },
+          {
+            term: "Transit Gateway / PrivateLink",
+            detail:
+              "Transit Gateway is a hub that joins many VPCs and offices. PrivateLink reaches a service privately, without the public internet.",
           },
         ],
       },
@@ -565,6 +662,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
             detail:
               "Hybrid storage that lets on-premises applications use AWS cloud storage with a local cache.",
           },
+          {
+            term: "AWS Backup / Elastic Disaster Recovery",
+            detail:
+              "AWS Backup runs one backup plan across many services. Elastic Disaster Recovery keeps servers copied so they can be launched on AWS within minutes.",
+          },
         ],
       },
       {
@@ -577,7 +679,7 @@ const SHEETS: Record<Domain, DomainSheet> = {
           {
             term: "Ready-made AI",
             detail:
-              "Rekognition (image/video), Comprehend (NLP on text), Polly (text to speech), Transcribe (speech to text), Translate (translation), Lex (chat/voice bots).",
+              "Rekognition (image/video), Comprehend (NLP on text), Polly (text to speech), Transcribe (speech to text), Translate (translation), Lex (chat/voice bots), Textract (text and tables from scanned documents).",
           },
           {
             term: "Generative AI",
@@ -587,7 +689,7 @@ const SHEETS: Record<Domain, DomainSheet> = {
           {
             term: "Analytics",
             detail:
-              "Athena (SQL on S3), Glue (serverless ETL), QuickSight (BI dashboards), Kinesis (real-time streaming), EMR (big-data frameworks like Spark).",
+              "Athena (SQL on S3), Glue (serverless ETL), Quick (dashboards, formerly QuickSight), Kinesis (real-time streaming), EMR (big-data frameworks like Spark), OpenSearch Service (search and log analysis).",
           },
         ],
       },
@@ -619,6 +721,36 @@ const SHEETS: Record<Domain, DomainSheet> = {
           },
         ],
       },
+      {
+        heading: "Developer, business, desktop, and IoT services",
+        facts: [
+          {
+            term: "CodeBuild / CodePipeline",
+            detail:
+              "CodeBuild compiles and tests code. CodePipeline runs every step of a release in order.",
+          },
+          {
+            term: "Amazon Connect / Amazon SES",
+            detail:
+              "Connect is a contact center in the cloud. SES sends email to customers.",
+          },
+          {
+            term: "WorkSpaces / AppStream 2.0 / Secure Browser",
+            detail:
+              "A whole virtual desktop; one streamed application; only a browser.",
+          },
+          {
+            term: "AWS Amplify",
+            detail:
+              "Builds and hosts web and mobile apps.",
+          },
+          {
+            term: "AWS IoT Core",
+            detail:
+              "Connects devices and sensors to AWS and passes on their messages.",
+          },
+        ],
+      },
     ],
     comparisons: [
       {
@@ -635,6 +767,11 @@ const SHEETS: Record<Domain, DomainSheet> = {
         title: "SQS vs SNS",
         detail:
           "SQS is a queue pulled by one consumer (buffer and decouple); SNS is a topic pushed to many subscribers (fan-out).",
+      },
+      {
+        title: "SNS vs SES",
+        detail:
+          "SNS sends short alerts to subscribers of a topic; SES sends full emails to customers from your own domain.",
       },
       {
         title: "Direct Connect vs Site-to-Site VPN",
@@ -756,39 +893,69 @@ const SHEETS: Record<Domain, DomainSheet> = {
         heading: "Support plans and Trusted Advisor",
         facts: [
           {
-            term: "Plans are changing — verify near exam day",
+            term: "Basic Support",
             detail:
-              "AWS is consolidating support to Basic, Business Support+, Enterprise Support, and AWS Unified Operations; Developer, Business, and Enterprise On-Ramp reach end of support on January 1, 2027. The exam still tests the five established tiers below, so learn them, but check the live AWS Support plans page near your exam date.",
+              "Free for every account. Account and billing questions, quota increases, documentation, and a few Trusted Advisor checks. No technical cases.",
           },
           {
-            term: "Basic",
+            term: "Business Support+",
             detail:
-              "Free for every account; account and billing questions, documentation, and the core Trusted Advisor checks. No technical support cases.",
+              "The cheapest paid plan. Technical cases, 24/7 engineers by phone, web, and chat, the full Trusted Advisor checks, and under 30 minutes when a business-critical system is down.",
           },
           {
-            term: "Developer",
+            term: "Enterprise Support",
             detail:
-              "Business-hours technical support by email for one contact; for development and testing.",
+              "Adds a designated Technical Account Manager and a response in under 15 minutes for a business-critical outage.",
           },
           {
-            term: "Business",
+            term: "Unified Operations",
             detail:
-              "First tier for production: 24x7 support, unlimited cases for any authorized user, a production-down response target under one hour, and the full Trusted Advisor checks.",
+              "The top plan. 5 minutes from an Incident Management Engineer, Domain Specialist Engineers, and 24/7 monitoring of your workloads.",
           },
           {
-            term: "Enterprise On-Ramp",
+            term: "Old plan names",
             detail:
-              "Adds a faster critical-case response target (under 30 minutes) and access to Technical Account Managers, rather than one designated TAM.",
-          },
-          {
-            term: "Enterprise",
-            detail:
-              "A designated Technical Account Manager and the fastest response target (under 15 minutes) for critical cases.",
+              "Developer and Business became Business Support+; Enterprise On-Ramp became Enterprise Support. The old plans end on January 1, 2027.",
           },
           {
             term: "AWS Trusted Advisor",
             detail:
-              "Inspects an account against best practices across cost optimization, performance, security, fault tolerance, service limits, and operational excellence; full checks on Business and above.",
+              "Inspects an account against best practices across cost optimization, performance, security, fault tolerance, service limits, and operational excellence. The full set needs Business Support+ or higher.",
+          },
+          {
+            term: "AWS Health",
+            detail:
+              "The Health Dashboard is free for everyone. The Health API needs Business Support+ or higher.",
+          },
+        ],
+      },
+      {
+        heading: "Getting help outside the plans",
+        facts: [
+          {
+            term: "re:Post and Knowledge Center",
+            detail:
+              "re:Post is the community question-and-answer site. The Knowledge Center is AWS's own answers to common questions.",
+          },
+          {
+            term: "Prescriptive Guidance",
+            detail:
+              "Strategies, guides, and patterns for migration and modernization projects.",
+          },
+          {
+            term: "Professional Services",
+            detail:
+              "The AWS consulting team you hire for a large project.",
+          },
+          {
+            term: "Trust and Safety team",
+            detail:
+              "Where you report spam, attacks, or other abuse coming from AWS resources.",
+          },
+          {
+            term: "Partner Network and Marketplace",
+            detail:
+              "Partners get training, events, and volume discounts. Marketplace sells third-party software on your AWS bill.",
           },
         ],
       },
@@ -805,9 +972,9 @@ const SHEETS: Record<Domain, DomainSheet> = {
           "Cost Explorer is analysis after the fact; Budgets warns you before you cross a threshold.",
       },
       {
-        title: "Which tier for production",
+        title: "Business Support+ vs Enterprise Support",
         detail:
-          "Business is the first tier with 24x7 support, unlimited cases, a production-down response target, and full Trusted Advisor checks. A designated Technical Account Manager comes only with Enterprise.",
+          "Both answer technical cases around the clock and give the full Trusted Advisor checks. Enterprise Support adds a designated Technical Account Manager and a faster response to the worst outages.",
       },
     ],
   },
