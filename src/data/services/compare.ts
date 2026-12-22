@@ -110,7 +110,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "amazon-macie":
             "Knowing where sensitive data lives so you can protect it.",
           "amazon-detective":
-            "Understanding the story behind an alert: what led to it and what it touched.",
+            "Finding out what led to an alert and what it touched.",
         },
       },
       {
@@ -177,7 +177,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "amazon-sns":
             "Subscribers must handle the push; if one is down it can miss the broadcast.",
           "amazon-eventbridge":
-            "It routes by rules, where a queue only stores and a broadcast only repeats, so there is more to configure.",
+            "You have to write the rules, so there is more to configure.",
         },
       },
     ],
@@ -221,7 +221,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         axis: "Watch out for",
         cells: {
           "aws-shield":
-            "It answers DDoS, not request content: its layer-7 protection works by managing AWS WAF rules for you, not by rules you write.",
+            "It is for DDoS attacks, not for the content of requests. Its layer 7 protection manages AWS WAF rules for you.",
           "aws-waf":
             "It filters requests by rule; it does not by itself absorb a large-scale DDoS flood.",
         },
@@ -233,7 +233,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     id: "organizations-vs-control-tower",
     title: "Organizations vs Control Tower",
     framing:
-      "The building block for running many accounts, and the ready-made setup that sits on top of it.",
+      "The service that manages many accounts, and the ready-made setup built on it.",
     serviceIds: ["aws-organizations", "aws-control-tower"],
     rows: [
       {
@@ -242,7 +242,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "aws-organizations":
             "Central management of many AWS accounts, with consolidated billing and service control policies.",
           "aws-control-tower":
-            "An opinionated way to set up and govern a secure multi-account landing zone, built on Organizations.",
+            "A ready-made way to set up and govern a landing zone of many accounts, built on Organizations.",
         },
       },
       {
@@ -260,14 +260,14 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "aws-organizations":
             "Grouping accounts and capping what each one can do with service control policies, when you want full manual control.",
           "aws-control-tower":
-            "Standing up a well-architected multi-account environment quickly with best practices baked in.",
+            "Setting up an environment of many accounts quickly, with AWS's best practices already applied.",
         },
       },
       {
         axis: "Watch out for",
         cells: {
           "aws-organizations":
-            "It is the toolbox, not a finished setup; you design the governance yourself.",
+            "Nothing is set up for you. You design the governance yourself.",
           "aws-control-tower":
             "It uses Organizations underneath. It adds automation and guardrails on top and does not replace it.",
         },
@@ -306,16 +306,16 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "aws-trusted-advisor":
             "Spotting concrete issues right now, like idle resources or open security groups.",
           "aws-well-architected-tool":
-            "Stepping back to assess a workload's design and track improvements over time.",
+            "Reviewing the design of a workload and tracking improvements over time.",
         },
       },
       {
         axis: "Watch out for",
         cells: {
           "aws-trusted-advisor":
-            "It checks your account live; it is not a design-review framework.",
+            "It checks what is running in your account. It does not review a design.",
           "aws-well-architected-tool":
-            "It is a self-assessment of design, not an automatic scanner of your running resources.",
+            "You answer the questions yourself. It does not scan your resources.",
         },
       },
     ],
@@ -356,7 +356,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "amazon-ec2":
             "Full control, long-running workloads, or software that needs a specific OS or instance type.",
           "aws-lambda":
-            "Short, event-driven tasks and glue code where you pay only while it runs.",
+            "Short tasks that start when something happens. You pay only while they run.",
           "aws-fargate":
             "Running containers without operating a cluster of servers to host them.",
         },
@@ -423,7 +423,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
           "amazon-ebs":
             "A volume lives in one Availability Zone and normally attaches to one instance; sharing it needs Multi-Attach on io1/io2 volumes.",
           "amazon-efs":
-            "Shared file access is its purpose; it is not for object retrieval or single-instance block disks.",
+            "It is for shared files. A disk for one instance is EBS, and whole objects go in S3.",
         },
       },
     ],
