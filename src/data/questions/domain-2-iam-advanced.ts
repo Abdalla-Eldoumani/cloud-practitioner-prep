@@ -1,10 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance, identity and access management cluster.
-// Original practice questions on IAM roles, federation, IAM Identity Center,
-// MFA, access keys, password policies, and credential best practices. These
-// are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
 export const domain2IamAdvanced: Question[] = [
   {
     id: "d2-iamadv-01",
