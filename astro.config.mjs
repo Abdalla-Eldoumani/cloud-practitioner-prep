@@ -42,30 +42,27 @@ export default defineConfig({
         name: "Cloud Practitioner Prep",
         short_name: "CCP Prep",
         description:
-          "Learn AWS and prepare for the Certified Cloud Practitioner exam with free lessons, practice questions, and full timed mock exams.",
+          "The AWS Certified Cloud Practitioner exam in a week of short runs, with original practice questions and full timed mock exams.",
         start_url: "/",
         scope: "/",
         display: "standalone",
-        // A manifest holds one static color, so it uses the light theme: the
-        // brand for the theme color, the light surface for the background.
-        theme_color: "#2a4fcb",
-        background_color: "#fbfaf7",
+        // A manifest holds one static color: the blue of the first day.
+        theme_color: "#abdefd",
+        background_color: "#ffffff",
       },
       // Wires pwa-assets.config.ts: the icon set is generated from favicon.svg.
       pwaAssets: { config: true },
       workbox: {
-        // The whole static build is precached. Every offline surface ships its
-        // data baked into this JS (the bank, the catalog, the diagrams never
-        // fetch at runtime), so precaching the build covers them all. Source
-        // maps and the sitemap are deliberately left out.
-        globPatterns: ["**/*.{html,js,css,svg,woff2}"],
+        // The whole static build is precached, including the question bank and
+        // the search index (the two .json files), so everything works offline.
+        // Source maps and the sitemap are deliberately left out.
+        globPatterns: ["**/*.{html,js,css,svg,woff2,json}"],
         // Supplying manifestTransforms replaces the integration's default
         // transform (the one that turns raw x/index.html paths into clean
         // URLs), so this transform does both jobs itself: each built page is
         // precached under the slashless URL every internal link uses AND under
         // the trailing-slash spelling a bookmark or older external link may
-        // carry. A navigation that misses the precache falls back to the
-        // shell, which would serve the wrong page, so both spellings must hit.
+        // carry, so both work offline.
         manifestTransforms: [
           (entries) => {
             const manifest = entries.flatMap((e) => {
@@ -83,8 +80,13 @@ export default defineConfig({
             return { manifest };
           },
         ],
-        // Offline navigations fall back to the precached shell.
-        navigateFallback: "/",
+        // No page here changes with its query string, so /catalog?q=... is
+        // served from the same cached copy as /catalog.
+        ignoreURLParametersMatching: [/./],
+        // Every page is cached, so an address that is not in the cache is either
+        // wrong or newer than this visit. Both are the server's to answer: a
+        // fallback page would show home in place of the 404 or the new page.
+        navigateFallback: null,
         // A new deploy revisions the precache; this evicts the prior one so a
         // returning user is never served a stale build.
         cleanupOutdatedCaches: true,
