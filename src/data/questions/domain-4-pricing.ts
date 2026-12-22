@@ -1163,4 +1163,27 @@ export const domain4Pricing: Question[] = [
     },
     lastVerified: "2026-07-29",
   },
+  {
+    id: "d4-pricing-29",
+    domain: 4,
+    type: "single",
+    topic: "EC2 purchase options",
+    difficulty: "medium",
+    stem: "A bank closes its accounts on the last night of every quarter. The servers for that job have to be available in one particular Availability Zone when it starts, and the bank is not looking for a discount. Which EC2 option fits?",
+    options: [
+      { id: "a", text: "Spot Instances" },
+      { id: "b", text: "Capacity Reservations" },
+      { id: "c", text: "EC2 Instance Savings Plans" },
+      { id: "d", text: "Dedicated Hosts" },
+    ],
+    correct: ["b"],
+    explanation:
+      "A Capacity Reservation holds EC2 capacity in a specific Availability Zone for as long as you need it. It is charged at the On-Demand rate whether you use it or not, and brings no discount of its own. Spot Instances run on spare capacity that AWS can take back, EC2 Instance Savings Plans lower the price but reserve no capacity, and Dedicated Hosts are for hardware that nobody else shares, such as for licenses tied to a physical server.",
+    reference: {
+      label: "Reserve compute capacity with EC2 On-Demand Capacity Reservations",
+      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+    },
+    lastVerified: "2026-12-22",
+    services: ["EC2"],
+  },
 ];
