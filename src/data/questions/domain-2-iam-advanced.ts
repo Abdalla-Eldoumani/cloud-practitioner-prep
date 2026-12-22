@@ -16,7 +16,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that a role does not have standard long-term credentials like a password or access keys; instead, assuming the role provides temporary security credentials for that session. A role does not always carry a permanent password and a permanent pair of access keys, it is not limited to the root user, and it is not a group of IAM users: a user group collects users to share permissions, while a role is an identity that is assumed.",
+      "A role has no password or access keys of its own, and whoever assumes it gets temporary credentials for that session. A role does not always carry a permanent password and a permanent pair of access keys, it is not limited to the root user, and it is not a group of IAM users: a user group collects users to share permissions, while a role is an identity that is assumed.",
     reference: {
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
@@ -39,7 +39,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends using an IAM role for applications on EC2; the role delivers temporary credentials to the instance automatically, so no long-term keys are stored on it. Storing a developer's long-term access keys on the instance is what roles are meant to avoid, an EC2 key pair proves your identity when connecting to the instance (for example over SSH) rather than signing AWS API requests, and a console password is for signing in to the console, not for programmatic calls.",
+      "An IAM role gives the instance temporary credentials automatically, so no long-term keys are stored on it. Storing a developer's long-term access keys on the instance is what roles are meant to avoid, an EC2 key pair proves your identity when connecting to the instance (for example over SSH) rather than signing AWS API requests, and a console password is for signing in to the console, not for programmatic calls.",
     reference: {
       label: "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
@@ -131,7 +131,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS STS creates and provides temporary security credentials that control access to AWS resources, and AWS describes those credentials as the basis for roles and identity federation. AWS Key Management Service manages encryption keys, ACM manages TLS certificates, and Secrets Manager stores secrets, none of which issue STS role credentials.",
+      "AWS STS issues the temporary security credentials that roles and identity federation use. AWS Key Management Service manages encryption keys, ACM manages TLS certificates, and Secrets Manager stores secrets, none of which issue STS role credentials.",
     reference: {
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
@@ -154,7 +154,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states temporary security credentials are short-term, can be configured to last from a few minutes to several hours, and once expired they cannot be reused and AWS no longer allows access with them. They do not last 90 days, their duration is not fixed at exactly one hour because you can specify how long they are valid up to a maximum, and expired credentials allow no access at all, read-only or otherwise.",
+      "Temporary credentials last from a few minutes to several hours, as you configure them, and stop working when they expire. They do not last 90 days, their duration is not fixed at exactly one hour because you can specify how long they are valid up to a maximum, and expired credentials allow no access at all, read-only or otherwise.",
     reference: {
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
@@ -178,7 +178,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS lists IAM users (in the same or another account), IAM roles, AWS service principals, and external federated users among the entities that can assume a role. An IAM user group cannot be named as a principal, because groups relate to permissions rather than authentication; a managed policy defines permissions rather than being a principal, and an organizational unit is a container for accounts, not an identity that assumes roles.",
+      "A role can be assumed by IAM users in the same or another account, by other roles, by AWS services, and by federated users. An IAM user group cannot be named as a principal, because groups relate to permissions rather than authentication; a managed policy defines permissions rather than being a principal, and an organizational unit is a container for accounts, not an identity that assumes roles.",
     reference: {
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
@@ -316,7 +316,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Web identity federation through OIDC lets users sign in with providers like Login with Amazon, Google, or Facebook and trade that authentication for temporary AWS credentials, which avoids embedding long-term keys in the app. SAML 2.0 federation authenticates users in an organization's own network, cross-account role trust lets principals from another AWS account assume a role, and IAM Identity Center manages workforce access; none is the federation type for public sign-in with these web identity providers.",
+      "With web identity federation, people sign in with Google, Facebook, or Login with Amazon and get temporary AWS credentials, so the app holds no long-term keys. SAML 2.0 federation authenticates users in an organization's own network, cross-account role trust lets principals from another AWS account assume a role, and IAM Identity Center manages workforce access; none is the federation type for public sign-in with these web identity providers.",
     reference: {
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
@@ -455,7 +455,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends phishing-resistant MFA such as passkeys and security keys, which use public key cryptography based on FIDO standards and resist phishing, man-in-the-middle, and replay attacks, giving stronger security than TOTP-based options. A virtual authenticator app is supported but AWS suggests it only as an interim measure, SMS text message codes are not an MFA type AWS lists, and email confirmation links are not MFA factors.",
+      "Passkeys and security keys follow FIDO standards and resist phishing, man-in-the-middle, and replay attacks, which makes them stronger than codes from an app (TOTP). A virtual authenticator app is supported but AWS suggests it only as an interim measure, SMS text message codes are not an MFA type AWS lists, and email confirmation links are not MFA factors.",
     reference: {
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
@@ -478,7 +478,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends enabling MFA on the root user because it holds unrestricted access to the account, and MFA is enforced for the root user across account types. A read-only role and a service-linked role are assumed identities that already receive short-lived credentials rather than sign-in identities you enable MFA on, and an IAM user group has no credentials of its own, because groups relate to permissions rather than authentication.",
+      "The root user has unrestricted access to the account, so it needs MFA first, and AWS enforces MFA for it on every type of account. A read-only role and a service-linked role are assumed identities that already receive short-lived credentials rather than sign-in identities you enable MFA on, and an IAM user group has no credentials of its own, because groups relate to permissions rather than authentication.",
     reference: {
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
@@ -524,7 +524,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS advises relying on temporary credentials such as IAM roles instead of creating long-term access keys wherever possible, since roles avoid distributing static keys. Rotating keys every 90 days, keeping them in Secrets Manager, or giving each workload a dedicated IAM user all still depend on long-term access keys when a role would remove them.",
+      "Temporary credentials from a role are safer than long-term access keys, because there are no static keys to hand out. Rotating keys every 90 days, keeping them in Secrets Manager, or giving each workload a dedicated IAM user all still depend on long-term access keys when a role would remove them.",
     reference: {
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
@@ -547,7 +547,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "For use cases that require long-term credentials, AWS recommends updating access keys when needed, using last-used information to rotate and remove them safely. Waiting for a confirmed incident before rotating leaves exposed keys in use, the second key slot exists so you can switch to a new key and then remove the old one rather than keep a spare active, and access keys are long-term credentials with no expiration date to extend.",
+      "When you do need long-term access keys, update them when there is a reason to, and use the last-used information to find and remove the ones nobody needs. Waiting for a confirmed incident before rotating leaves exposed keys in use, the second key slot exists so you can switch to a new key and then remove the old one rather than keep a spare active, and access keys are long-term credentials with no expiration date to extend.",
     reference: {
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
@@ -645,7 +645,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states the IAM password policy does not apply to the root user password or to IAM user access keys. It does apply to IAM user console passwords, both for new users and for existing users when they next change their password.",
+      "The password policy covers the console passwords of IAM users, but not the root user's password or anybody's access keys. It does apply to IAM user console passwords, both for new users and for existing users when they next change their password.",
     reference: {
       label: "Set an account password policy for IAM users",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
@@ -715,7 +715,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS notes that for workloads that cannot use IAM roles, such as some plugins, you can use IAM user long-term access keys to authenticate. An IAM user group has no credentials of its own, a console password is for signing in to the console rather than programmatic calls, and a permission set in IAM Identity Center provisions roles, which this plugin cannot use.",
+      "Some workloads cannot use a role, such as certain plugins, and for those you can use the long-term access keys of an IAM user. An IAM user group has no credentials of its own, a console password is for signing in to the console rather than programmatic calls, and a permission set in IAM Identity Center provisions roles, which this plugin cannot use.",
     reference: {
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
@@ -738,7 +738,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that because temporary credentials have a limited lifetime, you do not have to distribute or embed long-term keys, and you do not have to update or explicitly revoke them when they are no longer needed since they expire on their own. They are not restricted to the AWS network, they are not stored with the user but generated dynamically on request, and they last from minutes to hours rather than a single API call.",
+      "Temporary credentials expire on their own, so nobody has to rotate or revoke them, and no long-term keys are embedded anywhere. They are not restricted to the AWS network, they are not stored with the user but generated dynamically on request, and they last from minutes to hours rather than a single API call.",
     reference: {
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
@@ -761,7 +761,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "A service-linked role is a type of service role linked to an AWS service; it appears in your account, is owned by the service, and the service assumes it to act on your behalf. A manually created cross-account role, a SAML federated role, and an ordinary service role that you create and manage are all constructs you own rather than ones owned by the service.",
+      "A service-linked role belongs to an AWS service, which owns it and assumes it to act on your behalf. A manually created cross-account role, a SAML federated role, and an ordinary service role that you create and manage are all constructs you own rather than ones owned by the service.",
     reference: {
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
@@ -808,7 +808,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends IAM Identity Center for centralized workforce access across multiple accounts in an organization, while IAM federation with a SAML or OIDC provider fits a single standalone account. The reversed pairing swaps those roles, Amazon Cognito serves the users of apps rather than a workforce, and service control policies set permission guardrails without signing anyone in.",
+      "IAM Identity Center is for a workforce across many accounts, and federation with a SAML or OIDC provider fits one standalone account. The reversed pairing swaps those roles, Amazon Cognito serves the users of apps rather than a workforce, and service control policies set permission guardrails without signing anyone in.",
     reference: {
       label: "Identity providers and federation into AWS",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
@@ -831,7 +831,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes a role as an identity that is intended to be assumable by anyone who needs it, providing temporary credentials, rather than being uniquely associated with one person like an IAM user with long-term credentials. A role is not a group of users (that is an IAM user group), roles can be assumed by people as well as AWS services, and it is the role that provides temporary credentials, not the user, so the claim that a role always uses long-term access keys is reversed.",
+      "A role is there for anyone who needs it and is allowed to assume it, and gives temporary credentials, while an IAM user belongs to one person or application. A role is not a group of users (that is an IAM user group), roles can be assumed by people as well as AWS services, and it is the role that provides temporary credentials, not the user, so the claim that a role always uses long-term access keys is reversed.",
     reference: {
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
@@ -903,7 +903,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "MFA adds a second factor on top of normal sign-in credentials, and AWS recommends phishing-resistant options like passkeys and security keys. MFA does not replace the password, AWS does not recommend SMS text messages as the preferred MFA method since SMS is not among the MFA types it lists, and MFA can be enabled for IAM users as well as for the root user.",
+      "MFA adds a second factor to the normal sign-in, and AWS recommends the phishing-resistant kinds, such as passkeys and security keys. MFA does not replace the password, AWS does not recommend SMS text messages as the preferred MFA method since SMS is not among the MFA types it lists, and MFA can be enabled for IAM users as well as for the root user.",
     reference: {
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
@@ -927,7 +927,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Access keys are long-term credentials for programmatic requests to the CLI or API, and AWS recommends temporary credentials from roles where possible. Console sign-in uses a password, a user is limited to two access keys, and the secret access key can be viewed only at creation time.",
+      "Access keys are long-term credentials for the CLI and API, and AWS recommends temporary credentials from roles where you can use them. Console sign-in uses a password, a user is limited to two access keys, and the secret access key can be viewed only at creation time.",
     reference: {
       label: "Manage access keys for IAM users",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
@@ -951,7 +951,7 @@ export const domain2IamAdvanced: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS lists not having to distribute or embed long-term credentials, and the limited lifetime that removes the need to update or revoke them, as advantages of temporary credentials. They are not stored with the user but generated dynamically when requested, they stop working entirely once they expire so even read-only calls fail, and they still rely on permissions policies.",
+      "With temporary credentials there are no long-term keys to put into an application, and they expire without anyone revoking them. They are not stored with the user but generated dynamically when requested, they stop working entirely once they expire so even read-only calls fail, and they still rely on permissions policies.",
     reference: {
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
