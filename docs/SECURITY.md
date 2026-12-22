@@ -1,52 +1,24 @@
-# Security Policy
+# Security policy
 
-Cloud Practitioner Prep is a static, client-side site. It has no backend, no
-database, no server-side code, no accounts, and no authentication. All study
-progress is stored in the visitor's own browser through local storage and never
-leaves their device. The site collects nothing and transmits nothing.
+This is a static site with no backend, no accounts, and no tracking. Progress stays in the visitor's
+browser. Some things are still worth reporting: a way to run a script through something the site
+shows, an unsafe link, or a vulnerable package that ends up in the built site.
 
-Because of this, the usual classes of server-side vulnerability do not apply.
-The areas that are still worth reporting are things like a cross-site scripting
-issue in how content renders, an insecure outbound link, or a dependency with a
-known advisory that affects the built site.
+## Reporting a problem
 
-## Hardening
+Please don't open a public issue. Write to the email address on the maintainer's GitHub profile, and
+say what you found, how to reproduce it, and what it lets somebody do. You should have an answer
+within a few days.
 
-Production responses set a strict Content-Security-Policy (`default-src 'self'`,
-with no third-party origins allowed), HTTP Strict Transport Security,
-`X-Content-Type-Options: nosniff`, `frame-ancestors 'none'` with
-`X-Frame-Options: DENY`, a same-origin Cross-Origin-Opener-Policy, and a
-restrictive Permissions-Policy. These live in `vercel.json` for the production
-host and are mirrored in `public/_headers` for hosts that read that file. Fonts
-are self-hosted, so the browser loads nothing from a third-party origin at
-runtime, and the service worker is same-origin and precaches only the site's own
-build output.
+Fixes go to `main`, and the site is deployed from there. There are no other supported versions.
 
-The `script-src` directive allows `'unsafe-inline'`. The inline scripts on each
-page are the site's own code: the pre-paint theme switch, the keyboard-shortcut
-handler, the service-worker registration, and the framework's per-page hydration
-bootstraps. A static single-header deployment cannot carry the per-page hashes
-those generated scripts would otherwise need, so `'unsafe-inline'` is kept
-deliberately. It is safe here because the site renders no untrusted input as
-HTML or script: every dynamic value, such as the catalog search query or an
-imported progress file, is rendered as text and never evaluated, so there is no
-injection point an inline-script allowance could be exploited through. Every
-other directive stays locked to `'self'` with no third-party origins.
+## Headers
 
-## Reporting a vulnerability
+In production the site sends a Content-Security-Policy that allows nothing from other sites, HSTS,
+`nosniff`, a ban on framing, a same-origin opener policy, and a permissions policy that turns off
+the camera, the microphone, location, and other things it does not use. They are in `vercel.json`,
+with a copy in `public/_headers` for hosts that read that file.
 
-Please do not open a public issue for a security report.
-
-Report it privately through GitHub's "Report a vulnerability" feature on the
-repository's Security tab, which opens a private advisory. If that is not
-available to you, contact the maintainer directly through the email on their
-GitHub profile.
-
-Include what you found, how to reproduce it, and the impact you see. You can
-expect an acknowledgement within a few days. Confirmed issues will be fixed and
-disclosed once a fix is available.
-
-## Supported versions
-
-This is a single, continuously deployed site. Fixes land on the main branch and
-are deployed from there. There are no separately maintained release branches.
+`script-src` allows `'unsafe-inline'`, because the build writes small inline scripts into every page
+and one header for the whole site cannot list a hash for each of them. The site never turns input
+into HTML. A search or an imported progress file is only ever shown as text.
