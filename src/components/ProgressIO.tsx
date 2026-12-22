@@ -1,126 +1,89 @@
-import { useRef, useState } from "react";
-import { $progress } from "@/lib/store";
-import {
-  clearProgress,
-  defaultProgress,
-  saveProgress,
-  storageAvailable,
-} from "@/lib/progress";
+import { useState } from "react";
+import { saveProgress, storageAvailable } from "@/lib/progress";
 import { exportProgress, importProgress } from "@/lib/progress-io";
+import { $progress, startOver } from "@/lib/store";
 
-// The data controls: progress is a file the learner owns. Export and import
-// are ordinary secondaries; Clear is the destructive one and takes a typed
-// word, not a click. The pure serialize/validate core lives in
-// lib/progress-io.ts; this island is only the browser IO around it.
-//
-// Import is untrusted input. importProgress validates defensively and never
-// throws; on success the store is overwritten only after an explicit confirm,
-// and any imported string renders as TEXT only (React escapes by default;
-// never innerHTML).
+// Progress is a file you own: save it, put it on another computer, or erase it.
+// A file from outside is checked before anything is replaced, and its text is only
+// ever shown as text.
 export default function ProgressIO() {
-  const persists = storageAvailable();
-  const [status, setStatus] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [said, setSaid] = useState("");
+  const [erasing, setErasing] = useState(false);
 
-  function handleExport() {
-    const json = exportProgress($progress.get());
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
+  function save() {
+    const url = URL.createObjectURL(new Blob([exportProgress($progress.get())], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ccp-progress-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
+    a.download = `cloud-practitioner-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    a.remove();
     URL.revokeObjectURL(url);
-    setStatus("Progress downloaded.");
+    setSaid("Saved to your downloads.");
   }
 
-  async function handleImport(event: React.ChangeEvent<HTMLInputElement>) {
+  async function load(event: React.ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget;
     const file = input.files?.[0];
-    // Reset the value so picking the SAME file again still fires change.
+    // Cleared so that choosing the same file twice still counts as a change.
     input.value = "";
     if (!file) return;
-
-    let text: string;
-    try {
-      text = await file.text();
-    } catch {
-      setStatus("Could not read that file.");
-      return;
-    }
-
-    const result = importProgress(text);
-    if (!result.ok) {
-      setStatus(`Import failed: ${result.error}`);
-      return;
-    }
-
-    const ok = window.confirm(
-      "Replace your current progress on this device with the imported file?",
-    );
-    if (!ok) {
-      setStatus("Import cancelled. Your progress is unchanged.");
-      return;
-    }
-
+    const result = importProgress(await file.text().catch(() => ""));
+    if (!result.ok) return setSaid(`That file did not work. ${result.error}`);
+    if (!window.confirm("Replace the progress in this browser with the one in the file?")) return;
     $progress.set(result.state);
     saveProgress(result.state);
-    setStatus("Progress imported.");
-    if (!persists) {
-      setStatus("Progress imported for this session; storage is unavailable.");
-    }
-  }
-
-  function handleClear() {
-    const typed = window.prompt(
-      "This erases every mark on this device — lessons, attempts, the review queue. Type CLEAR to confirm.",
-    );
-    if (typed === null || typed.trim().toUpperCase() !== "CLEAR") {
-      setStatus("Clear cancelled. Your progress is unchanged.");
-      return;
-    }
-    clearProgress();
-    $progress.set(defaultProgress());
-    setStatus("Progress cleared.");
+    setSaid(storageAvailable() ? "Loaded." : "Loaded, but this browser will not keep it after you close the page.");
   }
 
   return (
-    <div className="flex flex-col items-start gap-2 sm:items-end">
-      <div className="flex flex-wrap gap-2.5">
-        <button
-          type="button"
-          onClick={handleExport}
-          className="btn-secondary px-4 py-2 text-[13.5px]"
-        >
-          Export JSON
-        </button>
-        <label className="btn-secondary cursor-pointer px-4 py-2 text-[13.5px]">
-          <span>Import</span>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json"
-            onChange={handleImport}
-            className="sr-only"
-          />
-        </label>
-        <button
-          type="button"
-          onClick={handleClear}
-          className="btn-destructive px-4 py-2 text-[13.5px]"
-        >
-          Clear…
-        </button>
-      </div>
-      <p
-        role="status"
-        aria-live="polite"
-        className="t-body-sm min-h-5 text-ink-3"
-      >
-        {status}
+    <section className="mt-14 border-t border-line-1 pt-8">
+      <h2 className="t-title">Your data</h2>
+      <p className="mt-2 max-w-[42rem] text-ink-2">
+        Your progress is kept in this browser and nowhere else. To carry on somewhere else, save it as a file here and
+        load it there.
       </p>
-    </div>
+      {erasing ? (
+        <div className="mt-5 max-w-[42rem] rounded-card bg-err-fill px-5 py-5">
+          <p>
+            <b>This erases everything:</b> every run, score, and mistake in this browser. It cannot be undone, so save a
+            copy first if you may want it back.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" autoFocus onClick={() => setErasing(false)} className="btn btn-primary">
+              Keep it
+            </button>
+            <button type="button" onClick={save} className="btn btn-secondary">
+              Save a copy
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                startOver();
+                setErasing(false);
+                setSaid("Erased. Day 1 is waiting.");
+              }}
+              className="btn btn-danger"
+            >
+              Erase everything
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button type="button" onClick={save} className="btn btn-secondary">
+            Save a copy
+          </button>
+          <label className="btn btn-secondary cursor-pointer focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink-1">
+            Load a copy
+            <input type="file" accept="application/json" onChange={load} className="sr-only" />
+          </label>
+          <button type="button" onClick={() => setErasing(true)} className="btn btn-quiet">
+            Start over
+          </button>
+        </div>
+      )}
+      <p role="status" className="mt-3 min-h-6 text-ink-2">
+        {said}
+      </p>
+    </section>
   );
 }
