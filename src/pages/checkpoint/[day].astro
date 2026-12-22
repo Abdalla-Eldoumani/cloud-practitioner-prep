@@ -20,8 +20,6 @@ const runs = ALL_RUNS.filter((r) => r.day <= day).map(({ slug, title, day, test 
   description={`Twelve AWS Cloud Practitioner questions on day ${day}${day > 1 ? " and the days before it" : ""}, with no feedback until you hand them in.`}
   bare
 >
-  <div class="flex flex-1 flex-col bg-ground-2">
-    <CheckpointPlayer client:load day={day} runs={runs} week={weekCards(ALL_RUNS, bank)} />
-    <noscript><p class="wrap pb-10">The checkpoint needs JavaScript.</p></noscript>
-  </div>
+  <CheckpointPlayer client:load day={day} runs={runs} week={weekCards(ALL_RUNS, bank)} />
+  <noscript><p class="wrap pb-10">The checkpoint needs JavaScript.</p></noscript>
 </BaseLayout>
