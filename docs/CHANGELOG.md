@@ -47,7 +47,8 @@ All notable changes to this project are documented here. The format follows
 - The diagrams can be read and used on a phone.
 - After an answer the reason and the next button are on screen without scrolling. The
   next button used to be below the edge of the screen after 94 percent of answers on
-  a laptop and 99 percent on a phone.
+  a laptop and 99 percent on a phone. On a phone the wrong answers you did not pick
+  fold away until you ask why they are wrong, so the question stays in view as well.
 - The reading time of a lesson is worked out from its text. The old times were typed
   in by hand and about three times too long.
 - The practice pages weigh between 14 and 91 KB, down from between 277 KB and 1.9 MB.
