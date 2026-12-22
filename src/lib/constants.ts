@@ -36,10 +36,9 @@ export function domainName(id: Domain): string {
   return meta ? meta.name : `Domain ${id}`;
 }
 
-// Minimum questions per domain. Derived proportionally from the domain weights
-// (24 / 30 / 34 / 12) against a 720-question anchor, then floored. Set below the
-// current bank counts so this guards against regression rather than forcing new
-// authoring, and leaves headroom for the mock exam's low-overlap per-domain draw.
+// The fewest questions each domain may have, in the exam's proportions (24, 30, 34, and 12
+// percent of 720). The bank is above this. The floor is there so it cannot shrink
+// unnoticed.
 export const DOMAIN_QUESTION_FLOORS: Record<Domain, number> = {
   1: 173,
   2: 216,
@@ -47,15 +46,13 @@ export const DOMAIN_QUESTION_FLOORS: Record<Domain, number> = {
   4: 86,
 };
 
-// Real-exam format. The mock exam mirrors the question count and time limit.
 export const EXAM = {
   code: "CLF-C02",
   questionCount: 65, // 50 scored + 15 unscored on the real exam
   scoredCount: 50,
   timeLimitSeconds: 90 * 60,
-  // The real exam reports a scaled score (100-1000), passing at 700. That scale
-  // is proprietary and is not a raw percentage, so the site reports raw percent
-  // and a readiness band instead, and says so plainly.
+  // AWS reports a scaled score from 100 to 1000 and does not say how it is worked out, so
+  // the site only ever shows raw percent.
   passingScaledScore: 700,
   priceUsd: 100,
   // AWS requires 14 calendar days between attempts after a failed exam.
