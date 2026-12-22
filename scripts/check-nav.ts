@@ -34,9 +34,6 @@ import { ALL_SERVICES } from "../src/data/services/index";
 import { EXAM } from "../src/lib/constants";
 import type { Domain } from "../src/lib/types";
 
-// Addresses the search may link to before their page exists.
-const PENDING_ROUTES = new Set<string>([]);
-
 const PAGES_GLOB = resolveGlob("../src/pages/**/*.{astro,md,mdx}");
 const PAGES_ROOT = resolveGlob("../src/pages");
 const LESSONS_GLOB = resolveGlob("../src/content/lessons/**/*.{md,mdx}");
@@ -52,15 +49,10 @@ const EXAM_FACT_LITERALS = new Set<number>([
 
 class Reporter {
   private failures = new Map<string, string[]>();
-  private notes: string[] = [];
 
   fail(rule: string, detail: string): void {
     if (!this.failures.has(rule)) this.failures.set(rule, []);
     this.failures.get(rule)!.push(detail);
-  }
-
-  note(detail: string): void {
-    this.notes.push(detail);
   }
 
   hasFailures(): boolean {
@@ -68,11 +60,6 @@ class Reporter {
   }
 
   print(): void {
-    if (this.notes.length > 0) {
-      console.log("\nNotes (informational, non-blocking):");
-      for (const n of this.notes) console.log(`  - ${n}`);
-    }
-
     if (this.failures.size === 0) {
       console.log(
         "\nPASS: every command/lesson/service target resolves to a real route, the index covers every lesson and service exactly, every exam-day citation is allowlisted and non-historical, and the exam-day page sources its fact numbers from EXAM.",
@@ -170,12 +157,6 @@ async function main(): Promise<void> {
   const resolveOrReport = (id: string, href: string): void => {
     const route = routeForHref(href);
     if (routeExists(route)) return;
-    if (PENDING_ROUTES.has(route)) {
-      report.note(
-        `routes-resolve: "${id}" -> ${href} is a pending route (${route}); its page lands in a later change.`,
-      );
-      return;
-    }
     report.fail(
       "routes-resolve",
       `"${id}" -> ${href} resolves to ${route}, which matches no page route`,
@@ -297,7 +278,7 @@ async function main(): Promise<void> {
     if (!/\bEXAM\b/.test(frontmatter)) {
       report.fail(
         "exam-day-literals",
-        "exam-day.astro frontmatter does not reference EXAM — every exam-fact number must come from the typed EXAM constant",
+        "exam-day.astro does not use EXAM. Every number about the exam has to come from it.",
       );
     }
 
