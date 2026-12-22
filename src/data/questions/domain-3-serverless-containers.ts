@@ -1,9 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, serverless and containers cluster.
-// Original practice questions written to test the exam-guide concepts. These
-// are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
 export const domain3ServerlessContainers: Question[] = [
   {
     id: "d3-compute-01",
