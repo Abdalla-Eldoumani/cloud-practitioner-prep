@@ -1,16 +1,5 @@
 import type { ServiceEntry } from "../../lib/types";
 
-// AWS category: Analytics. In-scope set: Amazon Athena, Amazon EMR, AWS Glue,
-// Amazon Kinesis, Amazon OpenSearch Service, Amazon QuickSight, Amazon Redshift.
-// Authored against the official in-scope appendix; each entry carries a sourced
-// reference and a lastVerified date. Expected ids: see expected-manifest.ts.
-//
-// Amazon Redshift uses the canonical slug "amazon-redshift" so the compare card
-// for relational-vs-NoSQL-vs-warehouse can key on it. It carries no
-// relatedServices to the relational/NoSQL databases: those entries live in a
-// separate category file authored in parallel, so a cross-file reference here
-// would not resolve when this file's lint runs. The cross-group linkage lives in
-// the compare group, not in relatedServices.
 export const analytics: ServiceEntry[] = [
   {
     id: "amazon-athena",
