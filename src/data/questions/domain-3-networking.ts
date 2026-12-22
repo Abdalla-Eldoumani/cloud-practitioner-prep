@@ -1,9 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, networking and content delivery
-// cluster. Original practice questions written to test the exam-guide concepts.
-// These are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer.
 export const domain3Networking: Question[] = [
   {
     id: "d3-net-01",
