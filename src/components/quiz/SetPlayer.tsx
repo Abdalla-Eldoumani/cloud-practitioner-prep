@@ -19,7 +19,7 @@ import { $progress, askAgain, clearMissed, noteAnswers, recordAttempt, recordQue
 import type { Domain, QuizMode, RunSession } from "@/lib/types";
 import AnswerList from "@/components/run/AnswerList";
 import NextStep from "@/components/run/NextStep";
-import { Options, Stage, StageBar, Stem, Waiting, Why, type Mark } from "@/components/run/parts";
+import { Options, Stage, StageBar, Stem, Waiting, Why, bringUp, type Mark } from "@/components/run/parts";
 
 // A set of questions with an answer after each one: practice in one domain or all
 // of them, your weak spots, or your old mistakes.
@@ -73,6 +73,7 @@ export default function SetPlayer(props: Props) {
   const [picked, setPicked] = useState<string[]>([]);
   const [over, setOver] = useState(false);
   const main = useRef<HTMLButtonElement>(null);
+  const reason = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (bank) setDealt(deal({ mode, title, domain, count }, bank));
@@ -127,7 +128,9 @@ export default function SetPlayer(props: Props) {
   }
 
   useEffect(() => {
-    if (answered) main.current?.focus({ preventScroll: true });
+    if (!answered) return;
+    main.current?.focus({ preventScroll: true });
+    bringUp(reason.current);
   }, [answered, at]);
 
   useEffect(() => {
@@ -271,6 +274,7 @@ export default function SetPlayer(props: Props) {
                   <p className="t-sub pb-0.5">{right ? "Right." : "Not this one."}</p>
                   <Why
                     key={question.id}
+                    ref={reason}
                     question={question}
                     onGuess={right && mode !== "review" ? () => askAgain(question.id) : undefined}
                   >
@@ -290,7 +294,7 @@ export default function SetPlayer(props: Props) {
             </div>
           </article>
         )}
-        <div className="-ml-3.5 mt-7 flex items-center gap-1">
+        <div className="stage-foot">
           {at > 0 && (
             <button type="button" onClick={() => set(goTo(session, at - 1))} className="btn btn-quiet">
               Back
