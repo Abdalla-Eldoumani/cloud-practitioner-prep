@@ -1,49 +1,30 @@
+import { domainName } from "@/lib/constants";
 import type { ServiceEntry } from "@/lib/types";
 
-// One catalog entry as a list row: name in the deciding voice, the domain id
-// in its color, what-it-is in a quieter ink, and the dotted reach-for-it-when
-// line that answers the exam's phrasing. Rendered inside a hairline-divided
-// <li> by CatalogBrowser; it is not itself a link (it contains the doc link),
-// so it never nests interactive elements.
+// One service in the list: what it is, then when you would pick it.
 export default function ServiceCard({ service }: { service: ServiceEntry }) {
-  const { domain, category, name, purpose, whenToUse, reference, aliases } =
-    service;
-  const primaryAlias = aliases && aliases.length > 0 ? aliases[0] : null;
-
+  const { domain, category, name, shortName, purpose, whenToUse, reference } = service;
   return (
-    <div className="flex flex-col gap-1.5 px-1 py-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h3 className="t-sub text-ink-1">
-          {name}
-          {primaryAlias && (
-            <span className="t-body-sm ml-2 font-[450] text-ink-3">
-              {primaryAlias}
-            </span>
-          )}
+    <li data-domain={domain} className="grid gap-x-8 gap-y-1.5 border-b border-line-1 py-5 last:border-0 md:grid-cols-[16rem_1fr]">
+      <div>
+        <h3 className="t-label flex gap-2.5">
+          <span className="mt-[0.3em] h-3 w-4 shrink-0 rounded-[2px] bg-domain-card ring-1 ring-ink-1" title={domainName(domain)} />
+          <span>
+            {name}
+            {shortName && !name.includes(shortName) && `, ${shortName}`}
+          </span>
         </h3>
-        <span
-          className="font-mono text-[9.5px] tracking-[0.1em]"
-          style={{ color: `var(--d${domain})` }}
-        >
-          D{domain}
-        </span>
-        <span className="t-mono-sm hidden uppercase text-ink-3 sm:inline">
-          {category}
-        </span>
-        <a
-          href={reference.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="t-mono-sm ml-auto uppercase transition-colors hover:text-ink-1"
-          style={{ color: "var(--kicker-ink)" }}
-        >
-          Docs &#8599;
-        </a>
+        <p className="t-small mt-1 pl-6.5 text-ink-2">{category}</p>
       </div>
-      <p className="t-body-sm text-ink-2">{purpose}</p>
-      <p className="t-body-sm w-fit border-b-2 border-dotted border-line-1 pb-1 text-ink-3">
-        Reach for it when: {whenToUse}
-      </p>
-    </div>
+      <div className="max-w-[44rem] max-md:pl-6.5">
+        <p>{purpose}</p>
+        <p className="mt-1.5 text-ink-2">
+          {whenToUse}{" "}
+          <a className="link whitespace-nowrap" href={reference.url} rel="noopener" target="_blank">
+            AWS on this
+          </a>
+        </p>
+      </div>
+    </li>
   );
 }
