@@ -1,6 +1,6 @@
 ---
-title: "Six Benefits of Cloud Computing"
-description: "The six advantages AWS names for the cloud, from variable expense to going global in minutes, each explained with a plain example."
+title: "Six Benefits of the Cloud, and What Moving Saves"
+description: "The six advantages AWS names for the cloud, each with a plain example, then the economics: on-premises costs, licenses, and rightsizing."
 domain: 1
 module: 1
 order: 1
@@ -8,7 +8,9 @@ day: 1
 estimatedMinutes: 12
 services:
   - Amazon CloudFront
-updated: 2026-07-29
+  - AWS License Manager
+  - AWS Compute Optimizer
+updated: 2026-12-22
 draft: false
 ---
 
@@ -76,10 +78,45 @@ them lowers latency and gives a better experience, at low cost. A service like
 Amazon CloudFront extends this further by caching content close to users around
 the world.
 
+## What running your own data center costs
+
+A fair comparison with the cloud counts more than the price of servers. On premises
+you also pay for the building, power, cooling, networking equipment, spare capacity
+for busy days, hardware replacement every few years, and the salaries of the people
+who look after all of it. Most of that is fixed: you pay it whether or not anyone is
+using the system.
+
+## Licenses: bring your own or pay as you go
+
+Some software, such as Windows Server or Microsoft SQL Server, needs a license. On AWS
+you have two choices.
+
+- License included: the price of the AWS resource already covers the license. You pay
+  for it as you use it and manage no contracts.
+- Bring Your Own License (BYOL): you use licenses you already own. It saves money when
+  you have paid for them and they are still valid.
+
+Licenses that are tied to physical sockets or cores need an EC2 Dedicated Host,
+because you can see the hardware they run on. AWS License Manager tracks how many
+licenses you are using and can stop you from going over the limit.
+
+## Rightsizing and automation
+
+Rightsizing means matching the size of a resource to what the workload really uses.
+It is one of the quickest ways to cut a bill, because servers are often bought larger
+than they need to be. AWS Compute Optimizer looks at how your resources have been used
+and recommends better sizes, and it points out idle ones.
+
+Automation saves money too. Scripts and templates do the same job the same way every
+time, so people spend fewer hours on routine work and make fewer mistakes.
+
 ## What to take away
 
 Match each benefit to the scenario it answers: variable expense for upfront cost
 worries, economies of scale for pricing, stop guessing for capacity planning,
 speed and agility for slow provisioning, stop running data centers for
 operational burden, and go global in minutes for reaching distant users. The
-wording in a question points you to the advantage it is testing.
+wording in a question points you to the advantage it is testing. For the money side:
+on-premises costs are mostly fixed, BYOL reuses licenses you own while
+license-included pricing rolls them into the hourly price, and rightsizing with
+Compute Optimizer cuts what you pay for capacity you do not use.
