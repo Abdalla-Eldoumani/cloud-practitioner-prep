@@ -12,8 +12,9 @@
 import type { ReviewEntry } from "./types";
 
 // Fixed interval table, in ms, indexed by box. Box 0 is due immediately (a
-// just-missed item), growing to about a week. The table length sets MAX_BOX, so
-// the box can never index past it.
+// just-missed item). The table length sets MAX_BOX, so the box can never index
+// past it. A question that reaches the last box leaves the list (see noteAnswers
+// in store.ts), so the last interval is never waited out.
 export const REVIEW_INTERVALS_MS = [
   0, // box 0: due now (just missed / reset)
   1 * 24 * 60 * 60 * 1000, // box 1: ~1 day
