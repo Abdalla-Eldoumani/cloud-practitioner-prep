@@ -40,7 +40,7 @@ export const domain2MonitoringAudit: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "A CloudWatch metric alarm watches a metric over a number of time periods and, when the value breaches the threshold, performs one or more specified actions such as notifying an SNS topic or invoking an EC2 or Auto Scaling action. Opening an AWS Support case is not an alarm action, the alarm does not wait for an operator to approve it before acting, and it is not limited to changing state on the console, because notifying and acting are exactly what alarm actions do.",
+      "When the metric crosses its threshold, the alarm carries out its action, such as notifying an SNS topic or triggering Auto Scaling. Opening an AWS Support case is not an alarm action, the alarm does not wait for an operator to approve it before acting, and it is not limited to changing state on the console, because notifying and acting are what alarm actions do.",
     reference: {
       label: "Using Amazon CloudWatch alarms",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
@@ -87,7 +87,7 @@ export const domain2MonitoringAudit: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS CloudTrail records actions taken by a user, role, or AWS service as events, letting you identify who or what took which action, on which resources, and when, for auditing, governance, and compliance. CloudWatch is for performance and operational monitoring, Inspector assesses workloads for vulnerabilities, and Amazon Quick builds dashboards from business data.",
+      "CloudTrail records who or what took which action, on which resources, and when. CloudWatch is for performance and operational monitoring, Inspector assesses workloads for vulnerabilities, and Amazon Quick builds dashboards from business data.",
     reference: {
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
