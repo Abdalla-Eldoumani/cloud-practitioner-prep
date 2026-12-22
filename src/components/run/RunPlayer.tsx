@@ -205,7 +205,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
               </div>
             </article>
           ) : (
-            <article key={`back-${at}`} className={`card px-5 py-6 sm:px-8.5 sm:py-8 ${motion}`}>
+            <article key={`back-${at}`} className={`card px-5 py-6 sm:px-8.5 sm:py-8 short:py-4.5 ${motion}`}>
               <h1 className="sr-only">{card?.title ?? run.title}</h1>
               {step?.repeat && !answered && <p className="t-small mb-2 text-ink-2">You missed this one a moment ago.</p>}
               {question && step?.order ? (
@@ -220,7 +220,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
                   />
                   <div aria-live="polite">
                     {answered && (
-                      <div className="rise mt-5">
+                      <div className="rise mt-5 short:mt-3">
                         <p className="t-sub pb-0.5">
                           {right ? "Right." : comesBack ? "Not this one. It comes back in a moment." : "Not this one."}
                         </p>
