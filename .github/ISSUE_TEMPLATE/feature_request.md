@@ -1,20 +1,15 @@
 ---
 name: Feature request
-about: Suggest an improvement or a new study aid
+about: Something you would like the site to do
 title: ""
 labels: enhancement
 ---
 
 ## The idea
 
-What you would like to see, and the problem it solves for someone studying for
-the exam.
+What you would like, and what it would help you with.
 
-## How it might work
+## Anything else
 
-Optional: a rough sketch of the behavior.
-
-## Notes
-
-This is a free, client-side study site with no backend, accounts, or tracking.
-Ideas that keep it that way are the easiest to take on.
+The site is free and runs in the browser, with no accounts or tracking. Ideas that keep it that way have the
+best chance.
