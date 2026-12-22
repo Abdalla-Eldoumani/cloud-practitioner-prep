@@ -89,8 +89,8 @@ export const domain3Networking: Question[] = [
     options: [
       { id: "a", text: "The subnet with a route to the internet gateway is public; the one without is private." },
       { id: "b", text: "The subnet with a route to the internet gateway is private; the one without is public." },
-      { id: "c", text: "Both are public because they are in the same VPC." },
-      { id: "d", text: "Subnet type depends only on the size of its CIDR block, not its routing." },
+      { id: "c", text: "Both subnets are public; being in the same VPC makes them so." },
+      { id: "d", text: "Both subnets are private; a security group is what makes one public." },
     ],
     correct: ["a"],
     distractorRationales: {
@@ -99,7 +99,7 @@ export const domain3Networking: Question[] = [
       d: "Subnet type comes from routing, not CIDR block size, so the size does not classify it.",
     },
     explanation:
-      "AWS defines a public subnet as one whose route table has a route to an internet gateway, and a private subnet as one whose route table does not. The classification comes from routing, not from being in the same VPC or from CIDR block size.",
+      "A subnet is public when its route table sends internet-bound traffic to an internet gateway, and private when it does not, so the two labels are not the other way around. Being in the same VPC does not make subnets alike, and a security group controls which traffic reaches an instance but does not change the type of a subnet.",
     reference: {
       label: "Enable internet access for a VPC using an internet gateway",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
@@ -213,10 +213,10 @@ export const domain3Networking: Question[] = [
     difficulty: "medium",
     stem: "Which TWO statements about Amazon VPC are accurate? (Choose two.)",
     options: [
-      { id: "a", text: "A VPC is a logically isolated virtual network that you define within AWS." },
-      { id: "b", text: "A subnet must reside within a single Availability Zone." },
-      { id: "c", text: "A single subnet automatically spans every Availability Zone in a Region." },
-      { id: "d", text: "Subnets in the same VPC cannot reach each other by default." },
+      { id: "a", text: "A VPC is a logically isolated virtual network." },
+      { id: "b", text: "A subnet sits inside a single Availability Zone." },
+      { id: "c", text: "A subnet spans the Availability Zones in a Region." },
+      { id: "d", text: "A subnet cannot reach other subnets in the same VPC by default." },
       { id: "e", text: "A VPC's IPv4 CIDR block can be any size you choose." },
     ],
     correct: ["a", "b"],
@@ -237,10 +237,10 @@ export const domain3Networking: Question[] = [
     difficulty: "medium",
     stem: "While planning a VPC's address space, an engineer wants to follow the AWS recommendation for choosing the CIDR block. Which range should they pick from?",
     options: [
-      { id: "a", text: "A private RFC 1918 range, such as 10.0.0.0/16" },
+      { id: "a", text: "The private range 10.0.0.0/16" },
       { id: "b", text: "The link-local range 169.254.0.0/16" },
       { id: "c", text: "The loopback range 127.0.0.0/8" },
-      { id: "d", text: "A multicast range from 224.0.0.0/4" },
+      { id: "d", text: "The multicast range 224.0.0.0/4" },
     ],
     correct: ["a"],
     explanation:
@@ -351,16 +351,16 @@ export const domain3Networking: Question[] = [
     type: "single",
     topic: "AWS Client VPN",
     difficulty: "medium",
-    stem: "A company's employees work remotely and each person needs to securely reach private resources in the company's VPC from a laptop, using a standard VPN client. Which AWS service is built for this individual remote-user access?",
+    stem: "A company's employees work from home. Each of them needs a secure connection from their own laptop to private resources in the company's VPC. Which AWS service is built for this?",
     options: [
       { id: "a", text: "AWS Client VPN" },
       { id: "b", text: "AWS Site-to-Site VPN" },
       { id: "c", text: "AWS Direct Connect" },
-      { id: "d", text: "Amazon CloudFront" },
+      { id: "d", text: "AWS PrivateLink" },
     ],
     correct: ["a"],
     explanation:
-      "AWS Client VPN is a managed client-based VPN service that lets users securely access AWS and on-premises resources from any location using an OpenVPN-based client. Site-to-Site VPN links whole networks rather than individual laptops, Direct Connect is a dedicated physical link, and CloudFront delivers content.",
+      "AWS Client VPN gives each person an encrypted connection from their own device to the VPC. AWS Site-to-Site VPN connects a whole office network rather than one laptop, AWS Direct Connect is a dedicated line between a data center and AWS, and AWS PrivateLink gives a VPC private access to a particular service.",
     reference: {
       label: "What is AWS Client VPN?",
       url: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
@@ -376,10 +376,10 @@ export const domain3Networking: Question[] = [
     difficulty: "hard",
     stem: "A company already runs a Direct Connect link to AWS but its security policy requires that all on-premises-to-AWS traffic be encrypted in transit. Which approach lets it keep the dedicated link while adding encryption?",
     options: [
-      { id: "a", text: "Run an AWS Site-to-Site VPN (IPsec) connection over the Direct Connect connection." },
-      { id: "b", text: "Send the traffic through a NAT gateway, which encrypts it in transit." },
-      { id: "c", text: "Move the AWS resources into a private subnet to encrypt the traffic." },
-      { id: "d", text: "Rely on Direct Connect alone, since it encrypts all traffic by default." },
+      { id: "a", text: "Run a Site-to-Site VPN over the link." },
+      { id: "b", text: "Send the traffic through a NAT gateway." },
+      { id: "c", text: "Move the AWS resources into a private subnet." },
+      { id: "d", text: "Keep Direct Connect as it is, since it encrypts traffic by default." },
     ],
     correct: ["a"],
     explanation:
@@ -423,7 +423,7 @@ export const domain3Networking: Question[] = [
     difficulty: "medium",
     stem: "An application in a private subnet must call an AWS service API, but the security team forbids any path to the public internet, so no internet gateway or NAT gateway is allowed. Which approach lets the application reach the service privately?",
     options: [
-      { id: "a", text: "Create a VPC endpoint (AWS PrivateLink) for the service." },
+      { id: "a", text: "Create a VPC endpoint for the service." },
       { id: "b", text: "Create a VPC peering connection to the service." },
       { id: "c", text: "Attach a virtual private gateway to the VPC." },
       { id: "d", text: "Register the service in Amazon Route 53 and use a public record." },
@@ -632,8 +632,8 @@ export const domain3Networking: Question[] = [
     difficulty: "medium",
     stem: "A company wants Route 53 to monitor the health of its web servers. Which TWO things can Route 53 health checks do? (Choose two.)",
     options: [
-      { id: "a", text: "Send automated requests to a resource to verify it is reachable, available, and functional." },
-      { id: "b", text: "Route internet traffic away from resources that become unhealthy." },
+      { id: "a", text: "Send automated requests to a resource to see if it responds." },
+      { id: "b", text: "Route traffic away from resources that become unhealthy." },
       { id: "c", text: "Cache static web content at edge locations near users." },
       { id: "d", text: "Provide outbound internet access for instances in a private subnet." },
       { id: "e", text: "Establish an encrypted IPsec tunnel to an on-premises network." },
@@ -702,11 +702,11 @@ export const domain3Networking: Question[] = [
     difficulty: "medium",
     stem: "Which TWO statements describe how Amazon CloudFront serves a user request? (Choose two.)",
     options: [
-      { id: "a", text: "If the edge location already has the content cached, CloudFront delivers it from there." },
-      { id: "b", text: "If it is not cached there, CloudFront retrieves it from the origin you defined." },
-      { id: "c", text: "CloudFront always fetches a fresh copy from the origin on every request, even for cached files." },
-      { id: "d", text: "CloudFront forwards each request to Route 53 to resolve before responding." },
-      { id: "e", text: "CloudFront routes every request over a Direct Connect link to the origin." },
+      { id: "a", text: "It delivers content from the edge location when a copy is cached there." },
+      { id: "b", text: "It gets content from the origin when no copy is cached." },
+      { id: "c", text: "It fetches a fresh copy from the origin for each request." },
+      { id: "d", text: "It sends each request to Route 53 before responding." },
+      { id: "e", text: "It carries each request to the origin over Direct Connect." },
     ],
     correct: ["a", "b"],
     explanation:
@@ -749,11 +749,11 @@ export const domain3Networking: Question[] = [
     difficulty: "medium",
     stem: "Which TWO statements about AWS Global Accelerator are correct? (Choose two.)",
     options: [
-      { id: "a", text: "It provides static anycast IP addresses from the AWS edge network as a fixed entry point." },
-      { id: "b", text: "It routes traffic over the AWS global network to the optimal regional endpoint." },
-      { id: "c", text: "It gives a new dynamic public IP that changes on every deployment." },
-      { id: "d", text: "It provides only private RFC 1918 addresses that are never reachable from the internet." },
-      { id: "e", text: "It registers and manages domain names for your application." },
+      { id: "a", text: "It gives an application static IP addresses as a fixed entry point." },
+      { id: "b", text: "It routes traffic over the AWS network to a healthy endpoint." },
+      { id: "c", text: "It gives an application a new public IP on each deployment." },
+      { id: "d", text: "It gives an application private addresses that the internet cannot reach." },
+      { id: "e", text: "It registers domain names for an application." },
     ],
     correct: ["a", "b"],
     explanation:
