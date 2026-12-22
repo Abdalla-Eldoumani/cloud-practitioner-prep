@@ -1,13 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 4: Billing, Pricing, and Support. Cost-management tools cluster.
-// Consolidated Billing, AWS Budgets, Cost Explorer, the Cost and Usage Report,
-// the Billing and Cost Management console, and cost allocation tags.
-// Original practice questions, each grounded in current AWS documentation.
-//
-// Ids keep their historical d2-gov- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files and
-// stays put when a question is retagged to another domain.
 export const domain4CostTools: Question[] = [
   {
     id: "d4-costtools-01",
