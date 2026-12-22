@@ -2,53 +2,48 @@
 
 [![CI](https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/actions/workflows/ci.yml/badge.svg)](https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/actions/workflows/ci.yml)
 
-Free, open-source study site for the AWS Certified Cloud Practitioner exam (CLF-C02):
-23 lessons, 911 original practice questions, timed mock exams, and a readiness dashboard.
-Everything runs in your browser. Nothing to sign up for.
+A free seven-day plan for the AWS Certified Cloud Practitioner exam (CLF-C02):
+[cloud-practitioner-prep.vercel.app](https://cloud-practitioner-prep.vercel.app).
+It starts from no cloud background, runs in the browser, works offline, and has no accounts.
 
-Built to take someone with no cloud background from zero to exam-ready in about a week.
+I made it to pass the exam myself. I can't sit through an hour of slides, so the material is
+cut into runs of five to eight minutes. You read a card, turn it over, answer a question about
+what you just read, and go to the next card.
 
-## Why this exists
+## What is in it
 
-Most free CLF-C02 material is either a wall of slides or a pile of leaked questions. This site
-is neither. The lessons teach the concepts the exam covers, every AWS fact is checked against
-current AWS documentation, and every question is original and links to the doc that backs its
-answer.
+- **The week.** 42 runs, a twelve-question checkpoint at the end of days one to six, and three
+  full mock exams. The home page always shows one thing to do next. Most days take about an
+  hour, and the two days with mock exams take around three.
+- **Your mistakes come back.** A question you miss returns three cards later, then the next day,
+  then three days after that. Get it right on three different days and it leaves the list.
+- **961 questions.** They are original, never copied from the real exam. Each one has an
+  explanation and a link to the AWS page behind it.
+- **Mock exams.** 65 questions in 90 minutes, split between the four domains the way AWS splits
+  them. The clock keeps running if you close the tab. A new mock takes the questions you have
+  seen least.
+- **More practice when you want it.** By domain, from the topics you miss most, or flashcards
+  for the 109 services in the exam guide.
+- **Things to look up.** 24 lessons with the longer version, tables for the services people mix
+  up, one printable cheat sheet per domain, and a list of what to do before exam day.
+- **What the exam covers.** Every task statement in the AWS exam guide, with the runs, lessons,
+  and questions that cover it.
 
-## What you get
+Your progress is saved in your browser and nowhere else. If you clear the browser's data it is
+gone, so the progress page can save it as a file and load it on another device.
 
-- 23 lessons across the four exam domains, each showing when its facts were last verified
-- 911 original questions, drilled by domain, with instant feedback, an explanation, and a
-  documentation link on every question
-- Timed 65-question mocks weighted like the real exam, with a 90-minute timer that survives a
-  reload; repeat sittings prefer questions you have not seen, and your scores form a trend
-- An adaptive drill that weights questions toward your weakest domains
-- Flashcards over the service catalog and the questions you have missed
-- A searchable catalog of every in-scope AWS service, with compare cards for the pairs people
-  mix up
-- Interactive diagrams with inline knowledge checks
-- A spaced-repetition review queue for missed and flagged questions
-- A coverage map from every CLF-C02 task statement to the lessons and questions that cover it
-- Printable per-domain cheat sheets and an exam-day guide
-- A readiness dashboard: raw percent, per-domain breakdown, mock trend, and a conservative
-  ready-or-not signal (it is not the AWS scaled score, and the site says so)
-- Progress kept in your browser, exportable as a JSON backup
-- Installable as a PWA and fully usable offline
-- Command palette (Ctrl/Cmd+K), keyboard-friendly quizzes, light and dark themes
+## How far to trust it
 
-No account, no backend, no tracking. Your data never leaves your device.
-
-## The one-week path
-
-The homepage lays out a seven-day plan that front-loads the two heaviest domains and puts timed
-mocks on days five and seven. Follow it in order, or jump straight to what you need.
-
-## Exam at a glance
-
-65 questions in 90 minutes; 50 scored, 15 unscored. Domains: Cloud Concepts 24%, Security and
-Compliance 30%, Cloud Technology and Services 34%, Billing, Pricing, and Support 12%. Scored
-100 to 1000, pass at 700. Confirm the current details on the official AWS certification page
-before you book.
+- The content follows version 1.3 of the exam guide (October 29, 2026). Every AWS fact links to
+  the AWS page it was checked against, and each lesson and question carries the date of the
+  check.
+- Scores are plain percentages. AWS reports a scaled score and does not say how it gets there,
+  so the site never shows one. It tells you to book after two mock exams in a row at 85 percent
+  or better, which leaves room above the pass mark of 700 out of 1,000.
+- The questions are my estimate of how hard the exam is. AWS does not publish that.
+- The wording should not give answers away. A script tries the usual guessing tricks on the
+  whole question bank, and CI fails if one of them works. Somebody who only looks at the wording
+  gets 33 percent of the four-option questions right, where chance is 25.
 
 ## Run it locally
 
@@ -61,48 +56,42 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the static site to `dist/`, `npm run preview` serves it, and
-`npm run check` type-checks. The content has its own gates: `lint:content`,
-`lint:distractors`, `lint:coverage`, `lint:catalog`, `lint:links`, `lint:shuffle`, and the
-`check:*` engine scripts. CI runs all of them on every push.
+`npm run build` type-checks and writes the static site to `dist/`, and `npm run preview` serves
+it. The offline mode only runs in a build, not in `npm run dev`. The content has checks of its
+own, which CI runs on every push. They are listed in
+[docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md).
 
-Built with [Astro](https://astro.build), [React](https://react.dev) islands,
-[Tailwind CSS](https://tailwindcss.com) v4, TypeScript, and MDX lessons.
+It is built with [Astro](https://astro.build), [React](https://react.dev),
+[Tailwind CSS](https://tailwindcss.com) v4, TypeScript, and MDX.
 
 ## Deploy
 
-The build is fully static, so it hosts anywhere that serves files. Set `SITE_URL` to your
-origin (it feeds the sitemap and canonical URLs; the default is the project's Vercel URL) and
-update the `Sitemap:` origin in `public/robots.txt` to match:
+The build is static, so any host that serves files will do. Set `SITE_URL` to your origin (it
+feeds the sitemap and the canonical links) and change the `Sitemap:` line in
+`public/robots.txt` to match:
 
 ```bash
 SITE_URL=https://your-domain.example npm run build
 ```
 
-Upload `dist/`, or point a static host at the repo with build command `npm run build` and
-output directory `dist/`. On [Vercel](https://vercel.com), importing the repo and accepting
-the defaults does this.
+Upload `dist/`, or point a host at the repo with the build command `npm run build` and the
+output directory `dist/`. [Vercel](https://vercel.com) works with its defaults.
 
-## Docs and contributing
+## Contributing
 
-- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): how the site is built and how to fork it for
-  a different exam
-- [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md): setup and the content rules, with
-  [docs/SECURITY.md](./docs/SECURITY.md) and
-  [docs/CODE_OF_CONDUCT.md](./docs/CODE_OF_CONDUCT.md)
-- [docs/CHANGELOG.md](./docs/CHANGELOG.md): release history
-
-Contributions are welcome, especially questions, lessons, and corrections. The short version
-of the rules: questions are original (never leaked or memorized exam items), every AWS fact
-links to current AWS documentation, every question carries an explanation and a reference, and
-lesson edits update the verified date. Open an issue first for anything large.
+Corrections are the most useful thing you can send, then questions and cards.
+[docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md) has the setup and the content rules, and
+[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) explains how the site is put together and how to
+turn it into a site for a different exam. The rest is in [docs/](./docs/README.md): the
+[changelog](./docs/CHANGELOG.md), the [security policy](./docs/SECURITY.md), and the
+[code of conduct](./docs/CODE_OF_CONDUCT.md).
 
 ## Disclaimer
 
-An independent study resource, not affiliated with, authorized by, or endorsed by Amazon Web
-Services. AWS, Amazon Web Services, and related marks are trademarks of Amazon.com, Inc. or its
-affiliates. Always confirm exam details on the official AWS certification site before you
-register.
+This is an independent study site. It is not affiliated with, authorized by, or endorsed by
+Amazon Web Services. AWS, Amazon Web Services, and related marks are trademarks of Amazon.com,
+Inc. or its affiliates. Confirm the exam details on the official AWS certification site before
+you register.
 
 ## License
 
