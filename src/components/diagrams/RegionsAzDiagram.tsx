@@ -1,258 +1,77 @@
 import DiagramFigure, { type DiagramNode } from "@/components/diagrams/DiagramFigure";
 import type { KnowledgeCheckDatum } from "@/components/diagrams/KnowledgeCheck";
 
-// The Regions-and-Availability-Zones diagram for the global-infrastructure
-// lesson. It supplies the static SVG geometry + the node notes to the shared
-// DiagramFigure (which owns the accessibility contract). The figure shows the
-// containment a learner must be able to draw from memory: one Region frame
-// holding three Availability Zones (each "one or more discrete data centers")
-// interconnected by low-latency links, with a SEPARATE edge-location layer
-// OUTSIDE the Region tied to Amazon CloudFront, and a "you choose the Region"
-// cue. No JS is needed to read it: every label is in the static SVG.
-//
-// Every label traces to an official AWS source (see the per-node notes). The
-// count caution is honored: the diagram shows ">= 3 AZs per Region", never a
-// specific or global tally (those are volatile). Colors come from currentColor
-// on token-colored <g> wrappers (text-ink-1 / text-blueprint / text-flag /
-// text-ink-2) so both themes resolve and no raw hex appears.
+// One Region with its zones, and the edge locations outside it. "At least three"
+// is the number AWS promises for a Region; any exact count goes out of date.
 
-// The interactive nodes. Each note is drawn ONLY from verified AWS phrasing.
 const nodes: DiagramNode[] = [
   {
     id: "region",
-    label: "AWS Region",
-    note: "A physical location, a separate geographic area, where AWS clusters data centers. Each Region consists of a minimum of three isolated and physically separate Availability Zones. You choose which Region your resources run in, and they stay there unless you move them.",
+    label: "Region",
+    note: "A separate geographic area where AWS keeps data centers. You choose the Region your resources run in, and they stay there unless you move them.",
   },
   {
     id: "az",
     label: "Availability Zone",
-    note: "One or more discrete data centers, each with redundant power, networking, and connectivity, housed in separate facilities. The AZs in a Region are physically separated by a meaningful distance, many kilometers, so a single event is unlikely to hit more than one.",
+    note: "One or more data centers with their own power, networking, and connectivity, in separate buildings. The zones of a Region are many kilometers apart, so one event is unlikely to hit two of them.",
   },
   {
     id: "interconnect",
-    label: "Low-latency links",
-    note: "The Availability Zones in a Region are interconnected with high-bandwidth, low-latency networking, so a workload can run across several AZs at once. Spreading across AZs is what makes an application more highly available and fault tolerant than one data center.",
+    label: "Links between the zones",
+    note: "The zones of a Region are joined by fast, low-latency networking. That is what lets one application run in several zones at once and carry on when one of them fails.",
   },
   {
     id: "edge",
-    label: "Edge locations",
-    note: "A separate, much larger network of sites that sits OUTSIDE the Regions. Amazon CloudFront, the AWS content delivery network, serves cached content from the edge location with the lowest latency to the user, shortening the path the request travels.",
+    label: "Edge location",
+    note: "One of a much larger set of sites outside the Regions. Amazon CloudFront keeps copies of content there, so people get it from somewhere close by.",
   },
 ];
 
-// The static SVG geometry. One Region frame (the outer rounded rect) holding
-// three AZ tiles connected by short links, plus an edge-location band drawn
-// outside the Region and labelled with CloudFront. Text labels live in the SVG
-// so the figure reads fully without interaction. currentColor inherits from the
-// per-element token text color; stroke widths stay ~1.5 for the design weight.
-function RegionsAzGeometry() {
-  return (
-    <>
-      {/* "You choose the Region" cue, above the Region frame. */}
-      <g className="text-ink-2">
-        <text
-          x="12"
-          y="16"
-          className="fill-current font-sans text-[9px]"
-          fill="currentColor"
-        >
-          You choose the Region
-        </text>
-      </g>
-
-      {/* The Region frame: a labelled boundary containing the AZs. */}
-      <g className="text-blueprint">
-        <rect
-          x="10"
-          y="24"
-          width="214"
-          height="142"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="20"
-          y="40"
-          className="fill-current font-sans text-[10px] font-semibold"
-          fill="currentColor"
-        >
-          AWS Region
-        </text>
-      </g>
-
-      {/* The three Availability Zones inside the Region. The "&ge; 3" note is
-          drawn as a label so the relationship reads without a count. */}
-      <g className="text-ink-1">
-        {[0, 1, 2].map((i) => {
-          const x = 22 + i * 66;
-          return (
-            <g key={i}>
-              <rect
-                x={x}
-                y="58"
-                width="56"
-                height="78"
-                rx="6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <text
-                x={x + 28}
-                y="76"
-                textAnchor="middle"
-                className="fill-current font-sans text-[8px] font-semibold"
-                fill="currentColor"
-              >
-                AZ {i + 1}
-              </text>
-              <text
-                x={x + 28}
-                y="100"
-                textAnchor="middle"
-                className="fill-current font-sans text-[6.5px]"
-                fill="currentColor"
-              >
-                One or more
-              </text>
-              <text
-                x={x + 28}
-                y="110"
-                textAnchor="middle"
-                className="fill-current font-sans text-[6.5px]"
-                fill="currentColor"
-              >
-                discrete data
-              </text>
-              <text
-                x={x + 28}
-                y="120"
-                textAnchor="middle"
-                className="fill-current font-sans text-[6.5px]"
-                fill="currentColor"
-              >
-                centers
-              </text>
-            </g>
-          );
-        })}
-      </g>
-
-      {/* The low-latency interconnect between the AZs. Solid lines (not motion)
-          so the relationship is legible statically. */}
-      <g className="text-flag">
-        <line
-          x1="78"
-          y1="97"
-          x2="88"
-          y2="97"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <line
-          x1="144"
-          y1="97"
-          x2="154"
-          y2="97"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="117"
-          y="150"
-          textAnchor="middle"
-          className="fill-current font-sans text-[7px]"
-          fill="currentColor"
-        >
-          &ge; 3 AZs, low-latency links
-        </text>
-      </g>
-
-      {/* The edge-location layer OUTSIDE the Region, tied to CloudFront. */}
-      <g className="text-ink-2">
-        <rect
-          x="236"
-          y="40"
-          width="74"
-          height="110"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="273"
-          y="58"
-          textAnchor="middle"
-          className="fill-current font-sans text-[8px] font-semibold"
-          fill="currentColor"
-        >
-          Edge
-        </text>
-        <text
-          x="273"
-          y="69"
-          textAnchor="middle"
-          className="fill-current font-sans text-[8px] font-semibold"
-          fill="currentColor"
-        >
-          locations
-        </text>
-        <text
-          x="273"
-          y="92"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          Amazon
-        </text>
-        <text
-          x="273"
-          y="102"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          CloudFront
-        </text>
-        <text
-          x="273"
-          y="124"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6px]"
-          fill="currentColor"
-        >
-          Separate
-        </text>
-        <text
-          x="273"
-          y="133"
-          textAnchor="middle"
-          className="fill-current font-sans text-[6px]"
-          fill="currentColor"
-        >
-          global layer
-        </text>
-      </g>
-    </>
-  );
-}
+const BUILDINGS = [
+  [16, 24],
+  [22, 14, 18],
+  [20, 26],
+];
 
 export default function RegionsAzDiagram() {
   return (
-    <DiagramFigure
-      idBase="regions-az"
-      title="AWS Regions and Availability Zones"
-      description="One AWS Region frame contains at least three Availability Zones, each one or more discrete data centers, interconnected by high-bandwidth low-latency links. A separate edge-location layer for Amazon CloudFront sits outside the Region. You choose which Region your resources run in."
-      nodes={nodes}
-      viewBox="0 0 320 180"
-      calloutLabel="Part"
-    >
-      <RegionsAzGeometry />
+    <DiagramFigure title="A Region, its zones, and the edge" nodes={nodes}>
+      {(part) => (
+        <div className="grid gap-5 sm:grid-cols-[1fr_11.5rem]">
+          <div className="rounded-control border-2 border-ink-1 bg-domain-card p-3 sm:p-4">
+            <p>
+              {part("region", "AWS Region")}{" "}
+              <span className="inline-block">for example Canada West (Calgary)</span>
+            </p>
+            <div className="relative mt-3 grid grid-cols-3 gap-4 sm:gap-6">
+              <span aria-hidden="true" className="absolute inset-x-4 top-1/2 border-t-3 border-ink-1" />
+              {BUILDINGS.map((heights, i) => (
+                <div key={i} className="relative rounded-[5px] border-2 border-ink-1 bg-paper px-1 pb-0 pt-2 text-center">
+                  <p>Zone {"ABC"[i]}</p>
+                  <div aria-hidden="true" className="mt-3 flex items-end justify-center gap-1">
+                    {heights.map((h, b) => (
+                      <span key={b} className="w-4 bg-ink-1" style={{ height: h }} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
+              <span>At least three {part("az", "Availability Zones")}</span>
+              {part("interconnect", "fast links")}
+            </p>
+          </div>
+          <div className="flex flex-col justify-between gap-3 rounded-control border-2 border-dashed border-ink-1 p-3 sm:p-4">
+            <p>{part("edge", "Edge locations")}</p>
+            <div aria-hidden="true" className="flex flex-wrap gap-2.5">
+              {Array.from({ length: 14 }, (_, i) => (
+                <span key={i} className="size-2.5 rounded-full bg-ink-1" />
+              ))}
+            </div>
+            <p>In many more cities, outside every Region</p>
+          </div>
+        </div>
+      )}
     </DiagramFigure>
   );
 }
