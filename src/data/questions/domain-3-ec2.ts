@@ -1,13 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, Amazon EC2 cluster. Original practice
-// questions written to test the exam-guide concepts. These are not real exam
-// items. Every fact is verified against current AWS documentation; each
-// question cites the page that backs its answer.
-//
-// Ids keep their historical d3-ec2- prefixes deliberately: an id is a stable key
-// in a learner's saved progress, so it survives a move between files and stays
-// put when a question is retagged to another domain.
 export const domain3Ec2: Question[] = [
   {
     id: "d3-ec2-01",
