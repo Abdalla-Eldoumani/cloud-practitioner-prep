@@ -133,7 +133,7 @@ export const domain3Storage: Question[] = [
     type: "single",
     topic: "Amazon EBS",
     difficulty: "medium",
-    stem: "An exam candidate asks how Amazon EBS keeps a volume's data safe against a single hardware failure. Which statement is accurate?",
+    stem: "An exam candidate asks how Amazon EBS, by default, keeps a volume's data safe against a single hardware failure. Which statement is accurate?",
     options: [
       { id: "a", text: "Volume data is automatically replicated across every Availability Zone in the Region." },
       { id: "b", text: "Volume data is automatically copied to all AWS Regions worldwide." },
@@ -142,12 +142,12 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["c"],
     explanation:
-      "AWS states that EBS volume data is automatically replicated across multiple servers within its Availability Zone to prevent data loss from the failure of any single component. The volume lives in one Availability Zone, so it is not replicated across all zones or all Regions, and it is not stored on a single disk without redundancy.",
+      "By default, EBS replicates a volume's data across multiple servers within its Availability Zone, so the failure of one component does not lose it. The data is not replicated across every Availability Zone in the Region or to all Regions, and it is not kept on one disk with no replication. A team that needs more can choose a multi-AZ volume, which keeps a synchronized copy in a second zone.",
     reference: {
       label: "What is Amazon Elastic Block Store? Features of Amazon EBS",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     services: ["EBS"],
   },
   {
@@ -205,18 +205,18 @@ export const domain3Storage: Question[] = [
     stem: "A team needs to move the contents of an EBS volume from one Availability Zone to another within the same Region. Which approach uses a native EBS capability to do this?",
     options: [
       { id: "a", text: "Detach the volume and attach the same volume to an instance in the other Availability Zone." },
-      { id: "b", text: "Enable cross-zone replication on the volume so it spans both zones at once." },
+      { id: "b", text: "Change the volume's type, which moves it to the other Availability Zone." },
       { id: "c", text: "Create a snapshot of the volume, then create a new volume from that snapshot in the target Availability Zone." },
       { id: "d", text: "Use S3 Cross-Region Replication to copy the volume into the other Availability Zone." },
     ],
     correct: ["c"],
     explanation:
-      "Snapshot data is replicated across Availability Zones in the Region, and you can create a new volume from a snapshot in any Availability Zone in that Region, which is how you move volume contents between zones. A volume is tied to one Availability Zone and cannot simply be attached in another, EBS does not offer a multi-zone spanning volume, and S3 Cross-Region Replication copies S3 objects between buckets in different Regions, not EBS volumes between zones.",
+      "Snapshot data is replicated across Availability Zones in the Region, and you can create a new volume from a snapshot in any Availability Zone in that Region, which is how you move volume contents between zones. A volume can only be attached to an instance in its own Availability Zone, so detaching it does not help. Changing its type alters performance and price, not where it lives, and S3 Cross-Region Replication copies S3 objects between buckets in different Regions, not EBS volumes between zones.",
     reference: {
       label: "Amazon EBS snapshots",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-22",
     services: ["EBS"],
   },
   {
@@ -274,7 +274,7 @@ export const domain3Storage: Question[] = [
     difficulty: "hard",
     stem: "Which TWO statements about Amazon EBS are correct? (Choose two.)",
     options: [
-      { id: "a", text: "An EBS volume is created in a specific Availability Zone and attaches to an instance in that same zone." },
+      { id: "a", text: "An EBS volume and the instance it attaches to must be in the same Availability Zone." },
       { id: "b", text: "EBS snapshots are incremental backups stored in Amazon S3." },
       { id: "c", text: "EBS volume data is erased whenever the attached instance is stopped." },
       { id: "d", text: "An HDD-backed st1 volume can be used as an EC2 boot volume." },
@@ -282,12 +282,12 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "An EBS volume lives in one Availability Zone and attaches to an instance in that zone, and EBS snapshots are incremental backups stored in Amazon S3. EBS data persists across an instance stop rather than being erased, Throughput Optimized HDD (st1) does not support boot volumes, and volumes are replicated within one Availability Zone, not across all Regions.",
+      "An EBS volume can only be attached to an instance in its own Availability Zone, and EBS snapshots are incremental backups stored in Amazon S3. EBS data persists across an instance stop rather than being erased, Throughput Optimized HDD (st1) does not support boot volumes, and volumes are not replicated to every AWS Region: by default a volume keeps its data in one Availability Zone.",
     reference: {
       label: "Amazon EBS volumes",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-22",
     services: ["EBS", "S3"],
   },
   {
