@@ -1,6 +1,6 @@
 ---
 title: "AWS Support plans and where to get help"
-description: "The four AWS Support plans and what separates them, how Trusted Advisor and AWS Health watch your account, and the free resources, partners, and teams AWS offers."
+description: "The four AWS Support plans and how they differ, what Trusted Advisor and AWS Health show you, and where else to get help: free resources, partners, and AWS teams."
 domain: 4
 order: 2
 services:
@@ -14,36 +14,34 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-AWS sells support in tiers, and the exam asks which tier a scenario needs. Four
-things separate them: whether you can open a technical case, how fast AWS answers
-the worst kind of emergency, how much of Trusted Advisor you can see, and whether
-someone at AWS is assigned to you by name.
+AWS sells support in plans, and a question describes a company and asks which plan it needs. The
+plans differ in four things: whether you can open a technical case, how fast AWS answers in an
+emergency, how much of Trusted Advisor you can see, and whether someone at AWS is assigned to you by
+name.
 
 <Callout type="note" title="The plans changed at the end of 2026">
-AWS now has four plans: Basic, Business Support+, Enterprise Support, and Unified
-Operations. Developer Support, Business Support, and Enterprise On-Ramp end on
-January 1, 2027, and the CLF-C02 exam guide dropped them in its October 29, 2026
-version. Older practice tests still ask about them. If you meet one, Developer and
-Business customers move to Business Support+, and Enterprise On-Ramp customers
-move to Enterprise Support.
+AWS now has four plans: Basic, Business Support+, Enterprise Support, and Unified Operations.
+Developer Support, Business Support, and Enterprise On-Ramp end on January 1, 2027, and the CLF-C02
+exam guide dropped them in its October 29, 2026 version. Older practice tests still ask about them.
+If you meet one, Developer and Business customers move to Business Support+, and Enterprise On-Ramp
+customers move to Enterprise Support.
 </Callout>
 
 ## Basic Support
 
-Every AWS account has Basic Support, and it is free. It covers account and billing
-questions, service quota increases, documentation, technical papers, the community
-forums, and service health information, at any hour of the day.
+Every AWS account has Basic Support, and it is free. It covers account and billing questions,
+service quota increases, documentation, technical papers, the community forums, and service health
+information, at any hour of the day.
 
-It does not let you open a technical support case. If an application is broken and
-you want an AWS engineer to look at it, you need a paid plan first.
+It does not let you open a technical support case. If an application is broken and you want an AWS
+engineer to look at it, you need a paid plan first.
 
 ## Business Support+
 
-Business Support+ is the cheapest paid plan and the minimum AWS recommends for
-production workloads. It adds:
+Business Support+ is the cheapest paid plan and the minimum AWS recommends for production workloads.
+It adds:
 
-- Technical cases, with no limit on how many you open, from any user who has
-  permission.
+- Technical cases, with no limit on how many you open, from any user who has permission.
 - Phone, web, and chat access to Cloud Support Engineers 24 hours a day.
 - A response in under 30 minutes when a business-critical system is down.
 - The full set of Trusted Advisor checks.
@@ -52,30 +50,27 @@ production workloads. It adds:
 
 ## Enterprise Support
 
-Enterprise Support includes everything in Business Support+ and adds a designated
-Technical Account Manager (TAM), a person at AWS who knows your setup. A
-business-critical outage gets a response in under 15 minutes. It also includes AWS
-Security Incident Response and regular business reviews with AWS experts.
+Enterprise Support includes everything in Business Support+ and adds a designated Technical Account
+Manager (TAM), a person at AWS who knows your setup. A business-critical outage gets a response in
+under 15 minutes. It also includes AWS Security Incident Response and regular business reviews with
+AWS experts.
 
 ## Unified Operations
 
-Unified Operations is the top plan, for workloads that cannot be allowed to fail.
-On a business-critical outage, an Incident Management Engineer responds within 5
-minutes. You get a designated TAM and Domain Specialist Engineers, 24-hour
-monitoring of your workloads, and architecture guidance specific to your
-application.
+Unified Operations is the top plan, for workloads that cannot be allowed to fail. On a
+business-critical outage, an Incident Management Engineer responds within 5 minutes. You get a
+designated TAM and Domain Specialist Engineers, 24-hour monitoring of your workloads, and
+architecture guidance specific to your application.
 
-<Callout type="key" title="Read the scenario for the giveaway">
-Needs only billing help: Basic. Needs technical cases or the full Trusted Advisor
-checks at the lowest price: Business Support+. Needs a named contact at AWS:
-Enterprise Support. Needs a 5 minute response or AWS watching the workload around
-the clock: Unified Operations.
+<Callout type="key" title="Which plan?">
+Needs only billing help: Basic. Needs technical cases or the full Trusted Advisor checks at the
+lowest price: Business Support+. Needs a named contact at AWS: Enterprise Support. Needs a 5 minute
+response or AWS watching the workload around the clock: Unified Operations.
 </Callout>
 
 ## Response times
 
-The first-response target depends on how bad the problem is. Only the last row
-depends on the plan.
+The first-response target depends on how bad the problem is. Only the last row depends on the plan.
 
 | What happened | First response |
 | --- | --- |
@@ -87,59 +82,44 @@ depends on the plan.
 
 ## Trusted Advisor and AWS Health
 
-AWS Trusted Advisor inspects your account and recommends changes. Its checks fall
-into six categories: cost optimization, performance, security, fault tolerance,
-service limits, and operational excellence. With Basic Support you get every
-service limits check and a few security and fault tolerance checks. The full set
-needs Business Support+ or higher.
+AWS Trusted Advisor inspects your account and recommends changes. Its checks fall into six
+categories: cost optimization, performance, security, fault tolerance, service limits, and
+operational excellence. With Basic Support you get every service limits check and a few security and
+fault tolerance checks. The full set needs Business Support+ or higher.
 
-The AWS Health Dashboard shows service events and scheduled changes that affect
-your own account. Everyone gets the dashboard for free. The AWS Health API gives
-the same information to your own tools, and it needs Business Support+ or higher.
+The AWS Health Dashboard shows service events and scheduled changes that affect your own account.
+Everyone gets the dashboard for free. The AWS Health API gives the same information to your own
+tools, and it needs Business Support+ or higher.
 
 ## Free places to look things up
 
 These are on official AWS sites and cost nothing.
 
-- AWS Documentation, whitepapers, and blogs explain how services work and how AWS
-  recommends using them.
-- AWS re:Post is the community question-and-answer site. It replaced the old AWS
-  Forums.
-- The AWS Knowledge Center has articles and videos written by AWS that answer the
-  questions customers ask most. It now lives inside re:Post.
-- AWS Prescriptive Guidance has step-by-step strategies, guides, and patterns for
-  cloud adoption, migration, and modernization projects.
-- The AWS Support Center is the part of the console where you open and track
-  support cases.
+- **AWS Documentation, whitepapers, and blogs** explain how services work and how AWS recommends
+  using them.
+- **AWS re:Post** is the community question-and-answer site. It replaced the old AWS Forums.
+- **The AWS Knowledge Center** has articles and videos written by AWS that answer the questions
+  customers ask most. It now lives inside re:Post.
+- **AWS Prescriptive Guidance** has step-by-step strategies, guides, and patterns for cloud
+  adoption, migration, and modernization projects.
+- **The AWS Support Center** is the part of the console where you open and track support cases.
 
 ## People who can help
 
-- AWS solutions architects help customers design workloads on AWS.
-- AWS Professional Services is the AWS consulting team you hire for a large
-  project, such as a migration.
-- The AWS Trust and Safety team handles abuse. If spam, port scans, or an attack
-  against you is coming from an AWS resource, you report it to them, not to AWS
-  Support.
+- **AWS solutions architects** help customers design workloads on AWS.
+- **AWS Professional Services** is the AWS consulting team you hire for a large project, such as a
+  migration.
+- **The AWS Trust and Safety team** handles abuse. If spam, port scans, or an attack against you is
+  coming from an AWS resource, you report it to them, not to AWS Support.
 
 ## Partners and the Marketplace
 
-The AWS Partner Network is the program for companies that build on or sell around
-AWS. Independent software vendors (ISVs) make software that runs on AWS. System
-integrators plan and build AWS systems for customers. In return, partners get
-training and certification, access to partner events, and volume discounts.
+The AWS Partner Network is the program for companies that build on or sell around AWS. Independent
+software vendors (ISVs) make software that runs on AWS. System integrators plan and build AWS
+systems for customers. In return, partners get training and certification, access to partner events,
+and volume discounts.
 
-AWS Marketplace is a catalog for finding, buying, and deploying third-party
-software. The charges appear on your AWS bill, and the listings include security
-products. It also helps with cost management, through purchase reports and cost
-allocation tags, and with governance and entitlement, by controlling and tracking
-what your organization is allowed to use.
-
-## What to take away
-
-Basic is free and has no technical cases. Business Support+ is the first plan with
-technical cases, 24-hour engineers, and the full Trusted Advisor checks. Enterprise
-Support adds a designated TAM and a 15 minute response. Unified Operations adds a 5
-minute response and engineers who know your application. Outside the plans, re:Post
-is the community, the Knowledge Center is AWS's own answers, Prescriptive Guidance
-is the how-to library, Professional Services is the consulting team, and Trust and
-Safety takes abuse reports.
+AWS Marketplace is a catalog for finding, buying, and deploying third-party software. The charges
+appear on your AWS bill, and the listings include security products. It also helps with cost
+management, through purchase reports and cost allocation tags, and with governance and entitlement,
+by controlling and tracking what your organization is allowed to use.
