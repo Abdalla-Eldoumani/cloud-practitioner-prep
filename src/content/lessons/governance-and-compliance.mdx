@@ -10,7 +10,12 @@ services:
   - AWS Artifact
   - AWS Organizations
   - AWS Control Tower
-updated: 2026-07-29
+  - AWS Service Catalog
+  - AWS Resource Access Manager
+  - AWS License Manager
+  - Service Quotas
+  - AWS Systems Manager
+updated: 2026-12-22
 draft: false
 ---
 
@@ -140,6 +145,27 @@ scenario wants the strongest separation between production and a sandbox, the
 answer is separate accounts. That does not remove work: accounts share no single
 permission set, AWS does not merge them into one security domain, and each still
 needs IAM permissions inside it.
+
+## Smaller tools for running many accounts
+
+Each of these does one job, and the exam usually asks only for the match.
+
+- AWS Service Catalog lets a company publish a list of approved setups. People launch
+  what they need themselves, and they can launch only what is on the list.
+- AWS Resource Access Manager (AWS RAM) shares one resource with other accounts, so you
+  create it once instead of copying it into each account.
+- AWS License Manager tracks software licenses and enforces the limits you set.
+- Service Quotas shows the limits on your account and is where you ask for a higher one.
+- AWS Systems Manager views and operates many servers from one place, on AWS and on
+  premises: patching them, running commands on them, and checking what is installed.
+
+## Where to read about AWS security
+
+The exam guide names three places to look for security information. The AWS Security
+Center is the security section of the AWS website, with bulletins and best practices.
+The AWS Security Blog has announcements and how-to posts. The AWS Knowledge Center,
+inside AWS re:Post, has AWS's answers to common questions. For compliance reports the
+answer is still AWS Artifact, and third-party security products are in AWS Marketplace.
 
 ## What to take away
 
