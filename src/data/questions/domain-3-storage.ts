@@ -201,7 +201,7 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["c"],
     explanation:
-      "Snapshot data is replicated across Availability Zones in the Region, and you can create a new volume from a snapshot in any Availability Zone in that Region, which is how you move volume contents between zones. A volume can only be attached to an instance in its own Availability Zone, so detaching it does not help. Changing its type alters performance and price, not where it lives, and S3 Cross-Region Replication copies S3 objects between buckets in different Regions, not EBS volumes between zones.",
+      "A snapshot can be restored in any Availability Zone of its Region, so a new volume from it in the other zone has the same data. A volume can only be attached to an instance in its own Availability Zone, so detaching it does not help. Changing its type alters performance and price, not where it lives, and S3 Cross-Region Replication copies S3 objects between buckets in different Regions, not EBS volumes between zones.",
     reference: {
       label: "Amazon EBS snapshots",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
@@ -459,7 +459,7 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["c"],
     explanation:
-      "You choose the Region when you create a bucket, and AWS states objects stored in a Region never leave it unless you explicitly transfer or replicate them, which supports data residency requirements. S3 does not spread objects across all Regions, does not relocate objects to the nearest requester, and does not cache objects at CloudFront edge locations on its own.",
+      "You choose the Region when you create a bucket, and its objects never leave that Region unless you transfer or replicate them. S3 does not spread objects across all Regions, does not relocate objects to the nearest requester, and does not cache objects at CloudFront edge locations on its own.",
     reference: {
       label: "What is Amazon S3? Regions",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
@@ -553,7 +553,7 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["b"],
     explanation:
-      "S3 Standard-IA stores data redundantly across at least three Availability Zones with millisecond access at a lower storage price than S3 Standard, suiting long-lived, infrequently accessed backups that still need fast access and zone resilience. S3 Standard costs more for infrequent data, One Zone-IA is not resilient to losing its single zone, and Glacier Flexible Retrieval cannot return data in milliseconds.",
+      "S3 Standard-IA costs less to store than S3 Standard, keeps data in at least three Availability Zones, and still returns it in milliseconds. S3 Standard costs more for infrequent data, One Zone-IA is not resilient to losing its single zone, and Glacier Flexible Retrieval cannot return data in milliseconds.",
     reference: {
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
@@ -669,7 +669,7 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "S3 One Zone-IA keeps data in a single Availability Zone and is not resilient to that zone's loss, and S3 Standard, Standard-IA, One Zone-IA and the S3 Glacier classes are all designed for 99.999999999 percent durability. Glacier Deep Archive retrieval takes hours, Standard-IA stores across at least three Availability Zones, and Intelligent-Tiering has no retrieval fees.",
+      "S3 One Zone-IA can lose data if its single Availability Zone is lost, even though it is designed for the same 99.999999999 percent durability as the other classes. Glacier Deep Archive retrieval takes hours, Standard-IA stores across at least three Availability Zones, and Intelligent-Tiering has no retrieval fees.",
     reference: {
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
