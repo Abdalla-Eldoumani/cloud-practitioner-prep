@@ -1,18 +1,14 @@
-## What this changes
+## What this changes, and why
 
-A short description of the change and why.
+## If it changes content
 
-## For content changes
+- [ ] The questions are original.
+- [ ] Every AWS fact links to a current AWS page.
+- [ ] New questions explain the right answer and the wrong ones.
+- [ ] A changed lesson has the day its facts were checked in `updated`.
 
-- [ ] Questions are original and test a concept (no copied or memorized exam items).
-- [ ] Every AWS fact is backed by a link to current AWS documentation.
-- [ ] Each new question has an explanation and at least one reference link.
-- [ ] Lessons changed here have their `updated` date set to the verification date.
+## Before you send it
 
-## Checklist
-
-- [ ] `npm run build` passes (type-check, content validation, and the build).
-- [ ] The change is focused and does not bundle unrelated edits.
-- [ ] Commit messages are brief, lowercase, and imperative.
-
-See [CONTRIBUTING.md](../docs/CONTRIBUTING.md) for the full rules.
+- [ ] `npm run build` passes, and so does the check for what you changed
+      ([docs/CONTRIBUTING.md](../docs/CONTRIBUTING.md) lists them).
+- [ ] There is nothing unrelated in here.
