@@ -99,7 +99,7 @@ const regionsAzCheck: KnowledgeCheckDatum = {
   ],
   correct: ["region-contains-azs"],
   explanation:
-    "A Region is a geographic area made up of a minimum of three isolated, physically separate Availability Zones, and each AZ is one or more discrete data centers. Edge locations are a separate, larger network outside the Regions that CloudFront uses to cache content close to users.",
+    "A Region is made up of at least three isolated, physically separate Availability Zones, and each zone is one or more data centers. Edge locations are a separate, larger network outside the Regions. CloudFront uses them to keep content close to users.",
   reference: {
     label: "AWS: Regions and Availability Zones",
     url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
