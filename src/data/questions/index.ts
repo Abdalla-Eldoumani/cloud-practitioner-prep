@@ -31,7 +31,12 @@ import { domain4Pricing } from "./domain-4-pricing";
 import { domain4CostTools } from "./domain-4-cost-tools";
 import { domain4SupportMigration } from "./domain-4-support-migration";
 
-// The full pool. Add questions to the per-domain topic files; they flow through here.
+// Every question is original, none comes from a real exam, and each one cites the AWS page
+// behind its answer.
+//
+// An id never changes and is never used twice, because saved progress is stored under it. A
+// question that moved to another domain keeps its old prefix, and a missing number belonged
+// to a question that was retired.
 export const ALL_QUESTIONS: Question[] = [
   ...domain1,
   ...domain1Concepts,
