@@ -7,10 +7,9 @@ export const frontendWebMobile: ServiceEntry[] = [
     shortName: "Amplify",
     domain: 3,
     category: "Frontend Web and Mobile",
-    purpose:
-      "A set of tools and services for building, deploying, and hosting full-stack web and mobile applications.",
+    purpose: "Tools for building and hosting web and mobile applications.",
     whenToUse:
-      "Reach for it when you want to build and ship a web or mobile front end with backend features like auth and data, and host it, without assembling each piece separately.",
+      "Use it to put an app online, with sign-in and data if it needs them, without setting up servers.",
     reference: {
       label: "Welcome to AWS Amplify Hosting",
       url: "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
