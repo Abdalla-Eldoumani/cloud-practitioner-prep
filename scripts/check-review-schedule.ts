@@ -1,30 +1,17 @@
-// Behavior assertion for the spaced-repetition scheduler. It exercises the SAME
-// nextEntry / orderReviewQueue / MAX_BOX the store and the review engine build on
-// (never a reimplementation), so a pass is a guarantee about shipped behavior.
-// The scheduler is pure arithmetic over a clock passed in, so it is testable
-// without a browser — this is the gate the plan calls for in place of a unit
-// runner the repo does not have. A fixed `NOW` pins the clock so every due
-// computation is exact, not wall-time-dependent.
+// Checks when missed questions come back, through the functions the site uses, with the
+// clock pinned.
 //
-// Assertions (all hard failures, collected and reported together):
-//   promote        a correct grade from undefined lands at box 1; repeated
-//                  correct grades climb and cap at MAX_BOX (never past the
-//                  interval table); each due advances to the box's interval.
-//   reset          a wrong grade from any box drops to box 0 with due === NOW
-//                  (box 0 is due immediately — the just-missed band).
-//   due-first      orderReviewQueue returns soonest-due first, then lowest box,
-//                  then oldest lastReviewed.
-//   never-lose-id  the queue over a set including never-scheduled ids is a
-//                  permutation of the input: same length, same membership (Set
-//                  equality), no id dropped or duplicated, so a flagged or
-//                  missed question is always served.
-//   queue          through the store: a miss joins the list, two right answers on
-//                  one day count once, right on three days takes it off, and a
-//                  lucky guess comes back the next day.
+// What fails:
+//   promote        a right answer that does not move a question one box up, or moves it
+//                  past the last one
+//   reset          a wrong answer that does not send it back to the start
+//   due-first      an order other than most overdue, then weakest, then longest ago
+//   never-lose-id  a question that goes missing when the list is put in order
+//   queue          through the store: two right answers on one day that count twice, right
+//                  on three days that does not take it off the list, or a lucky guess that
+//                  does not come back
 //
-// Mirrors check-migration.ts / check-drill.ts: a self-contained tsx CLI that
-// collects every failure, prints a grouped report with counts, then exits 0
-// (clean) or 1 (any failure). Run via `npm run check:review`.
+// Run with `npm run check:review`.
 
 import {
   MAX_BOX,
@@ -36,7 +23,6 @@ import {
 import { $progress, askAgain, noteAnswers } from "../src/lib/store";
 import type { ReviewEntry } from "../src/lib/types";
 
-// A fixed clock so every `due` is exact and reproducible.
 const NOW = 1_700_000_000_000;
 
 class Reporter {
@@ -67,13 +53,11 @@ class Reporter {
   }
 }
 
-// Set-equality over two id collections: same size, same membership. Used by the
-// never-lose-id rule to assert the ordering is a true permutation of its input.
 function sameMembers(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) return false;
   const sa = new Set(a);
   const sb = new Set(b);
-  if (sa.size !== a.length) return false; // input had a duplicate; guard the test itself
+  if (sa.size !== a.length) return false;
   if (sa.size !== sb.size) return false;
   for (const id of sa) if (!sb.has(id)) return false;
   return true;
@@ -82,7 +66,7 @@ function sameMembers(a: readonly string[], b: readonly string[]): boolean {
 function main(): void {
   const report = new Reporter();
 
-  // ---- promote: correct climbs box by box and caps at MAX_BOX ----
+  // ---- promote ----
   const first = nextEntry(undefined, true, NOW);
   if (first.box !== 1) {
     report.fail("promote", `a first correct grade should land at box 1, got ${first.box}`);
@@ -93,7 +77,6 @@ function main(): void {
   if (first.lastReviewed !== NOW) {
     report.fail("promote", `lastReviewed should stamp NOW, got ${first.lastReviewed}`);
   }
-  // Climb from box 1 all the way up; every step must increment until the cap.
   let entry: ReviewEntry = first;
   for (let step = 2; step <= MAX_BOX; step++) {
     entry = nextEntry(entry, true, NOW);
@@ -104,7 +87,6 @@ function main(): void {
       report.fail("promote", `box ${entry.box} due should match its interval`);
     }
   }
-  // At the cap, another correct grade must STAY at MAX_BOX (never index past the table).
   const capped = nextEntry({ box: MAX_BOX, due: 0, lastReviewed: 0 }, true, NOW);
   if (capped.box !== MAX_BOX) {
     report.fail("promote", `a correct grade at MAX_BOX should stay at ${MAX_BOX}, got ${capped.box}`);
@@ -113,7 +95,7 @@ function main(): void {
     report.fail("promote", `MAX_BOX due should be NOW + interval[MAX_BOX]`);
   }
 
-  // ---- reset: a wrong grade from any box drops to box 0, due now ----
+  // ---- reset ----
   for (const fromBox of [0, 1, 2, MAX_BOX]) {
     const reset = nextEntry({ box: fromBox, due: NOW + 999, lastReviewed: 0 }, false, NOW);
     if (reset.box !== 0) {
@@ -124,16 +106,14 @@ function main(): void {
     }
   }
 
-  // ---- due-first: order by due, then box, then lastReviewed ----
-  // overdue (due in the past) sorts before due-later; among equal due, lowest
-  // box first; among equal due+box, oldest lastReviewed first.
+  // ---- due-first ----
   const schedule: Record<string, ReviewEntry> = {
     overdue: { box: 2, due: NOW - 10_000, lastReviewed: NOW - 10_000 },
     soon: { box: 0, due: NOW + 1_000, lastReviewed: NOW },
     later: { box: 3, due: NOW + 50_000, lastReviewed: NOW },
-    // same due as `soon`, but a higher box => `soon` (lower box) must come first
+    // due with `soon`, from a higher box
     soonHighBox: { box: 2, due: NOW + 1_000, lastReviewed: NOW },
-    // same due+box as `soon`, but touched longer ago => sorts before `soon`
+    // due with `soon`, seen longer ago
     soonOld: { box: 0, due: NOW + 1_000, lastReviewed: NOW - 5_000 },
   };
   const ordered = orderReviewQueue(
@@ -146,9 +126,8 @@ function main(): void {
     report.fail("due-first", `expected [${expected.join(", ")}], got [${ordered.join(", ")}]`);
   }
 
-  // ---- never-lose-id: a never-scheduled id is kept and sorts as box 0 / due 0 ----
-  // `fresh` has no schedule entry: it must be treated as the most overdue/weakest
-  // (due 0) and still appear in the output. The result must be a permutation.
+  // ---- never-lose-id ----
+  // `fresh` was never scheduled. It counts as the most overdue.
   const ids = ["overdue", "fresh", "soon", "later"];
   const withFresh = orderReviewQueue(ids, schedule, NOW);
   if (!sameMembers(ids, withFresh)) {
@@ -157,7 +136,6 @@ function main(): void {
   if (withFresh[0] !== "fresh") {
     report.fail("never-lose-id", `a never-scheduled id (due 0) should sort first as most overdue, got [${withFresh.join(", ")}]`);
   }
-  // An empty queue is a clean empty permutation, never a crash.
   if (orderReviewQueue([], schedule, NOW).length !== 0) {
     report.fail("never-lose-id", `an empty id list should order to an empty queue`);
   }
