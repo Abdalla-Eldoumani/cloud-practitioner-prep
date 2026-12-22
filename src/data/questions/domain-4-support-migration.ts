@@ -1,20 +1,11 @@
 import type { Question } from "../../lib/types";
 
-// Domain 4: Billing, Pricing, and Support. Support plans, support case
-// severity, AWS Trusted Advisor, the AWS Health Dashboard, and the AWS
-// resources and help the exam names. Migration and the Cloud Adoption Framework
-// live in domain-1-migration-caf.ts.
-// Original practice questions. Every fact verified against current AWS docs.
+// Since version 1.3 (October 29, 2026) the exam guide names four support plans: Basic,
+// Business Support+, Enterprise Support, and Unified Operations. The older ones end on
+// January 1, 2027. One question matches the old names to the new, for people who learned
+// from an older guide.
 //
-// Support-plan note: the exam guide names four plans since version 1.3 (October
-// 29, 2026): Basic, Business Support+, Enterprise Support, and Unified
-// Operations. Developer Support, Business Support, and Enterprise On-Ramp end on
-// January 1, 2027. The questions teach the current four and the severity response
-// times, with one question that maps the old names for people using older guides.
-//
-// Ids keep their historical d4-supportmig- and d3-integ- prefixes deliberately:
-// an id is a stable key in a learner's saved progress, so it survives a move
-// between files and stays put when a question is retagged to another domain.
+// Migration is in domain-1-migration-caf.ts.
 export const domain4SupportMigration: Question[] = [
   {
     id: "d4-supportmig-01",
