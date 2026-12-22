@@ -1,6 +1,6 @@
 ---
 title: "Six Benefits of the Cloud, and What Moving Saves"
-description: "The six advantages AWS names for the cloud, each with a plain example, then the economics: on-premises costs, licenses, and rightsizing."
+description: "The six advantages of cloud computing that AWS names, each with a plain example, and what a move saves on data centers, licenses, and oversized servers."
 domain: 1
 order: 1
 services:
@@ -13,107 +13,87 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-AWS describes six advantages of cloud computing. The exam expects you to
-recognize each one from a short scenario, so learn what each means and the kind
-of situation it answers. They all trace back to one idea from the last lesson:
-you pay for what you use instead of buying hardware up front.
-
-<Callout type="key" title="The six, in order">
-Trade fixed expense for variable expense. Benefit from massive economies of
-scale. Stop guessing capacity. Increase speed and agility. Stop spending money
-running and maintaining data centers. Go global in minutes.
-</Callout>
+AWS lists six advantages of cloud computing. A question gives you a short story and asks which one
+it shows.
 
 ## Trade fixed expense for variable expense
 
-A fixed expense is money you commit before you know how much you will use, such
-as buying a rack of servers. A variable expense tracks actual usage. In the
-cloud you pay only when you consume resources and only for how much you consume.
-A team that buys ten servers for a launch pays for all ten whether or not the
-traffic arrives. The same team on AWS runs what the traffic needs and stops
-paying when it stops.
+A fixed expense is money you commit before you know how much you will use, such as a rack of
+servers. A variable expense follows what you use. A team that buys ten servers for a launch pays for
+all ten even if nobody shows up. On AWS the same team runs what the traffic needs and stops paying
+when it stops.
 
 ## Benefit from massive economies of scale
 
-A provider that serves hundreds of thousands of customers buys hardware, power,
-and networking at a scale no single company can match. That aggregated demand
-lowers the provider's cost, and AWS passes the lower cost through as lower
-pay-as-you-go prices. You get a price you could not reach buying for yourself.
+AWS buys hardware, power, and networking for hundreds of thousands of customers at once. That lowers
+its costs, and it passes the saving on as lower pay-as-you-go prices. You could not get those prices
+buying for yourself.
 
 ## Stop guessing capacity
 
-When you size infrastructure before you deploy, you usually guess wrong. Guess
-high and you pay for idle machines. Guess low and you run out at the worst
-moment. The cloud removes the guess. You request as much or as little capacity
-as you need and scale up or down within minutes as demand changes.
+If you size your servers before you launch, you usually guess wrong. With too many, some sit idle.
+With too few, you run out on your busiest day. On AWS you take what you need now and scale up or
+down within minutes.
 
-<Callout type="note" title="Guessing versus scaling">
-A retailer cannot know exact traffic on a sale day. On AWS it does not have to.
-It scales out when orders surge and scales back in when they fall, paying for
-the peak only while the peak lasts.
-</Callout>
+A shop cannot know how much traffic a sale will bring. On AWS it adds servers when orders surge,
+removes them when orders fall, and pays for the peak only while it lasts. Capacity that grows and
+shrinks with demand like this is called elasticity.
 
 ## Increase speed and agility
 
-When new resources are a few clicks away, the time to get them drops from weeks
-to minutes. That speed lowers the cost of trying an idea, so teams experiment
-more and ship faster. The advantage is not only the hardware; it is the agility
-that comes from making the cost and delay of experimenting small.
+New resources are a few clicks away, so getting one takes minutes instead of weeks. Trying an idea
+becomes cheap, and teams try more of them.
 
 ## Stop spending money running and maintaining data centers
 
-Running a data center means racking servers, powering and cooling them, and
-replacing failed parts. None of that work makes your product better for a
-customer. Moving to the cloud lets a business hand the heavy lifting to AWS and
-put its effort into the projects that set it apart.
+Racking servers, powering and cooling them, and replacing broken parts does nothing for your
+customers. AWS calls this undifferentiated heavy lifting. When AWS does it, your people can work on
+your own product.
 
 ## Go global in minutes
 
-AWS operates in many locations worldwide, so you can deploy your application
-across several of them with a few clicks. Serving users from a location near
-them lowers latency and gives a better experience, at low cost. A service like
-Amazon CloudFront extends this further by caching content close to users around
-the world.
+AWS has locations around the world, and you can deploy to several of them with a few clicks. People
+near one of them get faster responses, at low cost. Amazon CloudFront goes further and keeps copies
+of your content close to your users.
 
-## What running your own data center costs
+## What your own data center costs
 
-A fair comparison with the cloud counts more than the price of servers. On premises
-you also pay for the building, power, cooling, networking equipment, spare capacity
-for busy days, hardware replacement every few years, and the salaries of the people
-who look after all of it. Most of that is fixed: you pay it whether or not anyone is
-using the system.
+The price of the servers is only part of it. On premises you also pay for the building, power,
+cooling, network equipment, spare capacity for busy days, new hardware every few years, and the
+people who look after it all. Most of that is fixed: you pay it whether or not anyone is using the
+system.
 
 ## Licenses: bring your own or pay as you go
 
-Some software, such as Windows Server or Microsoft SQL Server, needs a license. On AWS
-you have two choices.
+Some software, such as Windows Server or Microsoft SQL Server, needs a license. On AWS you have two
+choices.
 
-- License included: the price of the AWS resource already covers the license. You pay
-  for it as you use it and manage no contracts.
-- Bring Your Own License (BYOL): you use licenses you already own. It saves money when
-  you have paid for them and they are still valid.
+- **License included.** The price of the AWS resource covers the license. You pay for it as you use
+  it and manage no contracts.
+- **Bring Your Own License (BYOL).** You use licenses you already own. It saves money when they are
+  paid for and still valid.
 
-Licenses that are tied to physical sockets or cores need an EC2 Dedicated Host,
-because you can see the hardware they run on. AWS License Manager tracks how many
-licenses you are using and can stop you from going over the limit.
+Licenses tied to physical sockets or cores need an EC2 Dedicated Host, because there you can see the
+hardware they run on. AWS License Manager tracks how many licenses you are using and can stop you
+from going over the limit.
 
 ## Rightsizing and automation
 
-Rightsizing means matching the size of a resource to what the workload really uses.
-It is one of the quickest ways to cut a bill, because servers are often bought larger
-than they need to be. AWS Compute Optimizer looks at how your resources have been used
-and recommends better sizes, and it points out idle ones.
+Rightsizing means matching the size of a resource to what the workload really uses. Servers are
+often bought larger than they need to be, so it is one of the quickest ways to cut a bill. AWS
+Compute Optimizer looks at how your resources have been used, recommends better sizes, and points
+out idle ones.
 
-Automation saves money too. Scripts and templates do the same job the same way every
-time, so people spend fewer hours on routine work and make fewer mistakes.
+Automation saves money too. A script or a template does the job the same way every time, so people
+spend fewer hours on routine work and make fewer mistakes.
 
-## What to take away
+## In short
 
-Match each benefit to the scenario it answers: variable expense for upfront cost
-worries, economies of scale for pricing, stop guessing for capacity planning,
-speed and agility for slow provisioning, stop running data centers for
-operational burden, and go global in minutes for reaching distant users. The
-wording in a question points you to the advantage it is testing. For the money side:
-on-premises costs are mostly fixed, BYOL reuses licenses you own while
-license-included pricing rolls them into the hourly price, and rightsizing with
-Compute Optimizer cuts what you pay for capacity you do not use.
+| The story mentions | The advantage |
+| --- | --- |
+| A big purchase up front | Trade fixed expense for variable expense |
+| Lower prices because AWS buys for everyone | Massive economies of scale |
+| Too many servers, or too few | Stop guessing capacity |
+| Weeks of waiting for a server | Increase speed and agility |
+| Time lost on racks, power, and repairs | Stop running data centers |
+| Users in other countries | Go global in minutes |
