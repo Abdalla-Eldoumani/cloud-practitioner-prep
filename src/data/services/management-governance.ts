@@ -10,9 +10,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 3,
     category: "Management and Governance",
     purpose:
-      "A service that monitors your applications and automatically adjusts capacity across multiple AWS resources to maintain steady performance at the lowest possible cost.",
+      "Adjusts the capacity of several kinds of AWS resources as demand changes, to keep performance steady at the lowest possible cost.",
     whenToUse:
-      "Reach for it when demand on your application rises and falls and you want capacity to scale out and back in automatically instead of guessing a fixed size.",
+      "Use it when demand rises and falls and you do not want to guess a fixed size.",
     reference: {
       label: "What is AWS Auto Scaling?",
       url: "https://aws.amazon.com/autoscaling/",
@@ -33,9 +33,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 3,
     category: "Management and Governance",
     purpose:
-      "A service that lets you model and provision a collection of AWS resources from a template, so your infrastructure is defined as code and created repeatably.",
+      "Creates AWS resources from a template, so your infrastructure is defined as code.",
     whenToUse:
-      "Reach for it when you want to define your infrastructure in a file and stand up or tear down the whole set of resources consistently instead of clicking through the console each time.",
+      "Use it to build the same set of resources again and again, or to remove the whole set at once.",
     reference: {
       label: "What is AWS CloudFormation?",
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
@@ -62,9 +62,8 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 2,
     category: "Management and Governance",
     purpose:
-      "A service that records the actions taken in your account as events, giving you a history of API calls and activity for auditing, security analysis, and troubleshooting.",
-    whenToUse:
-      "Reach for it when you need to know who did what in your account and when, such as for a security investigation or a compliance audit trail.",
+      "Records the actions taken in your account: who did what, and when.",
+    whenToUse: "Use it for audits and security investigations.",
     reference: {
       label: "What is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
@@ -87,9 +86,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 3,
     category: "Management and Governance",
     purpose:
-      "A monitoring and observability service that collects metrics, logs, and traces from your AWS resources and applications, and can alarm on them.",
+      "Collects metrics, logs, and traces from your resources and applications, and sets alarms on them.",
     whenToUse:
-      "Reach for it when you want to watch performance metrics, gather logs, set alarms, and build dashboards to keep an eye on the health of your systems.",
+      "Use it to watch how your systems perform and to be told when something is wrong.",
     reference: {
       label: "What is Amazon CloudWatch?",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
@@ -112,9 +111,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 4,
     category: "Management and Governance",
     purpose:
-      "A service that analyzes the usage of your resources and recommends optimal AWS resource configurations to improve performance and reduce cost.",
+      "Looks at how your resources are used and recommends better sizes.",
     whenToUse:
-      "Reach for it when you want data-driven right-sizing advice, such as which instance type fits a workload, instead of over-provisioning and overpaying.",
+      "Use it to find out which instance type fits a workload, so that you do not pay for more than you need.",
     reference: {
       label: "What is AWS Compute Optimizer?",
       url: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
@@ -136,9 +135,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 2,
     category: "Management and Governance",
     purpose:
-      "A service that records the configuration of your AWS resources over time and lets you assess them against desired settings, so you can track changes and evaluate compliance.",
+      "Records the settings of your resources over time and checks them against your rules.",
     whenToUse:
-      "Reach for it when you need a history of how a resource was configured, want to see what changed, or must check resources against compliance rules.",
+      "Use it to see what changed on a resource, or to check that resources comply.",
     reference: {
       label: "What is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
@@ -166,9 +165,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 2,
     category: "Management and Governance",
     purpose:
-      "A service that sets up and governs a secure, multi-account AWS environment, called a landing zone, based on established best practices.",
+      "Sets up and governs a secure environment of many AWS accounts, called a landing zone.",
     whenToUse:
-      "Reach for it when you are standing up many AWS accounts and want a governed landing zone with guardrails in place from the start instead of configuring each account by hand.",
+      "Use it when you start with many accounts and want the rules in place from the first day.",
     reference: {
       label: "What is AWS Control Tower?",
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
@@ -191,9 +190,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 4,
     category: "Management and Governance",
     purpose:
-      "A service that gives you visibility into the health of AWS services and personalized alerts about events that may affect your resources.",
+      "Shows problems with AWS services, and events that may affect your own resources.",
     whenToUse:
-      "Reach for it when you want to know whether an AWS service is having an issue or whether scheduled changes and events will affect your own resources.",
+      "Use it to find out whether AWS has a problem or plans a change that affects you.",
     reference: {
       label: "Getting started with your AWS Health Dashboard",
       url: "https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html",
@@ -215,9 +214,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 4,
     category: "Management and Governance",
     purpose:
-      "A service that helps you manage software licenses from vendors centrally across AWS and on-premises, and enforce the rules of your licensing agreements.",
+      "Tracks software licenses on AWS and on premises, and enforces the rules of your agreements.",
     whenToUse:
-      "Reach for it when you must track and control where licensed software runs to stay within the terms of your agreements and avoid licensing overruns.",
+      "Use it when you bring your own licenses and have to stay within what you paid for.",
     reference: {
       label: "What is AWS License Manager?",
       url: "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
@@ -237,10 +236,8 @@ export const managementGovernance: ServiceEntry[] = [
     shortName: "Console",
     domain: 3,
     category: "Management and Governance",
-    purpose:
-      "A web-based interface for accessing and managing your AWS account and its services through a browser.",
-    whenToUse:
-      "Reach for it when you want to point and click to explore services, create resources, or check on your account without writing code or commands.",
+    purpose: "The website where you manage your AWS account and its services.",
+    whenToUse: "Use it to look around, try something out, or change one thing.",
     reference: {
       label: "AWS Management Console",
       url: "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
@@ -261,9 +258,8 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 2,
     category: "Management and Governance",
     purpose:
-      "A service for centrally managing and governing multiple AWS accounts, grouping them into organizational units, applying policies, and consolidating their billing.",
-    whenToUse:
-      "Reach for it when you have more than one AWS account and want to manage them together, apply rules across them, and get a single consolidated bill.",
+      "Manages many AWS accounts together, with policies for all of them and one bill.",
+    whenToUse: "Use it when a company has more than one account.",
     reference: {
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
@@ -291,9 +287,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 3,
     category: "Management and Governance",
     purpose:
-      "A service that lets organizations create and manage approved catalogs of IT products, so users can deploy only the resources their organization has vetted.",
+      "A list of approved products that a company lets its people launch.",
     whenToUse:
-      "Reach for it when you want to give teams a self-service menu of pre-approved, standardized resources to launch while keeping governance and consistency.",
+      "Use it when teams should set things up themselves, but only from what the company has approved.",
     reference: {
       label: "What is Service Catalog?",
       url: "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
@@ -314,9 +310,8 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 3,
     category: "Management and Governance",
     purpose:
-      "A service that gives you a central place to view and manage your AWS service quotas, the maximum values for your resources, and request increases.",
-    whenToUse:
-      "Reach for it when you are approaching a service limit and want to see your current quotas in one place and request a higher limit.",
+      "Shows the limits on your AWS account and takes your requests to raise them.",
+    whenToUse: "Use it when you are close to a limit and need a higher one.",
     reference: {
       label: "What is Service Quotas?",
       url: "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html",
@@ -337,9 +332,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 3,
     category: "Management and Governance",
     purpose:
-      "A service that gives you a unified interface to view and manage your nodes at scale and to automate operational tasks across AWS, on-premises, and multicloud environments.",
+      "Manages many servers from one place, on AWS, on premises, and in other clouds.",
     whenToUse:
-      "Reach for it when you want to manage and automate operations on your fleet, such as running commands, applying patches, or storing configuration, from one place.",
+      "Use it to run commands, install patches, or store configuration for all of them.",
     reference: {
       label: "What is AWS Systems Manager?",
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
@@ -361,9 +356,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 4,
     category: "Management and Governance",
     purpose:
-      "A service that inspects your AWS environment and makes recommendations that follow AWS best practices for cost optimization, performance, security, fault tolerance, service limits, and operational excellence.",
+      "Checks your account and recommends changes for cost, performance, security, fault tolerance, service limits, and operational excellence.",
     whenToUse:
-      "Reach for it when you want automated best-practice checks across your account that flag savings, security gaps, and reliability risks. AWS now gates the full check set on a Business Support+, Enterprise Support, or Unified Operations plan; Basic Support sees a limited set, and its Security checks have to be refreshed by hand.",
+      "Use it for a quick list of things to fix. The full set of checks needs Business Support+, Enterprise Support, or Unified Operations. With Basic Support you see some of them, and you refresh the security checks by hand.",
     reference: {
       label: "AWS Trusted Advisor",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
@@ -390,9 +385,9 @@ export const managementGovernance: ServiceEntry[] = [
     domain: 1,
     category: "Management and Governance",
     purpose:
-      "A service that helps you review the state of your workloads against AWS architectural best practices and gives guidance to improve them.",
+      "Takes you through a review of a workload against the AWS Well-Architected Framework.",
     whenToUse:
-      "Reach for it when you want a structured review of a workload against the Well-Architected Framework to find and address architectural risks.",
+      "Use it to find the risks in a design and get a plan to improve it.",
     reference: {
       label: "What is AWS Well-Architected Tool?",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
