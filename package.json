@@ -48,6 +48,7 @@
     "check:pwa": "tsx scripts/check-pwa.ts",
     "check:review": "tsx scripts/check-review-schedule.ts",
     "check:readiness": "tsx scripts/check-readiness.ts",
+    "check:runs": "tsx scripts/check-runs.ts",
     "lint:coverage": "tsx scripts/lint-coverage.ts",
     "check:progress-io": "tsx scripts/check-progress-io.ts",
     "lint:links": "tsx scripts/check-links.ts",
