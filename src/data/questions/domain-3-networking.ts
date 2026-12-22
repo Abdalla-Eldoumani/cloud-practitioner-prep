@@ -240,7 +240,7 @@ export const domain3Networking: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS recommends specifying a VPC CIDR block from the private IPv4 ranges in RFC 1918, such as 10.0.0.0/16. The link-local, loopback, and multicast ranges are reserved and not valid choices for a VPC CIDR block.",
+      "AWS recommends a VPC CIDR block from the private IPv4 ranges in RFC 1918, such as 10.0.0.0/16. The link-local, loopback, and multicast ranges are reserved and not valid choices for a VPC CIDR block.",
     reference: {
       label: "VPC CIDR blocks",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
@@ -706,7 +706,7 @@ export const domain3Networking: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "If the content is already in the lowest-latency edge location, CloudFront delivers it immediately, and if it is not cached there, CloudFront retrieves it from the origin you defined, such as an S3 bucket or HTTP server. CloudFront does not refetch cached files on every request, and Route 53 and Direct Connect are unrelated to serving a CloudFront request.",
+      "CloudFront answers from the edge location when it has a copy there, and gets the content from your origin when it does not. CloudFront does not refetch cached files on every request, and Route 53 and Direct Connect are unrelated to serving a CloudFront request.",
     reference: {
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
@@ -729,7 +729,7 @@ export const domain3Networking: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS Global Accelerator provides static anycast IP addresses and routes traffic over the AWS global network to the optimal regional endpoint, and AWS positions it for non-HTTP use cases such as gaming over UDP that need static IPs and fast failover. CloudFront is oriented to cacheable HTTP content, Route 53 is DNS, and Site-to-Site VPN connects a network to a VPC.",
+      "Global Accelerator gives you static anycast IP addresses and carries traffic over the AWS network to the best endpoint, which suits UDP games and fast failover. CloudFront is oriented to cacheable HTTP content, Route 53 is DNS, and Site-to-Site VPN connects a network to a VPC.",
     reference: {
       label: "What is AWS Global Accelerator?",
       url: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
@@ -776,7 +776,7 @@ export const domain3Networking: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "CloudFront is a content delivery network that caches content at edge locations for HTTP and HTTPS, while Global Accelerator improves performance for TCP or UDP applications by proxying packets at the edge over the AWS global network and does not cache content. It is wrong to say CloudFront proxies UDP gaming traffic while Global Accelerator caches images and videos, because that swaps their roles. CloudFront also delivers dynamic content such as API acceleration, so it does not serve only static files. Registering domain names is Route 53, not Global Accelerator, and the static anycast IP addresses come from Global Accelerator, not CloudFront.",
+      "CloudFront caches HTTP and HTTPS content at edge locations. Global Accelerator caches nothing and carries TCP and UDP traffic over the AWS global network. It is wrong to say CloudFront proxies UDP gaming traffic while Global Accelerator caches images and videos, because that swaps their roles. CloudFront also delivers dynamic content such as API acceleration, so it does not serve only static files. Registering domain names is Route 53, not Global Accelerator, and the static anycast IP addresses come from Global Accelerator, not CloudFront.",
     reference: {
       label: "AWS Global Accelerator FAQs",
       url: "https://aws.amazon.com/global-accelerator/faqs/",
