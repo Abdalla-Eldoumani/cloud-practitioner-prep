@@ -1,17 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 3: Cloud Technology and Services, file storage and database cluster.
-// Original practice questions written to test the exam-guide concepts. These
-// are not real exam items. Every fact is verified against current AWS
-// documentation; each question cites the page that backs its answer. The focus
-// is matching the right file or database service to a scenario, the
-// relational-vs-NoSQL and managed-vs-self-managed distinctions, and Amazon RDS
-// Multi-AZ deployments.
-//
-// Ids keep their historical d1-resil- prefixes deliberately: an id is a stable
-// key in a learner's saved progress, so it survives a move between files and
-// stays put when a question is retagged to another domain. A retired id is
-// burned and never reused, so the sequences have gaps.
 export const domain3FileDatabases: Question[] = [
   {
     id: "d3-db-01",
