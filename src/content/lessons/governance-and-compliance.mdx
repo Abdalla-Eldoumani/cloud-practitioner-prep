@@ -1,6 +1,6 @@
 ---
 title: "Governance and Compliance on AWS"
-description: "AWS Artifact, the compliance programs behind it, and how Organizations, service control policies, and Control Tower govern a multi-account environment."
+description: "Where auditors get AWS's compliance reports, and how AWS Organizations, service control policies, and AWS Control Tower keep many accounts under one set of rules."
 domain: 2
 order: 5
 services:
@@ -18,158 +18,112 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-Security asks whether a setting is safe. Governance asks two other things: how
-you prove the platform beneath you was audited, and how you hold dozens of
-accounts to one set of rules. Both belong to Security and Compliance.
+This lesson answers two questions. How do you prove to an auditor that AWS is secure? And how do you
+keep dozens of accounts under one set of rules?
 
-## Proving compliance with AWS Artifact
+## AWS Artifact has the reports
 
-AWS Artifact provides on-demand downloads of AWS security and compliance
-documents: reports on compliance with International Organization for
-Standardization (ISO) standards and Payment Card Industry (PCI) Security
-Standards, and System and Organization Controls (SOC) reports. AWS provides them
-free of charge. You submit them to auditors or regulators as audit artifacts:
-they are the third-party attestations behind the controls you inherit from AWS
-rather than implement yourself.
+AWS Artifact is where you download AWS's own security and compliance documents, free of charge:
+reports on ISO and Payment Card Industry (PCI) standards, and System and Organization Controls (SOC)
+reports. You give them to an auditor or a regulator as evidence for the controls you inherit from
+AWS.
 
-Artifact has a second job that questions like to test. You use it to review,
-accept, and track the status of your agreements with AWS, for one account or for
-your whole organization. The example AWS names is HIPAA: companies subject to it
-typically require a Business Associate Addendum (BAA) with AWS so that protected
-health information is appropriately safeguarded. In the Artifact console you
-accept that agreement and designate an account that can legally process PHI. With
-AWS Organizations you can accept the BAA on behalf of all accounts in the
-organization, and existing and subsequent member accounts are covered
-automatically.
-
-## Compliance programs and who audits them
-
-AWS aligns with a long list of compliance programs in three categories:
-certifications and attestations, laws, regulations, and privacy, and alignments
-and frameworks. Certifications and attestations are assessed by a third-party,
-independent auditor and result in a certification, audit report, or attestation
-of compliance. Recognition is enough for the exam: SOC 1, SOC 2, and SOC 3,
-ISO 27001, and PCI DSS sit among the global certifications and attestations, and
-HIPAA sits under laws and regulations.
+Artifact is also where you accept agreements with AWS and keep track of them. The example AWS names
+is HIPAA, the US law on health data. Companies under it usually need a Business Associate Addendum
+(BAA) with AWS. You accept the BAA in Artifact and name an account that may process protected health
+information. With AWS Organizations you can accept it once for every account in the organization,
+and accounts you add later are covered too.
 
 <Callout type="note" title="AWS's evidence, not yours">
-Artifact hands you AWS's documents. AWS states that customers are responsible for
-developing or obtaining the documents that demonstrate the security and
-compliance of their own companies, so compliance splits the way security does.
+Artifact has documents about AWS. The documents that show your own company complies are yours to
+produce.
 </Callout>
 
-## AWS Organizations puts many accounts under one policy
+## Compliance programs
 
-One account stops being enough quickly. AWS Organizations helps you centrally
-manage and govern your environment as you grow: create accounts, group them,
-apply policies for governance, and simplify billing with a single payment method
-for all of your accounts.
+AWS sorts the programs it follows into three groups: certifications and attestations; laws,
+regulations, and privacy; and alignments and frameworks. An independent auditor assesses the
+certifications and attestations.
 
-An organization has one management account, the account used to create it. It has
-final control over security, infrastructure, and finance policies and pays the
-charges of every account in the organization. Every other account is a member
-account, and a member account belongs to only one organization at a time.
+For the exam you only need to recognize the names. SOC 1, SOC 2, SOC 3, ISO 27001, and PCI DSS are
+certifications and attestations. HIPAA is a law.
 
-Organizations also enables an audit capability worth memorizing: you can activate
-AWS CloudTrail across accounts, creating a log of all activity in your cloud
-environment that member accounts cannot turn off or modify.
+## AWS Organizations manages many accounts
 
-## Organizational units group the accounts
+With AWS Organizations you create accounts, group them, apply policies to them, and pay for all of
+them with one payment method.
 
-Accounts sit under a root and are grouped into organizational units. An OU is a
-group of AWS accounts within an organization, and an OU can contain other OUs.
-OUs matter because policies attach to them: to apply the same controls to a
-subset of accounts, put those accounts in one OU and attach the policy once.
-Scenarios use the obvious case, development accounts in one OU and production
-accounts in another.
+The account that creates the organization is the management account. It has the final say on
+security, infrastructure, and finance policies, and it pays the charges of every other account. The
+others are member accounts, and a member account belongs to one organization at a time.
 
-## Service control policies are a ceiling, not a grant
+You can also turn on AWS CloudTrail for the whole organization. Member accounts cannot switch that
+log off or change it.
 
-A service control policy offers central control over the maximum available
-permissions for the IAM users and IAM roles in your organization.
+Accounts are grouped into organizational units (OUs), and an OU can contain other OUs. A policy
+attached to an OU applies to every account in it. The usual example is development accounts in one
+OU and production accounts in another.
 
-The sentence to memorize: an SCP never grants permissions. It defines a
-permission guardrail, a limit on the actions those users and roles can perform.
-Permissions still come from IAM identity-based and resource-based policies, and
-effective permissions are the logical intersection of what the SCP allows and
-what those policies allow. A user with no IAM permission policy has no access
-even when the SCPs allow every service and every action.
+## Service control policies set a limit
 
-Two more rules decide most questions. SCPs affect only member accounts and have
-no effect on users or roles in the management account. Inside a member account an
-SCP restricts every principal, including that account's root user, so attaching
-the AdministratorAccess policy locally does not restore an action the SCP blocks.
+A service control policy (SCP) sets the most that the users and roles in an account can be allowed
+to do. It never grants a permission. Permissions still come from IAM, so an action needs both an SCP
+that leaves it open and an IAM policy that allows it. A user without an IAM policy can do nothing,
+even when the SCPs allow everything.
 
-That is why an SCP is the answer whenever a restriction must hold
-organization-wide. It can limit which services and resources principals reach and
-the conditions of their requests, for example the Region. Deny every action
-outside an approved Region list, or the actions that stop or delete CloudTrail
-logging, and the limit holds for every account in the OU.
+- SCPs affect member accounts only. They do not apply to the management account.
+- In a member account they limit everyone, including the root user. Attaching AdministratorAccess
+  does not bring back an action that the SCP blocks.
 
-<Callout type="tip" title="Read the verb in the option">
-If an option says an SCP grants permissions, it is wrong. If a scenario has
-permissive SCPs but a user who can do nothing, the missing piece is an IAM
-permission policy. If a restriction must survive an account administrator, the
-answer is an SCP on the OU.
+That makes an SCP the answer when a rule has to hold for a whole organization, such as "only these
+Regions" or "nobody turns off CloudTrail".
+
+<Callout type="tip" title="Two quick tests">
+An option that says an SCP grants permissions is wrong. A rule that even an account's own
+administrator cannot get around is an SCP.
 </Callout>
 
-## AWS Control Tower builds and governs the environment
+## AWS Control Tower sets it all up for you
 
-AWS Control Tower is the setup and governance layer above all of this. AWS calls
-it the easiest way to set up and govern a secure, compliant, multi-account AWS
-environment based on best practices. It replaces nothing: it orchestrates the
-capabilities of other services, including AWS Organizations, AWS Service Catalog,
-and AWS IAM Identity Center, to build a landing zone.
+AWS Control Tower builds a secure environment of many accounts, based on AWS's best practices. The
+result is called a landing zone. Control Tower uses other services to do it, among them AWS
+Organizations, AWS Service Catalog, and AWS IAM Identity Center. It does not replace them.
 
-A landing zone is a well-architected, multi-account environment based on security
-and compliance best practices, the enterprise-wide container that holds the OUs,
-accounts, users, and other resources you want subject to compliance regulation.
+It keeps the landing zone in order with controls, which AWS also calls guardrails. A control is a
+rule in plain language that applies to a whole OU.
 
-To keep that environment from drifting, Control Tower applies controls, which AWS
-also calls guardrails; the two terms are synonymous. A control is a high-level
-rule, expressed in plain language, that provides ongoing governance for your
-overall AWS environment, and it applies to an entire OU, so every account in the
-OU is affected. Preventive controls disallow actions that lead to policy
-violations, detective controls find noncompliant resources and alert you, and
-proactive controls scan resources before they are provisioned.
+- **Preventive controls** stop actions that would break a policy.
+- **Detective controls** find resources that do not comply and alert you.
+- **Proactive controls** check resources before they are created.
 
-## The account is the natural boundary
+## Separate accounts are the strongest boundary
 
-Underneath all of it is one idea. AWS accounts are natural boundaries for
-permission, security, costs, and workloads, and using a multi-account environment
-is a recommended best practice when scaling your cloud environment. So when a
-scenario wants the strongest separation between production and a sandbox, the
-answer is separate accounts. That does not remove work: accounts share no single
-permission set, AWS does not merge them into one security domain, and each still
-needs IAM permissions inside it.
+An AWS account is a natural boundary for permissions, security, costs, and workloads, and AWS
+recommends using several as you grow. When a question wants the strongest separation between
+production and testing, the answer is separate accounts. Each of them still needs its own IAM
+permissions.
 
 ## Smaller tools for running many accounts
 
-Each of these does one job, and the exam usually asks only for the match.
-
-- AWS Service Catalog lets a company publish a list of approved setups. People launch
-  what they need themselves, and they can launch only what is on the list.
-- AWS Resource Access Manager (AWS RAM) shares one resource with other accounts, so you
-  create it once instead of copying it into each account.
-- AWS License Manager tracks software licenses and enforces the limits you set.
-- Service Quotas shows the limits on your account and is where you ask for a higher one.
-- AWS Systems Manager views and operates many servers from one place, on AWS and on
-  premises: patching them, running commands on them, and checking what is installed.
+- **AWS Service Catalog** lets a company publish a list of approved setups. People launch what they
+  need themselves, and they can launch only what is on the list.
+- **AWS Resource Access Manager (AWS RAM)** shares one resource with other accounts, so you create
+  it once instead of copying it into each account.
+- **AWS License Manager** tracks software licenses and enforces the limits you set.
+- **Service Quotas** shows the limits on your account and is where you ask for a higher one.
+- **AWS Systems Manager** views and operates many servers from one place, on AWS and on premises:
+  patching them, running commands on them, and checking what is installed.
 
 ## Where to read about AWS security
 
-The exam guide names three places to look for security information. The AWS Security
-Center is the security section of the AWS website, with bulletins and best practices.
-The AWS Security Blog has announcements and how-to posts. The AWS Knowledge Center,
-inside AWS re:Post, has AWS's answers to common questions. For compliance reports the
-answer is still AWS Artifact, and third-party security products are in AWS Marketplace.
+The exam guide names three places. The **AWS Security Center** is the security section of the AWS
+website, with bulletins and best practices. The **AWS Security Blog** has announcements and how-to
+posts. The **AWS Knowledge Center**, inside AWS re:Post, has AWS's answers to common questions.
+Third-party security products are in AWS Marketplace.
 
-## What to take away
+## In short
 
-Artifact for AWS's compliance documents and agreements such as the BAA, free, and
-acceptable organization-wide. Programs such as SOC, ISO 27001, PCI DSS, and
-HIPAA, assessed by independent third-party auditors. Organizations for central
-management: one management account, many member accounts, OUs, one payment
-method. SCPs as a ceiling that grants nothing and skips the management account.
-Control Tower for a landing zone governed by controls. And the account as the
-boundary all of it rests on.
+- Compliance reports and agreements with AWS: AWS Artifact.
+- Many accounts with one bill and one set of policies: AWS Organizations.
+- A limit nobody in an account can pass: an SCP.
+- The whole environment set up for you: AWS Control Tower.
