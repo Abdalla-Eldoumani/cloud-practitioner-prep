@@ -220,7 +220,7 @@ export const domain1MigrationCaf: Question[] = [
     difficulty: "medium",
     stem: "A team needs to migrate an on-premises database to AWS while keeping the source database fully operational during the migration to minimize downtime. Which service is purpose-built for this?",
     options: [
-      { id: "a", text: "AWS Database Migration Service (AWS DMS)" },
+      { id: "a", text: "AWS Database Migration Service" },
       { id: "b", text: "AWS Application Migration Service" },
       { id: "c", text: "Amazon S3 Transfer Acceleration" },
       { id: "d", text: "AWS Migration Hub" },
@@ -386,7 +386,7 @@ export const domain1MigrationCaf: Question[] = [
     type: "single",
     topic: "AWS Cloud Adoption Framework",
     difficulty: "medium",
-    stem: "A CFO and a CIO want assurance that the company's cloud spending accelerates its digital transformation ambitions and business outcomes rather than becoming technology for its own sake. Which AWS Cloud Adoption Framework perspective owns that concern?",
+    stem: "A CFO and a CIO want to be sure that cloud spending supports what the company is trying to achieve, and is not technology for its own sake. Which AWS Cloud Adoption Framework perspective owns that concern?",
     options: [
       { id: "a", text: "Business" },
       { id: "b", text: "Platform" },
@@ -443,10 +443,10 @@ export const domain1MigrationCaf: Question[] = [
     difficulty: "medium",
     stem: "A team must move an on-premises Oracle database to Amazon Aurora PostgreSQL, a different database engine. Which statement describes what AWS Database Migration Service offers for this migration?",
     options: [
-      { id: "a", text: "It converts the schema to the new engine, then DMS moves the data." },
-      { id: "b", text: "It supports migrations only where the source and target run an identical database engine." },
-      { id: "c", text: "It ships the stored data to AWS on a physical device that AWS loads on arrival." },
-      { id: "d", text: "It requires taking the source database offline for the entire migration." },
+      { id: "a", text: "It can convert the schema and then move the data." },
+      { id: "b", text: "It works when both sides run an identical engine and not otherwise." },
+      { id: "c", text: "It ships the data to AWS on a physical device." },
+      { id: "d", text: "It needs the source database offline for the entire migration." },
     ],
     correct: ["a"],
     distractorRationales: {
@@ -517,14 +517,14 @@ export const domain1MigrationCaf: Question[] = [
     difficulty: "medium",
     stem: "AWS links the Cloud Adoption Framework to a set of business outcomes. Which of these is one of them?",
     options: [
-      { id: "a", text: "Better environmental, social, and governance performance" },
-      { id: "b", text: "A compliance certificate issued to the company by AWS" },
-      { id: "c", text: "A fixed monthly price for the AWS services it uses" },
-      { id: "d", text: "The transfer of its security duties to AWS" },
+      { id: "a", text: "Improved environmental, social, and governance (ESG) performance" },
+      { id: "b", text: "Certified compliance with PCI DSS, SOC, and ISO standards" },
+      { id: "c", text: "Fixed prices for compute, storage, and networking" },
+      { id: "d", text: "Transfer of patching, backup, and security duties to AWS" },
     ],
     correct: ["a"],
     explanation:
-      "AWS names four outcomes: reduced business risk, improved environmental, social, and governance (ESG) performance, increased revenue, and increased operational efficiency. The framework does not lead to a compliance certificate, AWS prices still follow usage rather than a fixed monthly fee, and security duties stay shared between AWS and the customer.",
+      "AWS names four outcomes: reduced business risk, improved environmental, social, and governance (ESG) performance, increased revenue, and increased operational efficiency. The framework does not certify anyone against PCI DSS, SOC, or ISO standards, AWS prices still follow usage rather than being fixed, and patching, backup, and security duties stay shared between AWS and the customer.",
     reference: {
       label: "AWS CAF: accelerating business outcomes",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html",
