@@ -1,6 +1,5 @@
 import type { Question } from "../../lib/types";
 
-// Domain 2: Security and Compliance. Original practice questions.
 export const domain2: Question[] = [
   {
     id: "d2-shared-responsibility-01",
