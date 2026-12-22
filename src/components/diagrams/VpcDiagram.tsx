@@ -9,42 +9,42 @@ const nodes: DiagramNode[] = [
   {
     id: "vpc",
     label: "VPC",
-    note: "A logically isolated virtual network you have defined, where you launch your AWS resources. It resembles a traditional network in your own data center but runs on the scalable infrastructure of AWS, and you control its address range and routing.",
+    note: "Your own isolated network on AWS. You choose its address range and decide how traffic moves through it.",
   },
   {
     id: "public-subnet",
     label: "Public subnet",
-    note: "A range of IP addresses in the VPC that must reside in a single Availability Zone. It is public because its route table sends internet-bound traffic to an internet gateway, so it can hold resources that need to be reached directly, such as a public-facing web server.",
+    note: "A range of addresses in one Availability Zone. Its route table sends internet traffic to an internet gateway, so this is the place for things people connect to directly, such as a web server.",
   },
   {
     id: "private-subnet",
     label: "Private subnet",
-    note: "A range of IP addresses in the VPC that must reside in a single Availability Zone. It has no route to an internet gateway, so the outside cannot reach it directly; it holds resources you want shielded, such as a database.",
+    note: "A range of addresses in one Availability Zone, with no route to an internet gateway. The outside cannot reach it directly, so it is the place for a database.",
   },
   {
     id: "route-table",
     label: "Route table",
-    note: "A set of rules that determines where network traffic from your subnet or gateway is directed. A subnet is public only because its route table routes internet-bound traffic to an internet gateway; without that route the same subnet is private.",
+    note: "The rules that say where the traffic of a subnet goes. Send internet traffic to an internet gateway, and the subnet is public. Take that route away, and it is private.",
   },
   {
     id: "internet-gateway",
     label: "Internet gateway",
-    note: "A horizontally scaled, redundant, highly available VPC component that connects your VPC to the internet. Attached to the VPC, it gives a subnet its public internet route and allows two-way communication for resources with public addresses.",
+    note: "Connects the VPC to the internet, in both directions, for resources with public addresses.",
   },
   {
     id: "nat-gateway",
     label: "NAT gateway",
-    note: "Lets instances in a private subnet reach the internet for outbound traffic, such as downloading updates, while preventing the internet from starting a connection back to them. It sits in the public subnet and sends that traffic on through the internet gateway.",
+    note: "Lets instances in a private subnet reach the internet, for example to download updates. Nobody outside can start a connection to them. It sits in the public subnet and passes the traffic on to the internet gateway.",
   },
   {
     id: "security-group",
     label: "Security group",
-    note: "Controls the traffic that is allowed to reach and leave the resources it is associated with. It operates at the instance level and is stateful, so a reply to an allowed request is permitted automatically regardless of its own rules.",
+    note: "A firewall for a resource, such as an instance. It is stateful, so the reply to an allowed request gets through automatically.",
   },
   {
     id: "network-acl",
     label: "Network ACL",
-    note: "Allows or denies specific inbound or outbound traffic at the subnet level. Unlike a security group it is stateless, so return traffic must be allowed explicitly by its own rules.",
+    note: "A firewall for a whole subnet, with allow and deny rules. It is stateless, so a reply needs a rule of its own.",
   },
 ];
 
@@ -116,7 +116,7 @@ export default function VpcDiagram() {
 }
 
 const vpcCheck: KnowledgeCheckDatum = {
-  prompt: "What actually makes a subnet in a VPC public rather than private?",
+  prompt: "What makes a subnet in a VPC public?",
   options: [
     {
       id: "route-to-igw",
@@ -137,7 +137,7 @@ const vpcCheck: KnowledgeCheckDatum = {
   ],
   correct: ["route-to-igw"],
   explanation:
-    "A subnet is public only because its route table routes internet-bound traffic to an internet gateway; without that route the same subnet is private. A NAT gateway gives a private subnet outbound-only access and never lets the internet start a connection in, a subnet must reside in a single Availability Zone, and a security group filters at the instance level rather than making a subnet public.",
+    "A subnet is public because its route table sends internet traffic to an internet gateway. Without that route the same subnet is private. A NAT gateway only lets traffic out, a subnet always sits in a single Availability Zone, and a security group filters traffic for an instance.",
   reference: {
     label: "AWS: What is Amazon VPC?",
     url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
