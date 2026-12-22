@@ -287,7 +287,7 @@ function Room({ exam, bank, at, left, listOpen, onList, onShow, onChange, onHand
       </header>
       <Stage>
         <h1 className="sr-only">{TITLE}</h1>
-        <article key={id} className="card card-outlined min-h-96 px-5 py-6 sm:px-8.5 sm:py-8">
+        <article key={id} className="card card-outlined min-h-96 px-5 py-6 sm:px-8.5 sm:py-8 short:min-h-0 short:py-4.5">
           <div className="mb-2 flex items-center justify-between gap-4">
             <p className="t-small text-ink-2">
               {at + 1} of {total}
