@@ -21,7 +21,7 @@ export const domain2SharedResponsibility: Question[] = [
       d: "The platform and applications a customer runs are part of security in the cloud, so the workloads in the cloud are the customer's to secure.",
     },
     explanation:
-      "AWS frames its half as security of the cloud: protecting the infrastructure that runs AWS services, including hardware, software, networking, and facilities. The customer's half is security in the cloud, which covers customer data and the platform and applications the customer runs, so securing the data or the workloads in the cloud is customer work rather than the AWS half.",
+      "AWS protects the infrastructure that runs its services, which is the hardware, software, networking, and facilities. This half is called security of the cloud. The customer's half is security in the cloud, which covers customer data and the platform and applications the customer runs, so securing the data or the workloads in the cloud is customer work rather than the AWS half.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -418,7 +418,7 @@ export const domain2SharedResponsibility: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS describes configuration management as a shared control: AWS maintains the configuration of its infrastructure devices, and the customer configures its own guest operating systems, databases, and applications. The guest OS is on the customer's side, so AWS does not configure it, and the customer has no part in configuring AWS infrastructure.",
+      "Configuration management is a shared control. AWS configures its infrastructure devices, and the customer configures its own guest operating systems, databases, and applications. The guest OS is on the customer's side, so AWS does not configure it, and the customer has no part in configuring AWS infrastructure.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -485,7 +485,7 @@ export const domain2SharedResponsibility: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states that starting January 5, 2023, all new object uploads to Amazon S3 are automatically encrypted at no additional cost, applying SSE-S3 (AES-256) as the base level of encryption. The customer does not have to enable it, supply a key, or be in a specific Region for this default to apply.",
+      "Since January 5, 2023, Amazon S3 encrypts every new object automatically, at no additional cost, with SSE-S3 (AES-256). No object is left unencrypted, and the customer does not have to enable anything on the bucket, upload a key, or be in a certain Region.",
     reference: {
       label: "Amazon S3 default encryption FAQ",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html",
@@ -508,7 +508,7 @@ export const domain2SharedResponsibility: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "AWS states all user data stored in Amazon DynamoDB is fully encrypted at rest, and the default AWS owned key needs no setup, so the customer does not have to create a customer managed key in AWS KMS first. DynamoDB is fully managed, so AWS performs the encryption server side, and the customer never installs software on or patches DynamoDB servers.",
+      "DynamoDB encrypts all user data at rest by default, with an AWS owned key that needs no setup. DynamoDB is fully managed, so AWS performs the encryption server side, and the customer never installs software on or patches DynamoDB servers.",
     reference: {
       label: "DynamoDB encryption at rest",
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html",
@@ -578,7 +578,7 @@ export const domain2SharedResponsibility: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "AWS protects the global infrastructure that runs AWS Cloud services, including Regions, Availability Zones, and edge locations, and it maintains the host operating system and virtualization layer; both are security of the cloud. Password policies, client-side encryption decisions, and security group rules are customer responsibilities under security in the cloud.",
+      "AWS protects its Regions, Availability Zones, and edge locations, and it maintains the host operating system and the virtualization layer. Password policies, client-side encryption decisions, and security group rules are customer responsibilities under security in the cloud.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -600,7 +600,7 @@ export const domain2SharedResponsibility: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "For EC2, AWS secures the facilities, hardware, host operating system, and virtualization layer, and the customer takes over at the guest operating system, including its patches, the applications, network and firewall configuration, and the data. The customer never owns the hypervisor or the host OS, and AWS does not manage the guest OS, so the line sits between the host and guest layers rather than at the physical facilities or the applications.",
+      "On EC2, AWS secures everything up to the host operating system and the virtualization layer, and the customer secures everything from the guest operating system up. The customer never owns the hypervisor or the host OS, and AWS does not manage the guest OS, so the line sits between the host and guest layers rather than at the physical facilities or the applications.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
