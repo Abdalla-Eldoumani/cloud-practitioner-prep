@@ -63,10 +63,10 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "easy",
     stem: "A new cloud team is told that some duties are always theirs, no matter which AWS service they use. Which item is always the customer's responsibility?",
     options: [
-      { id: "a", text: "Their own data, including how it is classified and protected" },
+      { id: "a", text: "Classifying and protecting its own data" },
       { id: "b", text: "The physical security of the data centers" },
       { id: "c", text: "Decommissioning failed storage media" },
-      { id: "d", text: "Maintaining the global network backbone between Regions" },
+      { id: "d", text: "Maintaining the network between Regions" },
     ],
     correct: ["a"],
     explanation:
@@ -108,10 +108,10 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "medium",
     stem: "An administrator wants to control which IP addresses and ports can reach an Amazon EC2 instance. They configure the instance's security group to allow only the traffic the application needs. Under the Shared Responsibility Model, this network access control is whose responsibility?",
     options: [
-      { id: "a", text: "The customer, who configures their VPC and security groups" },
-      { id: "b", text: "AWS, which sets every security group rule on the customer's behalf" },
-      { id: "c", text: "AWS, because security groups are part of the physical network AWS manages" },
-      { id: "d", text: "Both, as the customer requests rules that AWS applies" },
+      { id: "a", text: "The customer, because security groups are theirs to set." },
+      { id: "b", text: "AWS, because it sets the rules on the customer's behalf." },
+      { id: "c", text: "AWS, because security groups are part of its physical network." },
+      { id: "d", text: "Both, because the customer requests rules that AWS applies." },
     ],
     correct: ["a"],
     explanation:
@@ -176,14 +176,14 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "medium",
     stem: "A company moves a self-managed database off EC2 and onto Amazon RDS. After the move, who installs and patches the database engine software and the underlying operating system?",
     options: [
-      { id: "a", text: "AWS; RDS manages OS and database engine patching" },
-      { id: "b", text: "The customer, who must still log in to the host and patch the OS" },
-      { id: "c", text: "The customer, because RDS only stores data and patches nothing" },
-      { id: "d", text: "AWS patches the OS; the customer patches the database engine" },
+      { id: "a", text: "AWS patches both the operating system and the engine." },
+      { id: "b", text: "The customer patches both the operating system and the engine." },
+      { id: "c", text: "AWS patches the engine and the customer patches the operating system." },
+      { id: "d", text: "AWS patches the operating system and the customer patches the engine." },
     ],
     correct: ["a"],
     explanation:
-      "Amazon RDS takes over operating system installation and patching and database software installation and patching, which stay with the customer on EC2 or on premises, so on RDS the customer does not patch the OS or the database engine. The customer still manages access, database settings, and data.",
+      "Amazon RDS is a managed service, so AWS installs and patches both the operating system and the database engine. On EC2 the customer did both jobs, and that work does not follow the database to RDS, in full or in part. The customer still manages its data, who can connect, and settings such as the maintenance window.",
     reference: {
       label: "Amazon RDS responsibilities compared with Amazon EC2",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
@@ -391,7 +391,7 @@ export const domain2SharedResponsibility: Question[] = [
     options: [
       { id: "a", text: "AWS patches the infrastructure, the customer their guest OS and applications" },
       { id: "b", text: "The customer patches the infrastructure, and AWS patches the customer's guest OS" },
-      { id: "c", text: "AWS patches everything, including the customer's applications" },
+      { id: "c", text: "AWS patches the infrastructure, the guest OS, and the applications" },
       { id: "d", text: "AWS patches the infrastructure and guest OS; the customer, applications only" },
     ],
     correct: ["a"],
@@ -416,14 +416,14 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "hard",
     stem: "Configuration management appears as a shared control. Which split matches how AWS describes it?",
     options: [
-      { id: "a", text: "AWS configures its infrastructure devices; the customer, their guest OS and applications" },
-      { id: "b", text: "AWS configures its infrastructure and the customer's guest OS; the customer, only applications" },
-      { id: "c", text: "Only AWS performs any configuration management" },
-      { id: "d", text: "Only the customer performs any configuration management" },
+      { id: "a", text: "AWS configures its infrastructure, and the customer its guest OS and applications." },
+      { id: "b", text: "AWS configures its infrastructure and the guest OS, and the customer its applications." },
+      { id: "c", text: "AWS configures its infrastructure, the guest OS, and the applications." },
+      { id: "d", text: "The customer configures the infrastructure, the guest OS, and the applications." },
     ],
     correct: ["a"],
     explanation:
-      "Configuration management is shared: AWS maintains the configuration of its infrastructure devices, while the customer configures their own guest operating systems, databases, and applications. AWS does not configure the customer's guest OS, so the customer's share is more than applications alone, and the responsibility is not collapsed to a single party.",
+      "AWS describes configuration management as a shared control: AWS maintains the configuration of its infrastructure devices, and the customer configures its own guest operating systems, databases, and applications. The guest OS is on the customer's side, so AWS does not configure it, and the customer has no part in configuring AWS infrastructure.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -483,10 +483,10 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "hard",
     stem: "Since January 5, 2023, what happens to a new object the moment it is uploaded to Amazon S3, with no action required by the customer?",
     options: [
-      { id: "a", text: "It is encrypted at rest with SSE-S3 automatically, at no additional cost" },
-      { id: "b", text: "It is left unencrypted until the customer enables encryption on the bucket" },
-      { id: "c", text: "It is encrypted only if the customer first uploads a customer managed key" },
-      { id: "d", text: "It is encrypted only for buckets in specific Regions" },
+      { id: "a", text: "S3 encrypts it at rest with keys that S3 manages." },
+      { id: "b", text: "S3 leaves it unencrypted until encryption is enabled on the bucket." },
+      { id: "c", text: "S3 encrypts it once the customer uploads a key." },
+      { id: "d", text: "S3 encrypts it if the bucket is in a covered Region." },
     ],
     correct: ["a"],
     explanation:
@@ -529,14 +529,14 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "hard",
     stem: "An architect compares two ways to run the same workload: on Amazon EC2 versus on a fully abstracted service such as Amazon S3 or DynamoDB. What is the general pattern as you move from EC2 toward the abstracted services?",
     options: [
-      { id: "a", text: "AWS takes on more of the work, and the customer's share narrows toward data and access" },
-      { id: "b", text: "The customer takes on more of the security work, including patching the storage servers" },
-      { id: "c", text: "Responsibility is identical regardless of which service is chosen" },
-      { id: "d", text: "AWS becomes responsible for the customer's data classification" },
+      { id: "a", text: "AWS does more, and the customer is left with its data and access settings." },
+      { id: "b", text: "The customer does more, and has to patch the storage servers." },
+      { id: "c", text: "The split stays identical, whichever service is chosen." },
+      { id: "d", text: "AWS does more, and handles the customer's data classification as well." },
     ],
     correct: ["a"],
     explanation:
-      "For abstracted services such as S3 and DynamoDB, AWS operates the infrastructure, OS, and platforms, so the customer's responsibility narrows mainly to data, encryption options, classification, and access. The customer does not patch storage servers, responsibility is not identical across services, and data classification always stays with the customer.",
+      "For abstracted services such as S3 and DynamoDB, AWS operates the infrastructure, the operating system, and the platform, so the customer's responsibility narrows mainly to its data, encryption options, and access. The customer does not patch storage servers, responsibility is not identical across services, and data classification always stays with the customer.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -641,16 +641,16 @@ export const domain2SharedResponsibility: Question[] = [
     type: "single",
     topic: "How responsibility shifts",
     difficulty: "medium",
-    stem: "A statement reads: the customer's exact responsibilities depend on which AWS service they choose. Is this accurate under the Shared Responsibility Model?",
+    stem: "A colleague says that moving a workload from Amazon EC2 to AWS Lambda changes what the customer is responsible for. Is that right under the Shared Responsibility Model?",
     options: [
-      { id: "a", text: "Yes, the customer's responsibility depends on the AWS service used" },
-      { id: "b", text: "No, the customer always has exactly the same responsibilities for every service" },
-      { id: "c", text: "No, AWS responsibility is what varies while the customer's never changes" },
-      { id: "d", text: "Yes, but only the billing changes, not the security responsibilities" },
+      { id: "a", text: "Yes, because the customer's share is smaller with a more managed service." },
+      { id: "b", text: "Yes, because the customer takes over more of the infrastructure." },
+      { id: "c", text: "No, because the customer's share is the same for each service." },
+      { id: "d", text: "No, because the move affects the bill and not the security duties." },
     ],
     correct: ["a"],
     explanation:
-      "AWS states that the customer's responsibility is determined by the AWS service selected, so it varies by service: more for IaaS like EC2, less for managed and abstracted services. The customer does not always hold exactly the same responsibilities for every service, its security responsibility is not something that never changes, and what shifts is the security work itself, not only the billing.",
+      "The customer's duties depend on the service. On EC2 the customer patches the guest operating system and sets the firewall rules. With Lambda, AWS runs the operating system and the platform, so the customer's share shrinks to its code, its data, and who has access. The customer never takes over AWS infrastructure, the share is not the same for each service, and the change is about security duties and not only the bill.",
     reference: {
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -711,13 +711,13 @@ export const domain2SharedResponsibility: Question[] = [
     type: "multi",
     topic: "Customer responsibility",
     difficulty: "hard",
-    stem: "Across AWS services, which TWO responsibilities always stay with the customer regardless of the service chosen? (Choose two.)",
+    stem: "Which TWO responsibilities stay with the customer whichever AWS service is used? (Choose two.)",
     options: [
-      { id: "a", text: "Managing their data and its classification" },
-      { id: "b", text: "Managing identity and access for their account" },
-      { id: "c", text: "Securing the physical data center facilities" },
+      { id: "a", text: "Classifying their data" },
+      { id: "b", text: "Managing who has access to their account" },
+      { id: "c", text: "Securing the physical data centers" },
       { id: "d", text: "Patching the AWS infrastructure devices" },
-      { id: "e", text: "Maintaining the global network backbone" },
+      { id: "e", text: "Maintaining the global network" },
     ],
     correct: ["a", "b"],
     explanation:
@@ -831,10 +831,10 @@ export const domain2SharedResponsibility: Question[] = [
     difficulty: "medium",
     stem: "Under security in the cloud, protecting network traffic, for example by encrypting data in transit and configuring firewall rules, is whose responsibility?",
     options: [
-      { id: "a", text: "The customer, who is responsible for network traffic protection for their workloads" },
-      { id: "b", text: "AWS, which encrypts all customer traffic end to end by default" },
-      { id: "c", text: "AWS, because traffic protection is part of the physical network it owns" },
-      { id: "d", text: "The internet service provider carrying the traffic" },
+      { id: "a", text: "The customer, because the traffic belongs to its own workloads." },
+      { id: "b", text: "AWS, because it encrypts customer traffic end to end." },
+      { id: "c", text: "AWS, because traffic protection belongs to its physical network." },
+      { id: "d", text: "The internet service provider, because it carries the traffic." },
     ],
     correct: ["a"],
     explanation:
