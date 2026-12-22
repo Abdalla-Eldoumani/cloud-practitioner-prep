@@ -1,199 +1,110 @@
+import { useState } from "react";
 import DiagramFigure, { type DiagramNode } from "@/components/diagrams/DiagramFigure";
 import type { KnowledgeCheckDatum } from "@/components/diagrams/KnowledgeCheck";
 
-// The Shared Responsibility Model diagram for the shared-responsibility lesson.
-// It supplies the static SVG geometry + node notes to the shared DiagramFigure
-// (which owns the accessibility contract). The figure draws the split the
-// lesson names as TWO labelled columns: an AWS column ("security OF the cloud")
-// and a Customer column ("security IN the cloud"), with a cue that the line
-// moves with the service. The columns are labelled in text (not color alone)
-// so the split reads without interaction and without relying on a tint.
-//
-// Every label traces to the AWS Shared Responsibility Model page (see the node
-// notes). AWS's canonical phrasing is lowercase "security of/in the cloud"; the
-// lesson capitalizes OF/IN for emphasis, so the diagram matches the lesson's
-// emphasis while each note keeps AWS's exact claim. Colors come from
-// currentColor on token-colored <g> wrappers (text-blueprint for the AWS column,
-// text-flag for the Customer column, text-ink-1 / text-ink-2 for shared
-// chrome) so both themes resolve and no raw hex appears.
+// Who looks after what, for three services. Going from EC2 to RDS to S3, one job
+// after another moves from the customer's side to AWS's.
 
 const nodes: DiagramNode[] = [
   {
-    id: "aws-of",
-    label: "AWS: security OF the cloud",
-    note: "AWS is responsible for protecting the infrastructure that runs all of the AWS Cloud services. That infrastructure is the hardware, software, networking, and facilities that run AWS Cloud services, plus the global infrastructure of Regions, Availability Zones, and edge locations.",
-  },
-  {
     id: "customer-in",
-    label: "Customer: security IN the cloud",
-    note: "You are responsible for security in the cloud: everything you put on top of the infrastructure and configure. Your exact duties are determined by the AWS Cloud services you select, so the responsibility shifts with the service.",
+    label: "Security in the cloud",
+    note: "Your side: what you put on AWS and how you set it up. How much that is depends on the service you pick.",
   },
   {
-    id: "customer-os",
-    label: "Guest OS and patches",
-    note: "Management of the guest operating system, including its updates and security patches, on the servers you run. On Amazon EC2 this is yours; on managed and serverless services AWS operates the OS, so it leaves your plate.",
+    id: "aws-of",
+    label: "Security of the cloud",
+    note: "The AWS side: the hardware, software, networking, and buildings that run every AWS service, in every Region, Availability Zone, and edge location.",
   },
   {
-    id: "customer-firewall",
-    label: "Security-group config",
-    note: "Configuration of the AWS-provided firewall, called a security group, and your other network and firewall rules. You decide what traffic is allowed to reach and leave your resources.",
+    id: "data",
+    label: "Your data",
+    note: "Always yours, with every service. You classify it, and you choose how it is encrypted.",
   },
   {
-    id: "customer-data-iam",
-    label: "Data, encryption, and IAM",
-    note: "Managing your data, including classification and your encryption options, and using IAM tools to apply the appropriate permissions so only the right identities can sign in and act.",
+    id: "iam",
+    label: "IAM permissions",
+    note: "Always yours, with every service. You decide which people and programs get in, and what they may do.",
+  },
+  {
+    id: "firewall",
+    label: "Security group rules",
+    note: "The firewall is provided by AWS, but its rules are yours: you say what traffic may reach your resources.",
+  },
+  {
+    id: "software",
+    label: "Your own software",
+    note: "Whatever you install on an EC2 instance is yours to keep up to date.",
+  },
+  {
+    id: "database",
+    label: "The database engine",
+    note: "On Amazon RDS, AWS patches the database software. Install the same database on an EC2 instance and the job is yours again.",
+  },
+  {
+    id: "os",
+    label: "The operating system",
+    note: "On Amazon EC2 you patch the guest operating system. On managed services such as Amazon RDS and Amazon S3, AWS does.",
+  },
+  {
+    id: "hardware",
+    label: "Hardware and buildings",
+    note: "Always AWS: servers, storage, networking, power, cooling, and the doors of the data center.",
   },
 ];
 
-// The static SVG geometry: two side-by-side column frames with stacked item
-// rows, an OF / IN header per column, and a "the line moves with the service"
-// note across the bottom. All labels are in the SVG so the figure reads fully
-// without interaction. currentColor inherits from each <g>'s token text color.
-function SharedResponsibilityGeometry() {
-  const awsItems = ["Hardware", "Software", "Networking", "Facilities"];
-  const awsGlobal = "Regions, AZs, edge locations";
-  const customerItems = [
-    "Guest OS + patches",
-    "Security-group config",
-    "Data + encryption",
-    "IAM permissions",
-  ];
-
-  return (
-    <>
-      {/* The AWS column: security OF the cloud. */}
-      <g className="text-blueprint">
-        <rect
-          x="10"
-          y="14"
-          width="142"
-          height="134"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="81"
-          y="30"
-          textAnchor="middle"
-          className="fill-current font-sans text-[9px] font-semibold"
-          fill="currentColor"
-        >
-          AWS
-        </text>
-        <text
-          x="81"
-          y="41"
-          textAnchor="middle"
-          className="fill-current font-sans text-[7.5px]"
-          fill="currentColor"
-        >
-          security OF the cloud
-        </text>
-        {awsItems.map((label, i) => (
-          <text
-            key={label}
-            x="81"
-            y={58 + i * 14}
-            textAnchor="middle"
-            className="fill-current font-sans text-[7.5px]"
-            fill="currentColor"
-          >
-            {label}
-          </text>
-        ))}
-        <text
-          x="81"
-          y={58 + awsItems.length * 14 + 6}
-          textAnchor="middle"
-          className="fill-current font-sans text-[6.5px]"
-          fill="currentColor"
-        >
-          {awsGlobal}
-        </text>
-      </g>
-
-      {/* The Customer column: security IN the cloud. */}
-      <g className="text-flag">
-        <rect
-          x="168"
-          y="14"
-          width="142"
-          height="134"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <text
-          x="239"
-          y="30"
-          textAnchor="middle"
-          className="fill-current font-sans text-[9px] font-semibold"
-          fill="currentColor"
-        >
-          Customer
-        </text>
-        <text
-          x="239"
-          y="41"
-          textAnchor="middle"
-          className="fill-current font-sans text-[7.5px]"
-          fill="currentColor"
-        >
-          security IN the cloud
-        </text>
-        {customerItems.map((label, i) => (
-          <text
-            key={label}
-            x="239"
-            y={58 + i * 14}
-            textAnchor="middle"
-            className="fill-current font-sans text-[7.5px]"
-            fill="currentColor"
-          >
-            {label}
-          </text>
-        ))}
-      </g>
-
-      {/* The dividing line + the "line moves with the service" cue. */}
-      <g className="text-ink-2">
-        <line
-          x1="160"
-          y1="20"
-          x2="160"
-          y2="142"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="160"
-          y="164"
-          textAnchor="middle"
-          className="fill-current font-sans text-[7px]"
-          fill="currentColor"
-        >
-          The line moves with the service you select
-        </text>
-      </g>
-    </>
-  );
-}
+const SERVICES = [
+  { name: "Amazon EC2", you: ["data", "iam", "firewall", "software", "os"], aws: ["hardware"] },
+  { name: "Amazon RDS", you: ["data", "iam", "firewall"], aws: ["database", "os", "hardware"] },
+  { name: "Amazon S3", you: ["data", "iam"], aws: ["os", "hardware"] },
+];
 
 export default function SharedResponsibilityDiagram() {
+  const [picked, setPicked] = useState(0);
+  const service = SERVICES[picked];
+
   return (
-    <DiagramFigure
-      idBase="shared-responsibility"
-      title="The AWS Shared Responsibility Model"
-      description="Two columns split security between AWS and the customer. AWS is responsible for security of the cloud: the hardware, software, networking, and facilities, plus the global infrastructure of Regions, Availability Zones, and edge locations. The customer is responsible for security in the cloud: the guest operating system and patches, security-group configuration, data and encryption, and IAM permissions. The dividing line moves with the service the customer selects."
-      nodes={nodes}
-      viewBox="0 0 320 180"
-      calloutLabel="Responsibility"
-    >
-      <SharedResponsibilityGeometry />
+    <DiagramFigure title="Who looks after what?" nodes={nodes}>
+      {(part) => {
+        const side = (ids: string[]) => (
+          <ul className="mt-2 grid gap-2">
+            {ids.map((id) => (
+              <li key={`${picked}-${id}`} className="rise rounded-[5px] border-2 border-ink-1 bg-paper px-1.5 py-1.5 text-center">
+                {part(id)}
+              </li>
+            ))}
+          </ul>
+        );
+        return (
+          <div>
+            <div role="group" aria-label="Service" className="mb-4 flex flex-wrap justify-center gap-2">
+              {SERVICES.map((s, i) => (
+                <button
+                  key={s.name}
+                  type="button"
+                  aria-pressed={i === picked}
+                  onClick={() => setPicked(i)}
+                  className={`btn min-h-11 px-4 text-base ${i === picked ? "btn-primary" : "btn-secondary"}`}
+                >
+                  {s.name}
+                </button>
+              ))}
+            </div>
+            <div className="grid min-h-80 grid-cols-2 gap-3">
+              <div className="rounded-control bg-domain-card p-2.5 sm:p-4">
+                <p className="t-sub text-center">You</p>
+                <p className="text-center">{part("customer-in", "security in the cloud")}</p>
+                {side(service.you)}
+              </div>
+              <div className="rounded-control bg-ground-3 p-2.5 sm:p-4">
+                <p className="t-sub text-center">AWS</p>
+                <p className="text-center">{part("aws-of", "security of the cloud")}</p>
+                {side(service.aws)}
+              </div>
+            </div>
+          </div>
+        );
+      }}
     </DiagramFigure>
   );
 }
