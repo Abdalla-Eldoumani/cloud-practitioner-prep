@@ -53,7 +53,7 @@ src/
   lib/           types, constants, scoring, exam building, progress, the
                  nanostores store, navigation index, and the review scheduler
   styles/        global.css: the Tailwind import and the design tokens
-scripts/         the verification gate (one tsx check per concern)
+scripts/         the checks, one script for each thing that can go wrong
 docs/            this guide plus contributing, security, code of conduct, changelog
 public/          static assets served as-is: favicon, robots.txt, _headers, og.png
 astro.config.mjs the site origin and the integrations (React, MDX, sitemap, PWA)
@@ -195,7 +195,7 @@ Four players ask questions, and all of them draw a question with the same parts
   answer after each question.
 - `ExamRoom` the mock exam, with a clock and a list to go back through.
 
-A few rules are load-bearing:
+A few rules hold everywhere:
 
 - Answer options shuffle per question instance, and scoring compares option ids,
   never positions or letters. An unfinished run, checkpoint, or exam restores the
@@ -232,8 +232,7 @@ Every AWS fact in a lesson, question, or explanation traces to an official AWS
 documentation URL and is verified against it before it ships. Lessons carry an
 `updated` date that records when their facts were last checked. The practice
 questions are original and test understanding; they are not copied exam items.
-This is the project's core promise, and the gate enforces parts of it
-mechanically (see below).
+The checks below catch part of what can go wrong here.
 
 ## SEO and structured data
 
@@ -270,7 +269,7 @@ Production responses carry a strict Content-Security-Policy, HSTS, `nosniff`,
 permissions policy (in `vercel.json`, mirrored in `public/_headers` for other
 hosts). See [SECURITY.md](./SECURITY.md).
 
-## The verification gate
+## The checks
 
 `scripts/` holds a focused check per concern, wired as npm scripts and run in CI:
 content, catalog, and coverage lints, the reference link checker, the diagram and
@@ -332,7 +331,7 @@ into a study site for a different exam is mostly a content exercise:
 3. Update the exam facts in `src/lib/constants` (`EXAM`, `DOMAINS`, and
    `DOMAIN_QUESTION_FLOORS`).
 4. Keep the content-integrity rules: original questions, every fact sourced, and
-   run the gate.
+   run the checks.
 
 The players, scoring, progress, and offline support carry over unchanged. The
 diagrams are about AWS and do not.
