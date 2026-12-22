@@ -1,6 +1,6 @@
 ---
 title: "Databases on AWS"
-description: "The managed database services the exam expects you to tell apart: RDS, Aurora, DynamoDB, ElastiCache, Redshift, Neptune, and DocumentDB, and when each one fits."
+description: "Which AWS database fits which data: RDS, Aurora, DynamoDB, ElastiCache, Redshift, Neptune, and DocumentDB. And Multi-AZ or read replicas."
 domain: 3
 order: 5
 services:
@@ -17,120 +17,72 @@ draft: false
 
 import Callout from "@/components/Callout.astro";
 
-AWS offers a database for each shape of data and each access pattern, and the
-exam asks you to match a scenario to the right one. You do not need to administer
-any of them for the exam. You need to know what each is for and the two splits
-that organize them: managed versus self-managed, and relational versus NoSQL.
+AWS has a database for each kind of data. For the exam you do not have to run any of them. You have
+to know which one fits.
 
-## Managed versus self-managed
+| What you have | The database |
+| --- | --- |
+| Tables that belong together, queried with SQL | Amazon RDS |
+| The same, on MySQL or PostgreSQL, with more speed and availability | Amazon Aurora |
+| Simple lookups by key, at very large scale | Amazon DynamoDB |
+| Data that is read all the time and should come from memory | Amazon ElastiCache |
+| Years of data for reports | Amazon Redshift |
+| Connections between people or things | Amazon Neptune |
+| A MongoDB application | Amazon DocumentDB |
 
-You can always run a database yourself on an EC2 instance. Then you own the
-operating system, the install, the patching, the backups, and the failover. A
-managed database hands that operational work to AWS. You still design the schema
-and write the queries; AWS provisions, configures, backs up, and patches the
-engine underneath. Less control, far less day-to-day toil. The services below are
-all managed, which is the point the exam keeps returning to.
+## Managed or self-managed
 
-## Relational versus NoSQL
+You can always install a database on an EC2 instance. Then the operating system, the patching, the
+backups, and the failover are your work. With a managed database, AWS does that part, and you design
+the tables and write the queries. All the services in this lesson are managed.
 
-A relational database stores data in tables with rows and columns and a fixed
-schema, and you query it with SQL. It suits data with clear relationships, such
-as orders tied to customers. NoSQL drops the rigid table model for flexible
-records that scale out easily and serve simple lookups very fast. Neither is
-better in the abstract; they fit different jobs.
+## Relational or NoSQL
+
+A relational database stores data in tables with a fixed schema, and you query it with SQL. It suits
+data with clear relationships, such as orders and the customers who placed them. A NoSQL database
+has a looser structure, scales out easily, and answers simple lookups very fast.
 
 ## Amazon RDS
 
-Amazon RDS is a managed relational database service. It runs several engines you
-may already know: PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2, and
-Aurora. AWS automates the undifferentiated work, provisioning, configuring,
-backing up, and patching, so you spend your time on the application rather than
-the server. Reach for RDS when a scenario needs a standard relational database
-without the chore of running one.
+RDS is a managed relational database. It runs PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2,
+and Aurora. AWS sets the database up, backs it up, and patches it.
 
-### Multi-AZ deployments and read replicas
+Two of its features sound alike.
 
-Two RDS features sound alike and answer different questions. A Multi-AZ
-deployment provisions a standby DB instance in a different Availability Zone and
-replicates the primary to it synchronously. If the primary fails, RDS fails over
-to the standby automatically, which protects the database against DB instance
-failure and Availability Zone disruption. That standby is for failover only; it
-does not serve read traffic. Read replicas do that job. A read replica is a
-read-only copy of a DB instance, and routing your application's read queries to
-one takes load off the primary and scales reads beyond the capacity of a single
-instance. Multi-AZ is availability, read replicas are read scaling, and a
-scenario usually tells you which it wants.
+- **Multi-AZ** keeps a standby copy in another Availability Zone and replicates to it synchronously,
+  so it is always up to date. If the primary fails, RDS switches to the standby automatically. The
+  standby does not answer queries while it waits.
+- **A read replica** is a read-only copy that does answer queries. You send reads to it so that the
+  primary has less to do.
+
+Multi-AZ keeps the database available. Read replicas let it serve more reads.
 
 ## Amazon Aurora
 
-Amazon Aurora is AWS's own relational database, available through RDS and
-compatible with both MySQL and PostgreSQL. Compatibility means existing tools and
-application code that target those engines generally work against Aurora. AWS
-builds it for high throughput and high availability with fault-tolerant,
-distributed storage. On the exam, Aurora is the answer when a question wants a
-MySQL- or PostgreSQL-compatible database with more performance and resilience
-than the standard engines.
-
-<Callout type="key" title="RDS engines and where Aurora sits">
-RDS runs PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2, and Aurora. Aurora
-is the AWS-built, MySQL- and PostgreSQL-compatible option inside that family,
-tuned for performance and availability.
-</Callout>
+Aurora is AWS's own relational database, and you use it through RDS. It is compatible with MySQL and
+PostgreSQL, so most tools and application code for those two work with it. AWS built it for high
+throughput and high availability.
 
 ## Amazon DynamoDB
 
-Amazon DynamoDB is a fully managed, serverless NoSQL key-value database. It
-delivers single-digit millisecond performance and scales to very large request
-volumes with no servers for you to manage. Serverless here means you do not pick
-or run instances; capacity follows demand. Choose DynamoDB when a scenario
-describes massive scale, simple key-based access, and a flexible record shape
-rather than complex relational queries. For an application serving several parts
-of the world, DynamoDB global tables replicate a table across the AWS Regions you
-choose, so every Region reads and writes locally and traffic can shift to another
-Region if one is interrupted.
+DynamoDB is a serverless NoSQL database of the key-value kind: you store an item under a key and
+look it up by that key. It answers in single-digit milliseconds, even at very large scale, and there
+are no servers to choose or run. Global tables copy a table to the Regions you pick. Each Region
+reads and writes locally, and traffic can move to another one if a Region has trouble.
 
 ## Amazon ElastiCache
 
-Amazon ElastiCache is a managed in-memory caching service compatible with Valkey,
-Memcached, and Redis OSS. It keeps frequently used data in memory so reads return
-in microseconds, which takes load off a slower backing database and speeds up
-applications. It also serves as a fast store for things like session data. When a
-question asks how to cut database load or shave latency on hot reads, ElastiCache
-is the cache layer that does it.
+ElastiCache is an in-memory cache. It keeps data you use often in memory, with Valkey, Memcached, or
+Redis OSS. Reads take microseconds, and the database behind it has less to do. It is also used for
+session data.
 
 ## Amazon Redshift
 
-Amazon Redshift is a cloud data warehouse for analytics. It runs SQL analytical
-queries across very large datasets, the kind of reporting and business
-intelligence work that scans huge volumes of historical data. That is a different
-job from RDS: RDS handles the live transactional traffic of an application, while
-Redshift answers analytical questions over data gathered for analysis. The exam
-leans on that contrast.
+Redshift is a data warehouse. It runs SQL over very large amounts of past data, for reports and
+business intelligence. An application's day-to-day traffic belongs in RDS.
 
-## Purpose-built: Neptune and DocumentDB
+## Amazon Neptune and Amazon DocumentDB
 
-Two more managed databases exist for data models the services above do not fit.
-Amazon Neptune is a graph database for highly connected data: it stores billions
-of relationships and queries them in milliseconds, which is what fraud detection,
-recommendation engines, knowledge graphs, and network security work need. Amazon
-DocumentDB (with MongoDB compatibility) is a managed document database that runs
-the same application code, drivers, and tools you already use with MongoDB, so a
-MongoDB workload moves to it without an application rewrite.
-
-<Callout type="note" title="Match the data job to the service">
-Standard relational, choose RDS. MySQL or PostgreSQL compatible with more
-performance, choose Aurora. Serverless NoSQL key-value at scale, choose DynamoDB.
-An in-memory cache to speed reads, choose ElastiCache. Analytics over a large
-warehouse, choose Redshift. Highly connected data and the relationships between
-entities, choose Neptune. A MongoDB-compatible document store, choose DocumentDB.
-</Callout>
-
-## What to take away
-
-Know that every service here is managed, so AWS handles the operational work.
-Place each one: RDS and Aurora are relational, DynamoDB is NoSQL, ElastiCache is
-an in-memory cache, Redshift is an analytics warehouse rather than a
-transactional store, Neptune is a graph database, and DocumentDB is a document
-database compatible with MongoDB. Keep the two RDS resilience features apart as
-well: Multi-AZ for failover, read replicas for read scaling. Matching the
-scenario to the service is what the exam tests.
+Neptune is a graph database, for data where the connections matter. It is used for fraud detection,
+recommendations, knowledge graphs, and network security. DocumentDB is a document database that is
+compatible with MongoDB, so a MongoDB application can move to it without a rewrite.
