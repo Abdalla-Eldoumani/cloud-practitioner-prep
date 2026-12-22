@@ -693,7 +693,8 @@ body[data-domain] {
     vertical-align: bottom;
   }
   .prose-lesson :where(tbody td) {
-    min-width: 8rem;
+    /* Three columns fit on a phone. */
+    min-width: 6.25rem;
     padding: 0.625rem 1rem 0.625rem 0;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
