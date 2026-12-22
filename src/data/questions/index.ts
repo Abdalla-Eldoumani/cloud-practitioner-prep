@@ -25,6 +25,7 @@ import { domain3Storage } from "./domain-3-storage";
 import { domain3FileDatabases } from "./domain-3-file-databases";
 import { domain3IntegrationMonitoring } from "./domain-3-integration-monitoring";
 import { domain3AimlAnalytics } from "./domain-3-aiml-analytics";
+import { domain3OtherServices } from "./domain-3-other-services";
 import { domain4 } from "./domain-4-billing-pricing-support";
 import { domain4Pricing } from "./domain-4-pricing";
 import { domain4CostTools } from "./domain-4-cost-tools";
@@ -58,6 +59,7 @@ export const ALL_QUESTIONS: Question[] = [
   ...domain3FileDatabases,
   ...domain3IntegrationMonitoring,
   ...domain3AimlAnalytics,
+  ...domain3OtherServices,
   ...domain4,
   ...domain4Pricing,
   ...domain4CostTools,
