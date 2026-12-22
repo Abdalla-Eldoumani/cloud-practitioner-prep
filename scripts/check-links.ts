@@ -98,7 +98,7 @@ async function main(): Promise<void> {
         if (!target || !samePath(url, target)) {
           failures.push({
             url: url.href,
-            reason: `redirect to a different path (${location ?? "no location"}) — review for a moved page`,
+            reason: `redirect to a different path (${location ?? "no location"}), so the page may have moved`,
           });
         }
         continue;
