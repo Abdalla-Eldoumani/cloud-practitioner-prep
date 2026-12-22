@@ -57,28 +57,16 @@ export default defineConfig({
         // the search index (the two .json files), so everything works offline.
         // Source maps and the sitemap are deliberately left out.
         globPatterns: ["**/*.{html,js,css,svg,woff2,json}"],
-        // Supplying manifestTransforms replaces the integration's default
-        // transform (the one that turns raw x/index.html paths into clean
-        // URLs), so this transform does both jobs itself: each built page is
-        // precached under the slashless URL every internal link uses AND under
-        // the trailing-slash spelling a bookmark or older external link may
-        // carry, so both work offline.
+        // Save each page under the address the links use. (Supplying a transform
+        // replaces the integration's own, which did this.) The 404 page stays off
+        // the list: the host sends it with an error status, and a single error
+        // keeps the worker from ever installing.
         manifestTransforms: [
-          (entries) => {
-            const manifest = entries.flatMap((e) => {
-              if (e.url === "index.html") return [{ ...e, url: "/" }];
-              if (e.url.endsWith("/index.html")) {
-                const base = e.url.slice(0, -"/index.html".length);
-                return [{ ...e, url: base }, { ...e, url: `${base}/` }];
-              }
-              if (e.url.endsWith(".html")) {
-                const base = e.url.slice(0, -".html".length);
-                return [{ ...e, url: base }, { ...e, url: `${base}/` }];
-              }
-              return [e];
-            });
-            return { manifest };
-          },
+          (entries) => ({
+            manifest: entries
+              .filter((e) => e.url !== "404.html")
+              .map((e) => ({ ...e, url: e.url.replace(/(^|\/)index\.html$/, "") || "/" })),
+          }),
         ],
         // No page here changes with its query string, so /catalog?q=... is
         // served from the same cached copy as /catalog.
