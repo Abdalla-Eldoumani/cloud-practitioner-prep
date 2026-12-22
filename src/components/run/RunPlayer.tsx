@@ -22,7 +22,7 @@ import { $progress, askAgain, dropRun, finishRun, noteAnswers, saveRun } from "@
 import type { Run, RunCard, RunSession } from "@/lib/types";
 import NextStep from "./NextStep";
 import SortBack from "./SortBack";
-import { Options, Rich, Stage, StageBar, Stem, Why, type Mark } from "./parts";
+import { Options, Rich, Stage, StageBar, Stem, Why, bringUp, type Mark } from "./parts";
 
 interface Props {
   run: Run;
@@ -43,6 +43,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
   const [over, setOver] = useState<"run" | "test" | "failed-test" | null>(null);
   const [motion, setMotion] = useState<"" | "flip" | "deal">("");
   const main = useRef<HTMLButtonElement>(null);
+  const reason = useRef<HTMLParagraphElement>(null);
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -118,6 +119,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
   // on" and a screen reader lands next to what is new.
   useEffect(() => {
     if (motion !== "" || answered) main.current?.focus({ preventScroll: true });
+    if (motion === "" && answered) bringUp(reason.current);
   }, [at, side, answered, motion]);
 
   useEffect(() => {
@@ -180,7 +182,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
         }}
       />
       <Stage>
-        <div className="stack" data-left={Math.min(2, steps.length - 1 - at)} style={{ "--under": "var(--domain-stage)" } as React.CSSProperties}>
+        <div className="stack" data-left={Math.min(2, steps.length - 1 - at)}>
           {front ? (
             <article key={`front-${at}`} className={`card ${motion}`}>
               <h1 className="card-title">{card.title}</h1>
@@ -224,6 +226,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
                         </p>
                         <Why
                           key={question.id}
+                          ref={reason}
                           question={question}
                           onGuess={right && !step.repeat ? () => askAgain(question.id) : undefined}
                         />
@@ -251,7 +254,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
           )}
         </div>
 
-        <div className="mt-8 -ml-3.5 flex items-center gap-1">
+        <div className="stage-foot">
           {at > 0 && (
             <button type="button" onClick={() => session && show(goTo(session, at - 1))} className="btn btn-quiet">
               Back
