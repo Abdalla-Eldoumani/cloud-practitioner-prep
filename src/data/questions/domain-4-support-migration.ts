@@ -444,7 +444,7 @@ export const domain4SupportMigration: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The AWS Health Dashboard, powered by AWS Health, gives ongoing visibility into the health of AWS services and your accounts, with personalized alerts and guidance about events and scheduled changes that affect your resources, and it requires no setup. CloudWatch Logs stores log data, CloudTrail records API activity, and Trusted Advisor recommends best-practice improvements rather than reporting AWS events that affect you.",
+      "The AWS Health Dashboard shows the health of AWS services and alerts you to events and scheduled changes that affect your own resources. CloudWatch Logs stores log data, CloudTrail records API activity, and Trusted Advisor recommends best-practice improvements rather than reporting AWS events that affect you.",
     reference: {
       label: "What is AWS Health?",
       url: "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
@@ -646,7 +646,7 @@ export const domain4SupportMigration: Question[] = [
     ],
     correct: ["c"],
     explanation:
-      "A system integrator plans and builds systems on AWS for its clients. An independent software vendor makes software products that run on AWS, a Technical Account Manager is an AWS employee who comes with the higher support plans, and a Marketplace buyer is simply a customer.",
+      "A system integrator plans and builds systems on AWS for its clients. An independent software vendor makes software products that run on AWS, a Technical Account Manager is an AWS employee who comes with the higher support plans, and somebody who buys on the Marketplace is a customer.",
     reference: {
       label: "AWS Partner Network",
       url: "https://aws.amazon.com/partners/",
