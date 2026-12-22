@@ -112,7 +112,7 @@ async function main(): Promise<void> {
   if (!existsSync(DIST_INDEX) || !manifestPath) {
     report.fail(
       "dist-present",
-      "dist/ not found or empty — run `npm run build` before `npm run check:pwa` (this gate asserts over the built output)",
+      "dist/ is missing or empty. Run `npm run build` first.",
     );
     report.print();
     process.exit(1);
@@ -225,7 +225,7 @@ async function main(): Promise<void> {
       if (!urls.some((u) => re.test(u))) {
         report.fail(
           "precache-covers",
-          `precache references no ${label} — that offline surface would be missing`,
+          `precache references no ${label}, so that would be missing offline`,
         );
       }
     }
@@ -242,7 +242,7 @@ async function main(): Promise<void> {
     if (!htmlByExtension && !htmlByDirectoryIndex) {
       report.fail(
         "precache-covers",
-        "precache references no HTML page (no .html url and no index.html directoryIndex over the route entries) — pages would be missing offline",
+        "precache references no HTML page (no .html url and no index.html directoryIndex over the route entries), so pages would be missing offline",
       );
     }
   }
@@ -267,7 +267,7 @@ async function main(): Promise<void> {
     if (/registerType:\s*['"]autoUpdate['"]/.test(configSource)) {
       report.fail(
         "register-type-prompt",
-        "astro.config.mjs sets registerType: 'autoUpdate' — a new deploy would reload a learner out of an in-progress timed exam",
+        "astro.config.mjs sets registerType: 'autoUpdate', so a new deploy would reload the page in the middle of an exam",
       );
     }
     if (!/cleanupOutdatedCaches/.test(configSource)) {
@@ -289,7 +289,7 @@ async function main(): Promise<void> {
     if (/clientsClaim/.test(swSource)) {
       report.fail(
         "register-type-prompt",
-        "dist/sw.js calls clientsClaim — that is autoUpdate's install-time take-over, not prompt mode",
+        "dist/sw.js calls clientsClaim, which takes over open pages without asking",
       );
     }
     if (!/cleanupOutdatedCaches/.test(swSource)) {
@@ -341,7 +341,7 @@ async function main(): Promise<void> {
   if (!manifestLinkRe.test(indexHtml)) {
     report.fail(
       "manifest-linked",
-      'dist/index.html has no <link rel="manifest"> — the app is not installable (the browser cannot discover the manifest)',
+      'dist/index.html has no <link rel="manifest">, so no browser would offer to install the app',
     );
   } else {
     const href = indexHtml
