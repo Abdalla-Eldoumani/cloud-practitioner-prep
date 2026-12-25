@@ -12,7 +12,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "easy",
     stem: "Which AWS Support plan is included for every AWS account at no additional charge?",
     options: [
       { id: "a", text: "Business Support+" },
@@ -34,7 +33,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "easy",
     stem: "A startup on the Basic Support plan hits an error in its application running on AWS and wants to open a technical support case with an AWS engineer. What must it do first?",
     options: [
       { id: "a", text: "Nothing, because Basic Support covers technical cases." },
@@ -56,7 +54,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "medium",
     stem: "If a company's booking site goes down, it wants an AWS engineer to respond in under 30 minutes. It wants to pay as little as possible for that. Which plan should it choose?",
     options: [
       { id: "a", text: "Basic Support" },
@@ -78,7 +75,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "medium",
     stem: "A payment company cannot be down for more than a few minutes. It wants AWS to watch its systems day and night and an incident engineer to respond within 5 minutes of a critical outage. Which plan fits?",
     options: [
       { id: "a", text: "Enterprise Support" },
@@ -100,7 +96,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "medium",
     stem: "What does Enterprise Support give a customer that Business Support+ does not?",
     options: [
       { id: "a", text: "A Technical Account Manager assigned to the customer" },
@@ -122,7 +117,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "Support case severity",
-    difficulty: "medium",
     stem: "A business-critical system is down at a company with Enterprise Support. How quickly does AWS aim to send its first response?",
     options: [
       { id: "a", text: "Within 15 minutes" },
@@ -144,7 +138,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "Support case severity",
-    difficulty: "hard",
     stem: "A customer reports that important functions of a production application are unavailable and the business is significantly impacted. They open a case at the production system down severity. What first-response time does AWS target for this severity?",
     options: [
       { id: "a", text: "24 hours" },
@@ -166,7 +159,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Support case severity",
-    difficulty: "hard",
     stem: "Match the intent: which TWO statements about AWS Support first-response time targets are correct? (Choose two.)",
     options: [
       { id: "a", text: "A general guidance case targets a first response within 24 hours." },
@@ -189,7 +181,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Health Dashboard",
-    difficulty: "medium",
     stem: "An operations team wants its own dashboard to read AWS events that affect its account, through an API. The account is on Basic Support. What does the team need?",
     options: [
       { id: "a", text: "Business Support+ or higher, to use the AWS Health API" },
@@ -211,7 +202,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Trusted Advisor",
-    difficulty: "easy",
     stem: "Which AWS service inspects an AWS environment and makes recommendations across categories such as cost optimization, performance, security, fault tolerance, service limits, and operational excellence?",
     options: [
       { id: "a", text: "AWS Trusted Advisor" },
@@ -233,7 +223,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS Trusted Advisor",
-    difficulty: "medium",
     stem: "Which TWO of the following are AWS Trusted Advisor check categories? (Choose two.)",
     options: [
       { id: "a", text: "Service limits" },
@@ -256,7 +245,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Trusted Advisor",
-    difficulty: "medium",
     stem: "A company on Basic Support sees only a few AWS Trusted Advisor checks and wants all of them, in all six categories. What does it have to do?",
     options: [
       { id: "a", text: "Move to Business Support+ or a higher plan." },
@@ -278,7 +266,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Trusted Advisor",
-    difficulty: "medium",
     stem: "A team wants Trusted Advisor to warn them when usage of a resource is approaching an AWS service quota so they can request an increase before hitting the ceiling. Which Trusted Advisor category covers this?",
     options: [
       { id: "a", text: "Cost optimization" },
@@ -300,7 +287,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS re:Post",
-    difficulty: "easy",
     stem: "An AWS user wants to ask a technical question and get crowd-sourced, expert-reviewed answers from a community of AWS customers, Partners, and employees, at no cost. Which AWS resource is designed for this?",
     options: [
       { id: "a", text: "AWS re:Post" },
@@ -322,7 +308,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Marketplace",
-    difficulty: "easy",
     stem: "A company wants to find, buy, and deploy third-party software, including SaaS products, and have the charges appear on its AWS bill. Which AWS offering provides this curated digital catalog?",
     options: [
       { id: "a", text: "AWS Marketplace" },
@@ -344,7 +329,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Partner Network",
-    difficulty: "medium",
     stem: "A business wants to engage an outside firm that has proven AWS expertise to help design and build its cloud solution. Which AWS program is the global community of such partners?",
     options: [
       { id: "a", text: "AWS Partner Network" },
@@ -366,7 +350,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "easy",
     stem: "An architect wants free, AWS-authored technical guides, reference architecture diagrams, and decision guides to deepen their understanding of designing on AWS. Which resource collection provides these?",
     options: [
       { id: "a", text: "AWS Whitepapers and Guides" },
@@ -388,7 +371,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS resources and help",
-    difficulty: "medium",
     stem: "Which TWO AWS resources are meant for learning and finding answers? (Choose two.)",
     options: [
       { id: "a", text: "AWS re:Post" },
@@ -411,7 +393,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS Support plans",
-    difficulty: "medium",
     stem: "Which TWO capabilities are available to all AWS customers, including those on the Basic Support plan? (Choose two.)",
     options: [
       { id: "a", text: "Opening account and billing support cases" },
@@ -434,7 +415,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Health Dashboard",
-    difficulty: "medium",
     stem: "A customer wants a personalized view of AWS events that affect their own resources and accounts, including scheduled changes and ongoing issues, with alerts and guidance. Which AWS service provides this?",
     options: [
       { id: "a", text: "AWS Health Dashboard" },
@@ -450,14 +430,12 @@ export const domain4SupportMigration: Question[] = [
       url: "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Health"],
   },
   {
     id: "d3-integ-27",
     domain: 4,
     type: "single",
     topic: "AWS Health Dashboard",
-    difficulty: "hard",
     stem: "An AWS service is reporting elevated error rates, and an operations engineer needs to know whether the disruption affects their specific account and resources, not just the general service status. Which view answers that?",
     options: [
       { id: "a", text: "The \"Your account health\" view of the AWS Health Dashboard" },
@@ -473,14 +451,12 @@ export const domain4SupportMigration: Question[] = [
       url: "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Health"],
   },
   {
     id: "d4-res-01",
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "easy",
     stem: "A company sees repeated break-in attempts on its website from an IP address that belongs to AWS. Who should it report this to?",
     options: [
       { id: "a", text: "AWS Professional Services" },
@@ -502,7 +478,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "medium",
     stem: "A large insurer wants to pay AWS's own consultants to help plan and carry out a two-year migration. Which team does this work?",
     options: [
       { id: "a", text: "AWS Trust and Safety" },
@@ -524,7 +499,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "medium",
     stem: "An architect wants detailed patterns, written by AWS experts, for modernizing an old application. Where is the best place to look?",
     options: [
       { id: "a", text: "AWS Prescriptive Guidance" },
@@ -546,7 +520,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "easy",
     stem: "A developer keeps hitting a common S3 permission error and wants to read an answer written by AWS itself. Where should they look first?",
     options: [
       { id: "a", text: "AWS Marketplace" },
@@ -568,7 +541,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "medium",
     stem: "A new customer would like to talk through the design of its first workload with someone at AWS before building anything. Which role does this?",
     options: [
       { id: "a", text: "A member of the Trust and Safety team" },
@@ -590,7 +562,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS resources and help",
-    difficulty: "easy",
     stem: "Where in the AWS console do you open a support case and follow its progress?",
     options: [
       { id: "a", text: "AWS Support Center" },
@@ -606,14 +577,12 @@ export const domain4SupportMigration: Question[] = [
       url: "https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html",
     },
     lastVerified: "2026-12-22",
-    services: ["AWS Support"],
   },
   {
     id: "d4-res-07",
     domain: 4,
     type: "multi",
     topic: "AWS Partner Network",
-    difficulty: "medium",
     stem: "Which TWO are benefits of being an AWS Partner? (Choose two.)",
     options: [
       { id: "a", text: "AWS services at no charge" },
@@ -636,7 +605,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Partner Network",
-    difficulty: "medium",
     stem: "A company wants another firm to design and build its AWS environment. Which kind of AWS Partner does this work?",
     options: [
       { id: "a", text: "An independent software vendor" },
@@ -658,7 +626,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Partner Network",
-    difficulty: "easy",
     stem: "What does an independent software vendor (ISV) in the AWS Partner Network do?",
     options: [
       { id: "a", text: "Makes software products that work with AWS" },
@@ -680,7 +647,6 @@ export const domain4SupportMigration: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS Marketplace",
-    difficulty: "medium",
     stem: "Besides buying software, which TWO things can a company do with AWS Marketplace? (Choose two.)",
     options: [
       { id: "a", text: "Open technical support cases" },
@@ -697,14 +663,12 @@ export const domain4SupportMigration: Question[] = [
       url: "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Marketplace"],
   },
   {
     id: "d4-res-11",
     domain: 4,
     type: "multi",
     topic: "AWS Support plans",
-    difficulty: "hard",
     stem: "Which TWO are included in AWS Unified Operations but not in Business Support+? (Choose two.)",
     options: [
       { id: "a", text: "The full set of Trusted Advisor checks" },
@@ -721,14 +685,12 @@ export const domain4SupportMigration: Question[] = [
       url: "https://aws.amazon.com/premiumsupport/plans/",
     },
     lastVerified: "2026-12-22",
-    services: ["AWS Support"],
   },
   {
     id: "d4-res-12",
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "easy",
     stem: "An older study guide describes a plan called AWS Developer Support. Which current plan do those customers move to?",
     options: [
       { id: "a", text: "Basic Support" },
@@ -744,6 +706,5 @@ export const domain4SupportMigration: Question[] = [
       url: "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
     },
     lastVerified: "2026-12-22",
-    services: ["AWS Support"],
   },
 ];
