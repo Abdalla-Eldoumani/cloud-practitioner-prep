@@ -14,34 +14,7 @@
 import { buildDrill, rankWeakTopics } from "../src/lib/exam";
 import { normalizeTopic } from "../src/lib/topics";
 import type { Question, TopicStat } from "../src/lib/types";
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log("\nPASS: the drill skews to weak topics, honors the seen threshold, and is never empty for a non-empty pool.");
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: drill behavior violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(`\n${total} violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
+import { Reporter } from "./content-lib";
 
 // Only the id and the topic matter here.
 function q(id: string, topic: string): Question {
@@ -74,7 +47,7 @@ function statsByKey(...entries: TopicStat[]): Record<string, TopicStat> {
 }
 
 function main(): void {
-  const report = new Reporter();
+  const report = new Reporter("weak-spot practice");
 
   // ---- skew: the order of the topics ----
   const rankStats = statsByKey(
@@ -180,8 +153,7 @@ function main(): void {
   }
 
   console.log("Drill behavior: exercised buildDrill / rankWeakTopics against synthetic stats and pools.");
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
