@@ -8,12 +8,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - 42 runs over seven days. A run is five to seven cards on one idea: read the front, answer the
-  back, and finish in five to eight minutes. Together they name every service on the exam's list.
+  back, and finish in five to nine minutes. Together they name every service on the exam's list.
 - A checkpoint at the end of days one to six: twelve questions with no feedback until you hand them
   in.
 - A clue for each of the 552 questions the runs ask: the words that decide it. The site highlights
   them once you have answered.
 - "I guessed. Ask me again another day", under a right answer.
+- After a wrong answer, the sentence that says why that one is wrong, with the part about it in bold.
+  For about one wrong option in eight there is no such sentence yet, and the whole explanation opens.
+- The month an answer was last checked against AWS, under every answer.
 - A lesson on developer, business, desktop, and IoT services, and sections on AWS Backup, Elastic
   Disaster Recovery, Transit Gateway, Directory Service, software licensing, rightsizing, the
   smaller governance tools, and where AWS publishes security information. The exam guide lists all
@@ -25,6 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `check:runs`, which checks the cards and plays through the runs. The coverage check now fails when
   a service on the exam's list is missing from the lessons or is never the subject of a question. It
   used to miss 22 of them.
+- `npm test`, which builds the site and runs every check that needs no network.
 
 ### Changed
 
@@ -65,12 +69,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   right that way. Now it is 33 percent, and chance is 25. On questions with two answers it went from
   35 percent to 12, and chance is 10. `lint:distractors` plays these guessing strategies against the
   bank and fails if one of them works.
+- 915 questions, down from 961. 57 asked what another one already asked, and 11 new ones are in.
+  `lint:content` fails when two questions have the same answer and much the same words.
+- The date on a question is the day somebody opened its AWS page. For 431 questions that is July,
+  because October only changed their wording.
+- The length of a run counts the questions you miss and see again. Most days come out above an hour.
+- A checkpoint with fewer than nine right names the run with the most misses first, and three at
+  most.
 - The guides in `docs/` are shorter.
 - Vite and the build tools under it are past two critical and four high security advisories. None of
   that code reaches the browser.
 
 ### Fixed
 
+- With the site open in two tabs, the second one wrote over what the first had saved.
+- A mock exam you walked away from put every question you never saw on the list of mistakes.
+- A mistake on a question that has since left the bank kept the home page on "First, 3 you missed".
+- The finish card says so when the browser saves nothing. It used to promise that misses come back.
 - The deployed site did not work offline. The offline worker saves every page when it installs, and
   the host answers one of them, the "not found" page, with an error, which stopped the whole
   install. Where it did install, choosing a service in the search box opened the home page, because
