@@ -219,27 +219,6 @@ export const domain4Pricing: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d4-pricing-11",
-    domain: 4,
-    type: "single",
-    topic: "EC2 purchase options",
-    stem: "A company must run software licensed per physical socket and per core, and the license terms require visibility into the underlying server's sockets and cores. Which EC2 purchase option lets it bring those existing licenses to dedicated physical hardware?",
-    options: [
-      { id: "a", text: "Dedicated Hosts" },
-      { id: "b", text: "Spot Instances" },
-      { id: "c", text: "On-Demand Instances on shared tenancy" },
-      { id: "d", text: "Reserved Instances on shared tenancy" },
-    ],
-    correct: ["a"],
-    explanation:
-      "An EC2 Dedicated Host is a physical server fully dedicated to your use, with visibility into sockets and physical cores and support for bringing your own per-socket, per-core, or per-VM licenses. Shared-tenancy On-Demand and Reserved Instances do not expose socket and core visibility, and Spot targets cheap interruptible compute, not licensing.",
-    reference: {
-      label: "Amazon EC2 Dedicated Hosts",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d4-pricing-12",
     domain: 4,
     type: "multi",
@@ -515,28 +494,6 @@ export const domain4Pricing: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d4-pricing-27",
-    domain: 4,
-    type: "multi",
-    topic: "EC2 purchase options",
-    stem: "A company is matching EC2 purchase options to needs. Which TWO pairings correctly match an option to a fitting scenario? (Choose two.)",
-    options: [
-      { id: "a", text: "Spot Instances for batch jobs that can be interrupted" },
-      { id: "b", text: "Dedicated Hosts for licenses tied to physical sockets or cores" },
-      { id: "c", text: "On-Demand Instances for the lowest price on steady 24/7 work" },
-      { id: "d", text: "Spot Instances for a production database that must stay up" },
-      { id: "e", text: "Reserved Instances for a job that runs once for two hours" },
-    ],
-    correct: ["a", "b"],
-    explanation:
-      "Spot fits interruptible, fault-tolerant batch work at the deepest discount, and Dedicated Hosts fit bringing per-socket or per-core licenses to dedicated hardware. On-Demand is not the cheapest for steady 24/7 use, Spot is wrong for a database that cannot be interrupted, and a long Reserved Instance commitment makes no sense for a one-time two-hour job.",
-    reference: {
-      label: "Amazon EC2 billing and purchasing options",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d4-pricing-28",
     domain: 4,
     type: "single",
@@ -643,90 +600,6 @@ export const domain4Pricing: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d3-ec2-22",
-    domain: 4,
-    type: "single",
-    topic: "Purchase options",
-    stem: "A team is launching a brand-new service and cannot predict how long it will run or how much capacity it needs. They want to start instances, pay by the second, and stop them anytime with no commitment. Which purchase option fits?",
-    options: [
-      { id: "a", text: "On-Demand Instances" },
-      { id: "b", text: "Standard Reserved Instances" },
-      { id: "c", text: "Spot Instances" },
-      { id: "d", text: "Dedicated Hosts" },
-    ],
-    correct: ["a"],
-    explanation:
-      "On-Demand Instances let you pay by the second for the instances you launch with no long-term commitment, which suits unpredictable or new workloads. Reserved Instances require a one or three year commitment, Spot can be interrupted, and Dedicated Hosts target licensing and compliance rather than uncommitted flexibility.",
-    reference: {
-      label: "Amazon EC2 billing and purchasing options",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-ec2-23",
-    domain: 4,
-    type: "single",
-    topic: "Purchase options",
-    stem: "A company runs a steady production application around the clock and is confident it will keep using the same instance type in the same Region for the next three years. It wants the largest discount in exchange for committing to that exact configuration. Which option fits best?",
-    options: [
-      { id: "a", text: "Reserved Instances" },
-      { id: "b", text: "On-Demand Instances" },
-      { id: "c", text: "Spot Instances" },
-      { id: "d", text: "On-Demand Capacity Reservations with no commitment" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Reserved Instances reduce cost in exchange for a commitment to a specific instance configuration, including instance type and Region, for a one or three year term, which suits steady, predictable usage. On-Demand carries no discount, Spot can be interrupted, and an uncommitted capacity reservation does not provide the committed-use discount.",
-    reference: {
-      label: "Amazon EC2 billing and purchasing options",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-ec2-24",
-    domain: 4,
-    type: "single",
-    topic: "Purchase options",
-    stem: "A nightly data-processing job runs across many workers in parallel, tolerates a worker disappearing, and can resume the work elsewhere. The team wants the deepest possible discount on that compute. Which option fits?",
-    options: [
-      { id: "a", text: "Spot Instances" },
-      { id: "b", text: "On-Demand Instances" },
-      { id: "c", text: "Reserved Instances" },
-      { id: "d", text: "Dedicated Hosts" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Spot Instances use spare EC2 capacity at a steep discount and are a cost-effective choice for flexible, interruptible work such as batch jobs and background processing. On-Demand and Reserved carry smaller or no discounts for interruptible work, and Dedicated Hosts target licensing and compliance, not cheapest interruptible compute.",
-    reference: {
-      label: "Spot Instances",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-ec2-25",
-    domain: 4,
-    type: "single",
-    topic: "Purchase options",
-    stem: "An engineer asks how much warning EC2 gives before reclaiming a Spot Instance when it needs the capacity back. What does AWS provide?",
-    options: [
-      { id: "a", text: "A Spot Instance interruption notice two minutes ahead." },
-      { id: "b", text: "A full 24-hour notice by email before reclamation." },
-      { id: "c", text: "No warning of any kind." },
-      { id: "d", text: "A ten-minute interruption notice before the instance stops." },
-    ],
-    correct: ["a"],
-    explanation:
-      "When EC2 needs the capacity back it interrupts the Spot Instance and provides a Spot Instance interruption notice giving a two-minute warning. AWS does not promise a 24-hour or a ten-minute notice, and it is not true that no warning of any kind is given.",
-    reference: {
-      label: "Spot Instances",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d3-ec2-26",
     domain: 4,
     type: "single",
@@ -744,27 +617,6 @@ export const domain4Pricing: Question[] = [
     reference: {
       label: "Spot Instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-ec2-27",
-    domain: 4,
-    type: "single",
-    topic: "Reserved Instances",
-    stem: "A team holds Reserved Instances but expects to change instance families partway through the term as the application evolves. Which Reserved Instance offering class can be exchanged for a different configuration, in exchange for a smaller discount?",
-    options: [
-      { id: "a", text: "Convertible Reserved Instances" },
-      { id: "b", text: "Standard Reserved Instances" },
-      { id: "c", text: "Spot Reserved Instances" },
-      { id: "d", text: "On-Demand Reserved Instances" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Convertible Reserved Instances can be exchanged during the term for another Convertible Reserved Instance with new attributes such as instance family or tenancy, at a lower discount than Standard. Standard Reserved Instances give the larger discount but cannot be exchanged, and Spot and On-Demand are not Reserved Instance offering classes.",
-    reference: {
-      label: "Types of Reserved Instances (offering classes)",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
     },
     lastVerified: "2026-07-29",
   },
@@ -787,48 +639,6 @@ export const domain4Pricing: Question[] = [
     reference: {
       label: "Types of Reserved Instances (offering classes)",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-ec2-29",
-    domain: 4,
-    type: "single",
-    topic: "Savings Plans",
-    stem: "A finance team can commit to a steady dollar-per-hour amount of compute spend but wants the freedom to change instance families and sizes, shift between Regions, and even move usage from EC2 to Fargate and Lambda without losing the discount. Which option matches this?",
-    options: [
-      { id: "a", text: "Compute Savings Plans" },
-      { id: "b", text: "EC2 Instance Savings Plans" },
-      { id: "c", text: "Standard Reserved Instances" },
-      { id: "d", text: "Spot Instances" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Compute Savings Plans apply automatically across instance family, size, Region, operating system, and tenancy, and also to Fargate and Lambda usage, in exchange for a dollar-per-hour commitment, offering the most flexibility. EC2 Instance Savings Plans lock to a specific family in a Region, Standard Reserved Instances lock to a configuration, and Spot offers no committed discount.",
-    reference: {
-      label: "Savings Plans types",
-      url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-ec2-30",
-    domain: 4,
-    type: "single",
-    topic: "Savings Plans",
-    stem: "An application is committed to a single EC2 instance family in one Region for the next year and is not expected to change. The team wants the lowest committed price and the highest savings, accepting that it is tied to that family. Which option fits?",
-    options: [
-      { id: "a", text: "EC2 Instance Savings Plans" },
-      { id: "b", text: "Compute Savings Plans" },
-      { id: "c", text: "On-Demand Instances" },
-      { id: "d", text: "Spot Instances" },
-    ],
-    correct: ["a"],
-    explanation:
-      "An EC2 Instance Savings Plan saves up to 72 percent for a commitment to one instance family in one Region. Compute Savings Plans trade some of that discount for broader flexibility, and On-Demand and Spot do not provide a committed savings rate.",
-    reference: {
-      label: "Savings Plans types",
-      url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
     },
     lastVerified: "2026-07-29",
   },
@@ -1041,28 +851,6 @@ export const domain4Pricing: Question[] = [
     correct: ["a"],
     explanation:
       "Data transferred into AWS from the internet is generally free, and data transferred out to the internet is charged once a monthly free allowance is used up. So it is not the other way around, the two directions do not share the same rate, and data going out is not free just because it is the first month.",
-    reference: {
-      label: "AWS Pricing overview",
-      url: "https://aws.amazon.com/pricing/",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-econ-32",
-    domain: 4,
-    type: "multi",
-    topic: "Cost drivers",
-    stem: "AWS bills for the resources a workload consumes. Which THREE of the following are billable usage dimensions on AWS? (Choose three.)",
-    options: [
-      { id: "a", text: "Compute" },
-      { id: "b", text: "Storage" },
-      { id: "c", text: "Outbound data transfer" },
-      { id: "d", text: "The number of users in your identity provider" },
-      { id: "e", text: "Inbound data transfer from the internet" },
-    ],
-    correct: ["a", "b", "c"],
-    explanation:
-      "AWS charges for the compute you run, the storage you use, and the data you transfer out. Services such as Amazon S3 and data transfer out are priced in tiers, so the more you use, the less you pay per gigabyte. Inbound data transfer from the internet is free of charge, and the number of users in an identity provider is not something AWS bills for.",
     reference: {
       label: "AWS Pricing overview",
       url: "https://aws.amazon.com/pricing/",
