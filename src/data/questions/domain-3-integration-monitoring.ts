@@ -43,7 +43,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-03",
@@ -64,7 +64,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-04",
@@ -86,7 +86,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-05",
@@ -107,7 +107,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Differences between Amazon SQS, Amazon MQ, and Amazon SNS",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-06",
@@ -150,7 +150,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Differences between Amazon SQS, Amazon MQ, and Amazon SNS",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-08",
@@ -192,7 +192,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Amazon SQS queue types",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-10",
@@ -213,7 +213,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-11",
@@ -298,7 +298,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-15",
@@ -384,7 +384,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is AWS X-Ray?",
       url: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-30",
@@ -447,7 +447,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-34",
@@ -469,7 +469,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-36",
@@ -491,7 +491,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-resil-31",
