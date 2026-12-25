@@ -25,7 +25,6 @@ function poolQuestion(id: string, domain: Domain, topic: string): Question {
     domain,
     type: "single",
     topic,
-    difficulty: "easy",
     stem: "",
     options: [],
     correct: [],
