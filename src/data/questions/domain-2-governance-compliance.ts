@@ -8,7 +8,6 @@ export const domain2GovernanceCompliance: Question[] = [
     domain: 2,
     type: "single",
     topic: "AWS Artifact",
-    difficulty: "easy",
     stem: "An auditor asks a company for AWS SOC 2 and PCI DSS reports to prove the cloud infrastructure is compliant. Which AWS service lets the company download these reports on demand at no cost?",
     options: [
       { id: "a", text: "AWS Artifact" },
@@ -24,14 +23,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Artifact"],
   },
   {
     id: "d2-gov-02",
     domain: 2,
     type: "multi",
     topic: "AWS Artifact",
-    difficulty: "medium",
     stem: "A compliance team is learning what AWS Artifact can do for them. Which TWO capabilities does AWS Artifact provide? (Choose two.)",
     options: [
       { id: "a", text: "Downloading AWS compliance reports" },
@@ -48,14 +45,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Artifact"],
   },
   {
     id: "d2-gov-03",
     domain: 2,
     type: "single",
     topic: "AWS Artifact",
-    difficulty: "medium",
     stem: "A healthcare startup that must comply with HIPAA needs to put a Business Associate Addendum (BAA) in place with AWS so it can legally process protected health information. Where does it review and accept that document?",
     options: [
       { id: "a", text: "In AWS Artifact" },
@@ -71,14 +66,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Artifact"],
   },
   {
     id: "d2-gov-04",
     domain: 2,
     type: "single",
     topic: "AWS compliance programs",
-    difficulty: "easy",
     stem: "Who performs the assessments behind AWS certifications and attestations such as SOC reports and ISO 27001 certification?",
     options: [
       { id: "a", text: "Independent outside auditors" },
@@ -100,7 +93,6 @@ export const domain2GovernanceCompliance: Question[] = [
     domain: 2,
     type: "multi",
     topic: "AWS compliance programs",
-    difficulty: "medium",
     stem: "A new cloud governance lead wants examples of compliance programs that AWS aligns with. Which THREE of the following are recognized AWS compliance programs or frameworks? (Choose three.)",
     options: [
       { id: "a", text: "PCI DSS" },
@@ -123,7 +115,6 @@ export const domain2GovernanceCompliance: Question[] = [
     domain: 2,
     type: "single",
     topic: "Compliance shared responsibility",
-    difficulty: "medium",
     stem: "Under the AWS Shared Responsibility Model, how is compliance shared between AWS and a customer?",
     options: [
       { id: "a", text: "AWS covers the cloud itself, and the customer covers what it builds there." },
@@ -145,7 +136,6 @@ export const domain2GovernanceCompliance: Question[] = [
     domain: 2,
     type: "single",
     topic: "Compliance shared responsibility",
-    difficulty: "hard",
     stem: "While documenting its own controls, a customer wants to know which AWS controls it can inherit rather than implement itself, and to read the supporting audit attestations. Which AWS resource is intended for retrieving those attestation documents?",
     options: [
       { id: "a", text: "AWS Artifact" },
@@ -161,14 +151,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Artifact"],
   },
   {
     id: "d2-gov-08",
     domain: 2,
     type: "single",
     topic: "AWS Config",
-    difficulty: "easy",
     stem: "An engineer wants to see how a security group's rules were configured last month and how that configuration has changed since. Which AWS service records the configuration of resources and tracks how it changes over time?",
     options: [
       { id: "a", text: "AWS Config" },
@@ -184,14 +172,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Config"],
   },
   {
     id: "d2-gov-09",
     domain: 2,
     type: "single",
     topic: "AWS Config",
-    difficulty: "medium",
     stem: "A security team wants AWS to automatically flag any S3 bucket whose configuration drifts out of compliance with a defined rule, such as requiring encryption. Which AWS Config feature evaluates resource settings against desired configurations?",
     options: [
       { id: "a", text: "AWS Config rules" },
@@ -207,14 +193,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Config"],
   },
   {
     id: "d2-gov-10",
     domain: 2,
     type: "single",
     topic: "Config vs CloudTrail",
-    difficulty: "hard",
     stem: "A reviewer needs two facts about one EC2 instance: what its configuration looked like on a specific past date, and which user changed it and when. Which pairing of services answers these questions?",
     options: [
       { id: "a", text: "AWS Config for the past configuration, and AWS CloudTrail for the change" },
@@ -235,14 +219,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Config", "AWS CloudTrail"],
   },
   {
     id: "d2-gov-11",
     domain: 2,
     type: "single",
     topic: "AWS CloudTrail",
-    difficulty: "easy",
     stem: "An investigator needs to know who deleted an Amazon S3 bucket, from which tool, and at what time. Which AWS service records the actions taken by users, roles, and services as events for auditing?",
     options: [
       { id: "a", text: "AWS CloudTrail" },
@@ -258,14 +240,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS CloudTrail"],
   },
   {
     id: "d2-gov-12",
     domain: 2,
     type: "multi",
     topic: "AWS CloudTrail",
-    difficulty: "medium",
     stem: "A new account owner is learning what CloudTrail Event history offers without any setup. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Event history is available automatically when you create your account." },
@@ -282,14 +262,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS CloudTrail"],
   },
   {
     id: "d2-gov-13",
     domain: 2,
     type: "single",
     topic: "AWS CloudTrail",
-    difficulty: "medium",
     stem: "A compliance requirement says API activity logs must be retained well beyond 90 days and delivered to durable storage for long-term archival and analysis. In CloudTrail, what should the team configure?",
     options: [
       { id: "a", text: "A trail that delivers events to an Amazon S3 bucket" },
@@ -305,14 +283,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS CloudTrail", "Amazon S3"],
   },
   {
     id: "d2-gov-14",
     domain: 2,
     type: "multi",
     topic: "Config vs CloudTrail",
-    difficulty: "hard",
     stem: "A study group is sorting facts into the right service. Which TWO statements correctly distinguish AWS Config from AWS CloudTrail? (Choose two.)",
     options: [
       { id: "a", text: "AWS Config tracks how resources are configured and whether that follows your rules." },
@@ -329,14 +305,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Config", "AWS CloudTrail"],
   },
   {
     id: "d2-gov-15",
     domain: 2,
     type: "single",
     topic: "AWS Organizations",
-    difficulty: "easy",
     stem: "A growing company now runs many separate AWS accounts and wants to manage and govern them centrally from one place, applying policies and grouping accounts. Which service is built for this?",
     options: [
       { id: "a", text: "AWS Organizations" },
@@ -352,14 +326,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-18",
     domain: 2,
     type: "single",
     topic: "Organizational units",
-    difficulty: "medium",
     stem: "A company manages many AWS accounts together. It wants its development accounts in one group and its production accounts in another, so it can apply different policies to each. What structure does it use?",
     options: [
       { id: "a", text: "Organizational units" },
@@ -375,14 +347,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-19",
     domain: 2,
     type: "single",
     topic: "Service control policies",
-    difficulty: "medium",
     stem: "A security architect wants a guardrail that defines the maximum permissions any IAM user or role in the member accounts of an organization can ever have, regardless of what those accounts grant themselves. Which feature does this?",
     options: [
       { id: "a", text: "Service control policies" },
@@ -398,14 +368,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-20",
     domain: 2,
     type: "single",
     topic: "Service control policies",
-    difficulty: "hard",
     stem: "A team attaches an SCP that allows a broad set of services to an OU, but a user in a member account still cannot perform any actions. What is the most likely explanation?",
     options: [
       { id: "a", text: "An SCP sets a limit and grants nothing, so an IAM policy is missing." },
@@ -421,14 +389,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-21",
     domain: 2,
     type: "multi",
     topic: "Service control policies",
-    difficulty: "hard",
     stem: "Which TWO statements about service control policies (SCPs) are accurate? (Choose two.)",
     options: [
       { id: "a", text: "An SCP sets a guardrail on the maximum permissions available to member accounts but does not itself grant any permissions." },
@@ -445,14 +411,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-22",
     domain: 2,
     type: "single",
     topic: "Service control policies",
-    difficulty: "hard",
     stem: "A company wants to prevent every member account in a particular OU from using any AWS Region outside its approved list, even if an account administrator grants broad permissions. Which approach enforces this organization-wide restriction?",
     options: [
       { id: "a", text: "Attach an SCP to the OU that denies unapproved Regions." },
@@ -468,14 +432,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-23",
     domain: 2,
     type: "single",
     topic: "Organizations auditing",
-    difficulty: "hard",
     stem: "A security team wants a single CloudTrail log of activity across every account in the organization that member accounts cannot turn off or modify. Which capability enables this?",
     options: [
       { id: "a", text: "Activating CloudTrail across accounts through AWS Organizations" },
@@ -491,14 +453,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations", "AWS CloudTrail"],
   },
   {
     id: "d2-gov-24",
     domain: 2,
     type: "single",
     topic: "AWS Control Tower",
-    difficulty: "easy",
     stem: "A company wants the easiest way to set up and govern a secure, compliant, multi-account AWS environment based on best practices, without assembling all the pieces by hand. Which service provides this?",
     options: [
       { id: "a", text: "AWS Control Tower" },
@@ -514,14 +474,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Control Tower"],
   },
   {
     id: "d2-gov-25",
     domain: 2,
     type: "single",
     topic: "AWS Control Tower",
-    difficulty: "medium",
     stem: "When AWS Control Tower sets up the well-architected, multi-account environment that holds all of an organization's OUs, accounts, and resources subject to governance, what is that environment called?",
     options: [
       { id: "a", text: "A landing zone" },
@@ -537,14 +495,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Control Tower"],
   },
   {
     id: "d2-gov-26",
     domain: 2,
     type: "single",
     topic: "AWS Control Tower",
-    difficulty: "medium",
     stem: "In AWS Control Tower, what is a control (sometimes called a guardrail)?",
     options: [
       { id: "a", text: "A high-level rule that provides ongoing governance" },
@@ -560,14 +516,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Control Tower"],
   },
   {
     id: "d2-gov-27",
     domain: 2,
     type: "single",
     topic: "AWS Control Tower",
-    difficulty: "hard",
     stem: "AWS Control Tower does not reinvent multi-account management; it orchestrates existing AWS services to build and govern the environment. Which set of services does it build on?",
     options: [
       { id: "a", text: "AWS Organizations, AWS Service Catalog, and AWS IAM Identity Center" },
@@ -583,14 +537,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Control Tower", "AWS Organizations"],
   },
   {
     id: "d2-gov-28",
     domain: 2,
     type: "single",
     topic: "Account isolation",
-    difficulty: "medium",
     stem: "A company wants to keep its production workload fully separated from its experimental sandbox so that activity, costs, and permissions in one cannot reach the other. Which approach gives the strongest isolation boundary?",
     options: [
       { id: "a", text: "Run them in separate AWS accounts within an organization" },
@@ -606,14 +558,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-29",
     domain: 2,
     type: "multi",
     topic: "Account isolation",
-    difficulty: "hard",
     stem: "A platform team is justifying a multi-account strategy for limiting the blast radius of a compromise. Which TWO statements reflect how AWS treats the account boundary? (Choose two.)",
     options: [
       { id: "a", text: "An account is a natural boundary for permissions and costs." },
@@ -630,14 +580,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-30",
     domain: 2,
     type: "single",
     topic: "AWS Artifact",
-    difficulty: "medium",
     stem: "A regulator asks a company to prove three things: that AWS holds current PCI DSS attestation, that the company can show who changed a resource and when, and that resource configurations are continuously checked against rules. Which service primarily satisfies the first request?",
     options: [
       { id: "a", text: "AWS Artifact" },
@@ -653,14 +601,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Artifact"],
   },
   {
     id: "d2-gov-31",
     domain: 2,
     type: "single",
     topic: "AWS Config",
-    difficulty: "medium",
     stem: "An auditor asks how a set of resources was set up six months ago and whether it followed company policy at the time. Which AWS Config use case is this?",
     options: [
       { id: "a", text: "Auditing past configurations" },
@@ -676,14 +622,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Config"],
   },
   {
     id: "d2-gov-32",
     domain: 2,
     type: "single",
     topic: "AWS CloudTrail",
-    difficulty: "hard",
     stem: "A security analyst describes CloudTrail's core purpose to a colleague. Which description is most accurate?",
     options: [
       { id: "a", text: "It records account activity as events for auditing." },
@@ -699,14 +643,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS CloudTrail"],
   },
   {
     id: "d2-gov-34",
     domain: 2,
     type: "single",
     topic: "AWS Artifact",
-    difficulty: "hard",
     stem: "A multi-account company subject to HIPAA wants a single BAA with AWS to cover all current and future accounts in its organization rather than accepting one per account. How does AWS Artifact support this?",
     options: [
       { id: "a", text: "With AWS Organizations, it accepts the BAA for all accounts, including future members." },
@@ -722,14 +664,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Artifact", "AWS Organizations"],
   },
   {
     id: "d2-gov-35",
     domain: 2,
     type: "multi",
     topic: "Governance service selection",
-    difficulty: "hard",
     stem: "A governance team is matching each need to the right AWS service. Which TWO pairings are correct? (Choose two.)",
     options: [
       { id: "a", text: "Need a record of who made an API call and when, for audit: AWS CloudTrail" },
@@ -746,14 +686,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS CloudTrail", "AWS Config"],
   },
   {
     id: "d2-gov-36",
     domain: 2,
     type: "single",
     topic: "AWS Organizations",
-    difficulty: "hard",
     stem: "A platform team has a rule: nobody in a member account may turn off audit logging, not even that account's administrator. Which tool enforces this across all of the accounts?",
     options: [
       { id: "a", text: "An SCP that denies those actions" },
@@ -769,14 +707,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations", "AWS CloudTrail"],
   },
   {
     id: "d2-gov-40",
     domain: 2,
     type: "single",
     topic: "Governance service selection",
-    difficulty: "medium",
     stem: "A company wants employees to launch servers and databases themselves, but only from setups that its IT team has checked and approved. Which service fits?",
     options: [
       { id: "a", text: "AWS Marketplace" },
@@ -792,14 +728,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Service Catalog"],
   },
   {
     id: "d2-gov-41",
     domain: 2,
     type: "single",
     topic: "Governance service selection",
-    difficulty: "medium",
     stem: "A central network team has created subnets that three other accounts in the same organization should use as well. It does not want to build copies in each account. Which service fits?",
     options: [
       { id: "a", text: "AWS IAM Identity Center" },
@@ -815,14 +749,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
     },
     lastVerified: "2026-12-22",
-    services: ["RAM"],
   },
   {
     id: "d2-gov-42",
     domain: 2,
     type: "single",
     topic: "Federation",
-    difficulty: "medium",
     stem: "A company's Windows servers rely on Microsoft Active Directory. After moving to AWS it wants AWS to run the directory for it, so staff can keep signing in as they do today. Which service provides this?",
     options: [
       { id: "a", text: "AWS Directory Service" },
@@ -838,14 +770,12 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Directory Service"],
   },
   {
     id: "d2-gov-43",
     domain: 2,
     type: "single",
     topic: "Security information sources",
-    difficulty: "easy",
     stem: "Where does AWS publish security announcements and how-to articles for anyone to read?",
     options: [
       { id: "a", text: "AWS Security Hub" },
@@ -867,7 +797,6 @@ export const domain2GovernanceCompliance: Question[] = [
     domain: 2,
     type: "multi",
     topic: "Security information sources",
-    difficulty: "medium",
     stem: "Which TWO are places the exam guide names for finding AWS security information? (Choose two.)",
     options: [
       { id: "a", text: "Amazon Macie" },
@@ -890,7 +819,6 @@ export const domain2GovernanceCompliance: Question[] = [
     domain: 2,
     type: "single",
     topic: "Security information sources",
-    difficulty: "easy",
     stem: "A company wants to keep using a firewall product from a security vendor it knows, and to pay for it on its AWS bill. Where should it look?",
     options: [
       { id: "a", text: "AWS Firewall Manager" },
@@ -906,6 +834,5 @@ export const domain2GovernanceCompliance: Question[] = [
       url: "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Marketplace"],
   },
 ];
