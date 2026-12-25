@@ -17,6 +17,22 @@ export function isAnswerCorrect(question: Question, selected: string[]): boolean
   return selected.every((id) => want.has(id));
 }
 
+// The questions somebody answered, marked. A blank costs a mark on the score, but it is no
+// mistake to go over.
+export function markAnswered(
+  questions: readonly Question[],
+  answers: Readonly<Record<string, string[]>>,
+) {
+  return questions
+    .filter((q) => answers[q.id]?.length > 0)
+    .map((q) => ({
+      questionId: q.id,
+      topic: q.topic,
+      domain: q.domain,
+      correct: isAnswerCorrect(q, answers[q.id]),
+    }));
+}
+
 // A study signal, not the AWS scaled score.
 export function readinessFromPercent(percent: number): Readiness {
   if (percent < 60) return "not-ready";
