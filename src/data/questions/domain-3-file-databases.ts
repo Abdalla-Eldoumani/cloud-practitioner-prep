@@ -6,7 +6,6 @@ export const domain3FileDatabases: Question[] = [
     domain: 3,
     type: "single",
     topic: "File storage selection",
-    difficulty: "easy",
     stem: "Several Linux EC2 instances in an Auto Scaling group need to read and write the same set of files at the same time through a shared file system that grows and shrinks automatically as files are added and removed. Which service fits?",
     options: [
       { id: "a", text: "Amazon EFS" },
@@ -22,14 +21,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EFS", "EC2"],
   },
   {
     id: "d3-db-02",
     domain: 3,
     type: "single",
     topic: "Amazon EFS",
-    difficulty: "medium",
     stem: "Which protocol does Amazon EFS use so that existing Linux applications and tools can work with it without modification?",
     options: [
       { id: "a", text: "The Network File System (NFS) protocol" },
@@ -45,14 +42,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EFS"],
   },
   {
     id: "d3-db-03",
     domain: 3,
     type: "single",
     topic: "Amazon EFS",
-    difficulty: "hard",
     stem: "A team running a fleet of Microsoft Windows EC2 instances wants a managed shared file system they can mount from those Windows servers. Why is Amazon EFS the wrong choice here?",
     options: [
       { id: "a", text: "Amazon EFS is not supported on Windows-based Amazon EC2 instances." },
@@ -68,14 +63,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EFS", "FSx"],
   },
   {
     id: "d3-db-04",
     domain: 3,
     type: "single",
     topic: "Amazon FSx for Windows File Server",
-    difficulty: "medium",
     stem: "A company is moving Windows-based business applications to AWS and needs fully managed Windows file shares that use the SMB protocol and authenticate users with Microsoft Active Directory. Which service should it use?",
     options: [
       { id: "a", text: "Amazon FSx for Windows File Server" },
@@ -91,14 +84,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
     },
     lastVerified: "2026-10-03",
-    services: ["FSx"],
   },
   {
     id: "d3-db-06",
     domain: 3,
     type: "single",
     topic: "Amazon FSx for NetApp ONTAP",
-    difficulty: "hard",
     stem: "An enterprise reaches the same storage from Windows over SMB, from Linux over NFS, and from its database servers over iSCSI. It wants one AWS file service that speaks all three. Which fits?",
     options: [
       { id: "a", text: "Amazon FSx for NetApp ONTAP" },
@@ -114,14 +105,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/fsx/netapp-ontap/",
     },
     lastVerified: "2026-10-03",
-    services: ["FSx"],
   },
   {
     id: "d3-db-07",
     domain: 3,
     type: "multi",
     topic: "Amazon FSx file systems",
-    difficulty: "hard",
     stem: "Amazon FSx provides several fully managed file systems, each built on a different underlying technology. Which TWO of the following are valid Amazon FSx file system types? (Choose two.)",
     options: [
       { id: "a", text: "Amazon FSx for Windows File Server" },
@@ -143,14 +132,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/fsx/",
     },
     lastVerified: "2026-07-29",
-    services: ["FSx"],
   },
   {
     id: "d3-db-08",
     domain: 3,
     type: "single",
     topic: "EFS vs FSx",
-    difficulty: "medium",
     stem: "A team needs to decide between Amazon EFS and Amazon FSx for Windows File Server for a shared file system. Which statement correctly distinguishes them?",
     options: [
       { id: "a", text: "EFS serves Linux over NFS, and FSx serves Windows over SMB." },
@@ -171,14 +158,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EFS", "FSx"],
   },
   {
     id: "d3-db-09",
     domain: 3,
     type: "single",
     topic: "AWS Storage Gateway",
-    difficulty: "medium",
     stem: "An on-premises application needs low-latency local access to its working data set while also storing data in AWS, giving it access to virtually unlimited cloud storage. Which service connects the on-premises environment to AWS storage in this hybrid way?",
     options: [
       { id: "a", text: "AWS Storage Gateway" },
@@ -194,14 +179,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/storagegateway/",
     },
     lastVerified: "2026-07-29",
-    services: ["Storage Gateway"],
   },
   {
     id: "d3-db-12",
     domain: 3,
     type: "single",
     topic: "Hybrid and transfer services",
-    difficulty: "hard",
     stem: "A retailer will keep an application running in its own building for years. The application needs steady access to files stored in AWS, using the file protocols it already speaks. Which service fits this need?",
     options: [
       { id: "a", text: "AWS Storage Gateway" },
@@ -217,14 +200,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/storagegateway/",
     },
     lastVerified: "2026-12-22",
-    services: ["Storage Gateway", "Snow Family"],
   },
   {
     id: "d3-db-13",
     domain: 3,
     type: "single",
     topic: "Relational vs NoSQL",
-    difficulty: "easy",
     stem: "An application uses structured data with a fixed schema across related tables and relies on SQL joins and transactions. Which category of AWS database is designed for this kind of workload?",
     options: [
       { id: "a", text: "A relational database such as Amazon RDS" },
@@ -240,14 +221,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/",
     },
     lastVerified: "2026-07-29",
-    services: ["RDS"],
   },
   {
     id: "d3-db-14",
     domain: 3,
     type: "multi",
     topic: "Amazon RDS engines",
-    difficulty: "medium",
     stem: "A team is choosing a database engine to run on Amazon RDS. Which TWO of the following are relational database engines that Amazon RDS supports? (Choose two.)",
     options: [
       { id: "a", text: "PostgreSQL" },
@@ -264,14 +243,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d3-db-15",
     domain: 3,
     type: "single",
     topic: "Managed vs self-managed",
-    difficulty: "medium",
     stem: "A company currently runs a MySQL database on a self-managed EC2 instance and handles its own patching, backups, and failover. It wants AWS to take over those undifferentiated tasks while it keeps using MySQL. Which service should it move to?",
     options: [
       { id: "a", text: "Amazon RDS for MySQL" },
@@ -287,14 +264,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS", "EC2"],
   },
   {
     id: "d3-db-16",
     domain: 3,
     type: "multi",
     topic: "RDS Multi-AZ",
-    difficulty: "medium",
     stem: "A production RDS database must stay available if its Availability Zone fails, with AWS automatically failing over to a standby copy. Which TWO statements about an RDS Multi-AZ deployment are correct? (Choose two.)",
     options: [
       { id: "a", text: "It maintains a standby DB instance in a different Availability Zone." },
@@ -311,14 +286,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d3-db-17",
     domain: 3,
     type: "single",
     topic: "RDS read replicas",
-    difficulty: "medium",
     stem: "A reporting-heavy application sends many read-only queries to an RDS database and is overloading the primary instance. The team wants to offload that read traffic and scale reads beyond a single instance. Which RDS feature is the right fit?",
     options: [
       { id: "a", text: "Read replicas" },
@@ -334,14 +307,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d3-db-18",
     domain: 3,
     type: "multi",
     topic: "RDS Multi-AZ vs read replicas",
-    difficulty: "hard",
     stem: "A team is comparing RDS Multi-AZ deployments with RDS read replicas. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Multi-AZ deployments are primarily for high availability and automatic failover." },
@@ -358,14 +329,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d3-db-19",
     domain: 3,
     type: "single",
     topic: "RDS automated backups",
-    difficulty: "easy",
     stem: "Which statement about Amazon RDS automated backups is accurate?",
     options: [
       { id: "a", text: "RDS takes them for you, without any scripts of your own." },
@@ -381,14 +350,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d3-db-20",
     domain: 3,
     type: "single",
     topic: "Amazon Aurora",
-    difficulty: "medium",
     stem: "A company wants a relational database that AWS built for the cloud, is compatible with MySQL and PostgreSQL, and offers higher throughput than those standard engines with high availability. Which service should it choose?",
     options: [
       { id: "a", text: "Amazon Aurora" },
@@ -404,14 +371,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/aurora/",
     },
     lastVerified: "2026-07-29",
-    services: ["Aurora"],
   },
   {
     id: "d3-db-21",
     domain: 3,
     type: "single",
     topic: "Aurora compatibility",
-    difficulty: "medium",
     stem: "A developer has an existing application written for PostgreSQL and wants to move it to Amazon Aurora with minimal changes while gaining cloud-built performance and availability. Which statement about Aurora is correct?",
     options: [
       { id: "a", text: "Aurora is compatible with PostgreSQL and MySQL." },
@@ -427,14 +392,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/aurora/",
     },
     lastVerified: "2026-10-03",
-    services: ["Aurora"],
   },
   {
     id: "d3-db-22",
     domain: 3,
     type: "multi",
     topic: "Amazon DynamoDB",
-    difficulty: "easy",
     stem: "A team is evaluating Amazon DynamoDB for a mobile app backend. Which TWO statements correctly describe Amazon DynamoDB? (Choose two.)",
     options: [
       { id: "a", text: "It is a serverless, fully managed NoSQL database with no servers to provision or manage." },
@@ -451,14 +414,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["DynamoDB"],
   },
   {
     id: "d3-db-23",
     domain: 3,
     type: "single",
     topic: "DynamoDB characteristics",
-    difficulty: "hard",
     stem: "A developer migrating from a relational database to Amazon DynamoDB expects to keep using SQL JOIN operations across tables. What should the developer understand about DynamoDB?",
     options: [
       { id: "a", text: "DynamoDB has no JOIN, so the data has to be modeled differently." },
@@ -474,14 +435,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["DynamoDB"],
   },
   {
     id: "d3-db-24",
     domain: 3,
     type: "single",
     topic: "Relational vs NoSQL selection",
-    difficulty: "hard",
     stem: "A gaming backend stores player session data and leaderboards and needs consistent single-digit millisecond performance whether it has thousands or hundreds of millions of users, with no database servers to manage. Which database best fits?",
     options: [
       { id: "a", text: "Amazon DynamoDB" },
@@ -497,14 +456,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["DynamoDB"],
   },
   {
     id: "d3-db-25",
     domain: 3,
     type: "single",
     topic: "Amazon ElastiCache",
-    difficulty: "medium",
     stem: "A web application repeatedly reads the same data from its database and the team wants to cut latency by serving those reads from an in-memory cache instead of hitting the database every time. Which AWS service is a fully managed in-memory caching service?",
     options: [
       { id: "a", text: "Amazon ElastiCache" },
@@ -520,14 +477,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/elasticache/",
     },
     lastVerified: "2026-10-03",
-    services: ["ElastiCache"],
   },
   {
     id: "d3-db-26",
     domain: 3,
     type: "multi",
     topic: "ElastiCache engines",
-    difficulty: "medium",
     stem: "Amazon ElastiCache offers compatibility with several open source in-memory engines. Which TWO of the following are engines that ElastiCache supports? (Choose two.)",
     options: [
       { id: "a", text: "Memcached" },
@@ -544,14 +499,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/elasticache/",
     },
     lastVerified: "2026-07-29",
-    services: ["ElastiCache"],
   },
   {
     id: "d3-db-27",
     domain: 3,
     type: "multi",
     topic: "Cache vs database",
-    difficulty: "hard",
     stem: "A team wants to reduce read latency on a busy application without replacing its primary database. Which TWO statements correctly describe how Amazon ElastiCache relates to a primary database such as Amazon RDS? (Choose two.)",
     options: [
       { id: "a", text: "ElastiCache is an in-memory cache that speeds up repeated reads." },
@@ -568,14 +521,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/elasticache/",
     },
     lastVerified: "2026-10-03",
-    services: ["ElastiCache", "RDS"],
   },
   {
     id: "d3-db-28",
     domain: 3,
     type: "single",
     topic: "Amazon Neptune",
-    difficulty: "medium",
     stem: "An application needs to store and query highly connected data and the relationships between entities, such as a fraud-detection graph linking people, accounts, and transactions. Which purpose-built AWS database fits?",
     options: [
       { id: "a", text: "Amazon Neptune" },
@@ -591,14 +542,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/neptune/",
     },
     lastVerified: "2026-07-29",
-    services: ["Neptune"],
   },
   {
     id: "d3-db-29",
     domain: 3,
     type: "single",
     topic: "Amazon DocumentDB",
-    difficulty: "medium",
     stem: "A team runs a MongoDB workload and wants a fully managed, MongoDB-compatible document database on AWS so it can migrate with little or no application code change. Which service fits?",
     options: [
       { id: "a", text: "Amazon DocumentDB" },
@@ -614,14 +563,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/documentdb/",
     },
     lastVerified: "2026-07-29",
-    services: ["DocumentDB"],
   },
   {
     id: "d3-db-30",
     domain: 3,
     type: "multi",
     topic: "Purpose-built databases",
-    difficulty: "hard",
     stem: "AWS offers purpose-built databases for different data models. Which TWO of the following pairings correctly match a service to its data model? (Choose two.)",
     options: [
       { id: "a", text: "Amazon Neptune is a graph database for highly connected data." },
@@ -638,14 +585,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/neptune/",
     },
     lastVerified: "2026-07-29",
-    services: ["Neptune", "DocumentDB", "DynamoDB", "ElastiCache", "RDS"],
   },
   {
     id: "d3-db-31",
     domain: 3,
     type: "multi",
     topic: "Relational vs NoSQL",
-    difficulty: "easy",
     stem: "Which TWO of the following correctly match a database type to an AWS service? (Choose two.)",
     options: [
       { id: "a", text: "Relational database: Amazon RDS" },
@@ -667,14 +612,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/",
     },
     lastVerified: "2026-07-29",
-    services: ["RDS", "DynamoDB"],
   },
   {
     id: "d3-db-32",
     domain: 3,
     type: "single",
     topic: "DynamoDB global tables",
-    difficulty: "hard",
     stem: "An application must serve users in several AWS Regions with fast local reads and writes and stay available even if one Region has problems. Which DynamoDB capability provides multi-Region, multi-active replication of a table?",
     options: [
       { id: "a", text: "DynamoDB global tables" },
@@ -690,14 +633,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["DynamoDB"],
   },
   {
     id: "d3-db-33",
     domain: 3,
     type: "single",
     topic: "Database vs file vs object",
-    difficulty: "medium",
     stem: "A team needs a shared file system that many Linux EC2 instances can mount concurrently. A teammate suggests using Amazon DynamoDB instead. Why is DynamoDB not the right fit for this requirement?",
     options: [
       { id: "a", text: "DynamoDB is a database and has no files to mount." },
@@ -713,14 +654,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
     lastVerified: "2026-10-03",
-    services: ["DynamoDB", "EFS"],
   },
   {
     id: "d3-db-34",
     domain: 3,
     type: "multi",
     topic: "Managed database value",
-    difficulty: "easy",
     stem: "A team is moving from a self-managed database on EC2 to a managed database service such as Amazon RDS or Amazon DynamoDB. Which TWO of the following are benefits of the managed service? (Choose two.)",
     options: [
       { id: "a", text: "AWS handles undifferentiated tasks such as provisioning and patching." },
@@ -737,14 +676,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/rds/",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS", "DynamoDB"],
   },
   {
     id: "d3-db-35",
     domain: 3,
     type: "single",
     topic: "Analytics vs operational database",
-    difficulty: "hard",
     stem: "A company needs to run complex analytic queries and business intelligence reporting across very large historical datasets. Which AWS service is purpose-built for this, rather than for low-latency transactional reads and writes?",
     options: [
       { id: "a", text: "Amazon Redshift" },
@@ -760,14 +697,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/redshift/",
     },
     lastVerified: "2026-07-29",
-    services: ["Redshift"],
   },
   {
     id: "d3-db-37",
     domain: 3,
     type: "multi",
     topic: "Service selection",
-    difficulty: "hard",
     stem: "A solutions team is mapping requirements to AWS data services. Which TWO pairings correctly match a requirement to a fitting service? (Choose two.)",
     options: [
       { id: "a", text: "A shared NFS file system for many Linux instances: Amazon EFS" },
@@ -784,14 +719,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EFS", "ElastiCache", "RDS", "Neptune", "Snow Family"],
   },
   {
     id: "d3-db-38",
     domain: 3,
     type: "single",
     topic: "Database selection",
-    difficulty: "medium",
     stem: "A startup is choosing between Amazon RDS and Amazon DynamoDB for a new application that has a flexible, evolving data structure, expects very high request rates, and wants no servers to manage. Which choice and reason are correct?",
     options: [
       { id: "a", text: "Amazon DynamoDB, because it is a serverless NoSQL database." },
@@ -807,14 +740,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["DynamoDB", "RDS"],
   },
   {
     id: "d1-resil-16",
     domain: 3,
     type: "single",
     topic: "Multi-AZ databases",
-    difficulty: "medium",
     stem: "A team needs its Amazon RDS database to stay available if the primary instance or its Availability Zone has a problem. Which RDS feature is designed for that?",
     options: [
       { id: "a", text: "A Multi-AZ deployment with a standby in another zone." },
@@ -830,14 +761,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d1-resil-17",
     domain: 3,
     type: "single",
     topic: "Multi-AZ databases",
-    difficulty: "hard",
     stem: "In an Amazon RDS Multi-AZ DB instance deployment, how is data kept on the standby, and what is the standby used for during normal operation?",
     options: [
       { id: "a", text: "Data is copied synchronously, and the standby waits for a failover." },
@@ -853,14 +782,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d1-resil-35",
     domain: 3,
     type: "multi",
     topic: "Multi-AZ databases",
-    difficulty: "hard",
     stem: "Which TWO statements about an Amazon RDS Multi-AZ DB instance deployment are correct? (Choose two.)",
     options: [
       { id: "a", text: "It keeps a standby in a different Availability Zone for failover." },
@@ -877,14 +804,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d3-db-39",
     domain: 3,
     type: "single",
     topic: "Storage types",
-    difficulty: "medium",
     stem: "A workload has two storage needs. One EC2 instance needs a volume it can format and use the way it would use a hard drive attached to the computer, and a fleet of Linux instances needs one file system that all of them mount at the same time. Which pairing meets both needs?",
     options: [
       { id: "a", text: "Amazon EBS for the single instance's volume, and Amazon EFS for the shared file system" },
@@ -900,14 +825,12 @@ export const domain3FileDatabases: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EBS", "EFS"],
   },
   {
     id: "d3-db-40",
     domain: 3,
     type: "single",
     topic: "Amazon FSx file systems",
-    difficulty: "hard",
     stem: "An enterprise depends on the specific features and administrative tooling of the file system its applications already run against, and it wants AWS to run that same file system as a managed service instead of rebuilding on a different one. Which service is designed for that requirement?",
     options: [
       { id: "a", text: "Amazon FSx" },
@@ -928,6 +851,5 @@ export const domain3FileDatabases: Question[] = [
       url: "https://aws.amazon.com/fsx/",
     },
     lastVerified: "2026-10-03",
-    services: ["FSx"],
   },
 ];
