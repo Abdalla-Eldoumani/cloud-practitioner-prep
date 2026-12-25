@@ -8,7 +8,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Fault tolerance",
-    difficulty: "medium",
     stem: "A workload is described as fault tolerant. Which statement captures what that means?",
     options: [
       { id: "a", text: "The workload keeps working through the failure of one of its components." },
@@ -30,7 +29,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Resiliency",
-    difficulty: "medium",
     stem: "In the AWS Well-Architected Framework, resilience is the ability of a workload to do which of the following?",
     options: [
       { id: "a", text: "Recover from infrastructure or service disruptions and dynamically acquire resources to meet demand." },
@@ -52,7 +50,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Reliability pillar",
-    difficulty: "medium",
     stem: "The Reliability pillar of the AWS Well-Architected Framework is centered on which capability of a workload?",
     options: [
       { id: "a", text: "Performing its intended function correctly and consistently when it is expected to." },
@@ -74,7 +71,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Designing for failure",
-    difficulty: "medium",
     stem: "An architecture review encourages teams to assume that any component can fail at some point. Which design principle from the Reliability pillar most directly reflects this mindset?",
     options: [
       { id: "a", text: "Automatically recover from failure using monitoring and automation." },
@@ -96,7 +92,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Designing for failure",
-    difficulty: "medium",
     stem: "A team has a disaster recovery plan written down but has never tried it. Which Reliability pillar design principle tells them what to do, and why the cloud makes it practical?",
     options: [
       { id: "a", text: "Test recovery by simulating failures in the cloud." },
@@ -118,7 +113,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Designing for failure",
-    difficulty: "hard",
     stem: "AWS advises replacing one large resource with multiple smaller resources and spreading requests across them. Which reliability design principle is this, and what is the benefit?",
     options: [
       { id: "a", text: "Scale horizontally to increase aggregate availability, avoiding a shared point of failure." },
@@ -140,7 +134,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Designing for failure",
-    difficulty: "hard",
     stem: "Which TWO of the following are design principles for reliability in the AWS Well-Architected Framework? (Choose two.)",
     options: [
       { id: "a", text: "Stop guessing capacity" },
@@ -163,7 +156,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "single",
     topic: "Decoupling for resilience",
-    difficulty: "medium",
     stem: "AWS recommends loosely coupling the components of an application. From a resilience standpoint, what is the main benefit of loose coupling?",
     options: [
       { id: "a", text: "A failure in one component does not cascade to others." },
@@ -185,7 +177,6 @@ export const domain1Resilience: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Decoupling for resilience",
-    difficulty: "hard",
     stem: "An architect is moving from a tightly coupled monolith toward loosely coupled components for better resilience. Which TWO patterns does AWS associate with loose coupling? (Choose two.)",
     options: [
       { id: "a", text: "Use an Amazon SQS queue as an intermediate layer between components." },
@@ -202,14 +193,12 @@ export const domain1Resilience: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
     lastVerified: "2026-12-22",
-    services: ["SQS"],
   },
   {
     id: "d1-resil-39",
     domain: 1,
     type: "single",
     topic: "Reliability design principles",
-    difficulty: "hard",
     stem: "A team stops editing servers by hand. Scripts now make every update, and edits to the scripts themselves are tracked and reviewed. Which Reliability design principle does this follow?",
     options: [
       { id: "a", text: "Manage change through automation" },
