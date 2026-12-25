@@ -940,4 +940,25 @@ export const domain1WellArchitected: Question[] = [
     },
     lastVerified: "2026-07-29",
   },
+  {
+    id: "d1-warch-44",
+    domain: 1,
+    type: "single",
+    topic: "Performance Efficiency pillar",
+    stem: "Every few months a team tests whether a newer type of server would answer its users faster, and switches when it does. Which Well-Architected pillar asks for this habit?",
+    options: [
+      { id: "a", text: "Performance Efficiency" },
+      { id: "b", text: "Operational Excellence" },
+      { id: "c", text: "Cost Optimization" },
+      { id: "d", text: "Reliability" },
+    ],
+    correct: ["a"],
+    explanation:
+      "Performance Efficiency asks you to keep reviewing your choices, because demand changes and AWS keeps adding new kinds of servers. Operational Excellence is about how teams run and improve their work. Cost Optimization is about getting the result for less money. Reliability is about a workload that does its job when it should.",
+    reference: {
+      label: "Performance efficiency pillar",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+    },
+    lastVerified: "2026-12-25",
+  },
 ];
