@@ -50,27 +50,6 @@ export const domain2Encryption: Question[] = [
     lastVerified: "2026-12-22",
   },
   {
-    id: "d2-enc-03",
-    domain: 2,
-    type: "single",
-    topic: "AWS KMS",
-    stem: "A company wants one managed service to create, control, and centrally manage the encryption keys that protect data across many AWS services. Which service is purpose-built for this?",
-    options: [
-      { id: "a", text: "AWS Key Management Service" },
-      { id: "b", text: "Amazon CloudWatch" },
-      { id: "c", text: "AWS Systems Manager Parameter Store" },
-      { id: "d", text: "Amazon Inspector" },
-    ],
-    correct: ["a"],
-    explanation:
-      "AWS KMS is a managed service that makes it easy to create and control the keys used to encrypt your data, and it integrates with many AWS services for centralized key management. CloudWatch is for monitoring, Systems Manager Parameter Store is a configuration data store that relies on AWS KMS to encrypt its SecureString values, and Inspector assesses workloads for vulnerabilities; none manage encryption keys.",
-    reference: {
-      label: "AWS Key Management Service overview",
-      url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d2-enc-04",
     domain: 2,
     type: "single",
