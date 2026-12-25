@@ -6,7 +6,6 @@ export const domain3Ec2: Question[] = [
     domain: 3,
     type: "single",
     topic: "EC2 fundamentals",
-    difficulty: "easy",
     stem: "A team wants a server it can start in minutes, make larger for a heavy month-end job, and shut down afterward, paying for the time it runs. Which service provides this?",
     options: [
       { id: "a", text: "Amazon EC2" },
@@ -22,14 +21,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-02",
     domain: 3,
     type: "single",
     topic: "EC2 fundamentals",
-    difficulty: "easy",
     stem: "When you launch an EC2 instance, what determines the CPU, memory, storage, and networking capacity the virtual server gets?",
     options: [
       { id: "a", text: "The instance type you specify" },
@@ -45,14 +42,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-03",
     domain: 3,
     type: "single",
     topic: "Amazon Machine Images",
-    difficulty: "easy",
     stem: "A company has tuned one EC2 instance with a specific operating system and preinstalled software and wants to launch twenty more identical servers from that exact configuration. Which EC2 component captures that configuration so the new instances boot the same way?",
     options: [
       { id: "a", text: "An Amazon Machine Image" },
@@ -68,14 +63,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-04",
     domain: 3,
     type: "single",
     topic: "Amazon Machine Images",
-    difficulty: "medium",
     stem: "Which statement about an Amazon Machine Image is accurate?",
     options: [
       { id: "a", text: "One AMI can be used to launch many instances." },
@@ -91,14 +84,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-05",
     domain: 3,
     type: "single",
     topic: "User data",
-    difficulty: "medium",
     stem: "An administrator wants new EC2 instances to automatically install packages and start a web server the first time they boot, with no manual login. Which EC2 feature passes a bootstrap script to the instance at launch?",
     options: [
       { id: "a", text: "User data" },
@@ -114,14 +105,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-06",
     domain: 3,
     type: "single",
     topic: "User data",
-    difficulty: "hard",
     stem: "A user data shell script is attached to an instance with no extra configuration. By default, when does that script run?",
     options: [
       { id: "a", text: "Only during the boot cycle when it is first launched." },
@@ -137,14 +126,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-07",
     domain: 3,
     type: "single",
     topic: "Instance lifecycle",
-    difficulty: "medium",
     stem: "A developer stops an EBS-backed EC2 instance overnight to save money. What is billed while it is stopped?",
     options: [
       { id: "a", text: "The EBS storage, but not the instance." },
@@ -160,14 +147,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-08",
     domain: 3,
     type: "single",
     topic: "Instance lifecycle",
-    difficulty: "hard",
     stem: "An operator stops an EC2 instance and starts it again an hour later. What happens to the data on its instance store volumes?",
     options: [
       { id: "a", text: "It is erased and cannot be recovered." },
@@ -183,14 +168,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-09",
     domain: 3,
     type: "single",
     topic: "Instance lifecycle",
-    difficulty: "medium",
     stem: "A running EC2 instance needs a quick operating-system restart, and the team wants to keep the data on its instance store volumes and keep its public DNS name. Which action fits?",
     options: [
       { id: "a", text: "Reboot the instance" },
@@ -206,14 +189,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-10",
     domain: 3,
     type: "single",
     topic: "Instance lifecycle",
-    difficulty: "easy",
     stem: "Once an EC2 instance reaches the running state, how does AWS bill the compute for an On-Demand instance, even if it sits idle?",
     options: [
       { id: "a", text: "For each second it runs, idle or not." },
@@ -229,14 +210,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-11",
     domain: 3,
     type: "single",
     topic: "Instance families",
-    difficulty: "easy",
     stem: "A small web server and a code repository need a roughly even mix of compute, memory, and networking, with no single resource dominating. Which EC2 instance category is the natural starting point?",
     options: [
       { id: "a", text: "General purpose" },
@@ -252,14 +231,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-12",
     domain: 3,
     type: "single",
     topic: "Instance families",
-    difficulty: "medium",
     stem: "A workload runs CPU-bound batch processing and media transcoding that benefit from high-performance processors, while memory and storage needs are modest. Which EC2 instance category is designed for this?",
     options: [
       { id: "a", text: "Compute optimized" },
@@ -275,14 +252,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-13",
     domain: 3,
     type: "single",
     topic: "Instance families",
-    difficulty: "medium",
     stem: "A team runs an in-memory database and a real-time analytics engine that hold very large data sets in RAM and need fast performance against that memory. Which EC2 instance category is built for this?",
     options: [
       { id: "a", text: "Memory optimized" },
@@ -298,14 +273,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-14",
     domain: 3,
     type: "single",
     topic: "Instance families",
-    difficulty: "medium",
     stem: "A data warehouse and a distributed file system need high, sequential read and write access to very large data sets held on local disks, plus tens of thousands of low-latency IOPS. Which EC2 instance category targets this profile?",
     options: [
       { id: "a", text: "Storage optimized" },
@@ -321,14 +294,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-15",
     domain: 3,
     type: "single",
     topic: "Instance families",
-    difficulty: "medium",
     stem: "A machine learning team needs hardware accelerators such as GPUs to speed up training and graphics-heavy processing far beyond what a CPU alone can do. Which EC2 instance category provides co-processors for this?",
     options: [
       { id: "a", text: "Accelerated computing" },
@@ -344,14 +315,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-16",
     domain: 3,
     type: "multi",
     topic: "Instance families",
-    difficulty: "hard",
     stem: "Which TWO of the following correctly match an EC2 instance category to the workload it is designed for? (Choose two.)",
     options: [
       { id: "a", text: "Compute optimized for compute-intensive apps such as media transcoding" },
@@ -368,14 +337,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-35",
     domain: 3,
     type: "multi",
     topic: "EC2 fundamentals",
-    difficulty: "medium",
     stem: "Which TWO of the following are high-level features of Amazon EC2 as AWS describes them? (Choose two.)",
     options: [
       { id: "a", text: "Preconfigured templates that hold an operating system and software" },
@@ -392,14 +359,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-36",
     domain: 3,
     type: "single",
     topic: "Instance lifecycle",
-    difficulty: "medium",
     stem: "After an operator terminates an EC2 instance, what is true about that instance?",
     options: [
       { id: "a", text: "It is permanently deleted and its instance usage charges stop." },
@@ -415,14 +380,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-37",
     domain: 3,
     type: "multi",
     topic: "Instance lifecycle",
-    difficulty: "medium",
     stem: "Which TWO statements about EC2 instance states and billing are correct? (Choose two.)",
     options: [
       { id: "a", text: "A running instance is billed for instance usage." },
@@ -439,14 +402,12 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-38",
     domain: 3,
     type: "multi",
     topic: "EC2 storage",
-    difficulty: "hard",
     stem: "A team needs to decide which EC2 storage to use for data that must survive stopping and starting an instance. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "EBS volumes keep their data when you stop and start an instance." },
@@ -463,6 +424,5 @@ export const domain3Ec2: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "EBS"],
   },
 ];
