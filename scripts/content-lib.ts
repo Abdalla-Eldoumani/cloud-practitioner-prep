@@ -1,5 +1,5 @@
-// Shared by the content checks: where sources may be, how to find them, and how to tell
-// whether an explanation says anything about a wrong option.
+// Shared by the checks: how they report, where sources may be, how to find them, and how to
+// tell whether an explanation says anything about a wrong option.
 
 import { globby } from "globby";
 import matter from "gray-matter";
@@ -10,6 +10,43 @@ import { ALL_RUNS } from "../src/data/runs/index";
 import { COMPARE_GROUPS } from "../src/data/services/compare";
 import { ALL_SERVICES } from "../src/data/services/index";
 import type { Question, ServiceEntry } from "../src/lib/types";
+
+// Collects what a check finds, then prints it and ends the process. Long lists are cut short
+// unless LINT_FULL=1.
+export class Reporter {
+  private failures = new Map<string, string[]>();
+  private warnings = new Map<string, string[]>();
+
+  constructor(private readonly check: string) {}
+
+  fail(rule: string, detail: string): void {
+    this.failures.set(rule, [...(this.failures.get(rule) ?? []), detail]);
+  }
+
+  // Printed, but does not fail the check.
+  warn(rule: string, detail: string): void {
+    this.warnings.set(rule, [...(this.warnings.get(rule) ?? []), detail]);
+  }
+
+  finish(): never {
+    this.list("warnings", this.warnings, 5);
+    this.list("problems", this.failures, 50);
+    const failed = this.failures.size > 0;
+    console.log(`\n${failed ? "FAIL" : "PASS"}: ${this.check}`);
+    process.exit(failed ? 1 : 0);
+  }
+
+  private list(title: string, found: Map<string, string[]>, cap: number): void {
+    if (found.size === 0) return;
+    const most = process.env.LINT_FULL ? Infinity : cap;
+    console.log(`\n${[...found.values()].flat().length} ${title}`);
+    for (const [rule, items] of found) {
+      console.log(`  [${rule}] ${items.length}`);
+      for (const item of items.slice(0, most)) console.log(`      - ${item}`);
+      if (items.length > most) console.log(`      ... and ${items.length - most} more`);
+    }
+  }
+}
 
 // globby wants forward slashes, on Windows too.
 export function resolveGlob(relative: string): string {
