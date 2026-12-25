@@ -6,7 +6,6 @@ export const domain3ServerlessContainers: Question[] = [
     domain: 3,
     type: "single",
     topic: "AWS Lambda",
-    difficulty: "easy",
     stem: "A developer wants to run a short function in response to an event without renting, configuring, or patching any servers, and wants to pay only while the function runs. Which AWS service is built for this?",
     options: [
       { id: "a", text: "AWS Lambda" },
@@ -22,14 +21,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-02",
     domain: 3,
     type: "single",
     topic: "AWS Lambda",
-    difficulty: "easy",
     stem: "When you run a workload on AWS Lambda, who is responsible for the underlying server and operating system maintenance, capacity provisioning, and scaling?",
     options: [
       { id: "a", text: "AWS handles all of it; you are responsible only for your code." },
@@ -45,14 +42,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-03",
     domain: 3,
     type: "single",
     topic: "AWS Lambda",
-    difficulty: "medium",
     stem: "An application's traffic is unpredictable and can jump from a few requests per minute to thousands per second during a campaign. How does AWS Lambda handle this change in load?",
     options: [
       { id: "a", text: "It scales up and down automatically as event traffic rises and falls." },
@@ -68,14 +63,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-04",
     domain: 3,
     type: "multi",
     topic: "AWS Lambda",
-    difficulty: "medium",
     stem: "A finance team reviewing a Lambda bill wants to know what drives the charge. Which TWO factors does AWS use to calculate Lambda charges? (Choose two.)",
     options: [
       { id: "a", text: "The number of requests to your functions" },
@@ -92,14 +85,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/lambda/pricing/",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-05",
     domain: 3,
     type: "single",
     topic: "AWS Lambda",
-    difficulty: "hard",
     stem: "A nightly report takes about five hours to finish. A developer wants to move it, unchanged, into one AWS Lambda function. What stands in the way?",
     options: [
       { id: "a", text: "The job runs for longer than one Lambda run allows." },
@@ -115,14 +106,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-06",
     domain: 3,
     type: "single",
     topic: "AWS Lambda",
-    difficulty: "medium",
     stem: "Can the upload of a file to an Amazon S3 bucket start a Lambda function on its own?",
     options: [
       { id: "a", text: "Yes. The bucket can send the event straight to Lambda." },
@@ -138,14 +127,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda", "S3"],
   },
   {
     id: "d3-compute-07",
     domain: 3,
     type: "multi",
     topic: "AWS Lambda",
-    difficulty: "medium",
     stem: "An architect is listing AWS services that can trigger a Lambda function. Which TWO of the following can invoke a Lambda function in response to an event? (Choose two.)",
     options: [
       { id: "a", text: "Amazon API Gateway, when it receives an HTTP request" },
@@ -162,14 +149,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda", "API Gateway", "EventBridge"],
   },
   {
     id: "d3-compute-08",
     domain: 3,
     type: "single",
     topic: "AWS Lambda",
-    difficulty: "hard",
     stem: "A developer raises the memory setting of a Lambda function. What happens to its CPU power?",
     options: [
       { id: "a", text: "It rises in proportion to the memory." },
@@ -185,14 +170,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/lambda/pricing/",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-09",
     domain: 3,
     type: "multi",
     topic: "AWS Lambda",
-    difficulty: "medium",
     stem: "A team is documenting ways a Lambda function can be invoked. Which TWO of the following can cause a Lambda function to run? (Choose two.)",
     options: [
       { id: "a", text: "An Amazon EventBridge rule that fires on a schedule" },
@@ -209,14 +192,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda", "EventBridge", "S3"],
   },
   {
     id: "d3-compute-10",
     domain: 3,
     type: "single",
     topic: "Serverless concept",
-    difficulty: "easy",
     stem: "A director asks what people mean by a serverless service on AWS. Which description fits best?",
     options: [
       { id: "a", text: "You run code without provisioning or managing servers yourself." },
@@ -232,14 +213,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-11",
     domain: 3,
     type: "multi",
     topic: "Serverless concept",
-    difficulty: "medium",
     stem: "A team is weighing a serverless approach with AWS Lambda against running their own EC2 instances. Which TWO are advantages of the serverless approach? (Choose two.)",
     options: [
       { id: "a", text: "No servers to provision, patch, or manage." },
@@ -256,14 +235,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda", "EC2"],
   },
   {
     id: "d3-compute-12",
     domain: 3,
     type: "single",
     topic: "Serverless concept",
-    difficulty: "medium",
     stem: "A team needs deep, operating-system-level control of the host running their application, including custom kernel settings. Why is a fully serverless service such as AWS Lambda a poor fit for that specific need?",
     options: [
       { id: "a", text: "AWS runs the operating system, and customers have no access to it." },
@@ -279,14 +256,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda"],
   },
   {
     id: "d3-compute-13",
     domain: 3,
     type: "single",
     topic: "Amazon ECS",
-    difficulty: "easy",
     stem: "A company has packaged its application into containers and wants an AWS service to schedule, run, and manage those containers across a cluster. Which service is AWS's container orchestration service?",
     options: [
       { id: "a", text: "Amazon Elastic Container Service (Amazon ECS)" },
@@ -302,14 +277,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/ecs/",
     },
     lastVerified: "2026-10-03",
-    services: ["ECS"],
   },
   {
     id: "d3-compute-14",
     domain: 3,
     type: "multi",
     topic: "Amazon ECS",
-    difficulty: "medium",
     stem: "A team setting up Amazon ECS is choosing how to run their containers. Which TWO compute options can run ECS tasks? (Choose two.)",
     options: [
       { id: "a", text: "AWS Fargate, with no instances to manage" },
@@ -326,14 +299,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/ecs/",
     },
     lastVerified: "2026-10-03",
-    services: ["ECS", "Fargate", "EC2"],
   },
   {
     id: "d3-compute-15",
     domain: 3,
     type: "single",
     topic: "Amazon ECS",
-    difficulty: "medium",
     stem: "Which statement best describes Amazon ECS to someone new to containers on AWS?",
     options: [
       { id: "a", text: "It is a fully managed container orchestration service." },
@@ -349,14 +320,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/ecs/",
     },
     lastVerified: "2026-10-03",
-    services: ["ECS"],
   },
   {
     id: "d3-compute-16",
     domain: 3,
     type: "single",
     topic: "Amazon EKS",
-    difficulty: "easy",
     stem: "A company already runs Kubernetes on-premises and wants a managed Kubernetes service on AWS so it can keep using Kubernetes tooling. Which service should it choose?",
     options: [
       { id: "a", text: "Amazon Elastic Kubernetes Service (Amazon EKS)" },
@@ -372,14 +341,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EKS"],
   },
   {
     id: "d3-compute-17",
     domain: 3,
     type: "single",
     topic: "Amazon EKS",
-    difficulty: "medium",
     stem: "A team is concerned that moving to Amazon EKS will force them to rewrite their Kubernetes applications and abandon community tools. What does AWS state about EKS and Kubernetes compatibility?",
     options: [
       { id: "a", text: "EKS runs standard Kubernetes, so existing apps work as they are." },
@@ -395,14 +362,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EKS"],
   },
   {
     id: "d3-compute-18",
     domain: 3,
     type: "single",
     topic: "Containers ECS vs EKS",
-    difficulty: "hard",
     stem: "An organization is standardized on Kubernetes and wants a managed control plane while keeping the Kubernetes API and ecosystem. A second team simply wants AWS's own container orchestration without committing to Kubernetes. Which pairing fits best?",
     options: [
       { id: "a", text: "Amazon EKS for the first, and Amazon ECS for the second" },
@@ -423,14 +388,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EKS", "ECS"],
   },
   {
     id: "d3-compute-19",
     domain: 3,
     type: "single",
     topic: "AWS Fargate",
-    difficulty: "easy",
     stem: "A team running containers on Amazon ECS does not want to provision, patch, or scale any EC2 instances; they just want to specify CPU and memory and run their containers. Which option fits?",
     options: [
       { id: "a", text: "AWS Fargate" },
@@ -446,14 +409,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/fargate/",
     },
     lastVerified: "2026-07-29",
-    services: ["Fargate", "ECS"],
   },
   {
     id: "d3-compute-20",
     domain: 3,
     type: "multi",
     topic: "AWS Fargate",
-    difficulty: "medium",
     stem: "A platform team wants a serverless way to run containers without managing servers. Which TWO AWS container orchestrators can use AWS Fargate? (Choose two.)",
     options: [
       { id: "a", text: "Amazon Elastic Container Service (Amazon ECS)" },
@@ -470,14 +431,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/fargate/",
     },
     lastVerified: "2026-10-03",
-    services: ["Fargate", "ECS", "EKS"],
   },
   {
     id: "d3-compute-21",
     domain: 3,
     type: "single",
     topic: "EC2 vs Fargate launch type",
-    difficulty: "medium",
     stem: "A team needs server-level, granular control over the instances that run their ECS containers, including specialized hardware and custom configuration. Which ECS launch type fits this requirement?",
     options: [
       { id: "a", text: "The EC2 launch type" },
@@ -493,14 +452,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
-    services: ["ECS", "EC2", "Fargate"],
   },
   {
     id: "d3-compute-22",
     domain: 3,
     type: "multi",
     topic: "EC2 vs Fargate launch type",
-    difficulty: "hard",
     stem: "An architect compares the Fargate launch type and the EC2 launch type for Amazon ECS. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "With Fargate, you set CPU and memory and manage no servers." },
@@ -517,14 +474,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["ECS", "EC2", "Fargate"],
   },
   {
     id: "d3-compute-23",
     domain: 3,
     type: "single",
     topic: "AWS Fargate",
-    difficulty: "medium",
     stem: "Under AWS Fargate, how does billing for running containers work?",
     options: [
       { id: "a", text: "You pay only for the compute resources your tasks use." },
@@ -540,14 +495,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/fargate/",
     },
     lastVerified: "2026-10-03",
-    services: ["Fargate"],
   },
   {
     id: "d3-compute-24",
     domain: 3,
     type: "single",
     topic: "Amazon ECR",
-    difficulty: "easy",
     stem: "A team builds container images and needs a managed AWS place to store, share, and deploy those images. Which service is the AWS container image registry?",
     options: [
       { id: "a", text: "Amazon Elastic Container Registry (Amazon ECR)" },
@@ -563,14 +516,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/ecr/",
     },
     lastVerified: "2026-07-29",
-    services: ["ECR"],
   },
   {
     id: "d3-compute-25",
     domain: 3,
     type: "single",
     topic: "Amazon ECR",
-    difficulty: "medium",
     stem: "Within a typical container workflow on AWS, what is the role of Amazon ECR?",
     options: [
       { id: "a", text: "It stores container images that ECS or EKS pull to run." },
@@ -586,14 +537,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-configuration.html",
     },
     lastVerified: "2026-07-29",
-    services: ["ECR", "ECS", "EKS"],
   },
   {
     id: "d3-compute-26",
     domain: 3,
     type: "single",
     topic: "AWS Elastic Beanstalk",
-    difficulty: "easy",
     stem: "A developer wants to upload a web application and have AWS handle the deployment, capacity provisioning, load balancing, auto scaling, and health monitoring, without designing that infrastructure piece by piece. Which service is built for this?",
     options: [
       { id: "a", text: "AWS Elastic Beanstalk" },
@@ -609,14 +558,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Beanstalk"],
   },
   {
     id: "d3-compute-27",
     domain: 3,
     type: "multi",
     topic: "AWS Elastic Beanstalk",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS Elastic Beanstalk are correct? (Choose two.)",
     options: [
       { id: "a", text: "You upload your code and it automatically handles deployment, capacity provisioning, load balancing, auto scaling, and health monitoring." },
@@ -633,14 +580,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Beanstalk"],
   },
   {
     id: "d3-compute-28",
     domain: 3,
     type: "single",
     topic: "AWS Elastic Beanstalk",
-    difficulty: "medium",
     stem: "What is the cost model for using AWS Elastic Beanstalk itself?",
     options: [
       { id: "a", text: "There is no extra charge; you pay only for the resources your application uses." },
@@ -656,14 +601,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/elasticbeanstalk/",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Beanstalk"],
   },
   {
     id: "d3-compute-29",
     domain: 3,
     type: "single",
     topic: "AWS Batch",
-    difficulty: "easy",
     stem: "A research team has thousands of computing jobs to run. It wants AWS to line them up and provide the right amount of compute, with no cluster to look after. Which service is built for this?",
     options: [
       { id: "a", text: "AWS Batch" },
@@ -679,14 +622,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Batch"],
   },
   {
     id: "d3-compute-30",
     domain: 3,
     type: "multi",
     topic: "AWS Batch",
-    difficulty: "medium",
     stem: "Which TWO statements describe AWS Batch? (Choose two.)",
     options: [
       { id: "a", text: "It provides the amount and type of compute the jobs need." },
@@ -703,14 +644,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Batch"],
   },
   {
     id: "d3-compute-31",
     domain: 3,
     type: "single",
     topic: "Amazon Lightsail",
-    difficulty: "easy",
     stem: "A small business wants the easiest way to launch a virtual private server with a bundle of compute, SSD storage, data transfer, and a static IP for a low, predictable monthly price. Which service fits?",
     options: [
       { id: "a", text: "Amazon Lightsail" },
@@ -726,14 +665,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Lightsail"],
   },
   {
     id: "d3-compute-32",
     domain: 3,
     type: "single",
     topic: "Amazon Lightsail",
-    difficulty: "medium",
     stem: "Which phrase best captures how Amazon Lightsail prices its plans and who it targets?",
     options: [
       { id: "a", text: "A low monthly price for simple websites and small applications." },
@@ -749,14 +686,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/lightsail/",
     },
     lastVerified: "2026-07-29",
-    services: ["Lightsail"],
   },
   {
     id: "d3-compute-33",
     domain: 3,
     type: "multi",
     topic: "AWS Outposts",
-    difficulty: "medium",
     stem: "A bank is evaluating AWS Outposts. Which TWO statements about AWS Outposts are correct? (Choose two.)",
     options: [
       { id: "a", text: "It runs AWS services and infrastructure on premises." },
@@ -773,14 +708,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Outposts"],
   },
   {
     id: "d3-compute-34",
     domain: 3,
     type: "single",
     topic: "AWS Outposts",
-    difficulty: "hard",
     stem: "Which statement about AWS Outposts is accurate?",
     options: [
       { id: "a", text: "It is fully managed AWS infrastructure that runs AWS services in your data center." },
@@ -796,14 +729,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/outposts/",
     },
     lastVerified: "2026-10-03",
-    services: ["Outposts"],
   },
   {
     id: "d3-compute-35",
     domain: 3,
     type: "single",
     topic: "Compute service selection",
-    difficulty: "hard",
     stem: "A team wants to run a containerized web service but does not want to manage any servers or EC2 instances, and is not standardized on Kubernetes. Which combination is the most fitting?",
     options: [
       { id: "a", text: "Amazon ECS with the AWS Fargate launch type." },
@@ -819,14 +750,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://aws.amazon.com/fargate/",
     },
     lastVerified: "2026-12-22",
-    services: ["ECS", "Fargate"],
   },
   {
     id: "d3-compute-36",
     domain: 3,
     type: "single",
     topic: "Compute service selection",
-    difficulty: "medium",
     stem: "A developer has a simple Python web app and wants AWS to deploy and manage it with minimal infrastructure decisions, while still being able to reach the underlying servers if needed. Which service best matches?",
     options: [
       { id: "a", text: "AWS Elastic Beanstalk" },
@@ -842,14 +771,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Elastic Beanstalk"],
   },
   {
     id: "d3-compute-37",
     domain: 3,
     type: "multi",
     topic: "Compute service selection",
-    difficulty: "hard",
     stem: "An architect maps workloads to AWS compute services. Which TWO pairings correctly match a need to a fitting service? (Choose two.)",
     options: [
       { id: "a", text: "Run event-driven code with pay-per-use billing: AWS Lambda." },
@@ -866,14 +793,12 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda", "Fargate", "ECS", "EKS"],
   },
   {
     id: "d3-compute-38",
     domain: 3,
     type: "single",
     topic: "Compute service selection",
-    difficulty: "medium",
     stem: "A scientist needs to run hundreds of thousands of independent computing jobs that each finish and exit, and wants AWS to schedule them and provision compute sized to the work. Which service is the natural fit?",
     options: [
       { id: "a", text: "AWS Batch" },
@@ -889,6 +814,5 @@ export const domain3ServerlessContainers: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Batch"],
   },
 ];
