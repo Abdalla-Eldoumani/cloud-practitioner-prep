@@ -63,6 +63,6 @@ export const domain2: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
 ];
