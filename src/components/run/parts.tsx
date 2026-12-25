@@ -131,6 +131,7 @@ export function Why({ ref, question, picked = [], onGuess, children }: WhyProps)
   const about = wrong.flatMap((id) => aboutOption(question, id) ?? []);
   // Not when the answer below says it already.
   const yours = [...new Set(about.map((a) => a.sentence))].filter((sentence) => !why.includes(sentence));
+  const unexplained = wrong.length > about.length;
   const [guessed, setGuessed] = useState(false);
   const report = `${ISSUES}?title=${encodeURIComponent(`Mistake in ${question.id}`)}`;
   return (
@@ -149,9 +150,10 @@ export function Why({ ref, question, picked = [], onGuess, children }: WhyProps)
       <div className="t-small mt-4 flex flex-wrap items-baseline short:mt-2.5 gap-x-5 gap-y-2 text-ink-2">
         {rest && (
           <details
-            open={wrong.length > about.length || undefined}
+            open={unexplained || undefined}
             className="open:basis-full"
-            onToggle={(e) => e.currentTarget.open && bringUp(e.currentTarget)}
+            // One that opens by itself would drag a page of results down to it.
+            onToggle={(e) => !unexplained && e.currentTarget.open && bringUp(e.currentTarget)}
           >
             <summary className="link inline">Why the others are wrong</summary>
             <p className="pt-2 text-[1.0625rem] leading-normal text-ink-1">{rest}</p>
