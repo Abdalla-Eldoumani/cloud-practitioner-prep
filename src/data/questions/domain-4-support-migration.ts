@@ -238,7 +238,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Trusted Advisor check reference",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-supportmig-12",
@@ -429,7 +429,7 @@ export const domain4SupportMigration: Question[] = [
       label: "What is AWS Health?",
       url: "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-27",
