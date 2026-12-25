@@ -111,6 +111,8 @@ export function bringUp(el: Element | null) {
   el?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
 }
 
+const MONTH = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+
 // What stands under an answered question: why your pick is wrong and the right answer right,
 // the rest on request, and the way out to AWS.
 interface WhyProps {
@@ -171,7 +173,7 @@ export function Why({ ref, question, picked = [], onGuess, children }: WhyProps)
           ))}
         {children}
         <a className="link" href={question.reference.url} rel="noopener" target="_blank">
-          AWS on this
+          AWS on this, checked {MONTH.format(new Date(question.lastVerified))}
         </a>
         <a className="link" href={report} rel="noopener" target="_blank">
           Report a mistake
