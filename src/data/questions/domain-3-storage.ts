@@ -7,7 +7,6 @@ export const domain3Storage: Question[] = [
     domain: 3,
     type: "single",
     topic: "Storage types",
-    difficulty: "easy",
     stem: "An application needs a volume that behaves like a raw hard drive attached to a single virtual server, so the operating system can format it and install software on it. Which kind of AWS storage matches this description?",
     options: [
       { id: "a", text: "Object storage" },
@@ -23,14 +22,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EBS"],
   },
   {
     id: "d3-storage-02",
     domain: 3,
     type: "single",
     topic: "Storage types",
-    difficulty: "medium",
     stem: "A team stores photos and backups as whole files, each identified by a unique key inside a container, and reaches them over HTTP from anywhere. Which storage model does this describe?",
     options: [
       { id: "a", text: "Block storage attached to one instance" },
@@ -46,14 +43,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-03",
     domain: 3,
     type: "single",
     topic: "Storage types",
-    difficulty: "medium",
     stem: "Several EC2 instances need to mount the same file system at once and read and write shared files using a standard file protocol. Which storage type fits this requirement?",
     options: [
       { id: "a", text: "Object storage" },
@@ -75,7 +70,6 @@ export const domain3Storage: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Storage types",
-    difficulty: "hard",
     stem: "An architect is sorting AWS storage by model. Which TWO statements correctly match a storage model to its AWS service? (Choose two.)",
     options: [
       { id: "a", text: "Amazon S3 is object storage, where data is stored as objects in buckets and addressed by key." },
@@ -92,14 +86,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3", "EBS"],
   },
   {
     id: "d3-storage-05",
     domain: 3,
     type: "single",
     topic: "Amazon EBS",
-    difficulty: "easy",
     stem: "A workload running on an EC2 instance needs a storage volume whose data survives when the instance is stopped and started again. Which AWS service provides persistent block volumes for EC2?",
     options: [
       { id: "a", text: "EC2 instance store" },
@@ -115,14 +107,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EBS", "EC2"],
   },
   {
     id: "d3-storage-06",
     domain: 3,
     type: "single",
     topic: "Amazon EBS",
-    difficulty: "medium",
     stem: "An exam candidate asks how Amazon EBS, by default, keeps a volume's data safe against a single hardware failure. Which statement is accurate?",
     options: [
       { id: "a", text: "Volume data is automatically replicated across every Availability Zone in the Region." },
@@ -138,14 +128,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EBS"],
   },
   {
     id: "d3-storage-07",
     domain: 3,
     type: "single",
     topic: "Amazon EBS",
-    difficulty: "medium",
     stem: "A company wants point-in-time backups of its EBS volumes that it can use to restore new volumes later. Which EBS feature provides this, and where is the backup data kept?",
     options: [
       { id: "a", text: "EBS snapshots, which are stored on the same volume they back up." },
@@ -161,14 +149,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EBS", "S3"],
   },
   {
     id: "d3-storage-08",
     domain: 3,
     type: "single",
     topic: "Amazon EBS",
-    difficulty: "hard",
     stem: "An operations engineer takes a snapshot of an EBS volume every night. After the first snapshot, what does each later snapshot save?",
     options: [
       { id: "a", text: "A full copy of every block on the volume each time, with no deduplication." },
@@ -184,14 +170,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EBS"],
   },
   {
     id: "d3-storage-09",
     domain: 3,
     type: "single",
     topic: "Amazon EBS",
-    difficulty: "hard",
     stem: "A team needs to move the contents of an EBS volume from one Availability Zone to another within the same Region. Which approach uses a native EBS capability to do this?",
     options: [
       { id: "a", text: "Detach the volume and attach the same volume to an instance in the other Availability Zone." },
@@ -207,14 +191,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EBS"],
   },
   {
     id: "d3-storage-10",
     domain: 3,
     type: "multi",
     topic: "Amazon EBS",
-    difficulty: "medium",
     stem: "Amazon EBS groups its volume types into two broad categories by performance profile. Which TWO statements correctly describe these categories? (Choose two.)",
     options: [
       { id: "a", text: "SSD-backed volumes suit transactional workloads where IOPS is the dominant attribute." },
@@ -231,14 +213,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EBS"],
   },
   {
     id: "d3-storage-11",
     domain: 3,
     type: "single",
     topic: "Amazon EBS",
-    difficulty: "hard",
     stem: "A big data job reads very large files from start to finish. The team wants a low-cost EBS volume that suits steady, sequential reads. Which type fits?",
     options: [
       { id: "a", text: "Provisioned IOPS SSD" },
@@ -254,14 +234,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EBS"],
   },
   {
     id: "d3-storage-12",
     domain: 3,
     type: "multi",
     topic: "Amazon EBS",
-    difficulty: "hard",
     stem: "Which TWO statements about Amazon EBS are correct? (Choose two.)",
     options: [
       { id: "a", text: "An EBS volume and the instance it attaches to must be in the same Availability Zone." },
@@ -278,14 +256,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EBS", "S3"],
   },
   {
     id: "d3-storage-13",
     domain: 3,
     type: "single",
     topic: "EC2 instance store",
-    difficulty: "easy",
     stem: "Which phrase best describes EC2 instance store?",
     options: [
       { id: "a", text: "Durable object storage kept in three Availability Zones" },
@@ -301,14 +277,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-storage-14",
     domain: 3,
     type: "single",
     topic: "EC2 instance store",
-    difficulty: "medium",
     stem: "An application writes scratch files to an EC2 instance store volume. What happens to that data if the instance is stopped or terminated?",
     options: [
       { id: "a", text: "The data is automatically copied to Amazon S3 before the instance stops." },
@@ -324,14 +298,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-storage-15",
     domain: 3,
     type: "multi",
     topic: "EC2 instance store",
-    difficulty: "hard",
     stem: "Which TWO statements about EC2 instance store are correct? (Choose two.)",
     options: [
       { id: "a", text: "Instance store data persists across an instance reboot." },
@@ -348,14 +320,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-storage-16",
     domain: 3,
     type: "multi",
     topic: "EBS vs instance store",
-    difficulty: "hard",
     stem: "A team is deciding between an EBS volume and instance store for an EC2 workload. Which TWO statements correctly contrast them? (Choose two.)",
     options: [
       { id: "a", text: "EBS data persists on its own, while instance store data is lost when the instance stops." },
@@ -372,14 +342,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2", "EBS"],
   },
   {
     id: "d3-storage-17",
     domain: 3,
     type: "single",
     topic: "Amazon S3 fundamentals",
-    difficulty: "easy",
     stem: "In Amazon S3, what is the container that holds your objects called?",
     options: [
       { id: "a", text: "A volume" },
@@ -395,14 +363,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-18",
     domain: 3,
     type: "single",
     topic: "Amazon S3 fundamentals",
-    difficulty: "medium",
     stem: "Within an Amazon S3 bucket, what uniquely identifies an individual object?",
     options: [
       { id: "a", text: "Its Availability Zone" },
@@ -418,14 +384,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d3-storage-19",
     domain: 3,
     type: "multi",
     topic: "Amazon S3 fundamentals",
-    difficulty: "medium",
     stem: "Which TWO statements about Amazon S3 durability and data residency are correct? (Choose two.)",
     options: [
       { id: "a", text: "S3 Standard is designed for 99.999999999 percent durability over a year." },
@@ -442,14 +406,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d3-storage-20",
     domain: 3,
     type: "single",
     topic: "Amazon S3 fundamentals",
-    difficulty: "medium",
     stem: "A company must keep certain data inside one country for compliance. How does Amazon S3 handle the location of objects you store in a bucket?",
     options: [
       { id: "a", text: "S3 automatically spreads every object across all AWS Regions for durability." },
@@ -465,14 +427,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d3-storage-21",
     domain: 3,
     type: "multi",
     topic: "Amazon S3 fundamentals",
-    difficulty: "medium",
     stem: "Which TWO statements about Amazon S3 capacity and billing are correct? (Choose two.)",
     options: [
       { id: "a", text: "You can store an unlimited number of objects in a bucket." },
@@ -489,14 +449,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-26",
     domain: 3,
     type: "single",
     topic: "S3 storage classes",
-    difficulty: "easy",
     stem: "Which Amazon S3 storage class is the default for frequently accessed data that needs millisecond access and high availability, when no class is specified on upload?",
     options: [
       { id: "a", text: "S3 Glacier Deep Archive" },
@@ -512,14 +470,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-27",
     domain: 3,
     type: "multi",
     topic: "S3 storage classes",
-    difficulty: "medium",
     stem: "A team is evaluating S3 Intelligent-Tiering for data with unknown and changing access patterns. Which TWO statements about S3 Intelligent-Tiering are correct? (Choose two.)",
     options: [
       { id: "a", text: "It automatically moves objects between access tiers based on changing access patterns." },
@@ -536,14 +492,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-28",
     domain: 3,
     type: "single",
     topic: "S3 storage classes",
-    difficulty: "medium",
     stem: "A company keeps backups that are accessed only a few times a year but must be available within milliseconds when they are needed, and it wants the primary copy resilient to the loss of an Availability Zone. Which storage class fits at the lowest storage cost?",
     options: [
       { id: "a", text: "S3 Standard" },
@@ -559,14 +513,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-29",
     domain: 3,
     type: "single",
     topic: "S3 storage classes",
-    difficulty: "hard",
     stem: "A team stores secondary copies of data that can be regenerated if lost, and wants the cheapest infrequent-access class even though it accepts that losing one Availability Zone would lose the data. Which class matches?",
     options: [
       { id: "a", text: "S3 Standard-IA" },
@@ -582,14 +534,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-30",
     domain: 3,
     type: "single",
     topic: "S3 storage classes",
-    difficulty: "hard",
     stem: "An archive of medical images is opened about once a quarter, but when a record is requested it must come back in milliseconds. Which S3 storage class is built for this?",
     options: [
       { id: "a", text: "S3 Glacier Flexible Retrieval" },
@@ -605,14 +555,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-31",
     domain: 3,
     type: "single",
     topic: "S3 storage classes",
-    difficulty: "hard",
     stem: "A compliance team must retain records for seven years. The records are almost never read, and on the rare occasion they are, a retrieval time of several hours is acceptable. Which S3 storage class offers the lowest storage cost for this archive?",
     options: [
       { id: "a", text: "S3 Glacier Instant Retrieval" },
@@ -628,14 +576,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-32",
     domain: 3,
     type: "single",
     topic: "S3 storage classes",
-    difficulty: "hard",
     stem: "An archive holds data accessed roughly once a year, and the team accepts retrieval times measured in minutes to hours in exchange for low cost. Which S3 Glacier class is designed for this access pattern?",
     options: [
       { id: "a", text: "S3 Glacier Instant Retrieval" },
@@ -651,14 +597,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-33",
     domain: 3,
     type: "multi",
     topic: "S3 storage classes",
-    difficulty: "hard",
     stem: "Which TWO statements about Amazon S3 storage classes are correct? (Choose two.)",
     options: [
       { id: "a", text: "S3 One Zone-IA is not resilient to the loss of its single Availability Zone." },
@@ -675,14 +619,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d3-storage-34",
     domain: 3,
     type: "single",
     topic: "S3 Lifecycle",
-    difficulty: "easy",
     stem: "A team wants Amazon S3 to automatically move objects to cheaper storage classes as they age and delete them after a retention period, without writing custom code. Which S3 feature provides this?",
     options: [
       { id: "a", text: "An S3 bucket policy" },
@@ -698,14 +640,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-35",
     domain: 3,
     type: "multi",
     topic: "S3 Lifecycle",
-    difficulty: "medium",
     stem: "An S3 Lifecycle configuration defines two types of actions. Which TWO of the following are valid S3 Lifecycle actions? (Choose two.)",
     options: [
       { id: "a", text: "Transition actions, which move objects to another storage class after a set number of days." },
@@ -722,14 +662,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d3-storage-36",
     domain: 3,
     type: "single",
     topic: "S3 Lifecycle",
-    difficulty: "medium",
     stem: "Application logs are useful for 90 days. After that they should be removed without anyone doing it by hand. Which S3 feature does this?",
     options: [
       { id: "a", text: "A Lifecycle transition action" },
@@ -745,14 +683,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-37",
     domain: 3,
     type: "single",
     topic: "S3 Lifecycle",
-    difficulty: "hard",
     stem: "Objects in a bucket are read often for the first 30 days, infrequently for the next 60 days, and almost never after that, when slow retrieval is fine. Which single S3 Lifecycle approach manages this most cost-effectively?",
     options: [
       { id: "a", text: "Start in S3 Standard, then stay there for the whole period." },
@@ -768,14 +704,12 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d1-resil-29",
     domain: 3,
     type: "single",
     topic: "Durability vs availability",
-    difficulty: "hard",
     stem: "Amazon S3 Standard is described as designed for 99.999999999 percent durability, storing objects redundantly across at least three Availability Zones. In resilience terms, what does this durability figure refer to?",
     options: [
       { id: "a", text: "How unlikely it is that a stored object is lost." },
@@ -791,6 +725,5 @@ export const domain3Storage: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
 ];
