@@ -6,7 +6,6 @@ export const domain4: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost estimation",
-    difficulty: "easy",
     stem: "Before deploying anything, an architect wants to estimate the monthly cost of a proposed mix of EC2, S3, and RDS, and compare a few configurations. Which AWS tool is built for this?",
     options: [
       { id: "a", text: "AWS Cost Explorer" },
@@ -28,7 +27,6 @@ export const domain4: Question[] = [
     domain: 4,
     type: "single",
     topic: "EC2 pricing models",
-    difficulty: "medium",
     stem: "A data pipeline runs fault-tolerant batch jobs that can be interrupted and restarted. The team wants the largest possible discount on EC2 capacity. Which purchasing option fits best?",
     options: [
       { id: "a", text: "On-Demand Instances" },
@@ -44,14 +42,12 @@ export const domain4: Question[] = [
       url: "https://aws.amazon.com/ec2/spot/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-support-business-01",
     domain: 4,
     type: "single",
     topic: "AWS Support plans",
-    difficulty: "medium",
     stem: "A company needs AWS engineers it can reach by phone or chat at any hour, and it wants every AWS Trusted Advisor check. Which plan gives it both for the least money?",
     options: [
       { id: "a", text: "Basic Support" },
