@@ -173,28 +173,6 @@ export const domain2MonitoringAudit: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d3-integ-25",
-    domain: 2,
-    type: "multi",
-    topic: "AWS CloudTrail",
-    stem: "Which TWO statements about AWS CloudTrail Event history are accurate for a new AWS account? (Choose two.)",
-    options: [
-      { id: "a", text: "It is on from the start without any setup." },
-      { id: "b", text: "It covers the past 90 days of management events." },
-      { id: "c", text: "It has to be purchased before events are recorded." },
-      { id: "d", text: "It stores CPU and memory metrics for your instances." },
-      { id: "e", text: "It starts recording after the first EC2 instance is launched." },
-    ],
-    correct: ["a", "b"],
-    explanation:
-      "CloudTrail Event history is available automatically when you create an account and provides a viewable, searchable, downloadable record of the past 90 days of management events. It does not have to be purchased separately before events are recorded, it records API activity rather than performance metrics, and it does not depend on first launching EC2.",
-    reference: {
-      label: "What Is AWS CloudTrail? Event history",
-      url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d3-integ-32",
     domain: 2,
     type: "single",
