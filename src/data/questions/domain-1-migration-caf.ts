@@ -516,4 +516,46 @@ export const domain1MigrationCaf: Question[] = [
     },
     lastVerified: "2026-12-22",
   },
+  {
+    id: "d1-mig-24",
+    domain: 1,
+    type: "single",
+    topic: "Migration strategies (7 Rs)",
+    stem: "A ticket seller's old application cannot cope with big concerts. While moving it to AWS, the team rebuilds it as many small serverless functions. Which of the 7 Rs is this?",
+    options: [
+      { id: "a", text: "Refactor" },
+      { id: "b", text: "Replatform" },
+      { id: "c", text: "Rehost" },
+      { id: "d", text: "Repurchase" },
+    ],
+    correct: ["a"],
+    explanation:
+      "Refactoring, which AWS also calls re-architecting, changes the design of an application to use what the cloud offers. Replatforming makes some improvements on the way without a new design. Rehosting moves the application as it is. Repurchase means swapping it for a different product, often one sold as a service.",
+    reference: {
+      label: "AWS Prescriptive Guidance: migration strategies",
+      url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+    },
+    lastVerified: "2026-12-25",
+  },
+  {
+    id: "d1-mig-25",
+    domain: 1,
+    type: "single",
+    topic: "Migration strategies (7 Rs)",
+    stem: "A company moves its Microsoft SQL Server database from its own machine to Amazon RDS for SQL Server, so that AWS does the patching and the backups. The application that uses it stays as it was. Which of the 7 Rs is this?",
+    options: [
+      { id: "a", text: "Replatform" },
+      { id: "b", text: "Rehost" },
+      { id: "c", text: "Refactor" },
+      { id: "d", text: "Retain" },
+    ],
+    correct: ["a"],
+    explanation:
+      "Replatforming moves a workload and improves something on the way, and AWS gives this very move to RDS as its example. Rehosting would put the same database on an EC2 instance and change nothing. Refactoring would redesign the application. Retaining would leave the database where it is.",
+    reference: {
+      label: "AWS Prescriptive Guidance: migration strategies",
+      url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+    },
+    lastVerified: "2026-12-25",
+  },
 ];
