@@ -6,7 +6,6 @@ export const domain2NetworkProtection: Question[] = [
     domain: 2,
     type: "single",
     topic: "Security groups",
-    difficulty: "easy",
     stem: "A new EC2 instance is launched and the team needs to control which inbound and outbound traffic reaches it, acting as a virtual firewall at the instance level. Which feature is designed for this?",
     options: [
       { id: "a", text: "A security group" },
@@ -22,14 +21,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC", "EC2"],
   },
   {
     id: "d2-netsec-02",
     domain: 2,
     type: "single",
     topic: "Security groups vs network ACLs",
-    difficulty: "medium",
     stem: "An engineer opens a security group to incoming web traffic and adds no outbound rule for it. The instance can still answer its visitors. Why?",
     options: [
       { id: "a", text: "Security groups are stateful, so the response is let out." },
@@ -45,14 +42,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC", "EC2"],
   },
   {
     id: "d2-netsec-03",
     domain: 2,
     type: "single",
     topic: "Security groups vs network ACLs",
-    difficulty: "medium",
     stem: "A security engineer needs to block a single specific IP address from reaching every instance in a subnet, using an explicit deny. Which control supports an explicit deny rule?",
     options: [
       { id: "a", text: "A network ACL" },
@@ -68,14 +63,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-04",
     domain: 2,
     type: "multi",
     topic: "Network ACLs",
-    difficulty: "medium",
     stem: "A team is reviewing how a network ACL processes its rules. Which TWO statements describe how a network ACL evaluates rules? (Choose two.)",
     options: [
       { id: "a", text: "Rules are evaluated in order, starting with the lowest number." },
@@ -92,14 +85,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-05",
     domain: 2,
     type: "single",
     topic: "Security groups vs network ACLs",
-    difficulty: "hard",
     stem: "An engineer allows inbound traffic on a custom network ACL but forgets to add a corresponding outbound rule. Return traffic for the allowed inbound connections is dropped. Why?",
     options: [
       { id: "a", text: "Network ACLs are stateless, so return traffic must be explicitly allowed by a separate rule." },
@@ -115,14 +106,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-06",
     domain: 2,
     type: "multi",
     topic: "Security groups vs network ACLs",
-    difficulty: "hard",
     stem: "A cloud practitioner is comparing security groups and network ACLs. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Security groups operate at the instance level, while network ACLs operate at the subnet level." },
@@ -144,14 +133,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-07",
     domain: 2,
     type: "single",
     topic: "Security groups vs network ACLs",
-    difficulty: "medium",
     stem: "A network ACL applies to traffic for which resources within a VPC?",
     options: [
       { id: "a", text: "All resources in the subnets the network ACL is associated with." },
@@ -167,14 +154,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-08",
     domain: 2,
     type: "single",
     topic: "Security groups",
-    difficulty: "hard",
     stem: "A junior engineer proposes adding a security group rule that explicitly denies a known malicious IP range from reaching an instance. What is the issue with this plan?",
     options: [
       { id: "a", text: "Security groups have allow rules only, so a network ACL must block the range." },
@@ -190,14 +175,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-09",
     domain: 2,
     type: "single",
     topic: "Security groups vs network ACLs",
-    difficulty: "easy",
     stem: "Which pairing correctly matches each control to the layer it operates at?",
     options: [
       { id: "a", text: "Security group: instance level. Network ACL: subnet level." },
@@ -218,14 +201,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-10",
     domain: 2,
     type: "single",
     topic: "Security groups",
-    difficulty: "medium",
     stem: "A practitioner reads that one control evaluates every one of its rules before deciding whether to permit traffic, rather than stopping at the first match. Which control is being described?",
     options: [
       { id: "a", text: "A security group" },
@@ -241,14 +222,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-11",
     domain: 2,
     type: "multi",
     topic: "Network ACLs",
-    difficulty: "medium",
     stem: "Which TWO statements about network ACLs are accurate? (Choose two.)",
     options: [
       { id: "a", text: "A network ACL's inbound and outbound rules can each allow or deny traffic." },
@@ -265,14 +244,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-12",
     domain: 2,
     type: "single",
     topic: "Defense in depth",
-    difficulty: "hard",
     stem: "A security review recommends layering subnet-level controls on top of instance-level controls so that a misconfigured instance launched without the right security group is still constrained. Which approach matches this defense-in-depth recommendation?",
     options: [
       { id: "a", text: "Add network ACLs to the subnets." },
@@ -288,14 +265,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-13",
     domain: 2,
     type: "single",
     topic: "AWS WAF",
-    difficulty: "easy",
     stem: "An application is being targeted by requests containing SQL injection and cross-site scripting attempts at the HTTP layer. Which AWS service is a web application firewall built to filter these malicious web requests?",
     options: [
       { id: "a", text: "AWS WAF" },
@@ -311,14 +286,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-07-29",
-    services: ["WAF"],
   },
   {
     id: "d2-netsec-14",
     domain: 2,
     type: "single",
     topic: "AWS WAF",
-    difficulty: "medium",
     stem: "At which layer does AWS WAF inspect traffic?",
     options: [
       { id: "a", text: "The application layer, where it sees HTTP and HTTPS requests." },
@@ -334,14 +307,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["WAF"],
   },
   {
     id: "d2-netsec-15",
     domain: 2,
     type: "multi",
     topic: "AWS WAF",
-    difficulty: "medium",
     stem: "AWS WAF can be deployed in front of which of the following resources? (Choose two.)",
     options: [
       { id: "a", text: "An Amazon CloudFront distribution" },
@@ -358,14 +329,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["WAF", "CloudFront"],
   },
   {
     id: "d2-netsec-16",
     domain: 2,
     type: "multi",
     topic: "AWS WAF",
-    difficulty: "medium",
     stem: "Which TWO of the following are behaviors AWS WAF lets you choose for handling web requests? (Choose two.)",
     options: [
       { id: "a", text: "Allow all requests except the ones you specify." },
@@ -382,14 +351,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["WAF"],
   },
   {
     id: "d2-netsec-17",
     domain: 2,
     type: "single",
     topic: "AWS WAF",
-    difficulty: "hard",
     stem: "Rather than writing every rule from scratch, a team wants to apply a curated set of common protections maintained by AWS to their AWS WAF web ACL. Which AWS WAF capability provides this?",
     options: [
       { id: "a", text: "AWS Managed Rules rule groups" },
@@ -405,14 +372,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["WAF"],
   },
   {
     id: "d2-netsec-18",
     domain: 2,
     type: "single",
     topic: "AWS Shield Standard",
-    difficulty: "easy",
     stem: "Which statement about AWS Shield Standard is correct?",
     options: [
       { id: "a", text: "It protects all AWS customers from common DDoS attacks at no extra charge." },
@@ -428,14 +393,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield"],
   },
   {
     id: "d2-netsec-19",
     domain: 2,
     type: "multi",
     topic: "AWS Shield",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS Shield are accurate? (Choose two.)",
     options: [
       { id: "a", text: "AWS Shield is a managed service that protects against DDoS attacks." },
@@ -452,14 +415,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield"],
   },
   {
     id: "d2-netsec-20",
     domain: 2,
     type: "single",
     topic: "AWS Shield Advanced",
-    difficulty: "medium",
     stem: "An organization runs a high-visibility website that is frequently targeted by large DDoS attacks. It wants enhanced DDoS protection plus access to a specialized response team during attacks. Which option fits?",
     options: [
       { id: "a", text: "Subscribe to AWS Shield Advanced." },
@@ -475,14 +436,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield"],
   },
   {
     id: "d2-netsec-21",
     domain: 2,
     type: "single",
     topic: "AWS Shield Advanced",
-    difficulty: "medium",
     stem: "A finance team worries that a large DDoS attack could cause protected resources to scale up and produce a surprise bill. Which AWS Shield Advanced benefit addresses this concern?",
     options: [
       { id: "a", text: "Protection against the scaling charges that an attack causes." },
@@ -498,14 +457,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://aws.amazon.com/shield/features/",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield"],
   },
   {
     id: "d2-netsec-22",
     domain: 2,
     type: "multi",
     topic: "AWS Shield Advanced",
-    difficulty: "hard",
     stem: "Which TWO capabilities are included with AWS Shield Advanced but not with AWS Shield Standard? (Choose two.)",
     options: [
       { id: "a", text: "DDoS cost protection against scaling charges from DDoS-related usage spikes" },
@@ -522,14 +479,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://aws.amazon.com/shield/features/",
     },
     lastVerified: "2026-07-29",
-    services: ["Shield"],
   },
   {
     id: "d2-netsec-23",
     domain: 2,
     type: "single",
     topic: "AWS Shield",
-    difficulty: "hard",
     stem: "A practitioner states that every AWS customer already receives some baseline DDoS protection without taking any action or paying extra. Is this accurate, and why?",
     options: [
       { id: "a", text: "Yes, because AWS Shield Standard is provided automatically to all customers at no additional charge." },
@@ -545,14 +500,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Shield"],
   },
   {
     id: "d2-netsec-24",
     domain: 2,
     type: "single",
     topic: "WAF vs Shield",
-    difficulty: "medium",
     stem: "A team needs to stop a flood of traffic intended to overwhelm their application and make it unavailable to real users. Which service category addresses this, as opposed to filtering individual malicious web requests?",
     options: [
       { id: "a", text: "AWS Shield, which protects against DDoS" },
@@ -568,14 +521,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield", "WAF"],
   },
   {
     id: "d2-netsec-25",
     domain: 2,
     type: "single",
     topic: "WAF vs Shield",
-    difficulty: "hard",
     stem: "An architect wants to filter SQL injection at the application layer and also defend the same application against volumetric DDoS attacks. Which combination of services best meets both needs?",
     options: [
       { id: "a", text: "AWS WAF for the malicious web requests, and AWS Shield for DDoS protection." },
@@ -591,14 +542,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-07-29",
-    services: ["WAF", "Shield"],
   },
   {
     id: "d2-netsec-27",
     domain: 2,
     type: "multi",
     topic: "AWS WAF",
-    difficulty: "medium",
     stem: "Which TWO web request attributes can AWS WAF use as criteria when deciding whether to allow or block a request? (Choose two.)",
     options: [
       { id: "a", text: "The IP address the request comes from" },
@@ -615,14 +564,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["WAF"],
   },
   {
     id: "d2-netsec-30",
     domain: 2,
     type: "single",
     topic: "AWS Firewall Manager",
-    difficulty: "medium",
     stem: "A large organization with many AWS accounts in AWS Organizations wants to configure protections once and have them apply automatically across all accounts and resources, even as new accounts and resources are added. Which service provides this central management?",
     options: [
       { id: "a", text: "AWS Firewall Manager" },
@@ -638,14 +585,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Firewall Manager", "Organizations"],
   },
   {
     id: "d2-netsec-31",
     domain: 2,
     type: "multi",
     topic: "AWS Firewall Manager",
-    difficulty: "hard",
     stem: "AWS Firewall Manager can centrally manage which of the following protections across accounts? (Choose two.)",
     options: [
       { id: "a", text: "AWS WAF rules" },
@@ -662,14 +607,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Firewall Manager", "WAF", "Shield"],
   },
   {
     id: "d2-netsec-32",
     domain: 2,
     type: "single",
     topic: "AWS WAF",
-    difficulty: "medium",
     stem: "An application sits behind an Application Load Balancer and is receiving requests that try to inject malicious scripts into form fields, a cross-site scripting attempt. Which service should the team configure to block these requests?",
     options: [
       { id: "a", text: "AWS WAF" },
@@ -685,14 +628,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-07-29",
-    services: ["WAF"],
   },
   {
     id: "d2-netsec-33",
     domain: 2,
     type: "single",
     topic: "Security groups",
-    difficulty: "easy",
     stem: "Which AWS service is designed to control inbound and outbound traffic for an individual EC2 instance using allow rules?",
     options: [
       { id: "a", text: "A security group" },
@@ -708,14 +649,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC", "EC2"],
   },
   {
     id: "d2-netsec-34",
     domain: 2,
     type: "single",
     topic: "Network ACLs",
-    difficulty: "medium",
     stem: "An engineer associates one custom network ACL with three different subnets in the same VPC. Is this allowed, and what is the constraint on the reverse relationship?",
     options: [
       { id: "a", text: "Yes, but each subnet can be associated with only one network ACL at a time." },
@@ -731,14 +670,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d2-netsec-35",
     domain: 2,
     type: "multi",
     topic: "Security groups",
-    difficulty: "medium",
     stem: "Which TWO statements about security groups are correct? (Choose two.)",
     options: [
       { id: "a", text: "A security group is associated with a resource such as an EC2 instance and controls its inbound and outbound traffic." },
@@ -755,14 +692,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC", "EC2"],
   },
   {
     id: "d2-netsec-37",
     domain: 2,
     type: "single",
     topic: "AWS Firewall Manager",
-    difficulty: "hard",
     stem: "A company wants protections that span layers: filtering malicious web requests to its applications, defending against DDoS attacks, and applying these consistently across dozens of accounts. Which set of services maps to these three goals in order?",
     options: [
       { id: "a", text: "AWS WAF, AWS Shield, and AWS Firewall Manager" },
@@ -778,14 +713,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-07-29",
-    services: ["WAF", "Shield", "Firewall Manager"],
   },
   {
     id: "d2-netsec-38",
     domain: 2,
     type: "single",
     topic: "AWS Shield Advanced",
-    difficulty: "medium",
     stem: "A company is subscribing to AWS Shield Advanced for its public workload and wants to know which of its resources the subscription can cover. Which set does AWS name as receiving Shield Advanced's expanded DDoS protection?",
     options: [
       { id: "a", text: "EC2 instances, ELB load balancers, CloudFront, Route 53 hosted zones, and Global Accelerator" },
@@ -801,14 +734,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield", "CloudFront", "EC2"],
   },
   {
     id: "d2-netsec-39",
     domain: 2,
     type: "multi",
     topic: "AWS Shield",
-    difficulty: "hard",
     stem: "A practitioner is mapping the two AWS Shield tiers to the attack layers each one addresses. Which TWO statements match how AWS describes them? (Choose two.)",
     options: [
       { id: "a", text: "Shield Standard defends against common network and transport layer attacks." },
@@ -830,14 +761,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://aws.amazon.com/shield/features/",
     },
     lastVerified: "2026-10-03",
-    services: ["Shield", "WAF"],
   },
   {
     id: "d2-netsec-40",
     domain: 2,
     type: "single",
     topic: "AWS WAF",
-    difficulty: "hard",
     stem: "A team must block requests that carry SQL code likely to be malicious in the request itself, rather than filtering by source address, port, and protocol. Which control inspects the content of a web request?",
     options: [
       { id: "a", text: "AWS WAF" },
@@ -853,14 +782,12 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
     lastVerified: "2026-07-29",
-    services: ["WAF", "Shield", "VPC"],
   },
   {
     id: "d2-netsec-41",
     domain: 2,
     type: "single",
     topic: "Security groups",
-    difficulty: "medium",
     stem: "An EC2 instance sends a request out to an external API and the response arrives back even though no inbound security group rule matches it. Which property of security groups explains that?",
     options: [
       { id: "a", text: "Security groups are stateful, so the response to a request the instance sent is allowed back in regardless of the inbound rules" },
@@ -881,6 +808,5 @@ export const domain2NetworkProtection: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC", "EC2"],
   },
 ];
