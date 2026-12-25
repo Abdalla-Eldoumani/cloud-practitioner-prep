@@ -14,7 +14,7 @@ import {
   togglePick,
 } from "@/lib/run";
 import { $progress, finishRun, noteAnswers, recordQuestionResults, saveRun } from "@/lib/store";
-import type { RunSession } from "@/lib/types";
+import type { ProgressState, RunSession } from "@/lib/types";
 import AnswerList from "./AnswerList";
 import NextStep from "./NextStep";
 import { Options, Stage, StageBar, Stem, Waiting, type Mark } from "./parts";
@@ -22,6 +22,9 @@ import { Options, Stage, StageBar, Stem, Waiting, type Mark } from "./parts";
 // Below this many right, the runs behind the misses are worth another go before
 // moving on. It is the same share as a comfortable pass on the exam.
 const GOOD_ENOUGH = 9;
+
+// Runs to do again in one go. Every miss could name its own, and that is the whole day over.
+const AT_ONCE = 3;
 
 interface Props {
   day: number;
@@ -103,13 +106,8 @@ function Checkpoint({ day, runs, week, loaded }: Props & { loaded: LoadedBank })
         session={session}
         runs={runs}
         bank={loaded}
-        next={
-          <NextStep week={week} progress={progress}>
-            <a href="/" className="btn btn-quiet">
-              Back to the week
-            </a>
-          </NextStep>
-        }
+        week={week}
+        progress={progress}
         onAgain={() => {
           setOver(false);
           setSession(deal());
@@ -171,21 +169,23 @@ interface ResultsProps {
   session: RunSession;
   runs: Props["runs"];
   bank: LoadedBank;
-  next: React.ReactNode;
+  week: WeekCard[];
+  progress: ProgressState;
   onAgain: () => void;
 }
 
-function Results({ title, session, runs, bank, next, onAgain }: ResultsProps) {
+function Results({ title, session, runs, bank, week, progress, onAgain }: ResultsProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
 
   const { right, total } = tally(session, bank.byId);
   const missed = session.steps.filter((s) => !isRight(s, bank.byId));
-  const again = [
-    ...new Map(
-      missed.flatMap((s) => runs.filter((r) => r.test.includes(s.ask!))).map((r) => [r.slug, r]),
-    ).values(),
-  ];
+  const misses = (r: Props["runs"][number]) => missed.filter((s) => r.test.includes(s.ask!)).length;
+  const again = runs
+    .filter(misses)
+    .sort((a, b) => misses(b) - misses(a))
+    .slice(0, AT_ONCE);
+  const [worst] = again;
 
   return (
     <>
@@ -201,7 +201,7 @@ function Results({ title, session, runs, bank, next, onAgain }: ResultsProps) {
                 ? "Every one of them."
                 : right >= GOOD_ENOUGH
                   ? "Good enough to move on. The ones you missed will come back."
-                  : "Not there yet. Do these again before you go on. Each one takes a few minutes."}
+                  : "Not there yet. Do these again first. The rest come back tomorrow morning."}
             </p>
             {right < GOOD_ENOUGH && (
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -214,7 +214,15 @@ function Results({ title, session, runs, bank, next, onAgain }: ResultsProps) {
                 ))}
               </ul>
             )}
-            {next}
+            <NextStep
+              week={week}
+              progress={progress}
+              first={right < GOOD_ENOUGH ? { href: `/run/${worst.slug}`, label: `Start with ${worst.title}` } : undefined}
+            >
+              <a href="/" className="btn btn-quiet">
+                Back to the week
+              </a>
+            </NextStep>
           </div>
         </article>
 
