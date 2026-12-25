@@ -6,7 +6,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Well-Architected Framework",
-    difficulty: "easy",
     stem: "An architect wants a structured way to weigh the trade-offs of decisions made while building systems on AWS and to measure a design against cloud best practices. Which AWS resource provides this?",
     options: [
       { id: "a", text: "The AWS Well-Architected Framework" },
@@ -28,7 +27,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Well-Architected Framework",
-    difficulty: "medium",
     stem: "A team lead describes a Well-Architected review as an audit that produces a pass-or-fail grade for a workload. How does AWS characterize the review?",
     options: [
       { id: "a", text: "As a constructive conversation about architectural decisions." },
@@ -50,7 +48,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six pillars",
-    difficulty: "easy",
     stem: "How many pillars make up the current AWS Well-Architected Framework?",
     options: [
       { id: "a", text: "Six" },
@@ -72,7 +69,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Six pillars",
-    difficulty: "medium",
     stem: "A study group is listing the six pillars of the AWS Well-Architected Framework. Which THREE of the following are actual pillars? (Choose three.)",
     options: [
       { id: "a", text: "Operational Excellence" },
@@ -95,7 +91,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Six pillars",
-    difficulty: "hard",
     stem: "Which TWO of the following are NOT pillars of the AWS Well-Architected Framework? (Choose two.)",
     options: [
       { id: "a", text: "High Availability" },
@@ -118,7 +113,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Operational Excellence pillar",
-    difficulty: "medium",
     stem: "A company is identifying which concerns belong to the Operational Excellence pillar. Which TWO of the following does this pillar focus on? (Choose two.)",
     options: [
       { id: "a", text: "Organizing teams and running workloads to deliver business value" },
@@ -141,7 +135,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Security pillar",
-    difficulty: "easy",
     stem: "A team is deciding who may read its customer records, how those records are encrypted, and how it would notice an intruder. Which Well-Architected pillar covers these decisions?",
     options: [
       { id: "a", text: "Security" },
@@ -163,7 +156,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Reliability pillar",
-    difficulty: "medium",
     stem: "An online store wants its checkout workload to perform its intended function correctly and consistently when expected, and to recover automatically from disruptions such as a failed instance or an Availability Zone outage. Which pillar addresses this?",
     options: [
       { id: "a", text: "Reliability" },
@@ -185,7 +177,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Performance Efficiency pillar",
-    difficulty: "medium",
     stem: "A platform team wants to use computing resources efficiently to meet requirements and to keep that efficiency as demand changes and newer technologies become available, for example by adopting a managed or serverless option when it fits. Which pillar is this?",
     options: [
       { id: "a", text: "Performance Efficiency" },
@@ -207,7 +198,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cost Optimization pillar",
-    difficulty: "easy",
     stem: "A finance-conscious team wants to run its systems to deliver business value at the lowest price point, avoiding unneeded spend. Which Well-Architected pillar does this describe?",
     options: [
       { id: "a", text: "Cost Optimization" },
@@ -229,7 +219,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Sustainability pillar",
-    difficulty: "medium",
     stem: "A company sets a goal to minimize the environmental impact of its cloud workloads by focusing on energy consumption and efficiency, such as right-sizing and choosing efficient resources. Which Well-Architected pillar covers this?",
     options: [
       { id: "a", text: "Sustainability" },
@@ -251,7 +240,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A retailer needs to add multi-Availability-Zone redundancy and automatic failover so that the failure of a single component does not take the application down. Which pillar's best practices most directly guide this design choice?",
     options: [
       { id: "a", text: "Reliability" },
@@ -273,7 +261,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "An auditor lists several findings for a workload. Which TWO findings fall primarily under the Security pillar? (Choose two.)",
     options: [
       { id: "a", text: "Data at rest is stored unencrypted." },
@@ -296,7 +283,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A team notices it is paying for several large EC2 instances that run at low utilization around the clock and wants to cut spend without harming the application. Addressing this is mainly the focus of which pillar?",
     options: [
       { id: "a", text: "Cost Optimization" },
@@ -318,7 +304,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "Users report that the application is slow under load. The team plans to evaluate caching, a different database type, and instances better matched to the workload so resources are used efficiently as demand grows. Which pillar best frames this work?",
     options: [
       { id: "a", text: "Performance Efficiency" },
@@ -340,7 +325,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "medium",
     stem: "A platform team wants to automate routine operations, monitor systems against business outcomes, and run regular post-incident reviews to refine its runbooks. Which pillar most directly addresses these practices?",
     options: [
       { id: "a", text: "Operational Excellence" },
@@ -362,7 +346,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A reviewer is sorting concerns into the right pillars. Which TWO concerns belong to the Performance Efficiency pillar? (Choose two.)",
     options: [
       { id: "a", text: "Selecting instance types that meet response-time requirements" },
@@ -385,7 +368,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A sustainability officer asks the team to reduce the carbon footprint of a batch workload by scheduling it to use fewer resources and choosing more efficient instance types. This goal maps most directly to which pillar?",
     options: [
       { id: "a", text: "Sustainability" },
@@ -407,7 +389,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A company is mapping concerns to Well-Architected pillars. Which TWO pairings correctly match a concern to its primary pillar? (Choose two.)",
     options: [
       { id: "a", text: "Encrypting data and enforcing least-privilege access maps to the Security pillar." },
@@ -430,7 +411,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A workload must keep running through the loss of a single Availability Zone, and separately the team wants to cut the monthly bill on idle resources. Which pair of pillars matches these two goals, in order?",
     options: [
       { id: "a", text: "Reliability for surviving the AZ loss, and Cost Optimization for cutting the bill." },
@@ -452,7 +432,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Well-Architected Tool",
-    difficulty: "easy",
     stem: "Which AWS service lets you review a workload against the design practices AWS recommends, by answering questions about it, and gives you a list of improvements at no charge?",
     options: [
       { id: "a", text: "AWS Well-Architected Tool" },
@@ -474,7 +453,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Well-Architected Tool",
-    difficulty: "medium",
     stem: "A team plans to use the AWS Well-Architected Tool. What does the tool actually do?",
     options: [
       { id: "a", text: "It reviews a workload against best practices and recommends improvements." },
@@ -496,7 +474,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Well-Architected Tool",
-    difficulty: "medium",
     stem: "Which statement about the cost of the AWS Well-Architected Tool is accurate?",
     options: [
       { id: "a", text: "It can be used at no charge." },
@@ -518,7 +495,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "General design principles",
-    difficulty: "medium",
     stem: "On premises, a company kept buying servers months ahead of need and often ended up with idle hardware or, at peak, not enough capacity. Which AWS Well-Architected general design principle directly addresses this problem?",
     options: [
       { id: "a", text: "Stop guessing your capacity needs" },
@@ -540,7 +516,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "General design principles",
-    difficulty: "medium",
     stem: "A team builds a full-size copy of its live environment, checks a release against it, and shuts the copy down an hour later. Which Well-Architected general design principle does this follow?",
     options: [
       { id: "a", text: "Test systems at production scale" },
@@ -562,7 +537,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "General design principles",
-    difficulty: "hard",
     stem: "An operations team wants to deliberately inject failures into a production-like environment on a regular schedule so it can find weak spots and build experience responding to incidents. Which Well-Architected general design principle is this?",
     options: [
       { id: "a", text: "Improve through game days" },
@@ -584,7 +558,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "General design principles",
-    difficulty: "medium",
     stem: "A company treats its infrastructure as code so it can create and replicate workloads cheaply, track every change, audit the impact, and revert when needed. Which Well-Architected general design principle does this reflect?",
     options: [
       { id: "a", text: "Automate with architectural experimentation in mind" },
@@ -606,7 +579,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "General design principles",
-    difficulty: "hard",
     stem: "A team collects metrics on how each architectural choice affects workload behavior and uses those measurements to make fact-based improvements over time. Which Well-Architected general design principle is this?",
     options: [
       { id: "a", text: "Drive architectures using data" },
@@ -628,7 +600,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "General design principles",
-    difficulty: "hard",
     stem: "Rather than locking the design as a one-time decision, a team wants the architecture to keep changing as the business evolves, lowering the risk of change by automating and testing on demand. Which Well-Architected general design principle captures this?",
     options: [
       { id: "a", text: "Consider evolutionary architectures" },
@@ -650,7 +621,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud design principles",
-    difficulty: "medium",
     stem: "An architect wants components to fail independently so that one part breaking does not cascade across the whole system, often by placing a queue or load balancer between tiers. Which cloud design principle does this follow?",
     options: [
       { id: "a", text: "Decouple your components" },
@@ -672,7 +642,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud design principles",
-    difficulty: "medium",
     stem: "Following the Reliability pillar, a team replaces one large server with several smaller ones behind a load balancer so that the failure of any single resource has less impact on the workload. Which reliability design principle is this?",
     options: [
       { id: "a", text: "Scale horizontally to increase aggregate workload availability" },
@@ -694,7 +663,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud design principles",
-    difficulty: "hard",
     stem: "Under the Reliability pillar, a team monitors business KPIs and triggers automated processes that work around or repair problems, ideally before they affect users. Which reliability design principle does this implement?",
     options: [
       { id: "a", text: "Automatically recover from failure" },
@@ -716,7 +684,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud design principles",
-    difficulty: "medium",
     stem: "A team adds Auto Scaling so the number of EC2 instances grows during busy hours and shrinks when traffic falls, instead of running a fixed fleet sized for peak. Which cloud design principle does this implement?",
     options: [
       { id: "a", text: "Stop guessing your capacity needs" },
@@ -732,14 +699,12 @@ export const domain1WellArchitected: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2", "EC2 Auto Scaling"],
   },
   {
     id: "d1-warch-33",
     domain: 1,
     type: "single",
     topic: "Cloud design principles",
-    difficulty: "hard",
     stem: "A long-running job processes a large dataset sequentially on one worker. To finish faster, the team splits the dataset and runs many workers at once, then combines the results. Which cloud design principle does this apply?",
     options: [
       { id: "a", text: "Think parallel" },
@@ -761,7 +726,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "General design principles",
-    difficulty: "hard",
     stem: "Which TWO of the following are AWS Well-Architected general design principles for the cloud? (Choose two.)",
     options: [
       { id: "a", text: "Stop guessing your capacity needs" },
@@ -784,7 +748,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A team rehearses outages on purpose and adds automatic recovery, so that the workload keeps serving traffic when a component breaks. Which pillar do these practices support most directly?",
     options: [
       { id: "a", text: "Reliability" },
@@ -806,7 +769,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Cloud design principles",
-    difficulty: "hard",
     stem: "Which TWO of the following are design principles of the Reliability pillar? (Choose two.)",
     options: [
       { id: "a", text: "Test recovery procedures" },
@@ -829,7 +791,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Cloud design principles",
-    difficulty: "hard",
     stem: "A team wants its architecture to avoid single points of failure and to handle growth without manual capacity planning. Which TWO design approaches support these goals? (Choose two.)",
     options: [
       { id: "a", text: "Decouple components so each part can scale and fail independently" },
@@ -852,7 +813,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "AWS Well-Architected Tool",
-    difficulty: "medium",
     stem: "Which TWO statements about the AWS Well-Architected Tool are correct? (Choose two.)",
     options: [
       { id: "a", text: "It is available at no charge." },
@@ -875,7 +835,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Well-Architected Tool",
-    difficulty: "medium",
     stem: "A team wants to review a workload against AWS architectural best practices in the AWS Management Console at no cost and get a plan to improve it. Which service should they use?",
     options: [
       { id: "a", text: "AWS Well-Architected Tool" },
@@ -897,7 +856,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Sustainability pillar",
-    difficulty: "hard",
     stem: "Which TWO practices does the Sustainability pillar of the AWS Well-Architected Framework name as ways to reduce the environmental impact of a workload? (Choose two.)",
     options: [
       { id: "a", text: "Maximize utilization by reducing idle resources." },
@@ -925,7 +883,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "An architecture review raises two findings: several IAM users hold far broader permissions than their work requires, and the on-call runbook has not been updated since the last incident. Which pillars own these findings, in that order?",
     options: [
       { id: "a", text: "Security, then Operational Excellence" },
@@ -952,7 +909,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Operational Excellence pillar",
-    difficulty: "medium",
     stem: "Which description matches the Operational Excellence pillar of the AWS Well-Architected Framework?",
     options: [
       { id: "a", text: "A commitment to build software correctly while consistently delivering a great customer experience." },
@@ -979,7 +935,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six pillars",
-    difficulty: "easy",
     stem: "A study sheet lists the Well-Architected pillars as operational excellence, security, reliability, performance efficiency, and cost optimization. Which pillar has been left off the list?",
     options: [
       { id: "a", text: "Sustainability" },
@@ -1006,7 +961,6 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Pillar discrimination",
-    difficulty: "hard",
     stem: "A team right-sizes a fleet of over-provisioned instances. The finance lead calls the change a Cost Optimization win and the sustainability lead calls it a Sustainability win. Which statement is correct?",
     options: [
       { id: "a", text: "The change lowers the bill and the resources consumed, so it counts for both pillars." },
