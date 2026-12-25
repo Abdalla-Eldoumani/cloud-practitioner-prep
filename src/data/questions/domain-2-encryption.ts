@@ -68,7 +68,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS Key Management Service overview",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-04",
@@ -89,7 +89,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS Key Management Service overview",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-05",
@@ -111,7 +111,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS KMS keys (concepts)",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-06",
@@ -154,7 +154,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS KMS keys (concepts)",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-08",
@@ -196,7 +196,7 @@ export const domain2Encryption: Question[] = [
       label: "Amazon S3 server-side encryption with AWS KMS (envelope encryption)",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-10",
@@ -217,7 +217,7 @@ export const domain2Encryption: Question[] = [
       label: "Amazon S3 server-side encryption with AWS KMS keys",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-11",
@@ -238,7 +238,7 @@ export const domain2Encryption: Question[] = [
       label: "Amazon S3 server-side encryption with AWS KMS keys",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-12",
@@ -302,7 +302,7 @@ export const domain2Encryption: Question[] = [
       label: "Encrypting Amazon RDS resources",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-15",
@@ -324,7 +324,7 @@ export const domain2Encryption: Question[] = [
       label: "Encrypting Amazon RDS resources",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-16",
@@ -366,7 +366,7 @@ export const domain2Encryption: Question[] = [
       label: "What is AWS Certificate Manager?",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-18",
@@ -388,7 +388,7 @@ export const domain2Encryption: Question[] = [
       label: "What is AWS Certificate Manager?",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-19",
@@ -410,7 +410,7 @@ export const domain2Encryption: Question[] = [
       label: "ACM: managed automation with integrated services",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-20",
@@ -431,7 +431,7 @@ export const domain2Encryption: Question[] = [
       label: "ACM: managed automation with integrated services",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-21",
@@ -473,7 +473,7 @@ export const domain2Encryption: Question[] = [
       label: "Rotate AWS Secrets Manager secrets",
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-23",
@@ -494,7 +494,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS Systems Manager Parameter Store",
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-24",
@@ -515,7 +515,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS Systems Manager Parameter Store",
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-25",
@@ -558,7 +558,7 @@ export const domain2Encryption: Question[] = [
       label: "What is AWS CloudHSM?",
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-27",
@@ -654,7 +654,7 @@ export const domain2Encryption: Question[] = [
       label: "AWS Key Management Service overview",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-31",
@@ -717,7 +717,7 @@ export const domain2Encryption: Question[] = [
       label: "What is AWS Secrets Manager? (pricing and encryption)",
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-34",
@@ -738,7 +738,7 @@ export const domain2Encryption: Question[] = [
       label: "What is AWS CloudHSM?",
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-enc-35",
@@ -845,7 +845,7 @@ export const domain2Encryption: Question[] = [
       label: "What is Amazon S3? Bucket policy",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-storage-25",
