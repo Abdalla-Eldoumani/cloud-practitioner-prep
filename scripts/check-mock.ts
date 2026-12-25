@@ -32,7 +32,6 @@ function q(id: string, domain: Domain): Question {
     domain,
     type: "single",
     topic: `topic-${domain}`,
-    difficulty: "easy",
     stem: `stem ${id}`,
     options: [
       { id: "a", text: "right" },
