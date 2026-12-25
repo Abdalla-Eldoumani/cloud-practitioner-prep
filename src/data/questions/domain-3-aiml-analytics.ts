@@ -7,7 +7,6 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "single",
     topic: "Machine learning platform",
-    difficulty: "medium",
     stem: "A data science team wants a single managed service where they can prepare data, train a custom machine learning model, and then deploy it to a hosted endpoint for predictions, without standing up and patching their own training servers. Which AWS service is purpose-built for this end-to-end machine learning workflow?",
     options: [
       { id: "a", text: "Amazon SageMaker AI" },
@@ -23,14 +22,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SageMaker"],
   },
   {
     id: "d3-aiml-02",
     domain: 3,
     type: "multi",
     topic: "Image and video analysis",
-    difficulty: "easy",
     stem: "A photo-sharing app, with no machine learning expertise, wants to use Amazon Rekognition on user-uploaded images. Which TWO of the following are capabilities Amazon Rekognition provides out of the box? (Choose two.)",
     options: [
       { id: "a", text: "Detecting objects and scenes in an image" },
@@ -47,14 +44,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/rekognition/",
     },
     lastVerified: "2026-10-03",
-    services: ["Rekognition"],
   },
   {
     id: "d3-aiml-03",
     domain: 3,
     type: "single",
     topic: "Natural language processing",
-    difficulty: "medium",
     stem: "A company wants to analyze thousands of customer support emails to find the overall sentiment and to pull out entities such as product names and locations from the text. Which AWS service uses machine learning to find insights and relationships in text?",
     options: [
       { id: "a", text: "Amazon Comprehend" },
@@ -70,14 +65,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/comprehend/",
     },
     lastVerified: "2026-07-29",
-    services: ["Comprehend"],
   },
   {
     id: "d3-aiml-04",
     domain: 3,
     type: "single",
     topic: "Text to speech",
-    difficulty: "easy",
     stem: "An e-learning platform wants to turn written lesson text into natural-sounding spoken audio so learners can listen instead of read. Which AWS service converts text into lifelike speech?",
     options: [
       { id: "a", text: "Amazon Polly" },
@@ -93,14 +86,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/polly/",
     },
     lastVerified: "2026-07-29",
-    services: ["Polly"],
   },
   {
     id: "d3-aiml-05",
     domain: 3,
     type: "single",
     topic: "Speech to text",
-    difficulty: "easy",
     stem: "A call center wants to automatically generate written transcripts of recorded customer phone calls so they can be searched and reviewed. Which AWS service provides this automatic speech recognition?",
     options: [
       { id: "a", text: "Amazon Transcribe" },
@@ -116,14 +107,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/transcribe/",
     },
     lastVerified: "2026-07-29",
-    services: ["Transcribe"],
   },
   {
     id: "d3-aiml-06",
     domain: 3,
     type: "single",
     topic: "Machine translation",
-    difficulty: "easy",
     stem: "A news site needs to translate articles from English into Spanish, French, and Japanese to reach a wider audience, and wants a managed service that does fast, high-quality language translation. Which AWS service should it use?",
     options: [
       { id: "a", text: "Amazon Translate" },
@@ -139,14 +128,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/translate/",
     },
     lastVerified: "2026-07-29",
-    services: ["Translate"],
   },
   {
     id: "d3-aiml-07",
     domain: 3,
     type: "single",
     topic: "Conversational interfaces",
-    difficulty: "medium",
     stem: "A bank wants to build a chatbot that understands customer questions through both voice and text, using automatic speech recognition and natural language understanding to drive the conversation. Which AWS service is designed to build these conversational interfaces?",
     options: [
       { id: "a", text: "Amazon Lex" },
@@ -162,14 +149,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/lex/",
     },
     lastVerified: "2026-07-29",
-    services: ["Lex"],
   },
   {
     id: "d3-aiml-08",
     domain: 3,
     type: "single",
     topic: "Document data extraction",
-    difficulty: "medium",
     stem: "An insurance company receives scanned PDF claim forms and wants to automatically pull out the printed text, the handwriting, and the values from form fields and tables, going beyond plain optical character recognition. Which AWS service is built for this?",
     options: [
       { id: "a", text: "Amazon Textract" },
@@ -185,14 +170,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/textract/",
     },
     lastVerified: "2026-07-29",
-    services: ["Textract"],
   },
   {
     id: "d3-aiml-09",
     domain: 3,
     type: "single",
     topic: "Generative AI foundation models",
-    difficulty: "medium",
     stem: "A development team wants to build a generative AI application and needs access to foundation models from several leading AI providers through a single managed service, with no infrastructure to manage. Which AWS service provides this?",
     options: [
       { id: "a", text: "Amazon Bedrock" },
@@ -208,14 +191,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/bedrock/",
     },
     lastVerified: "2026-07-29",
-    services: ["Bedrock"],
   },
   {
     id: "d3-aiml-10",
     domain: 3,
     type: "single",
     topic: "Generative AI assistant",
-    difficulty: "medium",
     stem: "Developers on a team want a generative AI powered assistant that helps them build, test, and operate software, including writing and explaining code and troubleshooting AWS resources. Which AWS offering is designed for that?",
     options: [
       { id: "a", text: "Amazon Q Developer" },
@@ -231,14 +212,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/q/",
     },
     lastVerified: "2026-07-29",
-    services: ["Amazon Q"],
   },
   {
     id: "d3-aiml-11",
     domain: 3,
     type: "single",
     topic: "Generative AI assistant",
-    difficulty: "medium",
     stem: "A company wants a generative AI assistant that employees can ask questions in natural language and get answers drawn securely from the company's own internal documents and business systems. Which AWS offering is built for this use case?",
     options: [
       { id: "a", text: "Amazon Q Business" },
@@ -254,14 +233,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/q/",
     },
     lastVerified: "2026-12-22",
-    services: ["Amazon Q"],
   },
   {
     id: "d3-aiml-37",
     domain: 3,
     type: "multi",
     topic: "Generative AI assistant",
-    difficulty: "hard",
     stem: "A company is comparing the two main forms of Amazon Q, a generative AI assistant. Which TWO statements correctly match an Amazon Q offering to its focus? (Choose two.)",
     options: [
       { id: "a", text: "Amazon Q Developer helps write and debug code." },
@@ -278,14 +255,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/q/",
     },
     lastVerified: "2026-10-03",
-    services: ["Amazon Q"],
   },
   {
     id: "d3-aiml-12",
     domain: 3,
     type: "single",
     topic: "Serverless SQL analytics",
-    difficulty: "medium",
     stem: "An analyst wants to run standard SQL queries directly against data files already sitting in Amazon S3, without loading them into a database first and without managing any servers, paying only for the queries run. Which AWS service fits?",
     options: [
       { id: "a", text: "Amazon Athena" },
@@ -301,14 +276,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/athena/",
     },
     lastVerified: "2026-07-29",
-    services: ["Athena", "S3"],
   },
   {
     id: "d3-aiml-13",
     domain: 3,
     type: "multi",
     topic: "Serverless ETL and data catalog",
-    difficulty: "medium",
     stem: "A data engineering team is evaluating AWS Glue for building data pipelines into a data lake. Which TWO statements about AWS Glue are correct? (Choose two.)",
     options: [
       { id: "a", text: "It is a serverless data integration service for extract, transform, and load work." },
@@ -325,14 +298,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/glue/",
     },
     lastVerified: "2026-10-03",
-    services: ["Glue"],
   },
   {
     id: "d3-aiml-14",
     domain: 3,
     type: "single",
     topic: "Data warehouse",
-    difficulty: "medium",
     stem: "A company wants a fully managed, petabyte-scale data warehouse to run complex analytical SQL queries across very large volumes of structured data from across the business. Which AWS service is purpose-built for this?",
     options: [
       { id: "a", text: "Amazon Redshift" },
@@ -348,14 +319,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/redshift/",
     },
     lastVerified: "2026-07-29",
-    services: ["Redshift"],
   },
   {
     id: "d3-aiml-15",
     domain: 3,
     type: "single",
     topic: "Real-time streaming",
-    difficulty: "medium",
     stem: "A team needs to ingest and process a continuous stream of clickstream and IoT telemetry data in real time as it arrives, rather than in nightly batches. Which AWS service is designed to collect, process, and analyze real-time streaming data?",
     options: [
       { id: "a", text: "Amazon Kinesis" },
@@ -371,14 +340,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/kinesis/",
     },
     lastVerified: "2026-07-29",
-    services: ["Kinesis"],
   },
   {
     id: "d3-aiml-36",
     domain: 3,
     type: "multi",
     topic: "Real-time streaming",
-    difficulty: "hard",
     stem: "Amazon Kinesis is designed for real-time data. Which TWO scenarios are a good fit for Amazon Kinesis? (Choose two.)",
     options: [
       { id: "a", text: "Ingesting and processing a website clickstream as events happen" },
@@ -395,14 +362,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/kinesis/",
     },
     lastVerified: "2026-10-03",
-    services: ["Kinesis"],
   },
   {
     id: "d3-aiml-16",
     domain: 3,
     type: "single",
     topic: "Business intelligence",
-    difficulty: "medium",
     stem: "A business team wants interactive charts and reports built from its data, so that people without technical skills can explore the numbers and make decisions. Which AWS service is made for this?",
     options: [
       { id: "a", text: "Amazon Quick" },
@@ -418,14 +383,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
     },
     lastVerified: "2026-12-22",
-    services: ["QuickSight"],
   },
   {
     id: "d3-aiml-17",
     domain: 3,
     type: "multi",
     topic: "Big data frameworks",
-    difficulty: "medium",
     stem: "A data team plans to use Amazon EMR as a managed platform for big data processing. Which TWO open-source frameworks does Amazon EMR provide optimized runtimes for? (Choose two.)",
     options: [
       { id: "a", text: "Apache Spark" },
@@ -442,14 +405,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/emr/",
     },
     lastVerified: "2026-10-03",
-    services: ["EMR"],
   },
   {
     id: "d3-aiml-18",
     domain: 3,
     type: "single",
     topic: "Infrastructure as code",
-    difficulty: "medium",
     stem: "An operations team wants to define their AWS infrastructure in declarative template files written in JSON or YAML, then have AWS provision and manage those resources together as one unit. Which AWS service provides this infrastructure as code capability?",
     options: [
       { id: "a", text: "AWS CloudFormation" },
@@ -465,14 +426,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFormation"],
   },
   {
     id: "d3-aiml-19",
     domain: 3,
     type: "single",
     topic: "Infrastructure as code",
-    difficulty: "easy",
     stem: "In AWS CloudFormation, what is the name for the collection of related AWS resources that you create, update, and delete together as a single unit?",
     options: [
       { id: "a", text: "A stack" },
@@ -488,14 +447,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFormation"],
   },
   {
     id: "d3-aiml-20",
     domain: 3,
     type: "single",
     topic: "Infrastructure as code",
-    difficulty: "hard",
     stem: "A developer wants to describe infrastructure in TypeScript, with loops and reusable pieces, and have AWS CloudFormation create it. Which AWS tool does this?",
     options: [
       { id: "a", text: "AWS Cloud Development Kit (AWS CDK)" },
@@ -511,14 +468,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CDK", "CloudFormation"],
   },
   {
     id: "d3-aiml-21",
     domain: 3,
     type: "single",
     topic: "Ways to access AWS",
-    difficulty: "easy",
     stem: "A new cloud user wants to access and manage AWS services through a web-based graphical interface in their browser, clicking through service pages rather than writing code or commands. Which way of accessing AWS is this?",
     options: [
       { id: "a", text: "The AWS Management Console" },
@@ -540,7 +495,6 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "single",
     topic: "Ways to access AWS",
-    difficulty: "medium",
     stem: "An administrator wants to manage many AWS services from one downloadable tool that runs in a terminal, so the commands can be automated through shell scripts. Which way of accessing AWS is this?",
     options: [
       { id: "a", text: "The AWS Command Line Interface" },
@@ -562,7 +516,6 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Ways to access AWS",
-    difficulty: "medium",
     stem: "A development team wants to call AWS service APIs directly from their application code. Which TWO programming languages have an official AWS SDK available for this? (Choose two.)",
     options: [
       { id: "a", text: "Python" },
@@ -590,7 +543,6 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "single",
     topic: "Image and video analysis",
-    difficulty: "hard",
     stem: "A security team wants to compare a face in a live capture against a collection of stored face images and also detect any text that appears within uploaded images. Which AWS service provides both face comparison and text-in-image detection out of the box?",
     options: [
       { id: "a", text: "Amazon Rekognition" },
@@ -606,14 +558,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/rekognition/",
     },
     lastVerified: "2026-07-29",
-    services: ["Rekognition"],
   },
   {
     id: "d3-aiml-25",
     domain: 3,
     type: "single",
     topic: "Match service to use case",
-    difficulty: "hard",
     stem: "A multilingual support center records calls in several languages. The team wants to transcribe each recorded call to text, then translate the transcripts into English. Which pair of AWS services accomplishes this, in order?",
     options: [
       { id: "a", text: "Amazon Transcribe to transcribe, then Amazon Translate to translate" },
@@ -634,14 +584,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/transcribe/",
     },
     lastVerified: "2026-07-29",
-    services: ["Transcribe", "Translate"],
   },
   {
     id: "d3-aiml-26",
     domain: 3,
     type: "single",
     topic: "Match service to use case",
-    difficulty: "medium",
     stem: "A retailer already keeps web server logs as files in Amazon S3 and wants an analyst to run occasional ad hoc SQL queries over them without setting up or paying for a running database or cluster. Which service best fits?",
     options: [
       { id: "a", text: "Amazon Athena" },
@@ -657,14 +605,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/athena/",
     },
     lastVerified: "2026-07-29",
-    services: ["Athena", "S3"],
   },
   {
     id: "d3-aiml-27",
     domain: 3,
     type: "single",
     topic: "Match service to use case",
-    difficulty: "hard",
     stem: "An organization wants to add a generative AI chatbot to its website that is grounded in the company's own knowledge base and built on a foundation model, but it does not want to host or manage any models itself. Which AWS service is the most appropriate foundation?",
     options: [
       { id: "a", text: "Amazon Bedrock" },
@@ -680,14 +626,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/bedrock/",
     },
     lastVerified: "2026-07-29",
-    services: ["Bedrock"],
   },
   {
     id: "d3-aiml-28",
     domain: 3,
     type: "single",
     topic: "Data warehouse versus query service",
-    difficulty: "hard",
     stem: "A company expects to repeatedly run heavy, complex analytical queries that join large structured tables many times per day for business reporting, and wants the strongest sustained query performance for that warehouse workload. Which service is the better fit than an ad hoc query service?",
     options: [
       { id: "a", text: "Amazon Redshift" },
@@ -703,14 +647,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/redshift/",
     },
     lastVerified: "2026-07-29",
-    services: ["Redshift", "Athena"],
   },
   {
     id: "d3-aiml-29",
     domain: 3,
     type: "multi",
     topic: "AI services to use cases",
-    difficulty: "hard",
     stem: "A team is matching AWS AI services to needs. Which TWO pairings correctly match a service to a fitting use case? (Choose two.)",
     options: [
       { id: "a", text: "Amazon Polly for converting written text into spoken audio" },
@@ -727,14 +669,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/polly/",
     },
     lastVerified: "2026-07-29",
-    services: ["Polly", "Rekognition", "Translate", "Comprehend", "Textract"],
   },
   {
     id: "d3-aiml-30",
     domain: 3,
     type: "multi",
     topic: "Analytics services to use cases",
-    difficulty: "hard",
     stem: "A data team is choosing analytics services. Which TWO statements correctly match an AWS analytics service to what it does? (Choose two.)",
     options: [
       { id: "a", text: "Amazon Kinesis ingests and processes streaming data in real time" },
@@ -751,14 +691,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/kinesis/",
     },
     lastVerified: "2026-07-29",
-    services: ["Kinesis", "Glue", "QuickSight", "Athena", "EMR"],
   },
   {
     id: "d3-aiml-31",
     domain: 3,
     type: "multi",
     topic: "Ways to access AWS",
-    difficulty: "medium",
     stem: "A company is reviewing the documented ways to interact with AWS services. Which TWO of the following are valid ways to access and manage AWS? (Choose two.)",
     options: [
       { id: "a", text: "The AWS Management Console" },
@@ -781,7 +719,6 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Infrastructure as code",
-    difficulty: "hard",
     stem: "Which TWO statements about AWS CloudFormation are correct? (Choose two.)",
     options: [
       { id: "a", text: "Templates can be authored in JSON or YAML." },
@@ -798,14 +735,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-formats.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFormation"],
   },
   {
     id: "d3-aiml-33",
     domain: 3,
     type: "single",
     topic: "Generative AI guardrails",
-    difficulty: "hard",
     stem: "A team building a generative AI application on Amazon Bedrock wants to apply safeguards that block harmful content and help reduce undesirable model responses. Which Amazon Bedrock capability is intended for this?",
     options: [
       { id: "a", text: "Amazon Bedrock Guardrails" },
@@ -821,14 +756,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/bedrock/",
     },
     lastVerified: "2026-10-03",
-    services: ["Bedrock"],
   },
   {
     id: "d3-aiml-34",
     domain: 3,
     type: "single",
     topic: "Match service to use case",
-    difficulty: "medium",
     stem: "A team wants to extract the text and key-value data from a large batch of scanned invoices, then run analytics on the extracted fields. Which service should handle the document extraction step?",
     options: [
       { id: "a", text: "Amazon Textract" },
@@ -844,14 +777,12 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://aws.amazon.com/textract/",
     },
     lastVerified: "2026-07-29",
-    services: ["Textract"],
   },
   {
     id: "d3-aiml-35",
     domain: 3,
     type: "single",
     topic: "Ways to access AWS",
-    difficulty: "easy",
     stem: "Which statement best describes infrastructure as code on AWS?",
     options: [
       { id: "a", text: "Defining and provisioning AWS resources from template or code files." },
@@ -867,6 +798,5 @@ export const domain3AimlAnalytics: Question[] = [
       url: "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFormation", "CDK"],
   },
 ];
