@@ -8,7 +8,7 @@
 // applies to them. Run with `npm run lint:shuffle`.
 
 import { orderedOptions } from "../src/lib/options";
-import { loadQuestions } from "./content-lib";
+import { Reporter, loadQuestions } from "./content-lib";
 import type { Question } from "../src/lib/types";
 
 // A fixed seed, for this check only. Thousands of positions are measured, so without it a
@@ -28,35 +28,6 @@ const SAMPLES = 2000;
 // Several times what luck does, and far less than a real bias would.
 const TOLERANCE = 0.05;
 
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log("\nPASS: every ordering is a valid permutation and the correct-option position is uniform within tolerance.");
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: shuffle integrity violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items.slice(0, 50)) console.error(`      - ${d}`);
-      if (items.length > 50) console.error(`      ... and ${items.length - 50} more`);
-    }
-    console.error(`\n${total} violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
-
 function isValidPermutation(question: Question, orderedIds: string[]): boolean {
   if (orderedIds.length !== question.options.length) return false;
   const want = new Set(question.options.map((o) => o.id));
@@ -71,7 +42,7 @@ function isValidPermutation(question: Question, orderedIds: string[]): boolean {
 
 function main(): void {
   const questions = loadQuestions();
-  const report = new Reporter();
+  const report = new Reporter("option shuffle");
 
   let singleChecked = 0;
   let multiChecked = 0;
@@ -125,8 +96,7 @@ function main(): void {
     `  tolerance: +/-${(TOLERANCE * 100).toFixed(0)}pp absolute deviation from the ideal 1/N position frequency.`,
   );
 
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
