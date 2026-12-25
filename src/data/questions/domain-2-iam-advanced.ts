@@ -20,7 +20,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-02",
@@ -41,7 +41,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-03",
@@ -62,7 +62,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-04",
@@ -104,7 +104,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-06",
@@ -146,7 +146,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-08",
@@ -168,7 +168,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-09",
@@ -189,7 +189,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-10",
@@ -273,7 +273,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Manage AWS accounts with permission sets",
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-14",
@@ -294,7 +294,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-15",
@@ -315,7 +315,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-16",
@@ -336,7 +336,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-17",
@@ -378,7 +378,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-19",
@@ -400,7 +400,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-20",
@@ -421,7 +421,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-21",
@@ -442,7 +442,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-22",
@@ -484,7 +484,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-24",
@@ -505,7 +505,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-25",
@@ -552,7 +552,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Set an account password policy for IAM users",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-27",
@@ -617,7 +617,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-30",
@@ -638,7 +638,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-31",
@@ -659,7 +659,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-32",
@@ -680,7 +680,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-33",
@@ -701,7 +701,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-34",
@@ -723,7 +723,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Identity providers and federation into AWS",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-35",
@@ -744,7 +744,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Identity providers and federation into AWS",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-36",
@@ -765,7 +765,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-37",
@@ -787,7 +787,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "IAM roles",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-38",
@@ -809,7 +809,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "What is IAM Identity Center?",
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-39",
@@ -831,7 +831,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "AWS Multi-factor authentication in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-40",
@@ -875,7 +875,7 @@ export const domain2IamAdvanced: Question[] = [
       label: "Temporary security credentials in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iamadv-42",
@@ -897,6 +897,6 @@ export const domain2IamAdvanced: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
 ];
