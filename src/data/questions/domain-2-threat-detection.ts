@@ -8,7 +8,6 @@ export const domain2ThreatDetection: Question[] = [
     domain: 2,
     type: "single",
     topic: "Amazon GuardDuty",
-    difficulty: "easy",
     stem: "A security team wants a managed service that continuously watches account and network activity and flags signs of an attack, such as a compromised set of credentials or unauthorized cryptomining, without the team deploying any agents to inspect that activity. Which AWS service is built for this?",
     options: [
       { id: "a", text: "Amazon GuardDuty" },
@@ -24,14 +23,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-07-29",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-detect-02",
     domain: 2,
     type: "multi",
     topic: "Amazon GuardDuty",
-    difficulty: "medium",
     stem: "When you enable Amazon GuardDuty in an account, it automatically begins analyzing a set of foundational data sources to detect threats. Which TWO of the following are among those foundational sources? (Choose two.)",
     options: [
       { id: "a", text: "AWS CloudTrail management events" },
@@ -48,14 +45,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-07-29",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-detect-03",
     domain: 2,
     type: "single",
     topic: "Amazon Inspector",
-    difficulty: "easy",
     stem: "A company wants to automatically and continually check its Amazon EC2 instances and container images for known software vulnerabilities (CVEs) so it can patch them. Which AWS service does this?",
     options: [
       { id: "a", text: "Amazon Inspector" },
@@ -71,14 +66,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Inspector"],
   },
   {
     id: "d2-detect-04",
     domain: 2,
     type: "multi",
     topic: "Amazon Inspector",
-    difficulty: "medium",
     stem: "Amazon Inspector automatically discovers and scans several resource types for software vulnerabilities and unintended network exposure. Which THREE resource types does it assess? (Choose three.)",
     options: [
       { id: "a", text: "Amazon EC2 instances" },
@@ -95,14 +88,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Inspector", "EC2", "ECR", "Lambda"],
   },
   {
     id: "d2-detect-05",
     domain: 2,
     type: "single",
     topic: "Amazon Macie",
-    difficulty: "easy",
     stem: "A company stores large amounts of customer data in Amazon S3 and needs to know which buckets contain personally identifiable information (PII) so it can protect them. Which AWS service uses machine learning and pattern matching to discover that sensitive data?",
     options: [
       { id: "a", text: "Amazon Macie" },
@@ -118,14 +109,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Macie", "S3"],
   },
   {
     id: "d2-detect-06",
     domain: 2,
     type: "single",
     topic: "AWS Security Hub",
-    difficulty: "easy",
     stem: "A security team uses GuardDuty, Inspector, and Macie and is tired of logging into each console separately. They want a single place that collects and prioritizes findings from all of them and checks the account against security best practices. Which service provides this?",
     options: [
       { id: "a", text: "AWS Security Hub CSPM" },
@@ -141,14 +130,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub"],
   },
   {
     id: "d2-detect-07",
     domain: 2,
     type: "single",
     topic: "Amazon Detective",
-    difficulty: "easy",
     stem: "After GuardDuty raises a finding, an analyst needs to dig into related activity over time and pinpoint the root cause of the suspicious behavior. Which AWS service is purpose-built to help analyze and investigate that finding?",
     options: [
       { id: "a", text: "Amazon Detective" },
@@ -164,14 +151,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Detective"],
   },
   {
     id: "d2-detect-08",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "medium",
     stem: "A team needs to find out whether any of its Amazon S3 buckets contain credit card numbers and other sensitive customer data. Which service fits, and why not the others?",
     options: [
       { id: "a", text: "Amazon Macie, because it discovers and reports sensitive data in Amazon S3" },
@@ -187,14 +172,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Macie", "S3"],
   },
   {
     id: "d2-detect-09",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "medium",
     stem: "A company wants to know whether its running EC2 instances have unpatched software with known CVEs. Which AWS service should it use?",
     options: [
       { id: "a", text: "Amazon Inspector" },
@@ -210,14 +193,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Inspector", "EC2"],
   },
   {
     id: "d2-detect-10",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "medium",
     stem: "Unusual API calls and a spike in outbound network traffic suggest an account may be compromised. The team wants a service that detects this kind of malicious activity by analyzing logs. Which service fits best?",
     options: [
       { id: "a", text: "Amazon GuardDuty" },
@@ -233,14 +214,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-07-29",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-detect-11",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "hard",
     stem: "An incident responder has a GuardDuty finding and needs to understand the full scope: which resources interacted, over what time window, and what the likely root cause is. They want prebuilt visualizations rather than building their own queries. Which service is designed for this investigation step?",
     options: [
       { id: "a", text: "Amazon Detective" },
@@ -256,14 +235,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Detective", "GuardDuty"],
   },
   {
     id: "d2-detect-12",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "hard",
     stem: "A security lead wants one dashboard that pulls together findings from GuardDuty, Inspector, and Macie and also runs continuous checks against the AWS Foundational Security Best Practices standard. Which service meets both needs?",
     options: [
       { id: "a", text: "AWS Security Hub CSPM" },
@@ -279,14 +256,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub"],
   },
   {
     id: "d2-detect-13",
     domain: 2,
     type: "multi",
     topic: "Service purposes",
-    difficulty: "hard",
     stem: "A new analyst is learning the AWS security services. Which TWO of the following statements correctly describe a service's primary purpose? (Choose two.)",
     options: [
       { id: "a", text: "Amazon GuardDuty is a threat detection service that analyzes logs to find malicious or unauthorized activity." },
@@ -303,14 +278,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-10-03",
-    services: ["GuardDuty", "Inspector", "Macie", "Detective", "Security Hub"],
   },
   {
     id: "d2-detect-14",
     domain: 2,
     type: "single",
     topic: "Amazon GuardDuty",
-    difficulty: "medium",
     stem: "Which statement best describes how Amazon GuardDuty decides that activity is suspicious?",
     options: [
       { id: "a", text: "It combines threat intelligence feeds with machine learning." },
@@ -326,14 +299,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-10-03",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-detect-15",
     domain: 2,
     type: "multi",
     topic: "Amazon Inspector",
-    difficulty: "medium",
     stem: "What does Amazon Inspector check your resources for? Select the TWO things it detects. (Choose two.)",
     options: [
       { id: "a", text: "Software vulnerabilities" },
@@ -350,14 +321,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Inspector"],
   },
   {
     id: "d2-detect-16",
     domain: 2,
     type: "single",
     topic: "Amazon Macie",
-    difficulty: "medium",
     stem: "Amazon Macie protects data in which AWS storage service?",
     options: [
       { id: "a", text: "Amazon S3" },
@@ -373,14 +342,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Macie", "S3"],
   },
   {
     id: "d2-detect-17",
     domain: 2,
     type: "single",
     topic: "Amazon Detective",
-    difficulty: "hard",
     stem: "Which statement most accurately describes the relationship between Amazon GuardDuty and Amazon Detective?",
     options: [
       { id: "a", text: "GuardDuty detects threats; Detective helps investigate their root cause." },
@@ -396,14 +363,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-10-03",
-    services: ["GuardDuty", "Detective"],
   },
   {
     id: "d2-detect-18",
     domain: 2,
     type: "single",
     topic: "AWS Security Hub",
-    difficulty: "medium",
     stem: "What does AWS Security Hub CSPM do to make findings from many different sources easier to work with?",
     options: [
       { id: "a", text: "It normalizes findings into the AWS Security Finding Format and prioritizes them." },
@@ -419,14 +384,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub"],
   },
   {
     id: "d2-detect-19",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "hard",
     stem: "A company already runs GuardDuty, Inspector, and Macie. Leadership asks for a single prioritized view of all the security issues these services find, across multiple accounts. Adding which service satisfies that request?",
     options: [
       { id: "a", text: "AWS Security Hub CSPM" },
@@ -442,14 +405,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub", "GuardDuty", "Inspector", "Macie"],
   },
   {
     id: "d2-detect-20",
     domain: 2,
     type: "multi",
     topic: "Service discrimination",
-    difficulty: "hard",
     stem: "Match the need to the right service. Which TWO pairings are correct? (Choose two.)",
     options: [
       { id: "a", text: "Continuously scan container images in Amazon ECR for CVEs: Amazon Inspector" },
@@ -466,14 +427,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Inspector", "Macie", "GuardDuty", "Security Hub", "Detective"],
   },
   {
     id: "d2-detect-21",
     domain: 2,
     type: "multi",
     topic: "Amazon GuardDuty",
-    difficulty: "medium",
     stem: "Which TWO statements about how Amazon GuardDuty behaves when it identifies a potential threat are correct? (Choose two.)",
     options: [
       { id: "a", text: "It generates a security finding describing the potentially compromised resource." },
@@ -490,14 +449,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-10-03",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-detect-22",
     domain: 2,
     type: "single",
     topic: "Amazon Inspector",
-    difficulty: "medium",
     stem: "A compliance officer asks how often Amazon Inspector checks resources for new vulnerabilities. Which description is accurate?",
     options: [
       { id: "a", text: "It scans continually and rescans for new CVEs." },
@@ -513,14 +470,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Inspector"],
   },
   {
     id: "d2-detect-23",
     domain: 2,
     type: "multi",
     topic: "Amazon Macie",
-    difficulty: "medium",
     stem: "When you enable Amazon Macie on your Amazon S3 estate, which TWO things does it do? (Choose two.)",
     options: [
       { id: "a", text: "It finds sensitive data in S3 objects." },
@@ -537,14 +492,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Macie", "S3"],
   },
   {
     id: "d2-detect-24",
     domain: 2,
     type: "multi",
     topic: "Amazon Detective",
-    difficulty: "medium",
     stem: "Which TWO statements correctly describe how Amazon Detective supports an investigation? (Choose two.)",
     options: [
       { id: "a", text: "It builds a behavior graph that links activity across resources and time." },
@@ -561,14 +514,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Detective"],
   },
   {
     id: "d2-detect-25",
     domain: 2,
     type: "multi",
     topic: "AWS Security Hub",
-    difficulty: "medium",
     stem: "AWS Security Hub CSPM runs automated checks against recognized security standards. Which TWO of the following are standards it supports? (Choose two.)",
     options: [
       { id: "a", text: "AWS Foundational Security Best Practices" },
@@ -585,14 +536,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/standards-reference.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub"],
   },
   {
     id: "d2-detect-26",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "hard",
     stem: "A retailer must comply with a requirement to locate and protect cardholder data wherever it is stored in Amazon S3. Which service directly addresses locating that data, and why are the alternatives wrong?",
     options: [
       { id: "a", text: "Amazon Macie, because it discovers sensitive data in S3, which the others do not classify." },
@@ -608,14 +557,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Macie", "S3"],
   },
   {
     id: "d2-detect-27",
     domain: 2,
     type: "single",
     topic: "Services working together",
-    difficulty: "hard",
     stem: "A security operations workflow is described as: detect a threat from logs, aggregate the finding into a central console, then investigate the finding's root cause. Which sequence of services maps to these three steps in order?",
     options: [
       { id: "a", text: "Amazon GuardDuty, then AWS Security Hub, then Amazon Detective" },
@@ -631,14 +578,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-07-29",
-    services: ["GuardDuty", "Security Hub", "Detective"],
   },
   {
     id: "d2-detect-28",
     domain: 2,
     type: "multi",
     topic: "Amazon GuardDuty",
-    difficulty: "medium",
     stem: "Amazon GuardDuty helps detect a range of threat scenarios. Which TWO of the following are scenarios AWS lists GuardDuty as helping to detect? (Choose two.)",
     options: [
       { id: "a", text: "Unauthorized cryptomining in EC2 instances and container workloads" },
@@ -655,14 +600,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-10-03",
-    services: ["GuardDuty", "EC2"],
   },
   {
     id: "d2-detect-29",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "medium",
     stem: "Which service would a team use to get a prioritized, single-pane-of-glass summary of its overall security posture across many AWS accounts, rather than to detect, scan, or investigate a specific issue?",
     options: [
       { id: "a", text: "AWS Security Hub CSPM" },
@@ -678,14 +621,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub"],
   },
   {
     id: "d2-detect-30",
     domain: 2,
     type: "single",
     topic: "Amazon Inspector",
-    difficulty: "hard",
     stem: "Amazon Inspector assigns a severity score tailored to your environment when it reports a vulnerability. What is this score called and what is it based on?",
     options: [
       { id: "a", text: "The Amazon Inspector risk score, which adjusts the NVD base score to your environment." },
@@ -701,14 +642,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Inspector"],
   },
   {
     id: "d2-detect-31",
     domain: 2,
     type: "multi",
     topic: "Services working together",
-    difficulty: "hard",
     stem: "A team is wiring its AWS security services together. Which TWO of the following integrations are described by AWS? (Choose two.)",
     options: [
       { id: "a", text: "GuardDuty and Inspector can send findings to AWS Security Hub CSPM." },
@@ -725,14 +664,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub", "GuardDuty", "Inspector", "Macie", "Detective"],
   },
   {
     id: "d2-detect-32",
     domain: 2,
     type: "single",
     topic: "Amazon Macie",
-    difficulty: "hard",
     stem: "Which pair of techniques does Amazon Macie use to identify sensitive data in Amazon S3?",
     options: [
       { id: "a", text: "Machine learning and pattern matching" },
@@ -748,14 +685,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Macie", "S3"],
   },
   {
     id: "d2-detect-33",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "hard",
     stem: "A reviewer needs the single best statement that separates Amazon Inspector from Amazon GuardDuty. Which is it?",
     options: [
       { id: "a", text: "Inspector finds weaknesses that could be exploited; GuardDuty detects active threats." },
@@ -771,14 +706,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Inspector", "GuardDuty"],
   },
   {
     id: "d2-detect-34",
     domain: 2,
     type: "single",
     topic: "Services working together",
-    difficulty: "medium",
     stem: "Which statement correctly describes how AWS Security Hub CSPM relates to GuardDuty, Inspector, and Macie?",
     options: [
       { id: "a", text: "Security Hub CSPM consumes the findings those services generate; it does not replace their detection or scanning." },
@@ -794,14 +727,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Security Hub", "GuardDuty", "Inspector", "Macie"],
   },
   {
     id: "d2-detect-35",
     domain: 2,
     type: "single",
     topic: "Amazon GuardDuty",
-    difficulty: "medium",
     stem: "A team wants threat detection without installing software or running extra infrastructure. Which statement about Amazon GuardDuty is accurate?",
     options: [
       { id: "a", text: "Its core detection works from logs that AWS already produces." },
@@ -817,14 +748,12 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-10-03",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-detect-36",
     domain: 2,
     type: "single",
     topic: "Service discrimination",
-    difficulty: "easy",
     stem: "A team wants to investigate and visualize the root cause of a security finding rather than detect new threats or scan for vulnerabilities. Which service should they reach for?",
     options: [
       { id: "a", text: "Amazon Detective" },
@@ -840,6 +769,5 @@ export const domain2ThreatDetection: Question[] = [
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Detective"],
   },
 ];
