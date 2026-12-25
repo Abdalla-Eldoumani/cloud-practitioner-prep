@@ -48,9 +48,11 @@ export default function NextStep({ week, progress, first, children }: Props) {
             {first.label}
           </a>
         )}
-        <a href={href} className={`btn ${first ? "btn-quiet" : "btn-primary"}`}>
-          {label}
-        </a>
+        {first?.href !== href && (
+          <a href={href} className={`btn ${first ? "btn-quiet" : "btn-primary"}`}>
+            {label}
+          </a>
+        )}
         {children}
       </div>
       <p className="t-small mt-3 text-ink-2">
