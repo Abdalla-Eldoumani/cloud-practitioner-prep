@@ -7,7 +7,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Pricing fundamentals",
-    difficulty: "easy",
     stem: "A startup is moving off its own servers and wants to stop paying for hardware it has to buy years ahead of need. Which AWS pricing characteristic lets it pay only for the compute it actually consumes, with no long-term contract?",
     options: [
       { id: "a", text: "Pay-as-you-go pricing" },
@@ -29,7 +28,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Cost drivers",
-    difficulty: "medium",
     stem: "Which THREE of the following does AWS actually charge you for, and therefore drive an AWS bill? (Choose three.)",
     options: [
       { id: "a", text: "Compute" },
@@ -52,7 +50,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Data transfer pricing",
-    difficulty: "medium",
     stem: "A company uploads 5 TB of photos from its office to Amazon S3. Later, its customers download 5 TB of them over the internet. What does AWS charge for data transfer?",
     options: [
       { id: "a", text: "The downloads, but not the upload" },
@@ -79,7 +76,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Pricing fundamentals",
-    difficulty: "easy",
     stem: "Which pricing principle means that committing to a consistent amount of usage ahead of time earns a lower rate than paying on demand?",
     options: [
       { id: "a", text: "Save when you commit" },
@@ -101,7 +97,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Volume discounts",
-    difficulty: "medium",
     stem: "A media company expects its monthly outbound data transfer and storage to grow steadily as its audience grows. Under AWS tiered pricing, what generally happens to the per-unit price as usage increases?",
     options: [
       { id: "a", text: "The per-unit price tends to decrease as you use more." },
@@ -123,7 +118,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "easy",
     stem: "A team is launching a brand-new application and cannot yet predict how long it will run or how much capacity it needs. They want to start instances and pay by the second with no upfront payment and no commitment. Which EC2 purchase option fits?",
     options: [
       { id: "a", text: "On-Demand Instances" },
@@ -139,14 +133,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-07",
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "medium",
     stem: "A company runs a steady production database on EC2 around the clock and expects the same instance type in the same Region for the next three years. Which option gives the largest savings for that predictable, steady-state usage?",
     options: [
       { id: "a", text: "Reserved Instances" },
@@ -162,14 +154,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-08",
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "medium",
     stem: "A batch rendering job processes frames in parallel, tolerates a worker disappearing, and can resume from where it left off. The team wants the deepest possible discount on the compute. Which EC2 purchase option is the best fit?",
     options: [
       { id: "a", text: "Spot Instances" },
@@ -185,14 +175,12 @@ export const domain4Pricing: Question[] = [
       url: "https://aws.amazon.com/ec2/spot/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-09",
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "hard",
     stem: "An operations lead asks how much warning a Spot Instance receives before AWS reclaims it for capacity. What does AWS provide?",
     options: [
       { id: "a", text: "A two-minute Spot Instance interruption notice." },
@@ -208,14 +196,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-10",
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "medium",
     stem: "A finance team can commit to a steady dollar amount of compute spend per hour but wants the freedom to change instance families, sizes, Regions, and even move between EC2, Fargate, and Lambda without losing the discount. Which option matches this?",
     options: [
       { id: "a", text: "Compute Savings Plans" },
@@ -231,14 +217,12 @@ export const domain4Pricing: Question[] = [
       url: "https://aws.amazon.com/savingsplans/compute-pricing/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2", "Lambda", "Fargate"],
   },
   {
     id: "d4-pricing-11",
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "medium",
     stem: "A company must run software licensed per physical socket and per core, and the license terms require visibility into the underlying server's sockets and cores. Which EC2 purchase option lets it bring those existing licenses to dedicated physical hardware?",
     options: [
       { id: "a", text: "Dedicated Hosts" },
@@ -254,14 +238,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-12",
     domain: 4,
     type: "multi",
     topic: "EC2 purchase options",
-    difficulty: "hard",
     stem: "Which TWO statements about EC2 Reserved Instances are correct? (Choose two.)",
     options: [
       { id: "a", text: "They are a billing discount rather than physical instances." },
@@ -278,14 +260,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-13",
     domain: 4,
     type: "multi",
     topic: "Reserved Instance payment options",
-    difficulty: "medium",
     stem: "A team wants to understand the payment choices for Reserved Instances. Which TWO of the following are valid Reserved Instance payment options? (Choose two.)",
     options: [
       { id: "a", text: "All Upfront" },
@@ -302,14 +282,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-14",
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "hard",
     stem: "A team holds Standard Reserved Instances but anticipates changing instance families during the term as the application evolves. Which Reserved Instance offering class can be exchanged for a different configuration, trading some discount for that flexibility?",
     options: [
       { id: "a", text: "Convertible Reserved Instances" },
@@ -325,14 +303,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-15",
     domain: 4,
     type: "single",
     topic: "Savings Plans",
-    difficulty: "medium",
     stem: "An application runs only on a single EC2 instance family in one Region and is expected to stay that way. The team wants the lowest committed price and can commit to a dollar-per-hour amount. Which option targets the lowest prices for a chosen instance family in a Region?",
     options: [
       { id: "a", text: "EC2 Instance Savings Plans" },
@@ -348,14 +324,12 @@ export const domain4Pricing: Question[] = [
       url: "https://aws.amazon.com/savingsplans/compute-pricing/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-16",
     domain: 4,
     type: "single",
     topic: "Choosing a purchase option",
-    difficulty: "hard",
     stem: "A workload runs a predictable baseline 24/7 plus short, unpredictable spikes. The team wants to minimize cost while keeping the spikes reliable, not interruptible. Which combination fits best?",
     options: [
       { id: "a", text: "A Savings Plan for the baseline and On-Demand for the spikes." },
@@ -371,14 +345,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-17",
     domain: 4,
     type: "single",
     topic: "Cost estimation",
-    difficulty: "easy",
     stem: "An architect is still in the design phase and wants to estimate the monthly cost of a proposed mix of EC2, Amazon S3, and Amazon RDS before anything is launched. Which AWS tool is built for pre-deployment estimates?",
     options: [
       { id: "a", text: "AWS Pricing Calculator" },
@@ -400,7 +372,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost estimation",
-    difficulty: "medium",
     stem: "Which statement about the AWS Pricing Calculator is accurate?",
     options: [
       { id: "a", text: "It is free to use and you do not need prior AWS experience or an account to create an estimate." },
@@ -422,7 +393,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Free Tier",
-    difficulty: "medium",
     stem: "A developer creates a brand-new AWS account today to explore services. Under the current AWS Free Tier, what does the new account receive to start with?",
     options: [
       { id: "a", text: "Up to 200 US dollars in AWS credits for exploring services." },
@@ -444,7 +414,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Free Tier",
-    difficulty: "hard",
     stem: "On the current AWS Free Tier, a new account's Free Plan period ends at a specific point. Which describes when it ends?",
     options: [
       { id: "a", text: "After six months or when the credits run out" },
@@ -466,7 +435,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Free Tier",
-    difficulty: "medium",
     stem: "Beyond the new-account credits, the AWS Free Tier includes a set of offers that do not expire as long as you have an account. What are these called?",
     options: [
       { id: "a", text: "Always Free offers, within monthly usage limits" },
@@ -488,7 +456,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Free Tier",
-    difficulty: "hard",
     stem: "A learner read an old guide describing a year of free usage on selected services from sign-up. For an AWS account created today, which statement is accurate?",
     options: [
       { id: "a", text: "That older model was replaced on July 15, 2025; a new account now starts on the credit-based Free Plan instead." },
@@ -510,7 +477,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Service pricing models",
-    difficulty: "medium",
     stem: "A team keeps files in Amazon S3. How does AWS charge for keeping them there?",
     options: [
       { id: "a", text: "By the gigabytes held each month" },
@@ -526,14 +492,12 @@ export const domain4Pricing: Question[] = [
       url: "https://aws.amazon.com/s3/pricing/",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d4-pricing-26",
     domain: 4,
     type: "single",
     topic: "Pricing fundamentals",
-    difficulty: "easy",
     stem: "Which of the following is NOT a way AWS describes how its pricing saves customers money?",
     options: [
       { id: "a", text: "Charging a higher per-unit rate the more you use" },
@@ -555,7 +519,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "multi",
     topic: "EC2 purchase options",
-    difficulty: "hard",
     stem: "A company is matching EC2 purchase options to needs. Which TWO pairings correctly match an option to a fitting scenario? (Choose two.)",
     options: [
       { id: "a", text: "Spot Instances for batch jobs that can be interrupted" },
@@ -572,14 +535,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-28",
     domain: 4,
     type: "single",
     topic: "Savings Plans",
-    difficulty: "medium",
     stem: "How does a customer make the commitment for a Savings Plan?",
     options: [
       { id: "a", text: "By committing to dollars per hour for one or three years." },
@@ -595,14 +556,12 @@ export const domain4Pricing: Question[] = [
       url: "https://aws.amazon.com/savingsplans/compute-pricing/",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "Lambda", "Fargate"],
   },
   {
     id: "d3-ec2-18",
     domain: 4,
     type: "single",
     topic: "Tenancy",
-    difficulty: "easy",
     stem: "By default, on what kind of hardware do EC2 instances run with respect to other AWS customers?",
     options: [
       { id: "a", text: "Hardware that other accounts may also be using." },
@@ -618,14 +577,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-19",
     domain: 4,
     type: "single",
     topic: "Tenancy",
-    difficulty: "medium",
     stem: "A compliance rule says a company's instances must run on hardware that is physically isolated at the host level from instances of other AWS accounts, but the company does not need visibility into the host's sockets and cores or control over which host is used. Which option meets this most simply?",
     options: [
       { id: "a", text: "Dedicated Instances" },
@@ -641,14 +598,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-20",
     domain: 4,
     type: "multi",
     topic: "Tenancy",
-    difficulty: "hard",
     stem: "A team is comparing EC2 Dedicated Hosts with Dedicated Instances. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "A Dedicated Host shows its sockets and physical cores and is billed per host." },
@@ -665,14 +620,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-21",
     domain: 4,
     type: "single",
     topic: "Tenancy",
-    difficulty: "hard",
     stem: "A company must bring existing per-socket and per-core software licenses to AWS and needs visibility into the physical sockets and cores of the server, plus the ability to keep launching instances on the same physical host over time. Which option fits?",
     options: [
       { id: "a", text: "Dedicated Hosts" },
@@ -688,14 +641,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-22",
     domain: 4,
     type: "single",
     topic: "Purchase options",
-    difficulty: "easy",
     stem: "A team is launching a brand-new service and cannot predict how long it will run or how much capacity it needs. They want to start instances, pay by the second, and stop them anytime with no commitment. Which purchase option fits?",
     options: [
       { id: "a", text: "On-Demand Instances" },
@@ -711,14 +662,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-23",
     domain: 4,
     type: "single",
     topic: "Purchase options",
-    difficulty: "medium",
     stem: "A company runs a steady production application around the clock and is confident it will keep using the same instance type in the same Region for the next three years. It wants the largest discount in exchange for committing to that exact configuration. Which option fits best?",
     options: [
       { id: "a", text: "Reserved Instances" },
@@ -734,14 +683,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-24",
     domain: 4,
     type: "single",
     topic: "Purchase options",
-    difficulty: "medium",
     stem: "A nightly data-processing job runs across many workers in parallel, tolerates a worker disappearing, and can resume the work elsewhere. The team wants the deepest possible discount on that compute. Which option fits?",
     options: [
       { id: "a", text: "Spot Instances" },
@@ -757,14 +704,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-25",
     domain: 4,
     type: "single",
     topic: "Purchase options",
-    difficulty: "hard",
     stem: "An engineer asks how much warning EC2 gives before reclaiming a Spot Instance when it needs the capacity back. What does AWS provide?",
     options: [
       { id: "a", text: "A Spot Instance interruption notice two minutes ahead." },
@@ -780,14 +725,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-26",
     domain: 4,
     type: "single",
     topic: "Purchase options",
-    difficulty: "hard",
     stem: "A production database must stay available and must not be stopped underneath the application by AWS. Which EC2 purchase option is the WRONG fit for this requirement?",
     options: [
       { id: "a", text: "Spot Instances" },
@@ -803,14 +746,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-27",
     domain: 4,
     type: "single",
     topic: "Reserved Instances",
-    difficulty: "hard",
     stem: "A team holds Reserved Instances but expects to change instance families partway through the term as the application evolves. Which Reserved Instance offering class can be exchanged for a different configuration, in exchange for a smaller discount?",
     options: [
       { id: "a", text: "Convertible Reserved Instances" },
@@ -826,14 +767,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-28",
     domain: 4,
     type: "multi",
     topic: "Reserved Instances",
-    difficulty: "hard",
     stem: "Which TWO statements about Standard versus Convertible Reserved Instances are correct? (Choose two.)",
     options: [
       { id: "a", text: "Standard Reserved Instances discount more than Convertible ones." },
@@ -850,14 +789,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-29",
     domain: 4,
     type: "single",
     topic: "Savings Plans",
-    difficulty: "medium",
     stem: "A finance team can commit to a steady dollar-per-hour amount of compute spend but wants the freedom to change instance families and sizes, shift between Regions, and even move usage from EC2 to Fargate and Lambda without losing the discount. Which option matches this?",
     options: [
       { id: "a", text: "Compute Savings Plans" },
@@ -873,14 +810,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2", "Lambda", "Fargate"],
   },
   {
     id: "d3-ec2-30",
     domain: 4,
     type: "single",
     topic: "Savings Plans",
-    difficulty: "medium",
     stem: "An application is committed to a single EC2 instance family in one Region for the next year and is not expected to change. The team wants the lowest committed price and the highest savings, accepting that it is tied to that family. Which option fits?",
     options: [
       { id: "a", text: "EC2 Instance Savings Plans" },
@@ -896,14 +831,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-31",
     domain: 4,
     type: "single",
     topic: "Savings Plans",
-    difficulty: "medium",
     stem: "After a team buys a Savings Plan, how does the lower Savings Plans price get applied to their running EC2 usage?",
     options: [
       { id: "a", text: "AWS applies it to matching usage each hour without any action from the team." },
@@ -919,14 +852,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "Lambda", "Fargate"],
   },
   {
     id: "d3-ec2-32",
     domain: 4,
     type: "single",
     topic: "Choosing a purchase option",
-    difficulty: "hard",
     stem: "A workload has a predictable baseline that runs 24/7 plus short, unpredictable spikes that must stay reliable and cannot be interrupted. The team wants to minimize cost. Which combination fits best?",
     options: [
       { id: "a", text: "A Savings Plan for the baseline and On-Demand for the spikes." },
@@ -942,14 +873,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-33",
     domain: 4,
     type: "multi",
     topic: "Choosing a purchase option",
-    difficulty: "hard",
     stem: "A company is matching EC2 purchase options to workloads. Which TWO pairings are correct? (Choose two.)",
     options: [
       { id: "a", text: "Spot Instances for fault-tolerant batch jobs that can be interrupted" },
@@ -966,14 +895,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-34",
     domain: 4,
     type: "single",
     topic: "Purchase options",
-    difficulty: "easy",
     stem: "Which description best captures the core trade-off of EC2 Reserved Instances and Savings Plans compared with On-Demand?",
     options: [
       { id: "a", text: "You accept a one-year or three-year commitment in exchange for a lower price than On-Demand." },
@@ -989,14 +916,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-39",
     domain: 4,
     type: "multi",
     topic: "Savings Plans",
-    difficulty: "hard",
     stem: "Which TWO statements about Compute Savings Plans and EC2 Instance Savings Plans are correct? (Choose two.)",
     options: [
       { id: "a", text: "Compute Savings Plans cover EC2 in any family or Region, plus Fargate and Lambda." },
@@ -1013,14 +938,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "Lambda", "Fargate"],
   },
   {
     id: "d3-ec2-40",
     domain: 4,
     type: "multi",
     topic: "Tenancy",
-    difficulty: "medium",
     stem: "Which TWO of the following are valid EC2 instance tenancy options? (Choose two.)",
     options: [
       { id: "a", text: "Shared tenancy" },
@@ -1037,14 +960,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-41",
     domain: 4,
     type: "multi",
     topic: "Spot Instances",
-    difficulty: "hard",
     stem: "Which TWO workloads are well-suited to EC2 Spot Instances? (Choose two.)",
     options: [
       { id: "a", text: "Data analysis that can be stopped and resumed" },
@@ -1061,14 +982,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d3-ec2-42",
     domain: 4,
     type: "multi",
     topic: "EC2 fundamentals",
-    difficulty: "easy",
     stem: "Which TWO of the following are pricing or purchase options AWS lists for Amazon EC2? (Choose two.)",
     options: [
       { id: "a", text: "On-Demand Instances" },
@@ -1085,14 +1004,12 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-18",
     domain: 4,
     type: "single",
     topic: "Cost drivers",
-    difficulty: "easy",
     stem: "Cost on AWS is driven by the resources a workload actually consumes. Which of the following does AWS bill you for?",
     options: [
       { id: "a", text: "Storage" },
@@ -1114,7 +1031,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost drivers",
-    difficulty: "medium",
     stem: "A practitioner is reading the data transfer lines on an AWS bill. What is the general rule for data moving between AWS and the internet?",
     options: [
       { id: "a", text: "Data coming in is free and data going out is charged" },
@@ -1136,7 +1052,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Cost drivers",
-    difficulty: "medium",
     stem: "AWS bills for the resources a workload consumes. Which THREE of the following are billable usage dimensions on AWS? (Choose three.)",
     options: [
       { id: "a", text: "Compute" },
@@ -1159,7 +1074,6 @@ export const domain4Pricing: Question[] = [
     domain: 4,
     type: "single",
     topic: "EC2 purchase options",
-    difficulty: "medium",
     stem: "A bank closes its accounts on the last night of every quarter. The servers for that job have to be available in one particular Availability Zone when it starts, and the bank is not looking for a discount. Which EC2 option fits?",
     options: [
       { id: "a", text: "Spot Instances" },
@@ -1175,6 +1089,5 @@ export const domain4Pricing: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2"],
   },
 ];
