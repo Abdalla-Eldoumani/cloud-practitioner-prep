@@ -2,27 +2,6 @@ import type { Question } from "../../lib/types";
 
 export const domain3ServerlessContainers: Question[] = [
   {
-    id: "d3-compute-01",
-    domain: 3,
-    type: "single",
-    topic: "AWS Lambda",
-    stem: "A developer wants to run a short function in response to an event without renting, configuring, or patching any servers, and wants to pay only while the function runs. Which AWS service is built for this?",
-    options: [
-      { id: "a", text: "AWS Lambda" },
-      { id: "b", text: "Amazon EC2" },
-      { id: "c", text: "Amazon Lightsail" },
-      { id: "d", text: "AWS Outposts" },
-    ],
-    correct: ["a"],
-    explanation:
-      "AWS Lambda lets you run code without provisioning or managing servers, and you pay only for the compute time you consume, with no charge when the code is not running. Amazon EC2 and Amazon Lightsail give you servers you manage, and AWS Outposts places AWS hardware in your own data center.",
-    reference: {
-      label: "AWS Overview: AWS Lambda",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d3-compute-02",
     domain: 3,
     type: "single",
@@ -599,27 +578,6 @@ export const domain3ServerlessContainers: Question[] = [
     reference: {
       label: "AWS Elastic Beanstalk",
       url: "https://aws.amazon.com/elasticbeanstalk/",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d3-compute-29",
-    domain: 3,
-    type: "single",
-    topic: "AWS Batch",
-    stem: "A research team has thousands of computing jobs to run. It wants AWS to line them up and provide the right amount of compute, with no cluster to look after. Which service is built for this?",
-    options: [
-      { id: "a", text: "AWS Batch" },
-      { id: "b", text: "AWS Step Functions" },
-      { id: "c", text: "Amazon Lightsail" },
-      { id: "d", text: "AWS Elastic Beanstalk" },
-    ],
-    correct: ["a"],
-    explanation:
-      "AWS Batch plans, schedules, and runs large numbers of computing jobs and provisions the compute they need. AWS Step Functions coordinates the steps of a workflow, Amazon Lightsail offers simple servers at a fixed monthly price, and AWS Elastic Beanstalk deploys and runs web applications.",
-    reference: {
-      label: "AWS Overview: AWS Batch",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
     lastVerified: "2026-07-29",
   },
