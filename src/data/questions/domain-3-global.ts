@@ -134,48 +134,6 @@ export const domain3Global: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d1-global-07",
-    domain: 3,
-    type: "single",
-    topic: "Amazon CloudFront",
-    stem: "A team wants to deliver its website's images and videos to a global audience with low latency by caching copies close to viewers. Which AWS service is purpose-built for this?",
-    options: [
-      { id: "a", text: "Amazon CloudFront" },
-      { id: "b", text: "Amazon EC2" },
-      { id: "c", text: "Amazon VPC" },
-      { id: "d", text: "AWS Global Accelerator" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Amazon CloudFront is the content delivery network that speeds up distribution of web content by caching it at edge locations close to users. Amazon EC2 provides compute, Amazon VPC provides networking isolation, and AWS Global Accelerator proxies TCP and UDP traffic over the AWS global network to application endpoints in Regions rather than caching copies of images and videos.",
-    reference: {
-      label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
-      url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-global-08",
-    domain: 3,
-    type: "single",
-    topic: "Edge locations",
-    stem: "Amazon CloudFront delivers content through a worldwide network of data centers. What does AWS call these data centers?",
-    options: [
-      { id: "a", text: "Edge locations" },
-      { id: "b", text: "Availability Zones" },
-      { id: "c", text: "Regions" },
-      { id: "d", text: "Local Zones" },
-    ],
-    correct: ["a"],
-    explanation:
-      "CloudFront delivers content through a worldwide network of data centers called edge locations, also known as points of presence. Availability Zones and Regions are the core infrastructure layer, and Local Zones are a separate offering, not the CloudFront cache layer.",
-    reference: {
-      label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
-      url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d1-global-09",
     domain: 3,
     type: "multi",
@@ -731,27 +689,6 @@ export const domain3Global: Question[] = [
     reference: {
       label: "Amazon EC2 Regions and Availability Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-resil-02",
-    domain: 3,
-    type: "single",
-    topic: "Availability Zones",
-    stem: "An Availability Zone in an AWS Region is best described as which of the following?",
-    options: [
-      { id: "a", text: "One or more data centers with redundant power and networking." },
-      { id: "b", text: "A single physical server inside one building." },
-      { id: "c", text: "A group of CloudFront edge locations that cache content near users." },
-      { id: "d", text: "A copy of an entire AWS Region kept in another country." },
-    ],
-    correct: ["a"],
-    explanation:
-      "An Availability Zone is one or more discrete data centers in separate facilities, each with redundant power, networking, and connectivity. It is not a single server, a group of CloudFront edge locations that cache content, or a duplicate Region; those descriptions miss the redundancy and physical separation that make zones useful for resilience.",
-    reference: {
-      label: "AWS global infrastructure overview",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
     lastVerified: "2026-07-29",
   },
