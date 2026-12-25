@@ -6,7 +6,6 @@ export const domain2: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared Responsibility Model",
-    difficulty: "medium",
     stem: "A company runs an application on Amazon EC2 instances. Under the AWS Shared Responsibility Model, which task is the company's responsibility?",
     options: [
       { id: "a", text: "Maintaining the physical security of the data centers" },
@@ -22,14 +21,12 @@ export const domain2: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d2-guardduty-01",
     domain: 2,
     type: "single",
     topic: "Threat detection",
-    difficulty: "medium",
     stem: "A security team wants continuous, intelligent threat detection that analyzes VPC flow logs, DNS logs, and AWS CloudTrail events to flag unusual or malicious activity. Which service is purpose-built for this?",
     options: [
       { id: "a", text: "Amazon GuardDuty" },
@@ -45,14 +42,12 @@ export const domain2: Question[] = [
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
     lastVerified: "2026-07-29",
-    services: ["GuardDuty"],
   },
   {
     id: "d2-iam-bestpractice-multi-01",
     domain: 2,
     type: "multi",
     topic: "Identity and access management",
-    difficulty: "medium",
     stem: "Which TWO actions follow AWS access-management best practices for a new account? (Choose two.)",
     options: [
       { id: "a", text: "Enable multi-factor authentication on the root user." },
@@ -69,6 +64,5 @@ export const domain2: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
 ];
