@@ -307,9 +307,9 @@ export const domain3ServerlessContainers: Question[] = [
     topic: "Amazon EKS",
     stem: "A company already runs Kubernetes on-premises and wants a managed Kubernetes service on AWS so it can keep using Kubernetes tooling. Which service should it choose?",
     options: [
-      { id: "a", text: "Amazon Elastic Kubernetes Service (Amazon EKS)" },
-      { id: "b", text: "Amazon Elastic Container Registry (Amazon ECR)" },
-      { id: "c", text: "Amazon Elastic Container Service (Amazon ECS)" },
+      { id: "a", text: "Amazon EKS" },
+      { id: "b", text: "Amazon ECR" },
+      { id: "c", text: "Amazon ECS" },
       { id: "d", text: "AWS Elastic Beanstalk" },
     ],
     correct: ["a"],
@@ -319,7 +319,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is Amazon EKS",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d3-compute-17",
