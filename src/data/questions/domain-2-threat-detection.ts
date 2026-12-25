@@ -277,7 +277,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "Amazon Detective User Guide: related services",
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-14",
@@ -298,7 +298,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-15",
@@ -320,7 +320,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-16",
@@ -362,7 +362,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Detective?",
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-18",
@@ -383,7 +383,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "AWS Security Hub CSPM User Guide: reduced effort to collect and prioritize findings",
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-19",
@@ -448,7 +448,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-22",
@@ -469,7 +469,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-23",
@@ -513,7 +513,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Detective? How does Detective work?",
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-25",
@@ -556,7 +556,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Macie?",
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-27",
@@ -599,7 +599,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-29",
@@ -641,7 +641,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Inspector? Amazon Inspector Risk score",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-31",
@@ -705,7 +705,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-34",
@@ -726,7 +726,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "AWS Security Hub CSPM User Guide: receives findings from other services",
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-35",
@@ -747,7 +747,7 @@ export const domain2ThreatDetection: Question[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-detect-36",
