@@ -10,8 +10,10 @@
 //   wrong-options    an explanation that says nothing about one of the wrong options
 //   rationale-map    reasons for some of the wrong options and not for all
 //
-// "12-month free tier" is a warning: AWS changed the free tier in 2025, so the sentence
-// needs a second look. LINT_FULL=1 lists every problem instead of the first ones.
+// What only warns:
+//   stale-free-tier  "12-month free tier", which AWS changed in 2025
+//   no-reason        a wrong option whose reason the site cannot find in the explanation, so
+//                    somebody who picks it gets the whole paragraph
 
 import { globby } from "globby";
 import matter from "gray-matter";
@@ -19,65 +21,19 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
   OPTION_LETTER_RE,
+  Reporter,
   countByDomain,
   incorrectOptionTokens,
   loadQuestions,
   resolveGlob,
 } from "./content-lib";
 import { DOMAIN_QUESTION_FLOORS } from "../src/lib/constants";
+import { aboutOption } from "../src/lib/run";
 import type { Domain, Question } from "../src/lib/types";
 
 const VALID_DOMAINS: ReadonlySet<number> = new Set([1, 2, 3, 4]);
 const LESSONS_GLOB = resolveGlob("../src/content/lessons/*.mdx");
 const QUESTION_FILES_GLOB = resolveGlob("../src/data/questions/domain-*.ts");
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-  private warnings = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  warn(rule: string, detail: string): void {
-    if (!this.warnings.has(rule)) this.warnings.set(rule, []);
-    this.warnings.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    const full = !!process.env.LINT_FULL;
-    if (this.warnings.size > 0) {
-      console.log("\nWarnings (review, non-blocking):");
-      for (const [rule, items] of this.warnings) {
-        console.log(`  [${rule}] ${items.length}`);
-        const cap = full ? items.length : 25;
-        for (const d of items.slice(0, cap)) console.log(`      - ${d}`);
-        if (items.length > cap) console.log(`      ... and ${items.length - cap} more`);
-      }
-    }
-
-    if (this.failures.size === 0) {
-      console.log("\nPASS: every hard content rule holds.");
-      return;
-    }
-
-    let total = 0;
-    console.error("\nFAIL: hard content rule violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      const cap = full ? items.length : 50;
-      for (const d of items.slice(0, cap)) console.error(`      - ${d}`);
-      if (items.length > cap) console.error(`      ... and ${items.length - cap} more`);
-    }
-    console.error(`\n${total} hard violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
 
 function normalizeStem(stem: string): string {
   return stem.trim().toLowerCase().replace(/\s+/g, " ");
@@ -104,7 +60,7 @@ async function fileDomainById(): Promise<Map<string, number>> {
 
 async function main(): Promise<void> {
   const questions = loadQuestions();
-  const report = new Reporter();
+  const report = new Reporter("question bank");
 
   const counts = countByDomain(questions);
   for (const domainKey of Object.keys(DOMAIN_QUESTION_FLOORS)) {
@@ -186,8 +142,12 @@ async function main(): Promise<void> {
           report.fail("rationale-map", `${q.id}: distractorRationales has an empty reason for "${opt.id}"`);
         }
       }
-    } else {
-      report.warn("rationale-map-missing", q.id);
+    }
+
+    for (const opt of q.options) {
+      if (!q.correct.includes(opt.id) && !aboutOption(q, opt.id)) {
+        report.warn("no-reason", `${q.id}: ${opt.text}`);
+      }
     }
 
     const stale = /12[\s-]?month.*free tier/i;
@@ -212,8 +172,7 @@ async function main(): Promise<void> {
     `  domain counts: ${JSON.stringify(counts)} (floors ${JSON.stringify(DOMAIN_QUESTION_FLOORS)})`,
   );
 
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main().catch((err) => {
