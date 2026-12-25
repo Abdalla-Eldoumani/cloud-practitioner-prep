@@ -197,6 +197,35 @@ export function splitExplanation(text: string): [why: string, rest: string] {
   return [text.slice(0, start + end + 1), text.slice(start + end + 1).trim()];
 }
 
+const PLAIN = new Set(
+  "the and for with are from that this its which what who how when where has have can will your you one two aws amazon service services use uses using used into than then per each more most over under any not without only".split(" "),
+);
+const own = (text: string) =>
+  new Set(
+    (text.match(/[A-Za-z0-9-]{2,}/g) ?? [])
+      .map((w) => w.toLowerCase())
+      .filter((w) => !PLAIN.has(w))
+      .map((w) => w.replace(/(?:ing|ed|es|s|ions?|ity|ly|er|al)$/, "")),
+  );
+
+// The sentence of an explanation that goes into one option, and the stretch of it about that
+// option. The sentence stays whole, because a "do not" at the start can cover all of it.
+export function aboutOption(q: Question, id: string): { sentence: string; part: string } | null {
+  const written = q.distractorRationales?.[id];
+  if (written) return { sentence: written, part: "" };
+  const byOption = new Map(q.options.map((o) => [o.id, own(o.text)]));
+  const mine = [...byOption.get(id)!].filter((w) => ![...byOption].some(([other, set]) => other !== id && set.has(w)));
+  // The one piece with the most words only this option has. Nothing when two pieces tie.
+  const best = (pieces: string[]) => {
+    const hits = pieces.map((piece) => mine.filter((w) => own(piece).has(w)).length);
+    const top = Math.max(...hits);
+    const clear = top > 0 && top * 3 >= mine.length && hits.filter((n) => n === top).length === 1;
+    return clear ? pieces[hits.indexOf(top)] : "";
+  };
+  const sentence = best(q.explanation.split(/(?<=[.!?])\s+/));
+  return sentence ? { sentence, part: best(sentence.split(/[,;]\s+(?:and\s+|while\s+)?/)).replace(/\.$/, "") } : null;
+}
+
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
 // Reading at 200 words a minute, plus a few seconds to make up your mind.
