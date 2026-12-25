@@ -7,7 +7,6 @@ export const domain2Encryption: Question[] = [
     domain: 2,
     type: "single",
     topic: "Encryption at rest vs in transit",
-    difficulty: "easy",
     stem: "A security reviewer asks the team to label two protections. One guards data while it is stored on disk in Amazon S3 and Amazon EBS; the other guards data while it travels over the network between a browser and a web server. Which pair of terms describes them, in that order?",
     options: [
       { id: "a", text: "Encryption at rest, then encryption in transit" },
@@ -34,7 +33,6 @@ export const domain2Encryption: Question[] = [
     domain: 2,
     type: "single",
     topic: "Encryption in transit",
-    difficulty: "easy",
     stem: "An application sends customer records from a user's browser to a load balancer over the public internet. Which protocol is used to encrypt that data while it is moving across the network?",
     options: [
       { id: "a", text: "TLS (Transport Layer Security)" },
@@ -56,7 +54,6 @@ export const domain2Encryption: Question[] = [
     domain: 2,
     type: "single",
     topic: "AWS KMS",
-    difficulty: "easy",
     stem: "A company wants one managed service to create, control, and centrally manage the encryption keys that protect data across many AWS services. Which service is purpose-built for this?",
     options: [
       { id: "a", text: "AWS Key Management Service" },
@@ -72,14 +69,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-04",
     domain: 2,
     type: "single",
     topic: "AWS KMS",
-    difficulty: "medium",
     stem: "During a security review, an auditor asks whether the raw key material for a KMS key is ever exposed outside the service in plaintext. Which statement is accurate?",
     options: [
       { id: "a", text: "KMS keys are created, managed, and used within AWS KMS and never leave the service unencrypted." },
@@ -95,14 +90,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-05",
     domain: 2,
     type: "multi",
     topic: "AWS KMS key types",
-    difficulty: "medium",
     stem: "A team chooses a customer managed key in AWS KMS so they can control it directly. Which TWO actions can they perform on a customer managed key that they cannot perform on an AWS managed key? (Choose two.)",
     options: [
       { id: "a", text: "Set and edit the key policy that governs access to the key" },
@@ -119,14 +112,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-06",
     domain: 2,
     type: "single",
     topic: "AWS KMS key types",
-    difficulty: "medium",
     stem: "A small team wants an AWS service to encrypt their stored data but does not want the overhead of creating keys, managing key policies, or paying a monthly fee to keep a key. Which KMS key type best fits this preference for convenience over control?",
     options: [
       { id: "a", text: "An AWS managed key" },
@@ -142,14 +133,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
     lastVerified: "2026-07-29",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-07",
     domain: 2,
     type: "multi",
     topic: "AWS KMS key types",
-    difficulty: "hard",
     stem: "Which TWO statements correctly contrast customer managed keys with AWS managed keys in AWS KMS? (Choose two.)",
     options: [
       { id: "a", text: "Customer managed key rotation is optional and set by the customer; AWS rotates AWS managed keys automatically." },
@@ -166,14 +155,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-08",
     domain: 2,
     type: "single",
     topic: "AWS KMS key rotation",
-    difficulty: "medium",
     stem: "An organization wants to know how key rotation works for the AWS managed keys that integrated services create in its account. Which statement is correct?",
     options: [
       { id: "a", text: "AWS rotates them every year and the customer cannot change that." },
@@ -189,14 +176,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
     lastVerified: "2026-07-29",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-09",
     domain: 2,
     type: "single",
     topic: "Envelope encryption",
-    difficulty: "hard",
     stem: "An exam candidate is asked to describe envelope encryption at a high level. Which description matches how AWS defines it?",
     options: [
       { id: "a", text: "Encrypt the plaintext data with a data key, then encrypt that data key with a KMS key." },
@@ -212,14 +197,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS", "S3"],
   },
   {
     id: "d2-enc-10",
     domain: 2,
     type: "single",
     topic: "S3 encryption at rest",
-    difficulty: "medium",
     stem: "A team uploads new objects to an Amazon S3 bucket without configuring any encryption settings. What is the base level of encryption Amazon S3 applies to those objects at rest?",
     options: [
       { id: "a", text: "Server-side encryption with S3 managed keys (SSE-S3)" },
@@ -235,14 +218,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d2-enc-11",
     domain: 2,
     type: "single",
     topic: "S3 encryption at rest",
-    difficulty: "medium",
     stem: "A compliance team wants Amazon S3 to encrypt objects at rest using a key they create and control in AWS KMS, so they can set key policies and audit usage. Which server-side encryption option should they choose?",
     options: [
       { id: "a", text: "SSE-KMS with a customer managed key" },
@@ -258,14 +239,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3", "KMS"],
   },
   {
     id: "d2-enc-12",
     domain: 2,
     type: "single",
     topic: "EBS encryption at rest",
-    difficulty: "medium",
     stem: "An administrator enables encryption on an Amazon EBS volume attached to an EC2 instance. Which AWS service supplies the keys for that encryption?",
     options: [
       { id: "a", text: "AWS KMS" },
@@ -281,14 +260,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EBS", "KMS"],
   },
   {
     id: "d2-enc-13",
     domain: 2,
     type: "multi",
     topic: "EBS encryption at rest",
-    difficulty: "hard",
     stem: "Which TWO statements about Amazon EBS encryption are correct? (Choose two.)",
     options: [
       { id: "a", text: "Snapshots of an encrypted volume, and volumes restored from them, are encrypted too." },
@@ -305,14 +282,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EBS", "KMS"],
   },
   {
     id: "d2-enc-14",
     domain: 2,
     type: "single",
     topic: "RDS encryption at rest",
-    difficulty: "medium",
     stem: "A team plans to encrypt an Amazon RDS database at rest. According to AWS, when can encryption at rest be enabled for an RDS DB instance?",
     options: [
       { id: "a", text: "Only when it is created; it cannot be turned on for an existing instance." },
@@ -328,14 +303,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS", "KMS"],
   },
   {
     id: "d2-enc-15",
     domain: 2,
     type: "multi",
     topic: "RDS encryption at rest",
-    difficulty: "hard",
     stem: "An Amazon RDS DB instance is encrypted at rest. Which TWO of the following does that encryption cover? (Choose two.)",
     options: [
       { id: "a", text: "The underlying storage for the DB instance" },
@@ -352,14 +325,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS", "KMS"],
   },
   {
     id: "d2-enc-16",
     domain: 2,
     type: "single",
     topic: "RDS encryption at rest",
-    difficulty: "medium",
     stem: "Which AWS service does Amazon RDS use to manage the keys that encrypt a DB instance at rest?",
     options: [
       { id: "a", text: "AWS Key Management Service" },
@@ -375,14 +346,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
     },
     lastVerified: "2026-07-29",
-    services: ["RDS", "KMS"],
   },
   {
     id: "d2-enc-17",
     domain: 2,
     type: "single",
     topic: "AWS Certificate Manager",
-    difficulty: "easy",
     stem: "A company wants HTTPS on its AWS websites and does not want to track expiry dates or renewals by hand. Which AWS service is built for this?",
     options: [
       { id: "a", text: "AWS Certificate Manager" },
@@ -398,14 +367,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["ACM"],
   },
   {
     id: "d2-enc-18",
     domain: 2,
     type: "multi",
     topic: "AWS Certificate Manager",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS Certificate Manager are accurate? (Choose two.)",
     options: [
       { id: "a", text: "Public certificates used with integrated services cost nothing extra." },
@@ -422,14 +389,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["ACM"],
   },
   {
     id: "d2-enc-19",
     domain: 2,
     type: "multi",
     topic: "AWS Certificate Manager",
-    difficulty: "medium",
     stem: "An architect wants to terminate HTTPS using certificates managed by AWS Certificate Manager. Which TWO AWS services integrate with ACM to deploy ACM certificates? (Choose two.)",
     options: [
       { id: "a", text: "Elastic Load Balancing" },
@@ -446,14 +411,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["ACM", "ELB", "CloudFront"],
   },
   {
     id: "d2-enc-20",
     domain: 2,
     type: "single",
     topic: "AWS Certificate Manager",
-    difficulty: "hard",
     stem: "A team manages its own web server on a single Amazon EC2 instance. It wants AWS Certificate Manager to install a public certificate there, as it would for CloudFront. What does AWS documentation say?",
     options: [
       { id: "a", text: "ACM installs certificates on integrated services but not on your own instance." },
@@ -469,14 +432,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
     },
     lastVerified: "2026-10-03",
-    services: ["ACM", "EC2"],
   },
   {
     id: "d2-enc-21",
     domain: 2,
     type: "single",
     topic: "AWS Secrets Manager",
-    difficulty: "easy",
     stem: "A development team currently hard-codes a database password in application source code. They want a managed service to store the credential securely and retrieve it at runtime instead. Which AWS service fits?",
     options: [
       { id: "a", text: "AWS Secrets Manager" },
@@ -492,14 +453,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Secrets Manager"],
   },
   {
     id: "d2-enc-22",
     domain: 2,
     type: "single",
     topic: "AWS Secrets Manager",
-    difficulty: "medium",
     stem: "A security policy requires that database credentials be replaced on a regular schedule so long-lived passwords are not left in place. Which AWS Secrets Manager capability directly supports this?",
     options: [
       { id: "a", text: "Automatic rotation of secrets on a configured schedule" },
@@ -515,14 +474,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Secrets Manager"],
   },
   {
     id: "d2-enc-23",
     domain: 2,
     type: "single",
     topic: "Secrets Manager vs Parameter Store",
-    difficulty: "hard",
     stem: "A team needs to store database credentials that must be rotated automatically on a schedule. They are deciding between AWS Secrets Manager and Systems Manager Parameter Store. Which option best reflects AWS guidance?",
     options: [
       { id: "a", text: "Use AWS Secrets Manager, which stores and automatically rotates credentials." },
@@ -538,14 +495,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Secrets Manager", "Systems Manager"],
   },
   {
     id: "d2-enc-24",
     domain: 2,
     type: "single",
     topic: "Systems Manager Parameter Store",
-    difficulty: "medium",
     stem: "A team wants to store non-sensitive configuration values, plus a few encrypted values that do not need rotation, at no additional charge for the storage tier. Which AWS feature fits this need?",
     options: [
       { id: "a", text: "Parameter Store, with String and SecureString parameters" },
@@ -561,14 +516,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Systems Manager", "KMS"],
   },
   {
     id: "d2-enc-25",
     domain: 2,
     type: "multi",
     topic: "AWS CloudHSM",
-    difficulty: "medium",
     stem: "A regulated customer is evaluating AWS CloudHSM. Which TWO statements about CloudHSM are correct? (Choose two.)",
     options: [
       { id: "a", text: "It provides single-tenant hardware security modules." },
@@ -585,14 +538,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudHSM"],
   },
   {
     id: "d2-enc-26",
     domain: 2,
     type: "single",
     topic: "CloudHSM vs KMS",
-    difficulty: "hard",
     stem: "A team wants a managed service to create and control encryption keys without having to operate their own hardware security modules. Which AWS service does AWS recommend over running its dedicated HSM service?",
     options: [
       { id: "a", text: "AWS Key Management Service (AWS KMS)" },
@@ -608,14 +559,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS", "CloudHSM"],
   },
   {
     id: "d2-enc-27",
     domain: 2,
     type: "single",
     topic: "Choosing the right service",
-    difficulty: "hard",
     stem: "A team lists three needs: manage TLS certificates for a public website, store and rotate database credentials, and centrally manage the keys that encrypt data at rest. Which mapping of service to need is correct?",
     options: [
       { id: "a", text: "ACM for the TLS certificates, Secrets Manager for the database credentials, and AWS KMS for the encryption keys" },
@@ -636,14 +585,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["ACM", "Secrets Manager", "KMS"],
   },
   {
     id: "d2-enc-28",
     domain: 2,
     type: "multi",
     topic: "AWS KMS integration",
-    difficulty: "medium",
     stem: "Which TWO services let you use an AWS KMS key to encrypt the data they store on your behalf at rest? (Choose two.)",
     options: [
       { id: "a", text: "Amazon S3" },
@@ -660,14 +607,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     },
     lastVerified: "2026-07-29",
-    services: ["KMS", "S3", "EBS"],
   },
   {
     id: "d2-enc-29",
     domain: 2,
     type: "single",
     topic: "Encryption at rest vs in transit",
-    difficulty: "medium",
     stem: "A reviewer notes that data flowing between a client and an Application Load Balancer is protected with an ACM certificate, while the objects the application writes to Amazon S3 are protected with SSE-KMS. Which statement correctly classifies these two protections?",
     options: [
       { id: "a", text: "The ACM certificate covers data in transit, and SSE-KMS covers data at rest." },
@@ -688,14 +633,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html",
     },
     lastVerified: "2026-12-22",
-    services: ["ACM", "S3", "KMS"],
   },
   {
     id: "d2-enc-30",
     domain: 2,
     type: "multi",
     topic: "AWS KMS",
-    difficulty: "hard",
     stem: "An auditor asks how AWS KMS protects the keys it manages. Which TWO statements reflect AWS documentation? (Choose two.)",
     options: [
       { id: "a", text: "KMS keys are protected by FIPS 140 validated hardware security modules." },
@@ -712,14 +655,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["KMS"],
   },
   {
     id: "d2-enc-31",
     domain: 2,
     type: "single",
     topic: "RDS encryption in transit",
-    difficulty: "medium",
     stem: "Separately from encrypting the database at rest, a team wants to encrypt the connection between their application and an Amazon RDS DB instance so query traffic is protected on the network. Which approach addresses this?",
     options: [
       { id: "a", text: "Use SSL/TLS to encrypt the connection to the RDS DB instance, which protects data in transit." },
@@ -735,14 +676,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html",
     },
     lastVerified: "2026-07-29",
-    services: ["RDS"],
   },
   {
     id: "d2-enc-32",
     domain: 2,
     type: "single",
     topic: "AWS Secrets Manager",
-    difficulty: "medium",
     stem: "When AWS Secrets Manager rotates a database secret, what does the rotation process update?",
     options: [
       { id: "a", text: "Both the secret and the matching credential in the database." },
@@ -758,14 +697,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Secrets Manager"],
   },
   {
     id: "d2-enc-33",
     domain: 2,
     type: "single",
     topic: "Secrets Manager and KMS",
-    difficulty: "medium",
     stem: "A team stores secrets in AWS Secrets Manager and wants to know how those secrets are protected at rest. Which statement is correct?",
     options: [
       { id: "a", text: "Secrets Manager encrypts secrets at rest using keys from AWS KMS." },
@@ -781,14 +718,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Secrets Manager", "KMS"],
   },
   {
     id: "d2-enc-34",
     domain: 2,
     type: "single",
     topic: "AWS CloudHSM",
-    difficulty: "hard",
     stem: "A bank is comparing AWS CloudHSM with AWS KMS. Which description of CloudHSM is accurate?",
     options: [
       { id: "a", text: "It gives the bank its own hardware modules and leaves the keys in the bank's hands." },
@@ -804,14 +739,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudHSM"],
   },
   {
     id: "d2-enc-35",
     domain: 2,
     type: "multi",
     topic: "Encryption services overview",
-    difficulty: "hard",
     stem: "Which TWO statements about AWS encryption-related services are correct? (Choose two.)",
     options: [
       { id: "a", text: "AWS KMS centrally creates and controls encryption keys and integrates with many AWS services." },
@@ -828,14 +761,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["KMS", "ACM", "Secrets Manager", "Systems Manager"],
   },
   {
     id: "d2-enc-36",
     domain: 2,
     type: "multi",
     topic: "Encryption at rest",
-    difficulty: "easy",
     stem: "Which TWO of the following are examples of protecting data at rest on AWS? (Choose two.)",
     options: [
       { id: "a", text: "Encrypting the objects stored in an Amazon S3 bucket" },
@@ -852,14 +783,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3", "EBS"],
   },
   {
     id: "d3-storage-22",
     domain: 2,
     type: "single",
     topic: "Amazon S3 security",
-    difficulty: "easy",
     stem: "By default, who can access a newly created Amazon S3 bucket and the objects in it?",
     options: [
       { id: "a", text: "Anyone on the internet, until you turn on a private setting." },
@@ -875,14 +804,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-23",
     domain: 2,
     type: "single",
     topic: "Amazon S3 security",
-    difficulty: "medium",
     stem: "A security team wants a single setting that prevents an S3 bucket and its objects from being made public, as a guardrail against accidental exposure. Which S3 feature does this?",
     options: [
       { id: "a", text: "S3 Versioning" },
@@ -898,14 +825,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d3-storage-24",
     domain: 2,
     type: "single",
     topic: "Amazon S3 security",
-    difficulty: "medium",
     stem: "An administrator wants to let another AWS account read the objects in one S3 bucket, by attaching a JSON document to the bucket itself. What kind of policy is that?",
     options: [
       { id: "a", text: "An identity-based policy" },
@@ -921,14 +846,12 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d3-storage-25",
     domain: 2,
     type: "multi",
     topic: "Amazon S3 security",
-    difficulty: "hard",
     stem: "A team wants to protect important objects in a bucket from accidental or malicious deletion and overwrites. Which TWO S3 features help with this goal? (Choose two.)",
     options: [
       { id: "a", text: "S3 Versioning" },
@@ -945,6 +868,5 @@ export const domain2Encryption: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
 ];
