@@ -664,27 +664,6 @@ export const domain4Pricing: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d3-ec2-32",
-    domain: 4,
-    type: "single",
-    topic: "Choosing a purchase option",
-    stem: "A workload has a predictable baseline that runs 24/7 plus short, unpredictable spikes that must stay reliable and cannot be interrupted. The team wants to minimize cost. Which combination fits best?",
-    options: [
-      { id: "a", text: "A Savings Plan for the baseline and On-Demand for the spikes." },
-      { id: "b", text: "A Savings Plan for the baseline and Spot Instances for the spikes." },
-      { id: "c", text: "On-Demand for the baseline and Reserved Instances for the spikes." },
-      { id: "d", text: "Spot Instances for the baseline and On-Demand for the spikes." },
-    ],
-    correct: ["a"],
-    explanation:
-      "The baseline is steady and predictable, so a Savings Plan gives it a lower rate in return for a commitment. The spikes are short, unpredictable, and cannot be interrupted, so On-Demand fits them. AWS can reclaim Spot Instances at two minutes' notice, which rules them out for both parts here, and Reserved Instances would commit the team to one or three years of capacity for spikes that last a short time.",
-    reference: {
-      label: "Amazon EC2 billing and purchasing options",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d3-ec2-33",
     domain: 4,
     type: "multi",
