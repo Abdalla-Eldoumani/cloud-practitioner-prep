@@ -1,5 +1,6 @@
 import { WARM_UP_SIZE, finishedKeys, inARow, nextUp, type WeekCard } from "@/lib/plan";
 import type { ProgressState } from "@/lib/types";
+import { NotSaved } from "./parts";
 
 // Four runs is half an hour of new material. Every fourth one ends with a break.
 const REST_AFTER = 4;
@@ -32,6 +33,7 @@ export default function NextStep({ week, progress, children }: Props) {
 
   return (
     <div className="mt-6">
+      <NotSaved />
       {row > 0 && row % REST_AFTER === 0 && (
         <p className="mb-5 rounded-[7px] bg-flag-fill px-4 py-3">
           <b>That&apos;s {row} in a row.</b> Stand up and walk about for five minutes. You will remember
