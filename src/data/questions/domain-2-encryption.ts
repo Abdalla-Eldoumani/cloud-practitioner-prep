@@ -640,12 +640,12 @@ export const domain2Encryption: Question[] = [
     domain: 2,
     type: "single",
     topic: "RDS encryption in transit",
-    stem: "Separately from encrypting the database at rest, a team wants to encrypt the connection between their application and an Amazon RDS DB instance so query traffic is protected on the network. Which approach addresses this?",
+    stem: "A team already encrypts its Amazon RDS database at rest. An auditor points out that queries can still be read on the way to it. What closes that gap?",
     options: [
-      { id: "a", text: "Use SSL/TLS to encrypt the connection to the RDS DB instance, which protects data in transit." },
-      { id: "b", text: "Enable RDS storage encryption, which by itself encrypts the network connection." },
-      { id: "c", text: "Restrict the instance's security group so only the app can connect." },
-      { id: "d", text: "Place the DB instance in a private subnet, which encrypts its traffic." },
+      { id: "a", text: "Connecting to the database over SSL/TLS" },
+      { id: "b", text: "Turning on RDS storage encryption" },
+      { id: "c", text: "A security group that admits just the application" },
+      { id: "d", text: "A private subnet for the DB instance" },
     ],
     correct: ["a"],
     explanation:
@@ -654,7 +654,7 @@ export const domain2Encryption: Question[] = [
       label: "Using SSL/TLS to encrypt a connection to an RDS DB instance",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d2-enc-32",
