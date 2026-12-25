@@ -576,27 +576,6 @@ export const domain3ScalingElb: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d3-scale-28",
-    domain: 3,
-    type: "single",
-    topic: "Choosing a load balancer",
-    stem: "A standard web application serves HTTPS traffic and needs to route requests to different microservices based on the request URL path and host name. Which load balancer is the most appropriate choice?",
-    options: [
-      { id: "a", text: "Application Load Balancer" },
-      { id: "b", text: "Network Load Balancer" },
-      { id: "c", text: "Gateway Load Balancer" },
-      { id: "d", text: "Classic Load Balancer with sticky sessions" },
-    ],
-    correct: ["a"],
-    explanation:
-      "An Application Load Balancer operates at layer 7 for HTTP and HTTPS and supports content-based routing on path and host, which is what a web application made of microservices needs. A Network Load Balancer works at layer 4 without URL awareness, a Gateway Load Balancer targets virtual appliances, and the Classic Load Balancer is the previous generation: it offers sticky sessions but not the path and host conditions that an Application Load Balancer adds.",
-    reference: {
-      label: "What is an Application Load Balancer? (Overview)",
-      url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d3-scale-29",
     domain: 3,
     type: "multi",
@@ -769,27 +748,6 @@ export const domain3ScalingElb: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d1-elast-06",
-    domain: 3,
-    type: "single",
-    topic: "AWS Auto Scaling",
-    stem: "Which AWS service automatically adds and removes EC2 capacity by launching instances as demand on an application rises and terminating them as demand falls?",
-    options: [
-      { id: "a", text: "Amazon EC2 Auto Scaling" },
-      { id: "b", text: "Amazon Route 53" },
-      { id: "c", text: "Elastic Load Balancing (ELB)" },
-      { id: "d", text: "Amazon CloudFront" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Amazon EC2 Auto Scaling launches or terminates instances as demand on the application increases or decreases, keeping the right number of instances available. Route 53 is DNS, Elastic Load Balancing spreads traffic across instances that already exist, and CloudFront is a content delivery network; none of them scale EC2 capacity.",
-    reference: {
-      label: "What is Amazon EC2 Auto Scaling?",
-      url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d1-elast-07",
     domain: 3,
     type: "single",
@@ -891,27 +849,6 @@ export const domain3ScalingElb: Question[] = [
     reference: {
       label: "Auto Scaling benefits: better fault tolerance",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-elast-22",
-    domain: 3,
-    type: "single",
-    topic: "EC2 Auto Scaling cost",
-    stem: "How much extra does AWS charge to use the Amazon EC2 Auto Scaling feature itself?",
-    options: [
-      { id: "a", text: "None; you pay only for the resources you use." },
-      { id: "b", text: "A fixed monthly subscription per Auto Scaling group." },
-      { id: "c", text: "A percentage of your total monthly bill." },
-      { id: "d", text: "A one-time activation charge per account." },
-    ],
-    correct: ["a"],
-    explanation:
-      "There are no additional fees for Amazon EC2 Auto Scaling; you pay only for the resources you use, such as EC2 instances, EBS volumes, and CloudWatch alarms. AWS does not charge a per-group subscription, a percentage of the bill, or an activation fee for the feature.",
-    reference: {
-      label: "What is Amazon EC2 Auto Scaling? Pricing",
-      url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-07-29",
   },
@@ -1042,91 +979,6 @@ export const domain3ScalingElb: Question[] = [
     reference: {
       label: "What is Elastic Load Balancing?",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-resil-12",
-    domain: 3,
-    type: "single",
-    topic: "Elastic Load Balancing",
-    stem: "One server behind an Elastic Load Balancer stops responding to its health check. What does the load balancer do, and how does that support resilience?",
-    options: [
-      { id: "a", text: "It stops sending requests to the unhealthy target and routes traffic only to healthy targets." },
-      { id: "b", text: "It terminates the unhealthy server and launches a new one in its place." },
-      { id: "c", text: "It reboots the unhealthy server and keeps sending it requests." },
-      { id: "d", text: "It fails all traffic over to a load balancer in another Region." },
-    ],
-    correct: ["a"],
-    explanation:
-      "Elastic Load Balancing monitors the health of its registered targets and routes traffic only to the healthy ones, so a single failing instance does not break the service. Terminating the unhealthy server and launching a new one is what EC2 Auto Scaling does, the load balancer does not reboot the server or keep sending it requests, and one unhealthy target does not make it fail traffic over to another Region.",
-    reference: {
-      label: "What is Elastic Load Balancing?",
-      url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-resil-13",
-    domain: 3,
-    type: "single",
-    topic: "Auto Scaling and fault tolerance",
-    stem: "A web tier runs on Amazon EC2 instances in an Auto Scaling group. One instance becomes unhealthy. What does Amazon EC2 Auto Scaling do that improves fault tolerance?",
-    options: [
-      { id: "a", text: "It terminates the unhealthy instance and launches a new one." },
-      { id: "b", text: "It sends an alert and waits for a person to replace the instance." },
-      { id: "c", text: "It lowers the desired capacity by one and carries on." },
-      { id: "d", text: "It reboots the unhealthy instance and keeps it in service." },
-    ],
-    correct: ["a"],
-    explanation:
-      "EC2 Auto Scaling notices that an instance is unhealthy, terminates it, and launches a replacement without anyone stepping in. It does not send an alert and wait for a person, and it does not lower the desired capacity. Nothing reboots the instance and keeps it in service.",
-    reference: {
-      label: "Amazon EC2 Auto Scaling benefits",
-      url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-resil-34",
-    domain: 3,
-    type: "multi",
-    topic: "Auto Scaling benefits",
-    stem: "Beyond cost management, which TWO resilience benefits does AWS attribute to adding Amazon EC2 Auto Scaling to an application? (Choose two.)",
-    options: [
-      { id: "a", text: "Unhealthy instances are replaced automatically" },
-      { id: "b", text: "The right amount of capacity is kept running" },
-      { id: "c", text: "Content is cached close to users" },
-      { id: "d", text: "EBS volumes are backed up with snapshots" },
-      { id: "e", text: "The group fails over to a second AWS Region" },
-    ],
-    correct: ["a", "b"],
-    explanation:
-      "EC2 Auto Scaling replaces unhealthy instances automatically and keeps the right amount of capacity running for the current demand. Caching content close to users is what a content delivery network does, it does not take snapshots of instance EBS volumes, and an Auto Scaling group uses Availability Zones within one Region rather than failing over to a second AWS Region.",
-    reference: {
-      label: "Amazon EC2 Auto Scaling benefits",
-      url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-resil-14",
-    domain: 3,
-    type: "single",
-    topic: "Auto Scaling across zones",
-    stem: "An Auto Scaling group spans several Availability Zones. According to AWS, what happens if one of those Availability Zones becomes unavailable?",
-    options: [
-      { id: "a", text: "New instances can be launched in another zone to compensate." },
-      { id: "b", text: "The group fails over to another AWS Region." },
-      { id: "c", text: "The group waits for the failed zone to return." },
-      { id: "d", text: "The group lowers its desired capacity to match the zones left." },
-    ],
-    correct: ["a"],
-    explanation:
-      "If one Availability Zone becomes unavailable, EC2 Auto Scaling can launch instances in another zone to make up for it. The group uses Availability Zones within one Region, so it does not fail over to another AWS Region; it does not lower its desired capacity to match the zones left; and it does not wait for the failed zone to return before doing anything.",
-    reference: {
-      label: "Amazon EC2 Auto Scaling benefits",
-      url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-07-29",
   },
