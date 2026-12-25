@@ -531,4 +531,26 @@ export const domain3OtherServices: Question[] = [
     },
     lastVerified: "2026-12-22",
   },
+  {
+    id: "d3-oth-26",
+    domain: 3,
+    type: "multi",
+    topic: "Service selection",
+    stem: "A film club lists what its new website and office need. Which TWO needs are next to the right service? (Choose two.)",
+    options: [
+      { id: "a", text: "Copies of each film close to the people watching: Amazon CloudFront" },
+      { id: "b", text: "A shared folder for the office's Windows computers: Amazon FSx" },
+      { id: "c", text: "A disk for one EC2 instance to start from: Amazon S3" },
+      { id: "d", text: "A warning before the monthly bill passes 50 dollars: AWS Cost Explorer" },
+      { id: "e", text: "Subtitles written from what the actors say: Amazon Comprehend" },
+    ],
+    correct: ["a", "b"],
+    explanation:
+      "CloudFront keeps copies at edge locations around the world, so a film starts from somewhere near the viewer. FSx has file systems made for Windows. The disk an instance starts from is Amazon EBS, while S3 keeps files by name. AWS Budgets sends the warning, and Cost Explorer shows what you have already spent. Amazon Transcribe writes subtitles from speech, and Comprehend works out what a text means.",
+    reference: {
+      label: "What is Amazon CloudFront?",
+      url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    },
+    lastVerified: "2026-12-25",
+  },
 ];
