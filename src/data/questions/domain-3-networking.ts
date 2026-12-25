@@ -183,7 +183,7 @@ export const domain3Networking: Question[] = [
       label: "NAT gateways",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-09",
@@ -205,7 +205,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon VPC?",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-10",
@@ -226,7 +226,7 @@ export const domain3Networking: Question[] = [
       label: "VPC CIDR blocks",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-11",
@@ -268,7 +268,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Direct Connect",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-13",
@@ -353,7 +353,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Direct Connect",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-17",
@@ -396,7 +396,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS PrivateLink?",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-19",
@@ -716,7 +716,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Global Accelerator FAQs",
       url: "https://aws.amazon.com/global-accelerator/faqs/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-34",
@@ -760,7 +760,7 @@ export const domain3Networking: Question[] = [
       label: "AWS PrivateLink concepts",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-net-36",
