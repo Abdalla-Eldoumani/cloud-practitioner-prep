@@ -6,7 +6,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared Responsibility Model",
-    difficulty: "easy",
     stem: "The AWS Shared Responsibility Model splits duties into two halves. Which phrase describes the half that belongs to AWS?",
     options: [
       { id: "a", text: "Security of the cloud" },
@@ -33,7 +32,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared Responsibility Model",
-    difficulty: "easy",
     stem: "Under the Shared Responsibility Model, which group of items is AWS responsible for protecting?",
     options: [
       { id: "a", text: "The infrastructure that runs AWS Cloud services" },
@@ -55,7 +53,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared Responsibility Model",
-    difficulty: "easy",
     stem: "A new cloud team is told that some duties are always theirs, no matter which AWS service they use. Which item is always the customer's responsibility?",
     options: [
       { id: "a", text: "Classifying and protecting its own data" },
@@ -77,7 +74,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "EC2 responsibility",
-    difficulty: "medium",
     stem: "A company runs a web application on Amazon EC2 instances. A new critical vulnerability is announced in the Linux kernel the instances use. Under the Shared Responsibility Model, who is responsible for applying the operating system patch to the running instances?",
     options: [
       { id: "a", text: "The customer, because the guest operating system is theirs to manage" },
@@ -93,14 +89,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d2-srm-05",
     domain: 2,
     type: "single",
     topic: "EC2 responsibility",
-    difficulty: "medium",
     stem: "An administrator wants to control which IP addresses and ports can reach an Amazon EC2 instance. They configure the instance's security group to allow only the traffic the application needs. Under the Shared Responsibility Model, this network access control is whose responsibility?",
     options: [
       { id: "a", text: "The customer, because security groups are theirs to set." },
@@ -116,14 +110,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d2-srm-06",
     domain: 2,
     type: "single",
     topic: "AWS responsibility",
-    difficulty: "medium",
     stem: "A customer asks who replaces a hard drive when it fails inside an AWS data center and who destroys the old media so data cannot be recovered. Under the Shared Responsibility Model, who handles this?",
     options: [
       { id: "a", text: "AWS, because it owns and operates the physical hardware and facilities" },
@@ -145,7 +137,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "EC2 responsibility",
-    difficulty: "medium",
     stem: "A team installs a third-party application server and several command-line utilities onto their Amazon EC2 instances. Who is responsible for keeping that installed application software up to date and free of known vulnerabilities?",
     options: [
       { id: "a", text: "The customer, who manages the software deployed to the guest operating system" },
@@ -161,14 +152,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d2-srm-08",
     domain: 2,
     type: "single",
     topic: "Managed service responsibility",
-    difficulty: "medium",
     stem: "A company moves a self-managed database off EC2 and onto Amazon RDS. After the move, who installs and patches the database engine software and the underlying operating system?",
     options: [
       { id: "a", text: "AWS patches both the operating system and the engine." },
@@ -184,14 +173,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d2-srm-09",
     domain: 2,
     type: "multi",
     topic: "Managed service responsibility",
-    difficulty: "medium",
     stem: "A team runs Amazon RDS and wants only the right people and applications to reach the database. Which TWO security tasks remain the customer's responsibility on RDS? (Choose two.)",
     options: [
       { id: "a", text: "Setting IAM policies on who manages the database" },
@@ -208,14 +195,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
     },
     lastVerified: "2026-10-03",
-    services: ["RDS"],
   },
   {
     id: "d2-srm-10",
     domain: 2,
     type: "single",
     topic: "How responsibility shifts",
-    difficulty: "hard",
     stem: "An architect notes that the customer's share of security work is smaller on Amazon RDS than on a database the team runs itself on Amazon EC2. What best explains the difference?",
     options: [
       { id: "a", text: "On RDS, AWS takes on the OS and engine patching that EC2 leaves to the customer" },
@@ -231,14 +216,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "RDS"],
   },
   {
     id: "d2-srm-11",
     domain: 2,
     type: "single",
     topic: "Serverless responsibility",
-    difficulty: "medium",
     stem: "A developer deploys code to AWS Lambda. There are no instances to log in to. Under the Shared Responsibility Model, who maintains and patches the underlying servers and operating system that run the function?",
     options: [
       { id: "a", text: "AWS, which protects the infrastructure that runs the Lambda service" },
@@ -254,14 +237,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda"],
   },
   {
     id: "d2-srm-12",
     domain: 2,
     type: "single",
     topic: "Serverless responsibility",
-    difficulty: "medium",
     stem: "On AWS Lambda, AWS runs the servers and the operating system for you. Which security duty still belongs to the customer?",
     options: [
       { id: "a", text: "Securing the function code and the IAM role it uses" },
@@ -277,14 +258,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["Lambda"],
   },
   {
     id: "d2-srm-13",
     domain: 2,
     type: "multi",
     topic: "Storage responsibility",
-    difficulty: "medium",
     stem: "A company stores objects in Amazon S3, an abstracted, managed service. Which TWO tasks does AWS handle here rather than the customer? (Choose two.)",
     options: [
       { id: "a", text: "Operating the storage infrastructure and underlying servers" },
@@ -301,14 +280,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d2-srm-14",
     domain: 2,
     type: "single",
     topic: "Storage responsibility",
-    difficulty: "hard",
     stem: "A team is unsure whether an Amazon S3 bucket they created is publicly exposed. Under the Shared Responsibility Model, who is responsible for setting the bucket's access controls so that only intended users can read the objects?",
     options: [
       { id: "a", text: "The customer, who manages access permissions for their S3 data" },
@@ -324,14 +301,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["S3"],
   },
   {
     id: "d2-srm-15",
     domain: 2,
     type: "single",
     topic: "Data responsibility",
-    difficulty: "easy",
     stem: "Across all AWS services, which party always decides what data to put in the cloud, how to classify it, and who may access it?",
     options: [
       { id: "a", text: "The customer" },
@@ -358,7 +333,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "multi",
     topic: "Inherited controls",
-    difficulty: "medium",
     stem: "The Shared Responsibility Model describes some controls as ones a customer fully inherits from AWS. Which TWO are examples of controls the customer inherits rather than operates? (Choose two.)",
     options: [
       { id: "a", text: "Physical controls of the data centers" },
@@ -381,7 +355,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared controls",
-    difficulty: "hard",
     stem: "Patch management is described as a shared control in the model. How is it split between AWS and the customer?",
     options: [
       { id: "a", text: "AWS patches the infrastructure, the customer their guest OS and applications" },
@@ -408,7 +381,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared controls",
-    difficulty: "hard",
     stem: "Configuration management appears as a shared control. Which split matches how AWS describes it?",
     options: [
       { id: "a", text: "AWS configures its infrastructure, and the customer its guest OS and applications." },
@@ -430,7 +402,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared controls",
-    difficulty: "medium",
     stem: "Awareness and training is listed as a shared control. What does the customer's part of it involve?",
     options: [
       { id: "a", text: "Training their own employees on security practices" },
@@ -452,7 +423,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "multi",
     topic: "Encryption responsibility",
-    difficulty: "hard",
     stem: "Under security in the cloud, which TWO data-protection tasks are the customer's responsibility? (Choose two.)",
     options: [
       { id: "a", text: "Client-side data encryption and data integrity authentication" },
@@ -475,7 +445,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Encryption responsibility",
-    difficulty: "hard",
     stem: "Since January 5, 2023, what happens to a new object the moment it is uploaded to Amazon S3, with no action required by the customer?",
     options: [
       { id: "a", text: "S3 encrypts it at rest with keys that S3 manages." },
@@ -491,14 +460,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d2-srm-22",
     domain: 2,
     type: "single",
     topic: "Encryption responsibility",
-    difficulty: "medium",
     stem: "A compliance lead asks how Amazon DynamoDB protects table data at rest. Which statement is accurate?",
     options: [
       { id: "a", text: "All user data stored in DynamoDB is encrypted at rest by default, and AWS performs this server-side encryption automatically" },
@@ -514,14 +481,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html",
     },
     lastVerified: "2026-10-03",
-    services: ["DynamoDB"],
   },
   {
     id: "d2-srm-23",
     domain: 2,
     type: "single",
     topic: "How responsibility shifts",
-    difficulty: "hard",
     stem: "An architect compares two ways to run the same workload: on Amazon EC2 versus on a fully abstracted service such as Amazon S3 or DynamoDB. What is the general pattern as you move from EC2 toward the abstracted services?",
     options: [
       { id: "a", text: "AWS does more, and the customer is left with its data and access settings." },
@@ -537,14 +502,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "S3", "DynamoDB"],
   },
   {
     id: "d2-srm-24",
     domain: 2,
     type: "single",
     topic: "IAM responsibility",
-    difficulty: "easy",
     stem: "Who creates the IAM users, roles, and policies that decide what people and applications can do inside an AWS account?",
     options: [
       { id: "a", text: "The customer, as part of identity and access management" },
@@ -560,14 +523,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-srm-25",
     domain: 2,
     type: "multi",
     topic: "AWS responsibility",
-    difficulty: "medium",
     stem: "Which TWO of the following are part of AWS security of the cloud rather than the customer's security in the cloud? (Choose two.)",
     options: [
       { id: "a", text: "Protecting the Regions, Availability Zones, and edge locations" },
@@ -590,7 +551,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "Virtualization layer",
-    difficulty: "hard",
     stem: "On Amazon EC2, where does AWS responsibility end and customer responsibility begin?",
     options: [
       { id: "a", text: "AWS covers the host OS and virtualization layer; the customer, the guest OS and above" },
@@ -606,14 +566,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d2-srm-27",
     domain: 2,
     type: "single",
     topic: "Customer specific controls",
-    difficulty: "hard",
     stem: "The model names a category of controls that are solely the customer's, based on the specific application they deploy on AWS. Which example fits this category?",
     options: [
       { id: "a", text: "Zoning data in specific security environments" },
@@ -635,7 +593,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "single",
     topic: "How responsibility shifts",
-    difficulty: "medium",
     stem: "A colleague says that moving a workload from Amazon EC2 to AWS Lambda changes what the customer is responsible for. Is that right under the Shared Responsibility Model?",
     options: [
       { id: "a", text: "Yes, because the customer's share is smaller with a more managed service." },
@@ -657,7 +614,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "multi",
     topic: "AWS responsibility",
-    difficulty: "medium",
     stem: "Which TWO of the following fall under AWS security of the cloud? (Choose two.)",
     options: [
       { id: "a", text: "Physical security of the data centers" },
@@ -674,14 +630,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2", "IAM"],
   },
   {
     id: "d2-srm-30",
     domain: 2,
     type: "multi",
     topic: "Customer responsibility",
-    difficulty: "medium",
     stem: "A company runs an application on Amazon EC2. Which TWO tasks are the customer's responsibility under the Shared Responsibility Model? (Choose two.)",
     options: [
       { id: "a", text: "Applying security patches to the guest operating system" },
@@ -698,14 +652,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d2-srm-31",
     domain: 2,
     type: "multi",
     topic: "Customer responsibility",
-    difficulty: "hard",
     stem: "Which TWO responsibilities stay with the customer whichever AWS service is used? (Choose two.)",
     options: [
       { id: "a", text: "Classifying their data" },
@@ -722,14 +674,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-srm-32",
     domain: 2,
     type: "multi",
     topic: "Shared controls",
-    difficulty: "hard",
     stem: "Which TWO of the following are described as shared controls, where both AWS and the customer have responsibilities in separate contexts? (Choose two.)",
     options: [
       { id: "a", text: "Patch management" },
@@ -752,7 +702,6 @@ export const domain2SharedResponsibility: Question[] = [
     domain: 2,
     type: "multi",
     topic: "Managed service responsibility",
-    difficulty: "medium",
     stem: "After moving a database to Amazon RDS, which TWO tasks does AWS now handle that the team previously did themselves on EC2? (Choose two.)",
     options: [
       { id: "a", text: "Patching the database engine software" },
@@ -769,14 +718,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2", "RDS"],
   },
   {
     id: "d2-srm-34",
     domain: 2,
     type: "multi",
     topic: "Serverless responsibility",
-    difficulty: "hard",
     stem: "A team builds an application on AWS Lambda. Which TWO responsibilities remain theirs rather than AWS's? (Choose two.)",
     options: [
       { id: "a", text: "The security of the function code they write" },
@@ -793,14 +740,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda"],
   },
   {
     id: "d2-srm-35",
     domain: 2,
     type: "single",
     topic: "How responsibility shifts",
-    difficulty: "easy",
     stem: "Which type of AWS service generally leaves the customer with the most security responsibility, including patching the guest operating system?",
     options: [
       { id: "a", text: "Infrastructure services such as Amazon EC2" },
@@ -816,14 +761,12 @@ export const domain2SharedResponsibility: Question[] = [
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2", "S3", "Lambda", "RDS"],
   },
   {
     id: "d2-srm-36",
     domain: 2,
     type: "single",
     topic: "Network traffic protection",
-    difficulty: "medium",
     stem: "Under security in the cloud, protecting network traffic, for example by encrypting data in transit and configuring firewall rules, is whose responsibility?",
     options: [
       { id: "a", text: "The customer, because the traffic belongs to its own workloads." },
