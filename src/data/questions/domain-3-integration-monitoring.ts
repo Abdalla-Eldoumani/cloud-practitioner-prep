@@ -8,7 +8,6 @@ export const domain3IntegrationMonitoring: Question[] = [
     domain: 3,
     type: "single",
     topic: "Amazon SQS",
-    difficulty: "easy",
     stem: "A team wants to place a buffer between a web tier that accepts orders and a slower processing tier, so that a burst of orders does not overwhelm the workers and nothing is lost if a worker is briefly down. Which AWS service provides a fully managed message queue for this?",
     options: [
       { id: "a", text: "Amazon SQS" },
@@ -24,14 +23,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["SQS"],
   },
   {
     id: "d3-integ-02",
     domain: 3,
     type: "single",
     topic: "Amazon SQS",
-    difficulty: "medium",
     stem: "In an Amazon SQS workflow, how does a consumer get messages from the queue?",
     options: [
       { id: "a", text: "The consumer polls the queue and retrieves messages when it is ready to process them." },
@@ -47,14 +44,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SQS"],
   },
   {
     id: "d3-integ-03",
     domain: 3,
     type: "single",
     topic: "Amazon SNS",
-    difficulty: "easy",
     stem: "An application needs to publish an event once and have it delivered to several independent subscribers at the same time, such as an email address, an SMS number, and a couple of processing endpoints. Which AWS service is designed for this publish/subscribe pattern?",
     options: [
       { id: "a", text: "Amazon Simple Notification Service (Amazon SNS)" },
@@ -70,14 +65,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SNS"],
   },
   {
     id: "d3-integ-04",
     domain: 3,
     type: "multi",
     topic: "Amazon SNS",
-    difficulty: "medium",
     stem: "An Amazon SNS topic can deliver a published message to several types of endpoints. Which TWO of the following are valid Amazon SNS subscriber endpoints? (Choose two.)",
     options: [
       { id: "a", text: "An Amazon SQS queue" },
@@ -94,14 +87,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SNS"],
   },
   {
     id: "d3-integ-05",
     domain: 3,
     type: "single",
     topic: "SQS vs SNS",
-    difficulty: "medium",
     stem: "Which statement most accurately captures the core difference between Amazon SQS and Amazon SNS?",
     options: [
       { id: "a", text: "Amazon SQS is a queue that consumers pull from, while Amazon SNS pushes each message to many subscribers." },
@@ -117,14 +108,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SQS", "SNS"],
   },
   {
     id: "d3-integ-06",
     domain: 3,
     type: "single",
     topic: "SQS vs SNS",
-    difficulty: "hard",
     stem: "An order service must publish a single \"new order\" event and have it processed independently by an order-fulfillment pipeline and, in parallel, a separate analytics pipeline, with each pipeline buffering work so it can process at its own pace and survive an outage without losing events. Which combination fits best?",
     options: [
       { id: "a", text: "Publish the event to an Amazon SNS topic that feeds two Amazon SQS queues." },
@@ -140,14 +129,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["SNS", "SQS"],
   },
   {
     id: "d3-integ-07",
     domain: 3,
     type: "multi",
     topic: "SQS vs SNS",
-    difficulty: "hard",
     stem: "A team is deciding between Amazon SQS and Amazon SNS for two needs. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Use Amazon SQS when one consumer should pull each message from a queue." },
@@ -164,14 +151,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SQS", "SNS"],
   },
   {
     id: "d3-integ-08",
     domain: 3,
     type: "single",
     topic: "Amazon SQS",
-    difficulty: "hard",
     stem: "A payments component must process events strictly in the order they were sent and must never process the same event twice. Which Amazon SQS queue type meets both requirements?",
     options: [
       { id: "a", text: "A FIFO queue, which provides first-in-first-out ordering and exactly-once processing." },
@@ -187,14 +172,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
     },
     lastVerified: "2026-07-29",
-    services: ["SQS"],
   },
   {
     id: "d3-integ-09",
     domain: 3,
     type: "single",
     topic: "Amazon SQS",
-    difficulty: "medium",
     stem: "A high-volume telemetry pipeline needs the greatest possible message throughput and can tolerate messages occasionally arriving out of order or more than once. Which Amazon SQS queue type fits, and why?",
     options: [
       { id: "a", text: "A standard queue, for nearly unlimited throughput with best-effort ordering." },
@@ -210,14 +193,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SQS"],
   },
   {
     id: "d3-integ-10",
     domain: 3,
     type: "single",
     topic: "Decoupling for resilience",
-    difficulty: "medium",
     stem: "Two components currently call each other directly, so when the downstream component is unavailable the upstream component fails and work is lost. Following AWS guidance, what is a common way to make the system more resilient?",
     options: [
       { id: "a", text: "Decouple them with a message queue or topic in between." },
@@ -233,14 +214,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SQS", "SNS"],
   },
   {
     id: "d3-integ-11",
     domain: 3,
     type: "single",
     topic: "Amazon EventBridge",
-    difficulty: "medium",
     stem: "A company wants a serverless event bus that ingests events from its own applications, from AWS services, and from third-party software, then uses rules to route each event to the right targets such as a Lambda function or an SQS queue. Which AWS service is purpose-built for this?",
     options: [
       { id: "a", text: "Amazon EventBridge" },
@@ -256,14 +235,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EventBridge"],
   },
   {
     id: "d3-integ-12",
     domain: 3,
     type: "single",
     topic: "Amazon EventBridge",
-    difficulty: "medium",
     stem: "On an Amazon EventBridge Custom Event Bus - Classic, what determines where an incoming event is delivered?",
     options: [
       { id: "a", text: "A rule that matches the event and routes it to targets." },
@@ -279,14 +256,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EventBridge"],
   },
   {
     id: "d3-integ-13",
     domain: 3,
     type: "single",
     topic: "AWS Step Functions",
-    difficulty: "medium",
     stem: "A data pipeline has several steps that must run in a defined sequence, with branching, retries on failure, and the output of one step feeding the next. The team wants a managed way to coordinate this as a visual workflow rather than writing the orchestration logic by hand. Which AWS service fits?",
     options: [
       { id: "a", text: "AWS Step Functions" },
@@ -302,14 +277,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Step Functions"],
   },
   {
     id: "d3-integ-14",
     domain: 3,
     type: "multi",
     topic: "AWS Step Functions",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS Step Functions are correct? (Choose two.)",
     options: [
       { id: "a", text: "It models a workflow as a state machine made up of a series of steps, where each step is a state." },
@@ -326,14 +299,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Step Functions"],
   },
   {
     id: "d3-integ-15",
     domain: 3,
     type: "single",
     topic: "Amazon API Gateway",
-    difficulty: "medium",
     stem: "A developer wants a fully managed service to create, publish, secure, and monitor an API that acts as the front door for client apps to reach backend logic running in AWS Lambda. Which AWS service is built for this?",
     options: [
       { id: "a", text: "Amazon API Gateway" },
@@ -349,14 +320,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["API Gateway", "Lambda"],
   },
   {
     id: "d3-integ-16",
     domain: 3,
     type: "multi",
     topic: "Amazon API Gateway",
-    difficulty: "medium",
     stem: "Which TWO statements about Amazon API Gateway are correct? (Choose two.)",
     options: [
       { id: "a", text: "It creates and publishes APIs." },
@@ -373,14 +342,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["API Gateway"],
   },
   {
     id: "d3-integ-28",
     domain: 3,
     type: "single",
     topic: "AWS X-Ray",
-    difficulty: "medium",
     stem: "A microservices application is slow, and the team needs to trace a single request as it travels across services to find where the latency is introduced. Which AWS service provides this distributed tracing?",
     options: [
       { id: "a", text: "AWS X-Ray" },
@@ -396,14 +363,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     },
     lastVerified: "2026-07-29",
-    services: ["X-Ray"],
   },
   {
     id: "d3-integ-29",
     domain: 3,
     type: "multi",
     topic: "AWS X-Ray",
-    difficulty: "medium",
     stem: "Which TWO statements describe what AWS X-Ray helps you do? (Choose two.)",
     options: [
       { id: "a", text: "Trace requests as they travel across a distributed application." },
@@ -420,14 +385,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     },
     lastVerified: "2026-10-03",
-    services: ["X-Ray"],
   },
   {
     id: "d3-integ-30",
     domain: 3,
     type: "single",
     topic: "Choosing an integration service",
-    difficulty: "hard",
     stem: "A team needs to coordinate a multi-step approval process: validate input, wait for a human approval, then either provision resources or send a rejection, with each outcome handled differently. Which service is the best fit to orchestrate these steps?",
     options: [
       { id: "a", text: "AWS Step Functions" },
@@ -443,14 +406,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Step Functions"],
   },
   {
     id: "d3-integ-31",
     domain: 3,
     type: "single",
     topic: "Choosing an integration service",
-    difficulty: "hard",
     stem: "An e-commerce platform wants AWS service events and events from a third-party SaaS provider to automatically trigger different downstream actions based on the event content, using a managed, serverless router with filtering rules. Which service fits best?",
     options: [
       { id: "a", text: "Amazon EventBridge" },
@@ -466,14 +427,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EventBridge"],
   },
   {
     id: "d3-integ-33",
     domain: 3,
     type: "single",
     topic: "Amazon SNS",
-    difficulty: "hard",
     stem: "Amazon SNS supports two broad messaging categories. Which option correctly names them?",
     options: [
       { id: "a", text: "Application-to-application and application-to-person" },
@@ -489,14 +448,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SNS"],
   },
   {
     id: "d3-integ-34",
     domain: 3,
     type: "multi",
     topic: "Application integration",
-    difficulty: "hard",
     stem: "Match the AWS integration service to the job it is built for. Which TWO pairings are correct? (Choose two.)",
     options: [
       { id: "a", text: "AWS Step Functions: orchestrate a multi-step workflow as a state machine." },
@@ -513,14 +470,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Step Functions", "API Gateway", "SQS", "SNS", "EventBridge"],
   },
   {
     id: "d3-integ-36",
     domain: 3,
     type: "multi",
     topic: "Application integration",
-    difficulty: "medium",
     stem: "A team is building a loosely coupled, event-driven system on AWS. Which TWO AWS services are commonly used to decouple components so they do not call each other directly? (Choose two.)",
     options: [
       { id: "a", text: "Amazon SQS" },
@@ -537,14 +492,12 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["SQS", "SNS"],
   },
   {
     id: "d1-resil-31",
     domain: 3,
     type: "single",
     topic: "Decoupling for resilience",
-    difficulty: "medium",
     stem: "Two services exchange work, and a team does not want one to fail because the other is slow or down for a while. Which AWS service holds the messages in between?",
     options: [
       { id: "a", text: "Amazon SQS" },
@@ -560,6 +513,5 @@ export const domain3IntegrationMonitoring: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html",
     },
     lastVerified: "2026-12-22",
-    services: ["SQS"],
   },
 ];
