@@ -6,14 +6,14 @@
 //   two services with one id or one name
 //   a related or compared service that does not exist
 //   a comparison with a missing cell or without a date
-//   a service that is not on the exam's list, or one from the list that is missing. The
-//   second is a note unless CATALOG_COMPLETE=1 is set, as it is in CI.
+//   a service that is not on the exam's list, or one from the list that is missing
 //
 // Whether the pages still answer is checked by `npm run lint:links:live`.
 
 import {
   AWS_HOSTS,
   HISTORICAL_MARKERS,
+  Reporter,
   loadServices,
   parseUrl,
 } from "./content-lib";
@@ -23,55 +23,9 @@ import { serviceById } from "../src/data/services/index";
 
 const VALID_DOMAINS: ReadonlySet<number> = new Set([1, 2, 3, 4]);
 
-class Reporter {
-  private failures = new Map<string, string[]>();
-  private notes: string[] = [];
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  note(detail: string): void {
-    this.notes.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    const full = !!process.env.LINT_FULL;
-
-    if (this.notes.length > 0) {
-      console.log("\nNotes (informational, non-blocking):");
-      for (const n of this.notes) console.log(`  - ${n}`);
-    }
-
-    if (this.failures.size === 0) {
-      console.log("\nPASS: every hard catalog rule holds.");
-      return;
-    }
-
-    let total = 0;
-    console.error("\nFAIL: hard catalog rule violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      const cap = full ? items.length : 50;
-      for (const d of items.slice(0, cap)) console.error(`      - ${d}`);
-      if (items.length > cap)
-        console.error(`      ... and ${items.length - cap} more`);
-    }
-    console.error(
-      `\n${total} hard violation(s) across ${this.failures.size} rule(s).`,
-    );
-  }
-}
-
 function main(): void {
   const services = loadServices();
-  const report = new Reporter();
+  const report = new Reporter("service catalog");
 
   const ids = new Set<string>();
   const idSeen = new Map<string, true>();
@@ -139,7 +93,6 @@ function main(): void {
   }
 
   const expected = new Set(EXPECTED_IDS);
-  const enforceComplete = !!process.env.CATALOG_COMPLETE;
   for (const id of ids) {
     if (!expected.has(id)) {
       report.fail(
@@ -148,17 +101,8 @@ function main(): void {
       );
     }
   }
-  const missing = EXPECTED_IDS.filter((id) => !ids.has(id));
-  if (missing.length > 0) {
-    if (enforceComplete) {
-      for (const id of missing) {
-        report.fail("completeness", `missing in-scope service: ${id}`);
-      }
-    } else {
-      report.note(
-        `completeness: ${missing.length} of ${expected.size} services on the exam's list are missing (a failure with CATALOG_COMPLETE=1)`,
-      );
-    }
+  for (const id of expected) {
+    if (!ids.has(id)) report.fail("completeness", `missing in-scope service: ${id}`);
   }
 
   for (const g of COMPARE_GROUPS) {
@@ -195,8 +139,7 @@ function main(): void {
     `Catalog lint: ${services.length} services, ${expected.size} expected (manifest), ${COMPARE_GROUPS.length} compare groups.`,
   );
 
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
