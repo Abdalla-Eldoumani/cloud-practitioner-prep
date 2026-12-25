@@ -424,27 +424,6 @@ export const domain2IamAdvanced: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d2-iamadv-21",
-    domain: 2,
-    type: "single",
-    topic: "Multi-factor authentication",
-    stem: "Someone is securing a brand-new AWS account. Which identity should get MFA first?",
-    options: [
-      { id: "a", text: "The root user" },
-      { id: "b", text: "A read-only role used by a reporting tool" },
-      { id: "c", text: "A service-linked role" },
-      { id: "d", text: "An IAM user group" },
-    ],
-    correct: ["a"],
-    explanation:
-      "The root user has unrestricted access to the account, so it needs MFA first, and AWS enforces MFA for it on every type of account. A read-only role and a service-linked role are assumed identities that already receive short-lived credentials rather than sign-in identities you enable MFA on, and an IAM user group has no credentials of its own, because groups relate to permissions rather than authentication.",
-    reference: {
-      label: "AWS Multi-factor authentication in IAM",
-      url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d2-iamadv-22",
     domain: 2,
     type: "single",
