@@ -18,6 +18,7 @@ import {
   togglePick,
   type Bank,
 } from "@/lib/run";
+import { storageAvailable } from "@/lib/progress";
 import { $progress, askAgain, dropRun, finishRun, noteAnswers, saveRun } from "@/lib/store";
 import type { Run, RunCard, RunSession } from "@/lib/types";
 import NextStep from "./NextStep";
@@ -355,7 +356,7 @@ function Finished({ run, bank, session, over, week, lesson, progress, onCards }:
             </p>
             {over !== "failed-test" && missed.length > 0 && (
               <div className="mt-5">
-                <p className="t-label font-bold">These will come back:</p>
+                <p className="t-label font-bold">{storageAvailable() ? "These will come back:" : "You missed these:"}</p>
                 <ul className="mt-1">
                   {missed.map((m) => (
                     <li key={m} className="border-b border-rule py-1.5">
