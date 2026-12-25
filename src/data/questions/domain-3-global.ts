@@ -6,7 +6,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "AWS Regions",
-    difficulty: "easy",
     stem: "A solutions architect is explaining AWS terminology to a new hire. How does AWS define an AWS Region?",
     options: [
       { id: "a", text: "A physical location in the world where AWS has multiple Availability Zones" },
@@ -28,7 +27,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "easy",
     stem: "Which statement best describes an AWS Availability Zone?",
     options: [
       { id: "a", text: "One or more discrete data centers with redundant power and networking" },
@@ -50,7 +48,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "medium",
     stem: "An application team wants to run its workload across more than one Availability Zone for resilience. What is the minimum number of Availability Zones AWS provides in a Region?",
     options: [
       { id: "a", text: "Three" },
@@ -77,7 +74,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "medium",
     stem: "A company is told it should spread its instances across several Availability Zones rather than concentrate them in one. What is the main benefit AWS attributes to running across multiple Availability Zones?",
     options: [
       { id: "a", text: "The application keeps running if one zone fails" },
@@ -99,7 +95,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Availability Zones",
-    difficulty: "medium",
     stem: "Which TWO statements about Availability Zones within a single AWS Region are accurate? (Choose two.)",
     options: [
       { id: "a", text: "They are physically separated from one another by a meaningful distance" },
@@ -122,7 +117,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "AWS Regions",
-    difficulty: "medium",
     stem: "A compliance officer asks whether a failure or change in one AWS Region can directly affect resources running in another Region. Based on how AWS designs Regions, what is the best answer?",
     options: [
       { id: "a", text: "Each Region is physically isolated and independent of the other Regions" },
@@ -144,7 +138,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Amazon CloudFront",
-    difficulty: "easy",
     stem: "A team wants to deliver its website's images and videos to a global audience with low latency by caching copies close to viewers. Which AWS service is purpose-built for this?",
     options: [
       { id: "a", text: "Amazon CloudFront" },
@@ -160,14 +153,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-08",
     domain: 3,
     type: "single",
     topic: "Edge locations",
-    difficulty: "easy",
     stem: "Amazon CloudFront delivers content through a worldwide network of data centers. What does AWS call these data centers?",
     options: [
       { id: "a", text: "Edge locations" },
@@ -183,14 +174,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-09",
     domain: 3,
     type: "multi",
     topic: "Amazon CloudFront",
-    difficulty: "medium",
     stem: "A team is learning how Amazon CloudFront serves a user's request. Which TWO statements describe how CloudFront handles a request? (Choose two.)",
     options: [
       { id: "a", text: "The request goes to the edge location with the lowest latency for that user" },
@@ -207,14 +196,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-10",
     domain: 3,
     type: "single",
     topic: "Amazon CloudFront",
-    difficulty: "medium",
     stem: "A user requests a file through CloudFront and it is not yet cached at the nearest edge location. What does CloudFront do?",
     options: [
       { id: "a", text: "It gets the content from your origin and delivers it" },
@@ -230,14 +217,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront", "S3"],
   },
   {
     id: "d1-global-11",
     domain: 3,
     type: "single",
     topic: "AWS Local Zones",
-    difficulty: "medium",
     stem: "A media studio in a large metropolitan area needs very low latency to AWS compute for interactive video editing, but the nearest AWS Region is too far away to meet that target. Which AWS offering places compute and storage closer to that population center?",
     options: [
       { id: "a", text: "AWS Local Zones" },
@@ -259,7 +244,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Choosing a Region",
-    difficulty: "medium",
     stem: "A European retailer's customers are concentrated in Germany, and the company wants to reduce the time it takes for its application to respond to those users. Which factor should most influence which AWS Region it selects?",
     options: [
       { id: "a", text: "How close the Region is to the customers" },
@@ -281,7 +265,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Choosing a Region",
-    difficulty: "medium",
     stem: "A healthcare company is legally required to keep its patient data stored within its own country's borders. Which consideration should drive its choice of AWS Region?",
     options: [
       { id: "a", text: "Data residency and compliance requirements" },
@@ -303,7 +286,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Choosing a Region",
-    difficulty: "hard",
     stem: "An architect is selecting an AWS Region for a new workload. Which TWO of the following are valid factors AWS suggests weighing when choosing a Region? (Choose two.)",
     options: [
       { id: "a", text: "Whether the Region offers the AWS services the workload needs" },
@@ -326,7 +308,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Choosing a Region",
-    difficulty: "hard",
     stem: "A team wants to use a newly announced AWS service for its project, but discovers the service has not yet launched in the Region it normally uses. Which Region selection factor does this situation illustrate?",
     options: [
       { id: "a", text: "Service and feature availability, which varies by Region" },
@@ -348,7 +329,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Choosing a Region",
-    difficulty: "hard",
     stem: "A startup notices that the same EC2 instance type costs more in one AWS Region than in another. Which factor in choosing a Region is this?",
     options: [
       { id: "a", text: "Pricing" },
@@ -370,7 +350,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "AWS Regions",
-    difficulty: "easy",
     stem: "An application running in one Region needs to also serve users on another continent with lower latency. What is a typical first step within AWS global infrastructure to achieve this?",
     options: [
       { id: "a", text: "Deploy the application in an additional AWS Region closer to those users" },
@@ -392,7 +371,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "AWS global infrastructure",
-    difficulty: "medium",
     stem: "Which TWO of the following are building blocks of the AWS global infrastructure as AWS describes it? (Choose two.)",
     options: [
       { id: "a", text: "AWS Regions" },
@@ -415,7 +393,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Edge locations",
-    difficulty: "medium",
     stem: "How do edge locations differ from Availability Zones in their primary purpose?",
     options: [
       { id: "a", text: "Edge locations cache content near users, while Availability Zones host your workloads" },
@@ -431,14 +408,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-21",
     domain: 3,
     type: "single",
     topic: "AWS Local Zones",
-    difficulty: "hard",
     stem: "How does AWS describe the relationship between an AWS Local Zone and an AWS Region?",
     options: [
       { id: "a", text: "A Local Zone is an extension of an AWS Region that places select services closer to end users" },
@@ -460,7 +435,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "AWS Local Zones",
-    difficulty: "hard",
     stem: "A financial services firm is evaluating AWS Local Zones for a nearby user base. Which TWO benefits does AWS list for Local Zones? (Choose two.)",
     options: [
       { id: "a", text: "Running low-latency applications near users" },
@@ -483,7 +457,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "hard",
     stem: "An engineer claims that the Availability Zones in a Region are spread across different countries to maximize separation. Why is this claim incorrect?",
     options: [
       { id: "a", text: "Availability Zones in a Region sit within one geographic area" },
@@ -505,7 +478,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Amazon CloudFront",
-    difficulty: "medium",
     stem: "A company already stores its website assets in an Amazon S3 bucket in one Region and now wants global users to load those assets faster. How does putting Amazon CloudFront in front of the bucket help?",
     options: [
       { id: "a", text: "CloudFront caches the assets at edge locations so users are served from nearby" },
@@ -521,14 +493,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront", "S3"],
   },
   {
     id: "d1-global-25",
     domain: 3,
     type: "single",
     topic: "AWS global infrastructure",
-    difficulty: "easy",
     stem: "Put the AWS infrastructure pieces in order from largest geographic scope to smallest. Which ordering is correct?",
     options: [
       { id: "a", text: "Region, then Availability Zone, then data center" },
@@ -555,7 +525,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Choosing a Region",
-    difficulty: "hard",
     stem: "A gaming company is choosing an AWS Region for a new title. Its players are mostly in Brazil, a new AWS feature it depends on must be available, the company has a budget target, and there are no special data-location laws. Which approach to Region selection best fits?",
     options: [
       { id: "a", text: "Weigh proximity, feature availability, and pricing together, then choose" },
@@ -577,7 +546,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "AWS global infrastructure",
-    difficulty: "hard",
     stem: "A new cloud practitioner is sorting AWS concepts. Which TWO statements correctly match an AWS concept to its role? (Choose two.)",
     options: [
       { id: "a", text: "An edge location is where CloudFront caches content near users" },
@@ -594,14 +562,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-29",
     domain: 3,
     type: "multi",
     topic: "AWS Regions",
-    difficulty: "medium",
     stem: "Why does AWS operate many separate Regions around the world rather than a single global location? Choose the TWO reasons AWS gives. (Choose two.)",
     options: [
       { id: "a", text: "To place workloads near users for lower latency" },
@@ -624,7 +590,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Choosing a Region",
-    difficulty: "medium",
     stem: "A government agency must keep all of its workloads and data within its own nation's borders. When it selects an AWS Region, what matters most?",
     options: [
       { id: "a", text: "A Region located inside that country" },
@@ -646,7 +611,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "easy",
     stem: "Within a single AWS Region, what does running across multiple Availability Zones let you do that you could not do with just one data center?",
     options: [
       { id: "a", text: "Keep applications and databases available if one zone has a problem" },
@@ -668,7 +632,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Edge locations",
-    difficulty: "medium",
     stem: "A streaming service wants to serve video to viewers with low delay before the first byte arrives. Which part of the AWS global infrastructure is specifically designed to bring that content closer to the viewers?",
     options: [
       { id: "a", text: "Edge locations in the CloudFront network" },
@@ -684,14 +647,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-33",
     domain: 3,
     type: "multi",
     topic: "Choosing a Region",
-    difficulty: "hard",
     stem: "A company is deciding where to deploy and lists possible reasons to pick one AWS Region over another. Which TWO are legitimate Region selection considerations? (Choose two.)",
     options: [
       { id: "a", text: "Keeping data inside a specific country to meet compliance and data residency rules" },
@@ -714,7 +675,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "AWS global infrastructure",
-    difficulty: "medium",
     stem: "A practitioner needs to choose the right tool for two separate goals: running highly available compute, and caching content near users. Which pairing is correct?",
     options: [
       { id: "a", text: "Multiple Availability Zones for compute, CloudFront edge locations for caching" },
@@ -730,14 +690,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFront"],
   },
   {
     id: "d1-global-36",
     domain: 3,
     type: "multi",
     topic: "Choosing a Region",
-    difficulty: "medium",
     stem: "A team is documenting the questions to ask before picking an AWS Region for a workload. Which TWO questions directly map to AWS Region selection factors? (Choose two.)",
     options: [
       { id: "a", text: "Are the services this workload needs available in the Region?" },
@@ -760,7 +718,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "High availability",
-    difficulty: "easy",
     stem: "A team wants its web application to keep serving users even if one data center has a problem, so that downtime stays as low as possible. Which approach reflects how AWS recommends achieving high availability within a Region?",
     options: [
       { id: "a", text: "Run it across multiple Availability Zones in the Region." },
@@ -782,7 +739,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "easy",
     stem: "An Availability Zone in an AWS Region is best described as which of the following?",
     options: [
       { id: "a", text: "One or more data centers with redundant power and networking." },
@@ -804,7 +760,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Redundancy",
-    difficulty: "easy",
     stem: "Why does AWS say that operating across multiple Availability Zones lets you run applications that are more highly available and fault tolerant than you could from a single data center?",
     options: [
       { id: "a", text: "Because the zones are physically separate from one another." },
@@ -826,7 +781,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Multi-AZ design",
-    difficulty: "medium",
     stem: "A regulated workload runs in a single AWS Region. AWS notes that a disaster recovery strategy across multiple Availability Zones within one Region can mitigate which kinds of events?",
     options: [
       { id: "a", text: "A fire or flood that takes out one data center." },
@@ -848,7 +802,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Region isolation",
-    difficulty: "easy",
     stem: "Why does AWS design each Region to be isolated from the other Regions?",
     options: [
       { id: "a", text: "To achieve the greatest possible fault tolerance and stability." },
@@ -870,7 +823,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Single point of failure",
-    difficulty: "easy",
     stem: "An application runs all of its instances in one Availability Zone. AWS notes that although rare, a failure can affect availability in a single location. What is the risk here?",
     options: [
       { id: "a", text: "All of the instances could go down together." },
@@ -892,7 +844,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Recovery objectives",
-    difficulty: "medium",
     stem: "A business is planning disaster recovery and needs to define how long the application can be down before the impact is unacceptable. Which objective expresses this?",
     options: [
       { id: "a", text: "Recovery Time Objective (RTO), the maximum acceptable delay between interruption and restoration of service." },
@@ -914,7 +865,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Recovery objectives",
-    difficulty: "medium",
     stem: "During DR planning, a team asks how much recent data they can afford to lose if they have to recover from a backup. Which objective answers that question?",
     options: [
       { id: "a", text: "Recovery Point Objective (RPO)" },
@@ -936,7 +886,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Recovery objectives",
-    difficulty: "hard",
     stem: "A team is reasoning about RTO and RPO for a workload. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "RTO is about downtime, and RPO is about data loss." },
@@ -959,7 +908,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Backup and restore",
-    difficulty: "easy",
     stem: "Which disaster recovery approach does AWS describe as the lowest cost and lowest complexity, suitable when a longer recovery time is acceptable?",
     options: [
       { id: "a", text: "Backup and restore" },
@@ -981,7 +929,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Disaster recovery strategies",
-    difficulty: "hard",
     stem: "Which ordering of AWS disaster recovery strategies goes from the longest recovery time and lowest cost to the shortest recovery time and highest cost?",
     options: [
       { id: "a", text: "Backup and restore, pilot light, warm standby, multi-site active-active" },
@@ -1008,7 +955,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Disaster recovery strategies",
-    difficulty: "hard",
     stem: "A workload must keep recovery time close to zero by running in more than one AWS Region and serving users from all of them at once. Which DR strategy does AWS describe for this, and what is the trade-off?",
     options: [
       { id: "a", text: "Multi-site active-active: near-zero RTO, highest cost and complexity." },
@@ -1030,7 +976,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Pilot light vs warm standby",
-    difficulty: "hard",
     stem: "AWS distinguishes pilot light from warm standby. Which statement describes the difference correctly?",
     options: [
       { id: "a", text: "Pilot light needs extra action before serving requests; warm standby takes traffic at once." },
@@ -1052,7 +997,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Backup and restore",
-    difficulty: "medium",
     stem: "AWS recommends defining infrastructure as code for a backup and restore strategy. How does that help meet recovery objectives?",
     options: [
       { id: "a", text: "The environment can be rebuilt quickly from a template." },
@@ -1068,14 +1012,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFormation"],
   },
   {
     id: "d1-resil-33",
     domain: 3,
     type: "single",
     topic: "Availability Zone networking",
-    difficulty: "medium",
     stem: "A team worries that spreading a workload across multiple Availability Zones will add too much network delay between components. What does AWS say about connectivity between Availability Zones in a Region?",
     options: [
       { id: "a", text: "Availability Zones are linked by low-latency networking." },
@@ -1097,7 +1039,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Global infrastructure and resilience",
-    difficulty: "medium",
     stem: "An architect is explaining how the AWS global infrastructure supports resilient designs. Which TWO statements are accurate? (Choose two.)",
     options: [
       { id: "a", text: "Each Region is isolated from the others for fault tolerance and stability." },
@@ -1120,7 +1061,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Disaster recovery strategies",
-    difficulty: "medium",
     stem: "A team is comparing the four AWS disaster recovery strategies. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Backup and restore generally has the longest recovery time of the four strategies." },
@@ -1143,7 +1083,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Backup and restore",
-    difficulty: "medium",
     stem: "A team is implementing a backup and restore disaster recovery strategy for a workload in one Region. Which TWO practices align with AWS guidance? (Choose two.)",
     options: [
       { id: "a", text: "Copy backups to another AWS Region as an additional layer of protection." },
@@ -1166,7 +1105,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "High availability",
-    difficulty: "medium",
     stem: "A team wants an application to keep serving requests even if one data center location inside a Region has a problem. Which design approach most directly supports this goal?",
     options: [
       { id: "a", text: "Run it across multiple Availability Zones." },
@@ -1188,7 +1126,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "Availability through redundancy",
-    difficulty: "medium",
     stem: "A managed database service keeps synchronized copies of data across multiple Availability Zones in a Region. At a concepts level, what does this redundancy primarily provide?",
     options: [
       { id: "a", text: "Higher availability and durability if one zone is lost." },
@@ -1204,14 +1141,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Aurora", "RDS"],
   },
   {
     id: "d1-elast-37",
     domain: 3,
     type: "multi",
     topic: "High availability",
-    difficulty: "medium",
     stem: "Which TWO practices help raise the availability of an application running on AWS, at a concepts level? (Choose two.)",
     options: [
       { id: "a", text: "Distributing the application across multiple Availability Zones" },
@@ -1228,14 +1163,12 @@ export const domain3Global: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-global-37",
     domain: 3,
     type: "single",
     topic: "Availability Zones",
-    difficulty: "medium",
     stem: "An application runs on instances spread across three Availability Zones in one AWS Region. Why does AWS say a problem confined to one of those Availability Zones need not take the whole application down?",
     options: [
       { id: "a", text: "Each zone has its own power and networking." },
@@ -1262,7 +1195,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "single",
     topic: "AWS Regions",
-    difficulty: "hard",
     stem: "A compliance officer asks whether AWS will relocate the company's stored content to a different Region when capacity in the chosen Region gets tight. What does AWS commit to?",
     options: [
       { id: "a", text: "AWS will not move content out of the Regions the customer picked." },
@@ -1284,7 +1216,6 @@ export const domain3Global: Question[] = [
     domain: 3,
     type: "multi",
     topic: "AWS Regions",
-    difficulty: "hard",
     stem: "A company running entirely in one AWS Region is weighing up a deployment into a second Region. Which TWO of these are reasons AWS gives for running a workload in a particular Region? (Choose two.)",
     options: [
       { id: "a", text: "Running closer to end users can lower latency for them" },
