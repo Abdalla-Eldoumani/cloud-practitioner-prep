@@ -11,16 +11,16 @@ export const domain1WellArchitected: Question[] = [
       { id: "a", text: "The AWS Well-Architected Framework" },
       { id: "b", text: "The AWS Pricing Calculator" },
       { id: "c", text: "The AWS Cloud Adoption Framework" },
-      { id: "d", text: "The AWS Service Health Dashboard" },
+      { id: "d", text: "The AWS Health Dashboard" },
     ],
     correct: ["a"],
     explanation:
-      "The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building on AWS and gives a consistent way to measure architectures against best practices. The Pricing Calculator estimates cost, the Cloud Adoption Framework helps an organization plan its digital transformation and assess its cloud readiness, and the Service Health Dashboard reports service status, so none of them assess a workload's architectural design.",
+      "The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building on AWS and gives a consistent way to measure architectures against best practices. The Pricing Calculator estimates cost, the Cloud Adoption Framework helps an organization plan its digital transformation and assess its cloud readiness, and the Health Dashboard reports service status, so none of them assess a workload's architectural design.",
     reference: {
       label: "AWS Well-Architected Framework",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
     },
-    lastVerified: "2026-12-22",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d1-warch-02",
