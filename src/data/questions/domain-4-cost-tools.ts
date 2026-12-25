@@ -677,27 +677,6 @@ export const domain4CostTools: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d2-gov-16",
-    domain: 4,
-    type: "single",
-    topic: "Consolidated billing",
-    stem: "A finance department wants to pay for all of the company's AWS accounts at once, with one invoice and one payment method. Which AWS Organizations feature provides this?",
-    options: [
-      { id: "a", text: "Consolidated billing" },
-      { id: "b", text: "Service control policies" },
-      { id: "c", text: "AWS Config aggregators" },
-      { id: "d", text: "CloudTrail trails" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Consolidated billing in AWS Organizations gives you one bill for multiple accounts, with the management account paying the charges of all member accounts. Service control policies are permission guardrails, Config aggregators centralize configuration data, and trails store API activity, so none of those consolidate billing.",
-    reference: {
-      label: "Consolidating billing for AWS Organizations",
-      url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d2-gov-17",
     domain: 4,
     type: "multi",
@@ -713,27 +692,6 @@ export const domain4CostTools: Question[] = [
     correct: ["a", "b"],
     explanation:
       "Consolidated billing combines usage across accounts so the organization can share volume, Reserved Instance, and Savings Plans discounts, and it is offered at no additional cost. It does not add a percentage fee, the management account pays a single combined bill rather than each account paying separately, and volume discounts come from the combined usage of all accounts rather than applying only to the largest one.",
-    reference: {
-      label: "Consolidating billing for AWS Organizations",
-      url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d2-gov-33",
-    domain: 4,
-    type: "single",
-    topic: "AWS Organizations",
-    stem: "In an AWS Organizations setup, which account pays the charges for all of the member accounts under consolidated billing?",
-    options: [
-      { id: "a", text: "The management account" },
-      { id: "b", text: "Each member account pays its own charges" },
-      { id: "c", text: "A delegated administrator member account" },
-      { id: "d", text: "Each organizational unit pays for its accounts" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Every organization has a management account that pays the charges of all the member accounts under consolidated billing. Member accounts do not each pay separately under this model, a delegated administrator is a member account given administrative permissions for a specific AWS service rather than the payer, and organizational units group accounts for management but do not pay charges.",
     reference: {
       label: "Consolidating billing for AWS Organizations",
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
