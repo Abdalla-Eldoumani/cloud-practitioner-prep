@@ -20,7 +20,7 @@ export const domain3Ec2: Question[] = [
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-02",
@@ -41,7 +41,7 @@ export const domain3Ec2: Question[] = [
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-03",
@@ -83,7 +83,7 @@ export const domain3Ec2: Question[] = [
       label: "Amazon Machine Images in Amazon EC2",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-05",
@@ -125,7 +125,7 @@ export const domain3Ec2: Question[] = [
       label: "Run commands when you launch an EC2 instance with user data input",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-07",
@@ -146,7 +146,7 @@ export const domain3Ec2: Question[] = [
       label: "Amazon EC2 instance state changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-08",
@@ -167,7 +167,7 @@ export const domain3Ec2: Question[] = [
       label: "Amazon EC2 instance state changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-09",
@@ -209,7 +209,7 @@ export const domain3Ec2: Question[] = [
       label: "Amazon EC2 instance state changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-11",
@@ -336,7 +336,7 @@ export const domain3Ec2: Question[] = [
       label: "Specifications for Amazon EC2 compute optimized instances",
       url: "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-35",
@@ -358,7 +358,7 @@ export const domain3Ec2: Question[] = [
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-36",
@@ -379,7 +379,7 @@ export const domain3Ec2: Question[] = [
       label: "Amazon EC2 instance state changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-37",
@@ -401,7 +401,7 @@ export const domain3Ec2: Question[] = [
       label: "Amazon EC2 instance state changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-38",
@@ -423,6 +423,6 @@ export const domain3Ec2: Question[] = [
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
 ];
