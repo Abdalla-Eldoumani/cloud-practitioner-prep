@@ -7,7 +7,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "single",
     topic: "Serverless compute",
-    difficulty: "medium",
     stem: "A team needs to run small pieces of code in response to events, such as a file landing in Amazon S3, without provisioning or managing any servers, and pay only while the code runs. Which service fits best?",
     options: [
       { id: "a", text: "AWS Lambda" },
@@ -23,14 +22,12 @@ export const domain3: Question[] = [
       url: "https://aws.amazon.com/lambda/",
     },
     lastVerified: "2026-07-29",
-    services: ["Lambda", "S3"],
   },
   {
     id: "d3-rds-01",
     domain: 3,
     type: "single",
     topic: "Managed databases",
-    difficulty: "medium",
     stem: "A company wants a managed relational database that handles automated backups, patching, and Multi-AZ failover while it keeps using standard SQL. Which service should it choose?",
     options: [
       { id: "a", text: "Amazon DynamoDB" },
@@ -46,14 +43,12 @@ export const domain3: Question[] = [
       url: "https://aws.amazon.com/rds/",
     },
     lastVerified: "2026-07-29",
-    services: ["RDS"],
   },
   {
     id: "d3-sqs-01",
     domain: 3,
     type: "single",
     topic: "Application integration",
-    difficulty: "medium",
     stem: "An application's front end produces work faster than the back end can process it during spikes. The team wants to decouple the tiers with a durable buffer that stores messages until the back end pulls them. Which service is designed for this?",
     options: [
       { id: "a", text: "Amazon SNS" },
@@ -69,14 +64,12 @@ export const domain3: Question[] = [
       url: "https://aws.amazon.com/sqs/",
     },
     lastVerified: "2026-07-29",
-    services: ["SQS"],
   },
   {
     id: "d1-concepts-06",
     domain: 3,
     type: "single",
     topic: "Cloud deployment models",
-    difficulty: "easy",
     stem: "A startup builds its entire application on AWS, with every component running on cloud services and nothing in a company data center. Which deployment model does this describe?",
     options: [
       { id: "a", text: "Cloud-based" },
@@ -98,7 +91,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "single",
     topic: "Cloud deployment models",
-    difficulty: "medium",
     stem: "A bank keeps a legacy mainframe application in its own data center for regulatory reasons but connects it to new analytics services running on AWS. Which deployment model describes this arrangement?",
     options: [
       { id: "a", text: "Hybrid" },
@@ -120,7 +112,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "single",
     topic: "Cloud deployment models",
-    difficulty: "medium",
     stem: "An organization runs all of its workloads in its own data center, using virtualization and resource management tools to raise utilization, with no public cloud involved. AWS sometimes calls this model by which name?",
     options: [
       { id: "a", text: "Private cloud" },
@@ -142,7 +133,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "single",
     topic: "Cloud deployment models",
-    difficulty: "hard",
     stem: "A company is migrating to AWS over two years. During the transition it must keep some applications running in its existing data center while moving others to the cloud, with the two environments connected. Which deployment model best supports this migration period?",
     options: [
       { id: "a", text: "Hybrid, which extends existing infrastructure into the cloud." },
@@ -164,7 +154,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "single",
     topic: "Cloud deployment models",
-    difficulty: "medium",
     stem: "According to AWS, which statement about the on-premises (private cloud) deployment model is accurate?",
     options: [
       { id: "a", text: "It lacks many cloud benefits but is sometimes chosen for dedicated resources." },
@@ -186,7 +175,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Cloud deployment models",
-    difficulty: "medium",
     stem: "AWS describes several cloud computing deployment models. Which TWO of the following are AWS deployment models? (Choose two.)",
     options: [
       { id: "a", text: "Cloud" },
@@ -214,7 +202,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Cloud deployment models",
-    difficulty: "hard",
     stem: "A retailer is deciding how to deploy. Which TWO scenarios are the strongest fit for a hybrid deployment? (Choose two.)",
     options: [
       { id: "a", text: "An application that keeps its data on premises and runs its analysis in the cloud." },
@@ -237,7 +224,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "single",
     topic: "Cloud deployment models",
-    difficulty: "easy",
     stem: "A team with no existing servers wants the fastest path to launch a new product and plans to use only managed cloud services. Which deployment model fits this greenfield project best?",
     options: [
       { id: "a", text: "Cloud (fully deployed in the cloud)" },
@@ -259,7 +245,6 @@ export const domain3: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Cloud deployment models",
-    difficulty: "hard",
     stem: "A hospital is choosing between deployment models. Which TWO statements about the on-premises (private cloud) model, in AWS terms, are correct? (Choose two.)",
     options: [
       { id: "a", text: "It runs resources on premises with virtualization tools." },
