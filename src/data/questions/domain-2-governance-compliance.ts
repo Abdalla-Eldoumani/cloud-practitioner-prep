@@ -140,7 +140,7 @@ export const domain2GovernanceCompliance: Question[] = [
     options: [
       { id: "a", text: "AWS Artifact" },
       { id: "b", text: "AWS Config rules" },
-      { id: "c", text: "AWS Personal Health Dashboard" },
+      { id: "c", text: "AWS Health Dashboard" },
       { id: "d", text: "AWS Systems Manager" },
     ],
     correct: ["a"],
@@ -150,7 +150,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d2-gov-08",
