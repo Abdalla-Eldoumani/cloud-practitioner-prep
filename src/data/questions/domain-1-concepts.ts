@@ -217,48 +217,6 @@ export const domain1Concepts: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d1-concepts-19",
-    domain: 1,
-    type: "single",
-    topic: "Cloud vs on-premises tradeoffs",
-    stem: "A company used to over-buy servers to handle a yearly traffic peak, leaving them idle the rest of the year. Which cloud advantage directly addresses that waste?",
-    options: [
-      { id: "a", text: "Stop guessing capacity, because you can scale up and down as required." },
-      { id: "b", text: "Go global in minutes, because you can deploy to many Regions." },
-      { id: "c", text: "Benefit from massive economies of scale, because providers aggregate usage." },
-      { id: "d", text: "Trade fixed expense for variable expense, because you pay as you consume." },
-    ],
-    correct: ["a"],
-    explanation:
-      "Stop guessing capacity means you take what you need now and scale up or down within minutes, so nothing sits idle after the peak. The other advantages are real but address global reach, aggregated pricing, and expense type rather than the over-provisioning-for-a-peak problem.",
-    reference: {
-      label: "Six advantages of cloud computing",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-concepts-20",
-    domain: 1,
-    type: "single",
-    topic: "Cloud vs on-premises tradeoffs",
-    stem: "Which cloud advantage reflects the idea that aggregating usage from hundreds of thousands of customers lets a provider reach a lower variable cost than any single customer could on its own?",
-    options: [
-      { id: "a", text: "Benefit from massive economies of scale" },
-      { id: "b", text: "Stop spending money running and maintaining data centers" },
-      { id: "c", text: "Increase speed and agility" },
-      { id: "d", text: "Go global in minutes" },
-    ],
-    correct: ["a"],
-    explanation:
-      "AWS adds up the usage of hundreds of thousands of customers, which lowers its costs, and passes that on as lower pay-as-you-go prices. The advantage about stopping spending money running and maintaining data centers is about maintenance labor rather than aggregated cost, while increasing agility and going global are different advantages again.",
-    reference: {
-      label: "Six advantages of cloud computing",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d1-concepts-21",
     domain: 1,
     type: "single",
@@ -273,48 +231,6 @@ export const domain1Concepts: Question[] = [
     correct: ["a"],
     explanation:
       "When AWS runs the data centers, your people stop racking, stacking, and powering servers and work on what makes your business different. Capacity guessing, expense type, and global reach are separate advantages that do not center on data center maintenance labor.",
-    reference: {
-      label: "Six advantages of cloud computing",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-concepts-22",
-    domain: 1,
-    type: "single",
-    topic: "Cloud vs on-premises tradeoffs",
-    stem: "A retailer wants to serve customers in Europe and Asia with lower latency and plans to launch in several Regions quickly. Which cloud advantage names this benefit?",
-    options: [
-      { id: "a", text: "Go global in minutes" },
-      { id: "b", text: "Benefit from massive economies of scale" },
-      { id: "c", text: "Stop guessing capacity" },
-      { id: "d", text: "Trade fixed expense for variable expense" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Go global in minutes means deploying your application in several Regions with a few clicks, so customers there get lower latency at minimal cost. Economies of scale, capacity planning, and expense type are different advantages.",
-    reference: {
-      label: "Six advantages of cloud computing",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-concepts-23",
-    domain: 1,
-    type: "single",
-    topic: "Cloud vs on-premises tradeoffs",
-    stem: "Which cloud advantage captures the idea that new IT resources are only a click away, reducing the time to provide them to developers from weeks to minutes?",
-    options: [
-      { id: "a", text: "Increase speed and agility" },
-      { id: "b", text: "Stop spending money running and maintaining data centers" },
-      { id: "c", text: "Benefit from massive economies of scale" },
-      { id: "d", text: "Trade fixed expense for variable expense" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Speed and agility come from resources that are ready in minutes instead of weeks, which makes it cheaper and faster to try things. Stopping spending money running and maintaining data centers is about maintenance labor, the benefit from massive economies of scale is about aggregated pricing, and trading fixed for variable expense is about cost type, none of which is provisioning speed.",
     reference: {
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
