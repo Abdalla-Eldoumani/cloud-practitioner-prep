@@ -191,7 +191,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-warch-10",
@@ -318,7 +318,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-warch-16",
@@ -361,7 +361,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-warch-17",
@@ -719,7 +719,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Batch array jobs",
       url: "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-warch-34",
@@ -928,7 +928,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Well-Architected Framework: Operational excellence",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-warch-42",
@@ -980,6 +980,6 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Well-Architected Framework: Cost optimization",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
 ];
