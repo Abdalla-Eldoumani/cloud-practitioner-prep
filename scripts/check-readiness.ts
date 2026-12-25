@@ -16,34 +16,7 @@ import {
   computeReadiness,
 } from "../src/lib/readiness";
 import type { Domain, ProgressState, Question, TopicStat } from "../src/lib/types";
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log("\nPASS: per-domain percent matches the stats, an under-sampled domain never reads ready, a single weak domain blocks the all-domains gate (it is not an average), and only every-domain-strong-over-min-sample reads ready.");
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: readiness behavior violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(`\n${total} violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
+import { Reporter } from "./content-lib";
 
 // Only the id, the domain, and the topic matter here.
 function poolQuestion(id: string, domain: Domain, topic: string): Question {
@@ -79,7 +52,7 @@ function stats(entries: Record<string, [number, number]>): Pick<ProgressState, "
 }
 
 function main(): void {
-  const report = new Reporter();
+  const report = new Reporter("readiness");
 
   // ---- per-domain ----
   const perDomain = computeReadiness(
@@ -163,8 +136,7 @@ function main(): void {
   }
 
   console.log(`Readiness: exercised computeReadiness against a four-domain pool (EXAM_READY_PERCENT=${EXAM_READY_PERCENT}, MIN_DOMAIN_SAMPLE=${MIN_DOMAIN_SAMPLE}).`);
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
