@@ -605,7 +605,7 @@ export const domain4CostTools: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "User-defined cost allocation tags are defined, created, and applied by the customer, while AWS-generated tags are defined, created, and applied by AWS and use the aws: prefix. User-defined tags do not use the reserved aws: prefix, AWS-generated tags are not created through Support requests, and both types must be activated before they appear in cost reports.",
+      "Both kinds of tag have to be activated before they show up in cost reports, and the aws: prefix marks the ones AWS made. User-defined tags are the ones you make and apply yourself, and they never start with that prefix. AWS-generated tags are made by AWS on its own, without a request to AWS Support. No approval is needed for a user-defined tag.",
     reference: {
       label: "Organizing and tracking costs using AWS cost allocation tags",
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
