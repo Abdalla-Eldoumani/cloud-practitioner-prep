@@ -19,7 +19,7 @@ import { $progress, askAgain, clearMissed, noteAnswers, recordAttempt, recordQue
 import type { Domain, QuizMode, RunSession } from "@/lib/types";
 import AnswerList from "@/components/run/AnswerList";
 import NextStep from "@/components/run/NextStep";
-import { Options, Stage, StageBar, Stem, Waiting, Why, bringUp, type Mark } from "@/components/run/parts";
+import { NotSaved, Options, Stage, StageBar, Stem, Waiting, Why, bringUp, type Mark } from "@/components/run/parts";
 
 // A set of questions with an answer after each one: practice in one domain or all
 // of them, your weak spots, or your old mistakes.
@@ -214,13 +214,16 @@ export default function SetPlayer(props: Props) {
                   </a>
                 </NextStep>
               ) : (
-                <div className="mt-6 flex flex-wrap gap-x-2 gap-y-3">
-                  <button type="button" onClick={again} className="btn btn-primary">
-                    {count} more
-                  </button>
-                  <a href="/" className="btn btn-quiet">
-                    Back to the week
-                  </a>
+                <div className="mt-6">
+                  <NotSaved />
+                  <div className="flex flex-wrap gap-x-2 gap-y-3">
+                    <button type="button" onClick={again} className="btn btn-primary">
+                      {count} more
+                    </button>
+                    <a href="/" className="btn btn-quiet">
+                      Back to the week
+                    </a>
+                  </div>
                 </div>
               )}
             </div>
