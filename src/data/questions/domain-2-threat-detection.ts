@@ -47,27 +47,6 @@ export const domain2ThreatDetection: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d2-detect-03",
-    domain: 2,
-    type: "single",
-    topic: "Amazon Inspector",
-    stem: "A company wants to automatically and continually check its Amazon EC2 instances and container images for known software vulnerabilities (CVEs) so it can patch them. Which AWS service does this?",
-    options: [
-      { id: "a", text: "Amazon Inspector" },
-      { id: "b", text: "Amazon GuardDuty" },
-      { id: "c", text: "Amazon Detective" },
-      { id: "d", text: "Amazon Macie" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Amazon Inspector is a vulnerability management service that automatically discovers workloads and continually scans them for software vulnerabilities and unintended network exposure. GuardDuty detects active threats from logs, Detective investigates the root cause of findings, and Macie discovers sensitive data, none of which is vulnerability scanning.",
-    reference: {
-      label: "What is Amazon Inspector?",
-      url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d2-detect-04",
     domain: 2,
     type: "multi",
@@ -86,27 +65,6 @@ export const domain2ThreatDetection: Question[] = [
     reference: {
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d2-detect-05",
-    domain: 2,
-    type: "single",
-    topic: "Amazon Macie",
-    stem: "A company stores large amounts of customer data in Amazon S3 and needs to know which buckets contain personally identifiable information (PII) so it can protect them. Which AWS service uses machine learning and pattern matching to discover that sensitive data?",
-    options: [
-      { id: "a", text: "Amazon Macie" },
-      { id: "b", text: "Amazon Inspector" },
-      { id: "c", text: "Amazon GuardDuty" },
-      { id: "d", text: "AWS Security Hub" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Amazon Macie is a data security service that discovers sensitive data, including PII, in Amazon S3 by using machine learning and pattern matching, and reports it as findings. Inspector scans for vulnerabilities, GuardDuty detects threats from logs, and Security Hub aggregates findings, none of which discovers sensitive data in S3.",
-    reference: {
-      label: "What is Amazon Macie?",
-      url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
     lastVerified: "2026-07-29",
   },
@@ -746,27 +704,6 @@ export const domain2ThreatDetection: Question[] = [
     reference: {
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d2-detect-36",
-    domain: 2,
-    type: "single",
-    topic: "Service discrimination",
-    stem: "A team wants to investigate and visualize the root cause of a security finding rather than detect new threats or scan for vulnerabilities. Which service should they reach for?",
-    options: [
-      { id: "a", text: "Amazon Detective" },
-      { id: "b", text: "Amazon GuardDuty" },
-      { id: "c", text: "Amazon Inspector" },
-      { id: "d", text: "Amazon Macie" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Amazon Detective is the investigation service; it helps analyze, investigate, and identify the root cause of findings using visualizations built from collected log data. GuardDuty is for detecting threats, Inspector for scanning vulnerabilities, and Macie for discovering sensitive data, none of which is the root-cause investigation step.",
-    reference: {
-      label: "What is Amazon Detective?",
-      url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
     lastVerified: "2026-07-29",
   },
