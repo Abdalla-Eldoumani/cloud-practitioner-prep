@@ -481,27 +481,6 @@ export const domain2NetworkProtection: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d2-netsec-23",
-    domain: 2,
-    type: "single",
-    topic: "AWS Shield",
-    stem: "A practitioner states that every AWS customer already receives some baseline DDoS protection without taking any action or paying extra. Is this accurate, and why?",
-    options: [
-      { id: "a", text: "Yes, because AWS Shield Standard is provided automatically to all customers at no additional charge." },
-      { id: "b", text: "No, because all DDoS protection requires a paid Shield Advanced subscription first." },
-      { id: "c", text: "No, because DDoS protection must be enabled manually in every account." },
-      { id: "d", text: "Yes, but only for customers on the Enterprise Support plan." },
-    ],
-    correct: ["a"],
-    explanation:
-      "The statement is accurate because AWS Shield Standard is automatically included for all AWS customers at no additional cost. Baseline DDoS protection does not require a paid subscription, is not something you enable manually, and is not limited to a particular support plan.",
-    reference: {
-      label: "How AWS Shield and Shield Advanced work",
-      url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d2-netsec-24",
     domain: 2,
     type: "single",
@@ -605,48 +584,6 @@ export const domain2NetworkProtection: Question[] = [
     reference: {
       label: "What is AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d2-netsec-32",
-    domain: 2,
-    type: "single",
-    topic: "AWS WAF",
-    stem: "An application sits behind an Application Load Balancer and is receiving requests that try to inject malicious scripts into form fields, a cross-site scripting attempt. Which service should the team configure to block these requests?",
-    options: [
-      { id: "a", text: "AWS WAF" },
-      { id: "b", text: "A network ACL" },
-      { id: "c", text: "AWS Shield Standard" },
-      { id: "d", text: "An EC2 security group" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Cross-site scripting is a web request attack, and AWS WAF can be attached to an Application Load Balancer to detect and block requests that contain malicious scripts. A network ACL and a security group filter by IP, port, and protocol and cannot inspect request content, and Shield Standard addresses DDoS rather than script injection.",
-    reference: {
-      label: "What is AWS WAF?",
-      url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d2-netsec-33",
-    domain: 2,
-    type: "single",
-    topic: "Security groups",
-    stem: "Which AWS service is designed to control inbound and outbound traffic for an individual EC2 instance using allow rules?",
-    options: [
-      { id: "a", text: "A security group" },
-      { id: "b", text: "AWS WAF" },
-      { id: "c", text: "AWS Shield Advanced" },
-      { id: "d", text: "AWS Firewall Manager" },
-    ],
-    correct: ["a"],
-    explanation:
-      "A security group controls inbound and outbound traffic for an individual instance and uses allow rules only. AWS WAF protects web applications from malicious requests, Shield Advanced is paid DDoS protection, and Firewall Manager centrally manages protections across accounts rather than acting as the per-instance firewall.",
-    reference: {
-      label: "Control traffic to your AWS resources using security groups",
-      url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
     lastVerified: "2026-07-29",
   },
