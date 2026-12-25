@@ -41,7 +41,7 @@ export const domain2IamBasics: Question[] = [
       label: "AWS account root user",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-03",
@@ -62,7 +62,7 @@ export const domain2IamBasics: Question[] = [
       label: "Root user best practices for your AWS account",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-04",
@@ -83,7 +83,7 @@ export const domain2IamBasics: Question[] = [
       label: "Root user best practices: Don't create access keys for the root user",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-05",
@@ -147,7 +147,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM users",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-08",
@@ -168,7 +168,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM users",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-09",
@@ -232,7 +232,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM users and credentials",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-12",
@@ -274,7 +274,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM user groups",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-14",
@@ -316,7 +316,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM user groups",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-16",
@@ -337,7 +337,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM user groups: important characteristics",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-17",
@@ -358,7 +358,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM user groups",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-18",
@@ -401,7 +401,7 @@ export const domain2IamBasics: Question[] = [
       label: "Overview of JSON policies",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-20",
@@ -444,7 +444,7 @@ export const domain2IamBasics: Question[] = [
       label: "JSON policy document structure",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-22",
@@ -486,7 +486,7 @@ export const domain2IamBasics: Question[] = [
       label: "How AWS evaluates requests to allow or deny access",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-24",
@@ -507,7 +507,7 @@ export const domain2IamBasics: Question[] = [
       label: "How AWS evaluates requests to allow or deny access",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-25",
@@ -528,7 +528,7 @@ export const domain2IamBasics: Question[] = [
       label: "How AWS evaluates requests to allow or deny access",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-26",
@@ -575,7 +575,7 @@ export const domain2IamBasics: Question[] = [
       label: "Apply least-privilege permissions",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-28",
@@ -596,7 +596,7 @@ export const domain2IamBasics: Question[] = [
       label: "Grant least privilege",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-29",
@@ -707,7 +707,7 @@ export const domain2IamBasics: Question[] = [
       label: "IAM user groups",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-34",
@@ -728,7 +728,7 @@ export const domain2IamBasics: Question[] = [
       label: "What is IAM?",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-35",
@@ -754,7 +754,7 @@ export const domain2IamBasics: Question[] = [
       label: "What is IAM?",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-36",
@@ -775,7 +775,7 @@ export const domain2IamBasics: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d2-iam-37",
