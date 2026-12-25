@@ -3,8 +3,6 @@ export type Domain = 1 | 2 | 3 | 4;
 
 export type QuestionType = "single" | "multi";
 
-export type Difficulty = "easy" | "medium" | "hard";
-
 export interface Option {
   id: string; // stable within a question, e.g. "a", "b", "c"
   text: string;
@@ -20,7 +18,6 @@ export interface Question {
   domain: Domain;
   type: QuestionType;
   topic: string; // short subject tag, e.g. "Shared Responsibility Model"
-  difficulty: Difficulty;
   stem: string; // the question text
   options: Option[];
   // Option ids that are correct. Length 1 for single, 2+ for multi.
@@ -31,7 +28,6 @@ export interface Question {
   lastVerified: string;
   // Why each wrong option is wrong, by option id, because options are shuffled.
   distractorRationales?: Record<string, string>;
-  services?: string[];
 }
 
 // ---- Services ----
