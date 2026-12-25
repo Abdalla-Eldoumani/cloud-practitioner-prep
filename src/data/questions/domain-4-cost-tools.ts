@@ -6,7 +6,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Consolidated Billing",
-    difficulty: "easy",
     stem: "A company has eight AWS accounts and wants a single monthly bill that covers all of them, with one account responsible for payment. Which AWS Organizations feature provides this?",
     options: [
       { id: "a", text: "Consolidated billing" },
@@ -22,14 +21,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d4-costtools-02",
     domain: 4,
     type: "single",
     topic: "Consolidated Billing",
-    difficulty: "medium",
     stem: "What does AWS charge for consolidated billing in AWS Organizations?",
     options: [
       { id: "a", text: "A percentage of the combined bill" },
@@ -45,14 +42,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d4-costtools-03",
     domain: 4,
     type: "single",
     topic: "Consolidated Billing",
-    difficulty: "medium",
     stem: "Several accounts each send a moderate amount of data out of AWS every month. After they join one organization with consolidated billing, their total bill goes down although nobody uses less. Why?",
     options: [
       { id: "a", text: "AWS takes a fixed percentage off an organization's bill" },
@@ -68,14 +63,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d4-costtools-04",
     domain: 4,
     type: "multi",
     topic: "Consolidated Billing",
-    difficulty: "medium",
     stem: "Which discounts and commitments can be shared across accounts when an organization uses consolidated billing? (Choose two)",
     options: [
       { id: "a", text: "Reserved Instance discounts" },
@@ -92,14 +85,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d4-costtools-05",
     domain: 4,
     type: "single",
     topic: "Consolidated Billing",
-    difficulty: "hard",
     stem: "A member account in an organization purchases a Reserved Instance, but its EC2 usage does not fully consume the reservation in a given hour. Another member account runs matching On-Demand instances in the same hour. By default, what happens?",
     options: [
       { id: "a", text: "The unused benefit expires and helps no one" },
@@ -115,14 +106,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations", "EC2"],
   },
   {
     id: "d4-costtools-06",
     domain: 4,
     type: "single",
     topic: "Consolidated Billing",
-    difficulty: "hard",
     stem: "An organization shares Reserved Instance discounts across accounts by default, but the finance team wants one specific account's reservations to stop being shared with the rest of the organization. Where is this configured?",
     options: [
       { id: "a", text: "In each member account's EC2 console under Reserved Instances" },
@@ -138,14 +127,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d4-costtools-07",
     domain: 4,
     type: "single",
     topic: "Consolidated Billing",
-    difficulty: "easy",
     stem: "In an organization that uses consolidated billing, which account is responsible for paying the charges incurred by all the member accounts?",
     options: [
       { id: "a", text: "Each member account pays its own charges directly" },
@@ -161,14 +148,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d4-costtools-08",
     domain: 4,
     type: "single",
     topic: "AWS Budgets",
-    difficulty: "easy",
     stem: "A startup wants to be emailed when its monthly AWS spend is forecasted to go over 2,000 USD so it can react before the month closes. Which service is designed for this?",
     options: [
       { id: "a", text: "AWS Cost Explorer" },
@@ -190,7 +175,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS Budgets",
-    difficulty: "medium",
     stem: "A team is setting up an AWS Budgets cost budget and reviewing what the alerts can do. Which two statements about AWS Budgets notifications are correct? (Choose two)",
     options: [
       { id: "a", text: "They can fire on actual spend, after it accrues." },
@@ -213,7 +197,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS Budgets",
-    difficulty: "medium",
     stem: "Which of the following are budget types you can create in AWS Budgets? (Choose two)",
     options: [
       { id: "a", text: "Cost budgets" },
@@ -236,7 +219,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Budgets",
-    difficulty: "medium",
     stem: "An operations team wants budget alerts to reach both an inbox and an automated system. Where can AWS Budgets send its notifications?",
     options: [
       { id: "a", text: "Email and Amazon CloudWatch Logs" },
@@ -257,14 +239,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Amazon SNS"],
   },
   {
     id: "d4-costtools-12",
     domain: 4,
     type: "single",
     topic: "AWS Budgets",
-    difficulty: "hard",
     stem: "A company committed to a fixed hourly spend on compute for three years in return for lower prices. It wants a warning when it uses less than 80 percent of that commitment. Which budget type fits?",
     options: [
       { id: "a", text: "A cost budget" },
@@ -286,7 +266,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "AWS Cost Explorer",
-    difficulty: "medium",
     stem: "A manager is learning what AWS Cost Explorer can do for an account that already has months of spending history. Which two capabilities does Cost Explorer provide? (Choose two)",
     options: [
       { id: "a", text: "View and analyze historical costs and usage through graphs you can filter and group" },
@@ -309,7 +288,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Cost Explorer",
-    difficulty: "medium",
     stem: "Besides showing historical spend, AWS Cost Explorer can project upcoming costs. What is this projection based on?",
     options: [
       { id: "a", text: "A yearly inflation rate set by AWS" },
@@ -331,7 +309,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Cost Explorer",
-    difficulty: "easy",
     stem: "What does it cost to look at your cost and usage data in the AWS Cost Explorer console?",
     options: [
       { id: "a", text: "Nothing" },
@@ -353,7 +330,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Cost Explorer",
-    difficulty: "medium",
     stem: "A new analyst opens Cost Explorer for an established account and wants to study spending trends. By default, roughly how far back can Cost Explorer display historical cost and usage data?",
     options: [
       { id: "a", text: "The current day only" },
@@ -375,7 +351,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Cost Explorer",
-    difficulty: "hard",
     stem: "A team enabled Cost Explorer last quarter and now decides they no longer want it active. What should they expect when they try to turn it off?",
     options: [
       { id: "a", text: "It can be disabled from the Billing console" },
@@ -397,7 +372,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost and Usage Report",
-    difficulty: "medium",
     stem: "A data engineering team wants the most detailed AWS billing data there is, with one line for each product and operation, to load into its own analytics pipeline. Which source provides this?",
     options: [
       { id: "a", text: "AWS Cost Explorer" },
@@ -419,7 +393,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Cost and Usage Report",
-    difficulty: "medium",
     stem: "A team is evaluating the AWS Cost and Usage Report before adopting it. Which two statements about AWS CUR are correct? (Choose two)",
     options: [
       { id: "a", text: "It contains the most comprehensive set of cost and usage data available" },
@@ -436,14 +409,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Amazon S3"],
   },
   {
     id: "d4-costtools-20",
     domain: 4,
     type: "single",
     topic: "Cost and Usage Report",
-    difficulty: "hard",
     stem: "An analyst wants to run SQL queries directly against detailed AWS billing line items and also load them into a data warehouse and a BI dashboard. Which combination is the Cost and Usage Report designed to integrate with?",
     options: [
       { id: "a", text: "Amazon Athena, Amazon Redshift, and Amazon Quick" },
@@ -459,14 +430,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Amazon Athena", "Amazon Redshift", "Amazon QuickSight", "Amazon S3"],
   },
   {
     id: "d4-costtools-21",
     domain: 4,
     type: "single",
     topic: "Cost and Usage Report",
-    difficulty: "hard",
     stem: "A company needs raw, line-item billing detail it can store and query for years, and a separate way to quickly eyeball monthly spend trends in a console without building anything. Which pairing of tools fits these two needs?",
     options: [
       { id: "a", text: "Cost and Usage Report for the raw detail, Cost Explorer for the quick visual" },
@@ -493,7 +462,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost tools comparison",
-    difficulty: "medium",
     stem: "A finance team keeps confusing three tools. They want to (1) see a chart of last quarter's spend by service, (2) get an email if this month is forecasted to exceed budget, and (3) export every billing line item to analyze externally. Which mapping is correct?",
     options: [
       { id: "a", text: "Cost Explorer for the chart, Budgets for the alert, Cost and Usage Report for the export" },
@@ -520,7 +488,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost tools comparison",
-    difficulty: "medium",
     stem: "Which statement correctly distinguishes AWS Cost Explorer from the AWS Cost and Usage Report?",
     options: [
       { id: "a", text: "Cost Explorer is an interactive visual tool; the Cost and Usage Report delivers detailed line items to Amazon S3" },
@@ -542,7 +509,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Billing and Cost Management console",
-    difficulty: "easy",
     stem: "An administrator needs to download a past invoice, review the current month's charges, and update the account's payment method. Which AWS console is the home for these tasks?",
     options: [
       { id: "a", text: "The AWS Billing and Cost Management console" },
@@ -564,7 +530,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Billing and Cost Management console",
-    difficulty: "medium",
     stem: "An administrator opens AWS Billing and Cost Management to handle finance tasks for the account. Which two tasks can be done there? (Choose two)",
     options: [
       { id: "a", text: "View and pay invoices and review monthly charges on the Bills page" },
@@ -587,7 +552,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Billing and Cost Management console",
-    difficulty: "medium",
     stem: "Which of the following are features available within AWS Billing and Cost Management? (Choose two)",
     options: [
       { id: "a", text: "AWS Cost Explorer" },
@@ -610,7 +574,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost allocation tags",
-    difficulty: "medium",
     stem: "A company tags resources by department so it can later break down its AWS bill by team. What must happen before those tags appear as columns in Cost Explorer and on the cost allocation report?",
     options: [
       { id: "a", text: "The tags must be activated as cost allocation tags" },
@@ -632,7 +595,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Cost allocation tags",
-    difficulty: "medium",
     stem: "AWS provides two types of cost allocation tags: AWS-generated tags and user-defined tags. Which two statements correctly describe them? (Choose two)",
     options: [
       { id: "a", text: "The customer defines and applies user-defined tags" },
@@ -655,7 +617,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Cost allocation tags",
-    difficulty: "hard",
     stem: "While reviewing a cost allocation report, an engineer notices some tag keys begin with the prefix aws:. What does that prefix indicate about those tags?",
     options: [
       { id: "a", text: "The team created them" },
@@ -677,7 +638,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "multi",
     topic: "Cost allocation tags",
-    difficulty: "hard",
     stem: "An organization wants to attribute costs to business categories such as cost center and application owner. Which statements about cost allocation tags are correct? (Choose two)",
     options: [
       { id: "a", text: "Both AWS-generated and user-defined tags must be activated" },
@@ -700,7 +660,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "AWS Budgets",
-    difficulty: "easy",
     stem: "Which sentence best describes the core purpose of AWS Budgets?",
     options: [
       { id: "a", text: "It sets custom budgets and alerts you when thresholds are approached or exceeded" },
@@ -722,7 +681,6 @@ export const domain4CostTools: Question[] = [
     domain: 4,
     type: "single",
     topic: "Consolidated billing",
-    difficulty: "easy",
     stem: "A finance department wants to pay for all of the company's AWS accounts at once, with one invoice and one payment method. Which AWS Organizations feature provides this?",
     options: [
       { id: "a", text: "Consolidated billing" },
@@ -738,14 +696,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-07-29",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-17",
     domain: 4,
     type: "multi",
     topic: "Consolidated billing",
-    difficulty: "medium",
     stem: "A company is weighing the benefits of consolidated billing in AWS Organizations. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Usage is added up across the accounts, which can reach lower price tiers." },
@@ -762,14 +718,12 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
   {
     id: "d2-gov-33",
     domain: 4,
     type: "single",
     topic: "AWS Organizations",
-    difficulty: "medium",
     stem: "In an AWS Organizations setup, which account pays the charges for all of the member accounts under consolidated billing?",
     options: [
       { id: "a", text: "The management account" },
@@ -785,6 +739,5 @@ export const domain4CostTools: Question[] = [
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
     },
     lastVerified: "2026-10-03",
-    services: ["AWS Organizations"],
   },
 ];
