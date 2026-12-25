@@ -6,7 +6,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity",
-    difficulty: "easy",
     stem: "A retailer's website handles light traffic most of the month but sees a large spike during a one-day sale, then quiets down again. Which cloud property lets the infrastructure add capacity as the spike arrives and give it back automatically when traffic falls?",
     options: [
       { id: "a", text: "Elasticity" },
@@ -28,7 +27,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Agility",
-    difficulty: "easy",
     stem: "A development team wants to try a new idea without waiting weeks to buy and rack servers. They provision the resources they need in minutes, test, and tear them down if the idea does not work. Which benefit of cloud computing does this describe?",
     options: [
       { id: "a", text: "Agility" },
@@ -50,7 +48,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity vs scalability",
-    difficulty: "hard",
     stem: "A team can add servers by hand when traffic grows, but the extra capacity stays running after demand drops at night. Based on how the AWS Well-Architected Framework describes elasticity, what is the system missing?",
     options: [
       { id: "a", text: "Releasing resources automatically once they are not needed" },
@@ -72,7 +69,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Horizontal vs vertical scaling",
-    difficulty: "medium",
     stem: "A team handles more traffic by adding several more identical EC2 instances behind a load balancer rather than swapping in one larger instance. What is this approach called?",
     options: [
       { id: "a", text: "Horizontal scaling, or scaling out" },
@@ -88,14 +84,12 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2"],
   },
   {
     id: "d1-elast-05",
     domain: 1,
     type: "single",
     topic: "Horizontal vs vertical scaling",
-    difficulty: "medium",
     stem: "An application running on a single EC2 instance is running short on CPU and memory. The team stops it and restarts it as a larger instance type with more vCPUs and more memory. Which scaling approach did they use?",
     options: [
       { id: "a", text: "Vertical scaling" },
@@ -116,14 +110,12 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d1-elast-08",
     domain: 1,
     type: "single",
     topic: "Stop guessing capacity",
-    difficulty: "medium",
     stem: "An on-premises team keeps either buying too many servers that sit idle or running out of capacity during busy periods. Which cloud advantage directly removes this guesswork by letting them scale up and down with only a few minutes notice?",
     options: [
       { id: "a", text: "Stop guessing capacity" },
@@ -145,7 +137,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Elasticity vs scalability",
-    difficulty: "hard",
     stem: "A study group is summarizing how the AWS Well-Architected Framework describes elasticity for a scalable workload. Which TWO statements are accurate? (Choose two.)",
     options: [
       { id: "a", text: "Resources are added automatically as demand rises." },
@@ -168,7 +159,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cost benefit of elasticity",
-    difficulty: "medium",
     stem: "A finance lead asks how letting capacity shrink at night actually saves money on EC2. What is the correct explanation?",
     options: [
       { id: "a", text: "Instances that are no longer running are no longer billed." },
@@ -184,14 +174,12 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-15",
     domain: 1,
     type: "single",
     topic: "Elasticity vs scalability",
-    difficulty: "hard",
     stem: "Which scenario best illustrates elasticity rather than only scalability?",
     options: [
       { id: "a", text: "An Auto Scaling group launches instances during a surge and terminates them after it." },
@@ -207,14 +195,12 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-16",
     domain: 1,
     type: "single",
     topic: "Reliability design principles",
-    difficulty: "hard",
     stem: "The AWS Well-Architected reliability guidance advises replacing one large resource with multiple smaller resources so that a single failure affects less of the workload. Which design principle is this?",
     options: [
       { id: "a", text: "Scale horizontally to increase aggregate workload availability" },
@@ -236,7 +222,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Agility and experimentation",
-    difficulty: "medium",
     stem: "A startup credits the cloud for letting it go from an idea to a running prototype far faster than buying hardware would allow, and for making failed experiments cheap to throw away. Which pair of cloud characteristics is most directly at work?",
     options: [
       { id: "a", text: "Agility and the low cost of experimentation" },
@@ -258,7 +243,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Managed elastic services",
-    difficulty: "medium",
     stem: "A team chooses Amazon S3 so that it has nothing to size in advance as its files pile up. Which property of the service is it relying on?",
     options: [
       { id: "a", text: "Capacity grows and shrinks with the objects stored." },
@@ -274,14 +258,12 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["S3"],
   },
   {
     id: "d1-elast-20",
     domain: 1,
     type: "multi",
     topic: "Reliability design principles",
-    difficulty: "hard",
     stem: "Which TWO of the following are AWS Well-Architected reliability design principles? (Choose two.)",
     options: [
       { id: "a", text: "Automatically recover from failure" },
@@ -304,7 +286,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity and demand",
-    difficulty: "easy",
     stem: "Which phrase best completes the idea: with an elastic cloud architecture, capacity should follow ____.",
     options: [
       { id: "a", text: "the load on the application at that moment" },
@@ -326,7 +307,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Horizontal vs vertical scaling",
-    difficulty: "hard",
     stem: "One approach to scaling puts a workload on a single, ever-larger machine. Another spreads it across many machines. Which statement about the two is correct?",
     options: [
       { id: "a", text: "The first is vertical scaling and leaves a single point of failure." },
@@ -353,7 +333,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Reliability concepts",
-    difficulty: "medium",
     stem: "At a concepts level, which statement best captures what reliability means for a workload in the AWS Cloud?",
     options: [
       { id: "a", text: "The workload can recover from failures and continue to meet demand." },
@@ -375,7 +354,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity vs scalability",
-    difficulty: "medium",
     stem: "A colleague says the workload is elastic because an engineer can add servers through the console whenever traffic grows. Why does that not match how AWS describes elasticity?",
     options: [
       { id: "a", text: "Elasticity adds and removes resources automatically to match current demand." },
@@ -397,7 +375,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Global reach",
-    difficulty: "easy",
     stem: "A company wants to deploy its application closer to customers in several parts of the world to lower latency, doing so quickly and at minimal cost. Which cloud advantage describes this?",
     options: [
       { id: "a", text: "Go global in minutes" },
@@ -419,7 +396,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Automation and reliability",
-    difficulty: "medium",
     stem: "AWS guidance says that in the cloud you can monitor demand and workload utilization and automate the addition or removal of resources to keep capacity at the right level. What outcome does following this advice avoid?",
     options: [
       { id: "a", text: "Both over-provisioning and under-provisioning" },
@@ -441,7 +417,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity vs scalability",
-    difficulty: "hard",
     stem: "A workload sees brief, unpredictable bursts several times a day and is otherwise quiet. The team wants capacity that expands during each burst and contracts immediately afterward without anyone intervening. Which property is essential for this, beyond mere scalability?",
     options: [
       { id: "a", text: "Elasticity, because the automatic, two-way response to changing demand is what the bursts require." },
@@ -463,7 +438,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Elasticity",
-    difficulty: "medium",
     stem: "Which TWO behaviors together demonstrate that a system is elastic, as AWS describes elasticity? (Choose two.)",
     options: [
       { id: "a", text: "It acquires more resources automatically as demand increases." },
@@ -486,7 +460,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Agility",
-    difficulty: "medium",
     stem: "A team explains why moving to the cloud increased their agility. Which TWO statements match how AWS describes the speed and agility advantage? (Choose two.)",
     options: [
       { id: "a", text: "New IT resources are ready in minutes rather than weeks." },
@@ -509,7 +482,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Horizontal vs vertical scaling",
-    difficulty: "hard",
     stem: "A team is classifying scaling actions. Which TWO of the following are examples of horizontal scaling (scaling out)? (Choose two.)",
     options: [
       { id: "a", text: "Adding more EC2 instances behind a load balancer" },
@@ -526,14 +498,12 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2", "EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-39",
     domain: 1,
     type: "multi",
     topic: "Stop guessing capacity",
-    difficulty: "medium",
     stem: "On-premises capacity planning tends to fail in two opposite ways that the cloud helps avoid. Which TWO problems does the stop guessing capacity advantage address? (Choose two.)",
     options: [
       { id: "a", text: "Idle resources from over-provisioning" },
@@ -556,7 +526,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Reliability design principles",
-    difficulty: "hard",
     stem: "Which TWO statements accurately reflect AWS Well-Architected reliability design principles? (Choose two.)",
     options: [
       { id: "a", text: "You can test how your workload fails and validate recovery procedures." },
@@ -579,7 +548,6 @@ export const domain1Elasticity: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Elasticity vs scalability",
-    difficulty: "hard",
     stem: "Which TWO setups give a workload elasticity, adding and removing capacity automatically as demand changes? (Choose two.)",
     options: [
       { id: "a", text: "An EC2 Auto Scaling group with scaling policies that add and remove instances" },
