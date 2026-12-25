@@ -23,34 +23,7 @@ import type {
   Question,
   QuizMode,
 } from "../src/lib/types";
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log("\nPASS: the mock draw is weighted 16/19/22/8, repeat sittings barely overlap while the pool is fresh, exhaustion never returns short, the timer decision and unanswered=wrong hold, and the trend is exam-only oldest-to-newest.");
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: mock engine behavior violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(`\n${total} violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
+import { Reporter } from "./content-lib";
 
 // Only the id, the domain, and the right answer matter here.
 function q(id: string, domain: Domain): Question {
@@ -98,7 +71,7 @@ function attempt(id: string, mode: QuizMode, percent: number, finishedAt: number
 }
 
 function main(): void {
-  const report = new Reporter();
+  const report = new Reporter("mock exam");
   const targets = domainTargets(EXAM.questionCount);
 
   // ---- draw-weights ----
@@ -229,8 +202,7 @@ function main(): void {
   }
 
   console.log("Mock engine: exercised buildMockExam / remainingSeconds / scoreAttempt / mockTrend against synthetic pools, seen maps, clocks, and attempts.");
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
