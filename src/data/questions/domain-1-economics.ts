@@ -2,27 +2,6 @@ import type { Question } from "../../lib/types";
 
 export const domain1Economics: Question[] = [
   {
-    id: "d1-econ-01",
-    domain: 1,
-    type: "single",
-    topic: "Six advantages of cloud",
-    stem: "A retailer used to buy and install servers months before a product launch because it could not predict demand. After moving to AWS, it pays only when it consumes computing resources and only for what it uses. Which of the six advantages of cloud computing does this describe?",
-    options: [
-      { id: "a", text: "Trade fixed expense for variable expense" },
-      { id: "b", text: "Go global in minutes" },
-      { id: "c", text: "Benefit from massive economies of scale" },
-      { id: "d", text: "Increase speed and agility" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Trading fixed expense for variable expense means paying for computing resources as you use them, not investing in servers before you know how you will use them. Going global, economies of scale, and speed and agility are separate advantages that do not describe the shift from buying hardware upfront to paying for consumption.",
-    reference: {
-      label: "Six advantages of cloud computing",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d1-econ-02",
     domain: 1,
     type: "single",
@@ -176,27 +155,6 @@ export const domain1Economics: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d1-econ-09",
-    domain: 1,
-    type: "single",
-    topic: "Consumption-based pricing",
-    stem: "AWS defines cloud computing in one sentence that covers both how you get resources and how you are charged for them. Which statement matches it?",
-    options: [
-      { id: "a", text: "The on-demand delivery of IT resources over the internet with pay-as-you-go pricing" },
-      { id: "b", text: "Hosting servers you buy in a provider's facility under an annual contract" },
-      { id: "c", text: "A fixed monthly subscription that includes unlimited use of its services" },
-      { id: "d", text: "A leasing model that requires a three-year contract for any resource" },
-    ],
-    correct: ["a"],
-    explanation:
-      "This is how AWS defines cloud computing. The definition has three parts: on demand, over the internet, and pay as you go. Hosting servers you buy in a provider's facility under an annual contract still means purchasing the hardware and paying on a fixed term, a flat unlimited monthly subscription is not consumption-based, and a leasing model that requires a three-year contract is the opposite of on-demand, so none match the AWS definition.",
-    reference: {
-      label: "What is cloud computing?",
-      url: "https://aws.amazon.com/what-is-cloud-computing/",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d1-econ-10",
     domain: 1,
     type: "single",
@@ -342,27 +300,6 @@ export const domain1Economics: Question[] = [
     reference: {
       label: "Amazon EC2 instance state changes: billing by instance state",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-econ-17",
-    domain: 1,
-    type: "single",
-    topic: "Capital vs operational expenditure",
-    stem: "In a traditional on-premises model, a company must predict capacity and buy hardware well in advance. AWS removes that need. Which phrase best describes the financial change this brings?",
-    options: [
-      { id: "a", text: "Upfront capital expenses become low variable costs that track usage" },
-      { id: "b", text: "Variable costs are replaced by a single large capital purchase made once" },
-      { id: "c", text: "Hardware costs become a monthly lease on dedicated servers" },
-      { id: "d", text: "Costs become fixed and unrelated to how much the business uses" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Capital expenses up front become low variable costs that grow and shrink with your business, and no hardware has to be bought in advance. The cloud does not turn variable costs into one capital purchase, it is not a monthly lease on dedicated servers held for you, and bills vary with usage rather than becoming fixed.",
-    reference: {
-      label: "Overview of Amazon Web Services: introduction",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
     },
     lastVerified: "2026-07-29",
   },
@@ -703,59 +640,6 @@ export const domain1Economics: Question[] = [
     reference: {
       label: "Amazon EC2 billing by instance state",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-econ-34",
-    domain: 1,
-    type: "single",
-    topic: "Cloud economics",
-    stem: "A company owns per-socket and per-core software licenses it wants to keep using on Amazon EC2, and its license terms require it to see the number of sockets and physical cores the software runs on. Which EC2 option supports that?",
-    options: [
-      { id: "a", text: "Dedicated Hosts" },
-      { id: "b", text: "Dedicated Instances" },
-      { id: "c", text: "Spot Instances" },
-      { id: "d", text: "On-Demand instances on shared tenancy" },
-    ],
-    correct: ["a"],
-    distractorRationales: {
-      b: "Dedicated Instances give dedicated hardware but no visibility of sockets and cores, and only partial bring-your-own-license support.",
-      c: "Spot Instances are discounted spare capacity AWS can reclaim; they are a pricing choice, not a licensing one.",
-      d: "Shared tenancy places the instance on hardware used by other accounts, which per-socket licensing cannot account for.",
-    },
-    explanation:
-      "A Dedicated Host is a physical server for you alone, and it shows you the sockets and cores that per-socket, per-core, and per-VM licenses are counted by. Dedicated Instances run on hardware dedicated to a single account but give no visibility of sockets and cores and carry only partial license support, Spot Instances are spare capacity AWS can reclaim rather than a licensing option, and shared tenancy puts the workload on hardware other accounts also use.",
-    reference: {
-      label: "Amazon EC2 Dedicated Hosts",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
-    id: "d1-econ-35",
-    domain: 1,
-    type: "multi",
-    topic: "Cloud economics",
-    stem: "Two teams each need their instances on hardware that no other AWS account uses. Which TWO statements about the difference between Dedicated Hosts and Dedicated Instances are correct? (Choose two.)",
-    options: [
-      { id: "a", text: "Dedicated Hosts bill per host and show the number of sockets and physical cores, which is what makes them suitable for per-socket and per-core licenses." },
-      { id: "b", text: "Dedicated Instances bill per instance and give no visibility into or control over instance placement." },
-      { id: "c", text: "Dedicated Instances let you keep launching onto the same physical server over time, so a license can follow the hardware." },
-      { id: "d", text: "Dedicated Hosts remove the need to hold a license for the software you run." },
-      { id: "e", text: "Spot Instances are the option AWS documents for bringing your own per-core licenses." },
-    ],
-    correct: ["a", "b"],
-    distractorRationales: {
-      c: "Host affinity, which keeps launching onto the same physical server over time, is a Dedicated Host capability that Dedicated Instances do not support.",
-      d: "A Dedicated Host lets you use licenses you already hold, subject to your license terms. It does not supply them.",
-      e: "Spot Instances are discounted spare capacity AWS can reclaim, and AWS does not document them as a licensing option.",
-    },
-    explanation:
-      "A Dedicated Host is billed per host and shows its sockets and cores for licensing, while a Dedicated Instance is billed per instance and hides where it runs. Keeping instances launching onto the same physical server over time is host affinity, a Dedicated Host capability that Dedicated Instances do not support. A Dedicated Host does not remove the need to hold a license; it lets you use the licenses you already own, subject to your license terms. Spot Instances are spare capacity offered at a discount that AWS can reclaim, not a licensing option.",
-    reference: {
-      label: "Amazon EC2 Dedicated Hosts: differences from Dedicated Instances",
-      url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
     lastVerified: "2026-07-29",
   },
