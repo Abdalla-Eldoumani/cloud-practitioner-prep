@@ -1,4 +1,5 @@
 import { useState, type ReactNode, type Ref } from "react";
+import { storageAvailable } from "@/lib/progress";
 import { aboutOption, markClues, splitExplanation } from "@/lib/run";
 import type { Question } from "@/lib/types";
 
@@ -180,6 +181,15 @@ export function Why({ ref, question, picked = [], onGuess, children }: WhyProps)
         </a>
       </div>
     </>
+  );
+}
+
+export function NotSaved() {
+  if (storageAvailable()) return null;
+  return (
+    <p className="mb-5 rounded-[7px] bg-flag-fill px-4 py-3">
+      This browser does not let the site save anything, so your progress is gone when you leave this page.
+    </p>
   );
 }
 
