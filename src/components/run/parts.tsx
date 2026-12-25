@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type Ref } from "react";
-import { markClues, splitExplanation } from "@/lib/run";
+import { aboutOption, markClues, splitExplanation } from "@/lib/run";
 import type { Question } from "@/lib/types";
 
 // The pieces a run and a checkpoint share: the bar across the top, the question,
@@ -111,26 +111,45 @@ export function bringUp(el: Element | null) {
   el?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
 }
 
-// What stands under an answered question: why the right answer is right, the rest
-// on request, and the way out to AWS.
+// What stands under an answered question: why your pick is wrong and the right answer right,
+// the rest on request, and the way out to AWS.
 interface WhyProps {
   ref?: Ref<HTMLParagraphElement>;
   question: Question;
+  picked?: readonly string[];
   // Offered after a right answer, for when it was a guess.
   onGuess?: () => void;
   children?: ReactNode;
 }
 
-export function Why({ ref, question, onGuess, children }: WhyProps) {
+export function Why({ ref, question, picked = [], onGuess, children }: WhyProps) {
   const [why, rest] = splitExplanation(question.explanation);
+  const wrong = picked.filter((id) => !question.correct.includes(id));
+  const about = wrong.flatMap((id) => aboutOption(question, id) ?? []);
+  // Not when the answer below says it already.
+  const yours = [...new Set(about.map((a) => a.sentence))].filter((sentence) => !why.includes(sentence));
   const [guessed, setGuessed] = useState(false);
   const report = `${ISSUES}?title=${encodeURIComponent(`Mistake in ${question.id}`)}`;
   return (
     <>
-      <p ref={ref}>{why}</p>
+      {yours.map((sentence) => (
+        <p key={sentence} className="mb-2">
+          <b className="text-err">Your pick.</b>{" "}
+          {markClues(sentence, about.flatMap((a) => (a.sentence === sentence && a.part) || [])).map((piece, i) =>
+            piece.clue ? <b key={i}>{piece.text}</b> : piece.text,
+          )}
+        </p>
+      ))}
+      <p ref={ref}>
+        {yours.length > 0 && <b className="text-ok">The answer.</b>} {why}
+      </p>
       <div className="t-small mt-4 flex flex-wrap items-baseline short:mt-2.5 gap-x-5 gap-y-2 text-ink-2">
         {rest && (
-          <details className="open:basis-full" onToggle={(e) => e.currentTarget.open && bringUp(e.currentTarget)}>
+          <details
+            open={wrong.length > about.length || undefined}
+            className="open:basis-full"
+            onToggle={(e) => e.currentTarget.open && bringUp(e.currentTarget)}
+          >
             <summary className="link inline">Why the others are wrong</summary>
             <p className="pt-2 text-[1.0625rem] leading-normal text-ink-1">{rest}</p>
           </details>
