@@ -6,7 +6,6 @@ export const domain2IamBasics: Question[] = [
     domain: 2,
     type: "single",
     topic: "AWS account root user",
-    difficulty: "easy",
     stem: "A company just opened a new AWS account using a company email address and a password. What level of access does the identity tied to those sign-in credentials have?",
     options: [
       { id: "a", text: "Complete access to all AWS services and resources in the account" },
@@ -22,14 +21,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-02",
     domain: 2,
     type: "single",
     topic: "AWS account root user",
-    difficulty: "easy",
     stem: "AWS strongly recommends a particular way to use the account root user. Which statement matches that guidance?",
     options: [
       { id: "a", text: "Avoid using the root user for everyday tasks and reserve it for the few tasks that require it." },
@@ -45,14 +42,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-03",
     domain: 2,
     type: "single",
     topic: "AWS account root user",
-    difficulty: "medium",
     stem: "Which extra protection does AWS recommend first for the root user of a brand-new account?",
     options: [
       { id: "a", text: "Turn on MFA for the root user." },
@@ -68,14 +63,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-04",
     domain: 2,
     type: "single",
     topic: "AWS account root user",
-    difficulty: "medium",
     stem: "A developer wants to run AWS CLI commands and asks whether they should create an access key for the account root user to do so. What is AWS guidance?",
     options: [
       { id: "a", text: "Use a less privileged identity instead of a root access key." },
@@ -91,14 +84,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-05",
     domain: 2,
     type: "single",
     topic: "AWS account root user",
-    difficulty: "hard",
     stem: "An organization is closing one of its standalone AWS accounts, which is not part of AWS Organizations. Who has to do it?",
     options: [
       { id: "a", text: "The account's root user" },
@@ -114,14 +105,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-06",
     domain: 2,
     type: "multi",
     topic: "AWS account root user",
-    difficulty: "hard",
     stem: "Which TWO of the following are tasks that AWS lists as requiring sign-in as the account root user? (Choose two.)",
     options: [
       { id: "a", text: "Changing the root password of a standalone account" },
@@ -138,14 +127,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM", "EC2", "S3"],
   },
   {
     id: "d2-iam-07",
     domain: 2,
     type: "single",
     topic: "IAM users",
-    difficulty: "easy",
     stem: "A new analyst joins a team and needs their own way to sign in to AWS and work with resources. Which IAM identity is created to represent that person within the AWS account?",
     options: [
       { id: "a", text: "An IAM user" },
@@ -161,14 +148,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-08",
     domain: 2,
     type: "single",
     topic: "IAM users",
-    difficulty: "medium",
     stem: "A backend service that runs outside AWS needs to make programmatic API calls to AWS and cannot use a role. An IAM user is created for it. What does an IAM user represent in this case?",
     options: [
       { id: "a", text: "The application, which signs its calls with the user's keys." },
@@ -184,14 +169,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-09",
     domain: 2,
     type: "single",
     topic: "IAM users",
-    difficulty: "medium",
     stem: "An administrator creates a fresh IAM user and then forgets to attach any policy. What can that new IAM user do in the account?",
     options: [
       { id: "a", text: "Nothing until permissions are granted." },
@@ -207,14 +190,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-10",
     domain: 2,
     type: "single",
     topic: "IAM users",
-    difficulty: "hard",
     stem: "A reviewer points out that an IAM user with the AdministratorAccess policy is sometimes confused with the account root user. Which statement correctly distinguishes them?",
     options: [
       { id: "a", text: "The root user is a separate identity created with the account itself." },
@@ -230,14 +211,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-11",
     domain: 2,
     type: "multi",
     topic: "IAM users",
-    difficulty: "medium",
     stem: "Which TWO types of credentials can an IAM user have to access AWS? (Choose two.)",
     options: [
       { id: "a", text: "A password for the AWS Management Console" },
@@ -254,14 +233,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-12",
     domain: 2,
     type: "single",
     topic: "IAM users",
-    difficulty: "hard",
     stem: "An IAM user named Diego is created in one AWS account. How many AWS accounts is that IAM user associated with, and who is billed for Diego's activity?",
     options: [
       { id: "a", text: "Exactly one account, and his activity is billed to that account." },
@@ -277,14 +254,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-13",
     domain: 2,
     type: "single",
     topic: "IAM user groups",
-    difficulty: "easy",
     stem: "An administrator wants to manage the permissions of several developers together rather than one at a time. Which IAM feature is a collection of IAM users created for this purpose?",
     options: [
       { id: "a", text: "An IAM user group" },
@@ -300,14 +275,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-14",
     domain: 2,
     type: "single",
     topic: "IAM user groups",
-    difficulty: "medium",
     stem: "A team grants administrator permissions to an IAM group called Admins. A new hire needs the same administrator access. What is the simplest way to grant it?",
     options: [
       { id: "a", text: "Add the new user to the Admins group so they inherit its permissions." },
@@ -323,14 +296,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-15",
     domain: 2,
     type: "single",
     topic: "IAM user groups",
-    difficulty: "medium",
     stem: "How do you grant a set of permissions to all members of an IAM user group at once?",
     options: [
       { id: "a", text: "Attach an identity-based policy to the group." },
@@ -346,14 +317,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-16",
     domain: 2,
     type: "single",
     topic: "IAM user groups",
-    difficulty: "hard",
     stem: "An architect proposes nesting one IAM user group inside another to build a permission hierarchy. Is that possible in IAM?",
     options: [
       { id: "a", text: "No. A group can contain users but not other groups." },
@@ -369,14 +338,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-17",
     domain: 2,
     type: "single",
     topic: "IAM user groups",
-    difficulty: "medium",
     stem: "A person changes roles within a company and now needs a different set of AWS permissions. Using IAM groups, what is the cleaner way to handle this than editing the user's permissions directly?",
     options: [
       { id: "a", text: "Remove the user from their old groups and add them to the appropriate new groups." },
@@ -392,14 +359,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-18",
     domain: 2,
     type: "multi",
     topic: "IAM user groups",
-    difficulty: "hard",
     stem: "Which TWO statements about IAM user groups are correct? (Choose two.)",
     options: [
       { id: "a", text: "A user can belong to multiple user groups." },
@@ -416,14 +381,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-19",
     domain: 2,
     type: "single",
     topic: "IAM policy structure",
-    difficulty: "easy",
     stem: "In what format are most IAM policies written and stored in AWS?",
     options: [
       { id: "a", text: "As JSON documents" },
@@ -439,14 +402,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-20",
     domain: 2,
     type: "single",
     topic: "IAM policy structure",
-    difficulty: "medium",
     stem: "Within a single statement of a JSON IAM policy, which element specifies whether the statement allows or denies the listed actions?",
     options: [
       { id: "a", text: "The Effect element" },
@@ -462,14 +423,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-21",
     domain: 2,
     type: "multi",
     topic: "IAM policy structure",
-    difficulty: "medium",
     stem: "A statement in a JSON IAM policy describes a single permission. Which TWO of the following are valid elements of that statement? (Choose two.)",
     options: [
       { id: "a", text: "Action, listing the operations to allow or deny" },
@@ -486,14 +445,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-22",
     domain: 2,
     type: "single",
     topic: "IAM policy structure",
-    difficulty: "hard",
     stem: "An engineer writes an identity-based policy to attach to an IAM user and tries to add a Principal element naming that user. What does AWS say about including Principal here?",
     options: [
       { id: "a", text: "It is left out, because the policy applies to the user it is attached to." },
@@ -509,14 +466,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-23",
     domain: 2,
     type: "single",
     topic: "IAM policy evaluation",
-    difficulty: "easy",
     stem: "By default, before any policies are evaluated, how does AWS treat a request from an IAM user or role?",
     options: [
       { id: "a", text: "The request is implicitly denied unless a policy explicitly allows it." },
@@ -532,14 +487,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-24",
     domain: 2,
     type: "single",
     topic: "IAM policy evaluation",
-    difficulty: "medium",
     stem: "One policy attached to a user allows the action s3:GetObject, while a different attached policy contains an explicit Deny for that same action. What is the result when the user tries to call s3:GetObject?",
     options: [
       { id: "a", text: "The request is denied, because an explicit deny overrides any allow." },
@@ -555,14 +508,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "S3"],
   },
   {
     id: "d2-iam-25",
     domain: 2,
     type: "single",
     topic: "IAM policy evaluation",
-    difficulty: "medium",
     stem: "A user has no policy that mentions a particular action at all, neither allowing nor denying it. What happens when the user attempts that action?",
     options: [
       { id: "a", text: "The action is denied because nothing allows it." },
@@ -578,14 +529,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-26",
     domain: 2,
     type: "single",
     topic: "IAM policy evaluation",
-    difficulty: "hard",
     stem: "An IAM user's identity-based policy allows an action, and a resource-based policy on the target resource explicitly denies it, within the same account. What is the final decision?",
     options: [
       { id: "a", text: "Denied, because an explicit deny in either policy overrides the allow." },
@@ -601,14 +550,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-27",
     domain: 2,
     type: "single",
     topic: "Least privilege",
-    difficulty: "easy",
     stem: "When granting permissions with IAM policies, AWS advises giving only what is needed for a task and nothing more. What is this security principle called?",
     options: [
       { id: "a", text: "Least privilege" },
@@ -629,14 +576,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-28",
     domain: 2,
     type: "single",
     topic: "Least privilege",
-    difficulty: "medium",
     stem: "A team is unsure how to start applying least privilege without breaking a new workload. Which approach matches AWS guidance?",
     options: [
       { id: "a", text: "Start with a minimum set of permissions and grant more only as needed." },
@@ -652,14 +597,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-29",
     domain: 2,
     type: "single",
     topic: "IAM policy types",
-    difficulty: "medium",
     stem: "An administrator attaches a policy directly to an IAM user, group, or role to control what that identity can do. Which category of policy is this?",
     options: [
       { id: "a", text: "An identity-based policy" },
@@ -680,14 +623,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-30",
     domain: 2,
     type: "single",
     topic: "IAM policy types",
-    difficulty: "medium",
     stem: "A policy is attached directly to an Amazon S3 bucket and specifies who can access the bucket and what actions they can perform. Which type of policy is this?",
     options: [
       { id: "a", text: "A resource-based policy" },
@@ -703,14 +644,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM", "S3"],
   },
   {
     id: "d2-iam-31",
     domain: 2,
     type: "single",
     topic: "IAM policy types",
-    difficulty: "hard",
     stem: "Which element must a resource-based policy include that an identity-based permissions policy on a user does not, because the resource-based policy has to state who is allowed?",
     options: [
       { id: "a", text: "A Principal element" },
@@ -726,14 +665,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies-introduction",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-32",
     domain: 2,
     type: "multi",
     topic: "IAM policy types",
-    difficulty: "hard",
     stem: "Which TWO statements correctly describe the difference between identity-based and resource-based policies? (Choose two.)",
     options: [
       { id: "a", text: "Identity-based policies attach to an IAM user, group, or role and define what that identity can do." },
@@ -750,14 +687,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-33",
     domain: 2,
     type: "single",
     topic: "IAM best practices",
-    difficulty: "medium",
     stem: "A company wants to assign permissions to thirty developers in a way that is easy to maintain as people join and leave. Which approach aligns with AWS best practices?",
     options: [
       { id: "a", text: "Use IAM user groups for permissions and manage their membership." },
@@ -773,14 +708,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-34",
     domain: 2,
     type: "single",
     topic: "IAM concepts",
-    difficulty: "easy",
     stem: "Which AWS service helps you securely control who is authenticated and authorized to use AWS resources, and is offered at no additional charge?",
     options: [
       { id: "a", text: "AWS Identity and Access Management" },
@@ -796,14 +729,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-35",
     domain: 2,
     type: "single",
     topic: "IAM concepts",
-    difficulty: "medium",
     stem: "In IAM, signing in by matching credentials to a known principal is one step, and being granted permission to a resource is another. Which pair of terms names these two steps in order?",
     options: [
       { id: "a", text: "Authentication, then authorization" },
@@ -824,14 +755,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-36",
     domain: 2,
     type: "single",
     topic: "IAM best practices",
-    difficulty: "hard",
     stem: "AWS best practices recommend that human users access AWS with temporary credentials rather than long-term ones. Which approach reflects that recommendation?",
     options: [
       { id: "a", text: "Have them assume IAM roles for temporary credentials." },
@@ -847,14 +776,12 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iam-37",
     domain: 2,
     type: "single",
     topic: "IAM policy types",
-    difficulty: "medium",
     stem: "A team attached an AWS managed policy for Amazon S3 to its application's role. A review finds that the policy allows far more than the application uses. What should replace it?",
     options: [
       { id: "a", text: "A customer managed policy written for the application" },
@@ -870,6 +797,5 @@ export const domain2IamBasics: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
     },
     lastVerified: "2026-12-22",
-    services: ["IAM"],
   },
 ];
