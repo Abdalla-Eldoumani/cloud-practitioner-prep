@@ -228,7 +228,8 @@ export function aboutOption(q: Question, id: string): { sentence: string; part: 
 
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
-// Reading at 200 words a minute, plus a few seconds to make up your mind.
+// Reading at 200 words a minute, plus a few seconds to make up your mind. Every fourth
+// question counts twice, because the ones you miss come back.
 export function runMinutes(run: Run, bank: Bank): number {
   let read = 0;
   let decide = 0;
@@ -239,10 +240,11 @@ export function runMinutes(run: Run, bank: Bank): number {
       decide += card.sort.items.length * 4;
     }
   }
-  for (const id of [...run.cards.flatMap((c) => c.ask ?? []), ...run.again]) {
+  [...run.cards.flatMap((c) => c.ask ?? []), ...run.again].forEach((id, i) => {
     const q = bank[id];
-    read += words([q.stem, ...q.options.map((o) => o.text), splitExplanation(q.explanation)[0]].join(" "));
-    decide += 8;
-  }
+    const times = i % 4 === 3 ? 2 : 1;
+    read += times * words([q.stem, ...q.options.map((o) => o.text), splitExplanation(q.explanation)[0]].join(" "));
+    decide += times * 8;
+  });
   return Math.max(1, Math.round((read / 200) + decide / 60));
 }
