@@ -113,7 +113,7 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "single",
     topic: "Machine translation",
-    stem: "A news site needs to translate articles from English into Spanish, French, and Japanese to reach a wider audience, and wants a managed service that does fast, high-quality language translation. Which AWS service should it use?",
+    stem: "A news site writes in English and wants the same articles in Spanish, French, and Japanese. It does not want to train a model. Which AWS service should it use?",
     options: [
       { id: "a", text: "Amazon Translate" },
       { id: "b", text: "Amazon Comprehend" },
@@ -127,7 +127,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Translate",
       url: "https://aws.amazon.com/translate/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d3-aiml-07",
