@@ -6,7 +6,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "easy",
     stem: "A retailer used to buy and install servers months before a product launch because it could not predict demand. After moving to AWS, it pays only when it consumes computing resources and only for what it uses. Which of the six advantages of cloud computing does this describe?",
     options: [
       { id: "a", text: "Trade fixed expense for variable expense" },
@@ -28,7 +27,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "medium",
     stem: "A startup founder notes that because hundreds of thousands of AWS customers aggregate their usage, the founder gets a lower variable cost than running comparable infrastructure alone. Which advantage of cloud computing explains this lower price?",
     options: [
       { id: "a", text: "Benefit from massive economies of scale" },
@@ -50,7 +48,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "medium",
     stem: "Before moving to the cloud, a company kept buying servers ahead of demand and ended up with rooms of idle hardware, then ran short during a busy season. On AWS it adds and removes servers within minutes as demand moves. Which advantage of cloud computing does this illustrate?",
     options: [
       { id: "a", text: "Stop guessing capacity" },
@@ -72,7 +69,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "easy",
     stem: "A development team that once waited weeks for IT to procure and provision servers can now spin up new resources in minutes, so it experiments and ships faster. Which advantage of cloud computing is this?",
     options: [
       { id: "a", text: "Increase speed and agility" },
@@ -94,7 +90,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "medium",
     stem: "A growing business decides it no longer wants its staff spending time racking, stacking, and powering servers, and would rather have them work on projects that differentiate the business. Which advantage of cloud computing matches this decision?",
     options: [
       { id: "a", text: "Stop spending money running and maintaining data centers" },
@@ -116,7 +111,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "easy",
     stem: "A company wants to serve users in Europe and Asia with lower latency, but building data centers on each continent is slow and expensive. On AWS it deploys the application in multiple Regions around the world with a few clicks. Which advantage of cloud computing is this?",
     options: [
       { id: "a", text: "Go global in minutes" },
@@ -138,7 +132,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Capital vs operational expenditure",
-    difficulty: "medium",
     stem: "A finance director explains that one key benefit of moving to AWS is replacing large upfront purchases of servers with costs that rise and fall with usage. In accounting terms, what shift is the director describing?",
     options: [
       { id: "a", text: "Replacing capital expenditure with operational expenditure" },
@@ -165,7 +158,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Capital vs operational expenditure",
-    difficulty: "medium",
     stem: "Which TWO of the following are capital expenditures that a company can avoid by running its workloads on AWS instead of in its own data center? (Choose two.)",
     options: [
       { id: "a", text: "Buying physical servers upfront before any workload runs" },
@@ -188,7 +180,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Consumption-based pricing",
-    difficulty: "easy",
     stem: "AWS defines cloud computing in one sentence that covers both how you get resources and how you are charged for them. Which statement matches it?",
     options: [
       { id: "a", text: "The on-demand delivery of IT resources over the internet with pay-as-you-go pricing" },
@@ -210,7 +201,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Consumption-based pricing",
-    difficulty: "medium",
     stem: "A development and test environment is only needed about eight hours a day on weekdays. Following the AWS cost optimization design principle of adopting a consumption model, what should the team do to save money?",
     options: [
       { id: "a", text: "Stop the resources when not in use and pay only for what they consume" },
@@ -232,7 +222,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Undifferentiated heavy lifting",
-    difficulty: "medium",
     stem: "A team moves its database to a service where AWS looks after the servers and the patching, so its engineers can spend their time on the product. Which AWS cost optimization design principle does this follow?",
     options: [
       { id: "a", text: "Use managed services and automation" },
@@ -254,7 +243,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Economies of scale",
-    difficulty: "easy",
     stem: "Why can AWS generally offer lower per-unit prices than an individual company could achieve by building and running the same infrastructure itself?",
     options: [
       { id: "a", text: "Aggregated usage across many customers gives AWS economies of scale" },
@@ -276,7 +264,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Total cost of ownership",
-    difficulty: "hard",
     stem: "When comparing the total cost of ownership of running a workload on premises versus on AWS, which on-premises cost is most likely to be reduced or removed by moving to the cloud?",
     options: [
       { id: "a", text: "Buying and maintaining your own servers" },
@@ -298,7 +285,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Six advantages of cloud",
-    difficulty: "medium",
     stem: "Which TWO of the following are among the six advantages of cloud computing as AWS states them? (Choose two.)",
     options: [
       { id: "a", text: "Trade fixed expense for variable expense" },
@@ -321,7 +307,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Six advantages of cloud",
-    difficulty: "hard",
     stem: "A company is mapping business outcomes to the six advantages of cloud computing. Which THREE pairings correctly match an outcome to the advantage AWS associates with it? (Choose three.)",
     options: [
       { id: "a", text: "Scaling capacity up and down with a few minutes' notice maps to stop guessing capacity" },
@@ -344,7 +329,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Consumption-based pricing",
-    difficulty: "medium",
     stem: "A manager claims that on AWS the company keeps paying full price for an EC2 instance even after it stops the instance overnight. Why is this claim incorrect?",
     options: [
       { id: "a", text: "You are not billed for instance usage while it is stopped" },
@@ -360,14 +344,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-17",
     domain: 1,
     type: "single",
     topic: "Capital vs operational expenditure",
-    difficulty: "medium",
     stem: "In a traditional on-premises model, a company must predict capacity and buy hardware well in advance. AWS removes that need. Which phrase best describes the financial change this brings?",
     options: [
       { id: "a", text: "Upfront capital expenses become low variable costs that track usage" },
@@ -389,7 +371,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Consumption-based pricing",
-    difficulty: "easy",
     stem: "A team is comparing pricing models. Which characteristic is central to the consumption model that AWS recommends for cost optimization?",
     options: [
       { id: "a", text: "Pay only for what you use and scale with need" },
@@ -411,7 +392,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Cloud economics principles",
-    difficulty: "hard",
     stem: "Which TWO of these AWS Well-Architected design principles help a team keep its spending down? (Choose two.)",
     options: [
       { id: "a", text: "Adopt a consumption model" },
@@ -434,7 +414,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "hard",
     stem: "An architect argues that buying capacity ahead of a launch leaves a company either paying for idle resources or running short when demand spikes, and that the cloud removes this dilemma. Which advantage of cloud computing is the architect invoking?",
     options: [
       { id: "a", text: "Stop guessing capacity" },
@@ -456,7 +435,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Undifferentiated heavy lifting",
-    difficulty: "medium",
     stem: "Which TWO of the following are examples of the undifferentiated heavy lifting that AWS handles so customers can focus on their own business? (Choose two.)",
     options: [
       { id: "a", text: "Racking, stacking, and powering data center servers" },
@@ -479,7 +457,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Economies of scale",
-    difficulty: "medium",
     stem: "A practitioner reads that AWS achieves \"higher economies of scale.\" What is the direct result of these economies of scale for AWS customers?",
     options: [
       { id: "a", text: "Lower pay-as-you-go prices than a customer could achieve on its own" },
@@ -501,7 +478,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud economics principles",
-    difficulty: "hard",
     stem: "A finance team wants to assign cloud costs to the specific products and teams that incurred them, so each owner can see and optimize their own spend. Which AWS cost optimization design principle supports this?",
     options: [
       { id: "a", text: "Implement granular cost allocation" },
@@ -523,7 +499,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Consumption-based pricing",
-    difficulty: "medium",
     stem: "Which TWO statements correctly describe the pay-as-you-go pricing model that AWS uses? (Choose two.)",
     options: [
       { id: "a", text: "You pay only for the IT resources you actually use" },
@@ -546,7 +521,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Six advantages of cloud",
-    difficulty: "medium",
     stem: "A company describes two outcomes of its cloud migration: it stopped buying servers years ahead of need and pays for consumption instead, and its teams now provision resources in minutes rather than waiting weeks. Which TWO advantages of cloud computing do these outcomes map to? (Choose two.)",
     options: [
       { id: "a", text: "Trade fixed expense for variable expense" },
@@ -569,7 +543,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Total cost of ownership",
-    difficulty: "medium",
     stem: "A company is building a total cost of ownership comparison between an on-premises data center and AWS. Which on-premises cost categories does moving to AWS most directly reduce?",
     options: [
       { id: "a", text: "Power and cooling for the server rooms" },
@@ -591,7 +564,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud economics principles",
-    difficulty: "hard",
     stem: "A leadership team compares what each workload brings in with what it takes to run, and uses the answer to decide where to invest next. Which AWS cost optimization design principle is this?",
     options: [
       { id: "a", text: "Measure business outcomes relative to costs" },
@@ -613,7 +585,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Six advantages of cloud",
-    difficulty: "medium",
     stem: "Which statement is NOT one of the six advantages of cloud computing as AWS states them?",
     options: [
       { id: "a", text: "Guarantee that every workload passes compliance audits" },
@@ -635,7 +606,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Capital vs operational expenditure",
-    difficulty: "easy",
     stem: "A manager describes paying the monthly AWS bill for the compute and storage a workload used that month, instead of buying servers upfront. What type of expenditure is the monthly usage-based bill?",
     options: [
       { id: "a", text: "Operational expenditure" },
@@ -657,7 +627,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Consumption-based pricing",
-    difficulty: "hard",
     stem: "An on-premises team always provisions for the highest traffic it might ever see, leaving most capacity idle most of the time. How does the cloud consumption model change the economics of this situation?",
     options: [
       { id: "a", text: "The company pays for the capacity it uses as demand moves" },
@@ -679,7 +648,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Right-sizing",
-    difficulty: "medium",
     stem: "A monitoring review shows an EC2 instance that runs at five percent CPU and uses a fraction of its memory all month, yet it was provisioned as a very large instance. Following AWS cost guidance, what is the recommended action?",
     options: [
       { id: "a", text: "Right-size it by moving to a smaller instance type that matches actual usage." },
@@ -695,14 +663,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06-bp02.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2"],
   },
   {
     id: "d4-pricing-23",
     domain: 1,
     type: "single",
     topic: "Cloud economics",
-    difficulty: "easy",
     stem: "Which statement best captures the cost shift a company makes when it moves workloads from its own data center to AWS?",
     options: [
       { id: "a", text: "It trades fixed expenses for variable expenses tied to consumption." },
@@ -724,7 +690,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cost optimization",
-    difficulty: "medium",
     stem: "A team runs development EC2 instances that sit idle overnight and on weekends. What is the most direct way to reduce their cost?",
     options: [
       { id: "a", text: "Stop the instances on nights and weekends." },
@@ -740,14 +705,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-34",
     domain: 1,
     type: "single",
     topic: "Cloud economics",
-    difficulty: "medium",
     stem: "A company owns per-socket and per-core software licenses it wants to keep using on Amazon EC2, and its license terms require it to see the number of sockets and physical cores the software runs on. Which EC2 option supports that?",
     options: [
       { id: "a", text: "Dedicated Hosts" },
@@ -768,14 +731,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-35",
     domain: 1,
     type: "multi",
     topic: "Cloud economics",
-    difficulty: "hard",
     stem: "Two teams each need their instances on hardware that no other AWS account uses. Which TWO statements about the difference between Dedicated Hosts and Dedicated Instances are correct? (Choose two.)",
     options: [
       { id: "a", text: "Dedicated Hosts bill per host and show the number of sockets and physical cores, which is what makes them suitable for per-socket and per-core licenses." },
@@ -797,14 +758,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-36",
     domain: 1,
     type: "single",
     topic: "Right-sizing",
-    difficulty: "medium",
     stem: "A review recommends right sizing the company's compute. What does AWS mean by that?",
     options: [
       { id: "a", text: "Matching each instance's type to what its workload needs" },
@@ -825,14 +784,12 @@ export const domain1Economics: Question[] = [
       url: "https://aws.amazon.com/aws-cost-management/aws-cost-optimization/right-sizing/",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-37",
     domain: 1,
     type: "single",
     topic: "Right-sizing",
-    difficulty: "medium",
     stem: "A team hesitates to launch instances because it believes the size it picks now is permanent. What does AWS documentation say?",
     options: [
       { id: "a", text: "The instance type can be changed and the new type's rate applies from then on" },
@@ -853,14 +810,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-econ-38",
     domain: 1,
     type: "single",
     topic: "Cloud economics",
-    difficulty: "medium",
     stem: "A team describes its whole test environment, the Auto Scaling group, the load balancer, and the database, in one AWS CloudFormation template. What does that give the team, as AWS describes CloudFormation?",
     options: [
       { id: "a", text: "CloudFormation creates them as one stack that can be updated and deleted as a unit." },
@@ -881,14 +836,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudFormation"],
   },
   {
     id: "d1-econ-39",
     domain: 1,
     type: "multi",
     topic: "Cloud economics",
-    difficulty: "hard",
     stem: "A team is making the financial case for automating how it provisions infrastructure. Which TWO benefits does AWS attribute to automating in the cloud? (Choose two.)",
     options: [
       { id: "a", text: "Workloads can be copied at low cost without manual effort." },
@@ -916,7 +869,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud economics principles",
-    difficulty: "medium",
     stem: "A company treats the economics of its workloads as a skill to build, the way it built up security: training, shared practices, and a place in everyday development work. Which AWS cost optimization design principle is this?",
     options: [
       { id: "a", text: "Implement Cloud Financial Management" },
@@ -943,7 +895,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Capital vs operational expenditure",
-    difficulty: "medium",
     stem: "An older study guide states the first of the six advantages of cloud computing as trading capital expense for operating expense. How does AWS word that advantage today?",
     options: [
       { id: "a", text: "Trade fixed expense for variable expense" },
@@ -970,7 +921,6 @@ export const domain1Economics: Question[] = [
     domain: 1,
     type: "single",
     topic: "Software licensing",
-    difficulty: "easy",
     stem: "A company has paid for Windows Server licenses that stay valid for three more years. Which approach lets it use them on AWS?",
     options: [
       { id: "a", text: "License included" },
@@ -986,14 +936,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/license-manager/latest/userguide/license-conversion.html",
     },
     lastVerified: "2026-12-22",
-    services: ["License Manager"],
   },
   {
     id: "d1-lic-02",
     domain: 1,
     type: "single",
     topic: "Software licensing",
-    difficulty: "medium",
     stem: "A startup needs three Windows servers for two months. It owns no licenses and does not want to manage any. Which choice fits?",
     options: [
       { id: "a", text: "Dedicated Hosts, bringing its own licenses" },
@@ -1009,14 +957,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/license-manager/latest/userguide/license-conversion.html",
     },
     lastVerified: "2026-12-22",
-    services: ["EC2", "License Manager"],
   },
   {
     id: "d1-lic-03",
     domain: 1,
     type: "single",
     topic: "Software licensing",
-    difficulty: "medium",
     stem: "A company runs the same paid database software in 12 AWS accounts. It needs to see how many copies are in use and to block new ones once it reaches the number it has paid for. Which service helps?",
     options: [
       { id: "a", text: "AWS Artifact" },
@@ -1032,14 +978,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
     },
     lastVerified: "2026-12-22",
-    services: ["License Manager"],
   },
   {
     id: "d1-lic-04",
     domain: 1,
     type: "single",
     topic: "Right-sizing",
-    difficulty: "medium",
     stem: "A company suspects that many of its servers are larger than they need to be. Which service studies how they have been used and recommends better sizes?",
     options: [
       { id: "a", text: "AWS Compute Optimizer" },
@@ -1055,14 +999,12 @@ export const domain1Economics: Question[] = [
       url: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Compute Optimizer"],
   },
   {
     id: "d1-lic-05",
     domain: 1,
     type: "multi",
     topic: "Total cost of ownership",
-    difficulty: "medium",
     stem: "A company closes its own data center and moves everything to AWS. Which TWO costs does it stop paying directly? (Choose two.)",
     options: [
       { id: "a", text: "Salaries of its application developers" },
