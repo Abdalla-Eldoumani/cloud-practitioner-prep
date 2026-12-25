@@ -6,7 +6,6 @@ export const domain3ScalingElb: Question[] = [
     domain: 3,
     type: "single",
     topic: "EC2 Auto Scaling",
-    difficulty: "easy",
     stem: "A web application's traffic rises during the day and falls overnight, and the team is tired of guessing how many EC2 instances to run. Which AWS service automatically keeps the right number of EC2 instances available to handle the load?",
     options: [
       { id: "a", text: "Amazon EC2 Auto Scaling" },
@@ -22,14 +21,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling", "EC2"],
   },
   {
     id: "d3-scale-02",
     domain: 3,
     type: "single",
     topic: "Auto Scaling groups",
-    difficulty: "easy",
     stem: "In Amazon EC2 Auto Scaling, what is the collection of EC2 instances that are managed together as a single logical unit for scaling called?",
     options: [
       { id: "a", text: "An Auto Scaling group" },
@@ -45,14 +42,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-03",
     domain: 3,
     type: "single",
     topic: "Auto Scaling capacity settings",
-    difficulty: "medium",
     stem: "An Auto Scaling group is configured with a minimum size of 2, a desired capacity of 4, and a maximum size of 8. Which statement correctly describes what these settings guarantee?",
     options: [
       { id: "a", text: "It stays between 2 and 8 instances and works to keep 4 running." },
@@ -68,14 +63,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-04",
     domain: 3,
     type: "single",
     topic: "Auto Scaling capacity settings",
-    difficulty: "medium",
     stem: "Which value in an Auto Scaling group represents the number of instances EC2 Auto Scaling tries to maintain at a given time, and the value that scaling policies adjust up or down within the configured limits?",
     options: [
       { id: "a", text: "Desired capacity" },
@@ -91,14 +84,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-05",
     domain: 3,
     type: "single",
     topic: "Launch templates",
-    difficulty: "medium",
     stem: "Before an Auto Scaling group can launch instances on your behalf, it needs to know what kind of instance to launch, including the AMI, instance type, and key pair. Which configuration object provides this instance specification to the group?",
     options: [
       { id: "a", text: "A launch template" },
@@ -114,14 +105,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling", "EC2"],
   },
   {
     id: "d3-scale-06",
     domain: 3,
     type: "single",
     topic: "Auto Scaling health checks",
-    difficulty: "medium",
     stem: "One instance in an Auto Scaling group becomes impaired and stops passing its health check. With a desired capacity of three, what does EC2 Auto Scaling do?",
     options: [
       { id: "a", text: "It replaces the unhealthy instance with a new one to maintain the desired capacity." },
@@ -137,14 +126,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-07",
     domain: 3,
     type: "multi",
     topic: "Auto Scaling and Availability Zones",
-    difficulty: "medium",
     stem: "A team configures an Auto Scaling group across three Availability Zones. Which TWO statements correctly describe how EC2 Auto Scaling handles instance placement across those zones? (Choose two.)",
     options: [
       { id: "a", text: "It balances instances evenly across the enabled zones." },
@@ -161,14 +148,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-08",
     domain: 3,
     type: "single",
     topic: "Auto Scaling cost",
-    difficulty: "easy",
     stem: "A finance reviewer asks what Amazon EC2 Auto Scaling itself adds to the monthly bill. Which statement is accurate?",
     options: [
       { id: "a", text: "There is no extra fee; you pay only for resources like EC2 instances." },
@@ -184,14 +169,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-09",
     domain: 3,
     type: "multi",
     topic: "Elasticity",
-    difficulty: "easy",
     stem: "A retailer's site sees enormous traffic on sale days and very little in between. Which TWO benefits does pairing the workload with EC2 Auto Scaling provide? (Choose two.)",
     options: [
       { id: "a", text: "It adds capacity at peak times, so the site stays available." },
@@ -208,14 +191,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-10",
     domain: 3,
     type: "single",
     topic: "Scaling methods",
-    difficulty: "medium",
     stem: "A team knows that every weekday at 8:00 AM their traffic jumps and that it falls again at 6:00 PM, on a reliable clock. They want EC2 Auto Scaling to change capacity at those known times. Which scaling approach fits best?",
     options: [
       { id: "a", text: "Scheduled scaling" },
@@ -231,14 +212,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-11",
     domain: 3,
     type: "single",
     topic: "Dynamic scaling",
-    difficulty: "medium",
     stem: "An operations team wants the Auto Scaling group to keep average CPU utilization across the fleet near 50 percent, adding instances when it climbs and removing them when it falls, without their having to define each CloudWatch alarm by hand. Which dynamic scaling policy is the simplest fit?",
     options: [
       { id: "a", text: "Target tracking scaling" },
@@ -254,14 +233,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling", "CloudWatch"],
   },
   {
     id: "d3-scale-12",
     domain: 3,
     type: "multi",
     topic: "Dynamic scaling",
-    difficulty: "hard",
     stem: "EC2 Auto Scaling supports several types of dynamic scaling policies that respond to changing demand. Which TWO of the following are dynamic scaling policy types? (Choose two.)",
     options: [
       { id: "a", text: "Target tracking scaling" },
@@ -278,14 +255,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-13",
     domain: 3,
     type: "single",
     topic: "Predictive scaling",
-    difficulty: "hard",
     stem: "An application has strong daily and weekly traffic cycles and takes several minutes to initialize new instances, so reactive scaling often lags the morning surge. Which EC2 Auto Scaling approach analyzes historical load to forecast demand and launches capacity in advance?",
     options: [
       { id: "a", text: "Predictive scaling" },
@@ -301,14 +276,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-14",
     domain: 3,
     type: "single",
     topic: "Predictive scaling",
-    difficulty: "medium",
     stem: "How does predictive scaling differ from dynamic scaling in the way it responds to demand?",
     options: [
       { id: "a", text: "Predictive scaling is proactive and dynamic scaling is reactive." },
@@ -324,14 +297,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-15",
     domain: 3,
     type: "single",
     topic: "Manual scaling",
-    difficulty: "easy",
     stem: "A developer wants to immediately change the number of instances in an Auto Scaling group themselves, by updating the desired capacity, rather than waiting on a policy or schedule. Which scaling method is this?",
     options: [
       { id: "a", text: "Manual scaling" },
@@ -347,14 +318,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-16",
     domain: 3,
     type: "multi",
     topic: "Auto Scaling and ELB",
-    difficulty: "medium",
     stem: "An Auto Scaling group sits behind an Application Load Balancer. Which TWO things happen automatically as the group scales out and later scales in? (Choose two.)",
     options: [
       { id: "a", text: "Instances it launches are automatically registered with the target group." },
@@ -371,14 +340,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling", "Elastic Load Balancing"],
   },
   {
     id: "d3-scale-17",
     domain: 3,
     type: "single",
     topic: "Auto Scaling and ELB",
-    difficulty: "medium",
     stem: "A company wants a highly available web tier: traffic spread across healthy servers in multiple Availability Zones, with failed servers replaced automatically and the fleet growing and shrinking with demand. Which combination of services delivers this?",
     options: [
       { id: "a", text: "Elastic Load Balancing together with EC2 Auto Scaling" },
@@ -394,14 +361,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Load Balancing", "EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-18",
     domain: 3,
     type: "multi",
     topic: "Elastic Load Balancing",
-    difficulty: "easy",
     stem: "An architect describes what Elastic Load Balancing does in front of a fleet of EC2 instances. Which TWO statements are accurate? (Choose two.)",
     options: [
       { id: "a", text: "It spreads incoming traffic across targets in multiple Availability Zones." },
@@ -418,14 +383,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Load Balancing"],
   },
   {
     id: "d3-scale-19",
     domain: 3,
     type: "multi",
     topic: "Elastic Load Balancing types",
-    difficulty: "medium",
     stem: "Elastic Load Balancing offers several load balancer types for different needs. Which THREE of the following are Elastic Load Balancing load balancer types? (Choose three.)",
     options: [
       { id: "a", text: "Application Load Balancer" },
@@ -442,14 +405,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Elastic Load Balancing"],
   },
   {
     id: "d3-scale-20",
     domain: 3,
     type: "single",
     topic: "Application Load Balancer",
-    difficulty: "medium",
     stem: "At which layer of the OSI model does an Application Load Balancer operate, and what kind of traffic is it built for?",
     options: [
       { id: "a", text: "Layer 7, the application layer, for HTTP and HTTPS" },
@@ -465,14 +426,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Application Load Balancer"],
   },
   {
     id: "d3-scale-21",
     domain: 3,
     type: "single",
     topic: "Application Load Balancer",
-    difficulty: "medium",
     stem: "A team runs several microservices behind one load balancer and wants requests to /api/orders to reach the orders service and requests to /api/users to reach the users service, based on the URL path. Which load balancer supports this routing?",
     options: [
       { id: "a", text: "Application Load Balancer" },
@@ -488,14 +447,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Application Load Balancer"],
   },
   {
     id: "d3-scale-22",
     domain: 3,
     type: "single",
     topic: "Application Load Balancer",
-    difficulty: "hard",
     stem: "A company serves app.example.com and shop.example.com from one Application Load Balancer. Requests for each name should go to a different target group. Which feature does this?",
     options: [
       { id: "a", text: "Host-based routing" },
@@ -511,14 +468,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Application Load Balancer"],
   },
   {
     id: "d3-scale-23",
     domain: 3,
     type: "single",
     topic: "Network Load Balancer",
-    difficulty: "medium",
     stem: "At which OSI layer does a Network Load Balancer operate, and which protocols does it handle?",
     options: [
       { id: "a", text: "Layer 4, the transport layer, for TCP, UDP, and TLS" },
@@ -534,14 +489,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Network Load Balancer"],
   },
   {
     id: "d3-scale-24",
     domain: 3,
     type: "single",
     topic: "Network Load Balancer",
-    difficulty: "hard",
     stem: "A real-time gaming backend must handle millions of TCP and UDP connections per second with very low latency, and the client firewall requires a fixed, static IP address to allowlist. Which load balancer best meets these requirements?",
     options: [
       { id: "a", text: "Network Load Balancer" },
@@ -557,14 +510,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Network Load Balancer"],
   },
   {
     id: "d3-scale-25",
     domain: 3,
     type: "multi",
     topic: "Network Load Balancer",
-    difficulty: "medium",
     stem: "Which TWO capabilities are characteristic of the Network Load Balancer? (Choose two.)",
     options: [
       { id: "a", text: "A static IP address, with one optional Elastic IP per subnet" },
@@ -581,14 +532,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Network Load Balancer"],
   },
   {
     id: "d3-scale-26",
     domain: 3,
     type: "single",
     topic: "Gateway Load Balancer",
-    difficulty: "hard",
     stem: "A security team must route all VPC traffic through a fleet of third-party firewall and intrusion detection appliances for inspection, and wants to deploy, scale, and manage those appliances behind a single entry and exit point. Which load balancer is purpose-built for this?",
     options: [
       { id: "a", text: "Gateway Load Balancer" },
@@ -604,14 +553,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Gateway Load Balancer"],
   },
   {
     id: "d3-scale-27",
     domain: 3,
     type: "single",
     topic: "Gateway Load Balancer",
-    difficulty: "medium",
     stem: "At which OSI layer does a Gateway Load Balancer operate?",
     options: [
       { id: "a", text: "Layer 3, the network layer" },
@@ -627,14 +574,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Gateway Load Balancer"],
   },
   {
     id: "d3-scale-28",
     domain: 3,
     type: "single",
     topic: "Choosing a load balancer",
-    difficulty: "medium",
     stem: "A standard web application serves HTTPS traffic and needs to route requests to different microservices based on the request URL path and host name. Which load balancer is the most appropriate choice?",
     options: [
       { id: "a", text: "Application Load Balancer" },
@@ -650,14 +595,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Application Load Balancer"],
   },
   {
     id: "d3-scale-29",
     domain: 3,
     type: "multi",
     topic: "Choosing a load balancer",
-    difficulty: "hard",
     stem: "A team is matching Elastic Load Balancing types to requirements. Which TWO pairings are correct? (Choose two.)",
     options: [
       { id: "a", text: "Application Load Balancer for HTTP/HTTPS traffic that needs path-based and host-based routing" },
@@ -674,14 +617,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://aws.amazon.com/elasticloadbalancing/features/",
     },
     lastVerified: "2026-07-29",
-    services: ["Application Load Balancer", "Network Load Balancer", "Gateway Load Balancer"],
   },
   {
     id: "d3-scale-30",
     domain: 3,
     type: "single",
     topic: "Elastic Load Balancing health checks",
-    difficulty: "medium",
     stem: "An Elastic Load Balancing load balancer performs health checks on its registered targets. What does it do when a target fails its health check?",
     options: [
       { id: "a", text: "It stops routing to that target and uses only healthy ones." },
@@ -697,14 +638,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Load Balancing"],
   },
   {
     id: "d3-scale-31",
     domain: 3,
     type: "multi",
     topic: "Application Load Balancer targets",
-    difficulty: "hard",
     stem: "Besides EC2 instances, an Application Load Balancer can route requests to other target types. Which TWO of the following can be registered as targets for an Application Load Balancer? (Choose two.)",
     options: [
       { id: "a", text: "AWS Lambda functions" },
@@ -721,14 +660,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Application Load Balancer", "Lambda"],
   },
   {
     id: "d3-scale-32",
     domain: 3,
     type: "single",
     topic: "Custom health checks",
-    difficulty: "hard",
     stem: "A team wants EC2 Auto Scaling to check that the application on an instance is responding, not just that the instance is running, and to swap the instance out if it is not. What lets them do this?",
     options: [
       { id: "a", text: "Custom health checks" },
@@ -744,14 +681,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-33",
     domain: 3,
     type: "multi",
     topic: "Scaling methods",
-    difficulty: "medium",
     stem: "A team uses EC2 Auto Scaling not only to handle demand spikes but also to keep a steady, healthy fleet. Which TWO statements about this use of EC2 Auto Scaling are correct? (Choose two.)",
     options: [
       { id: "a", text: "It also keeps a steady number of servers, not only scaling up and down." },
@@ -768,14 +703,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-34",
     domain: 3,
     type: "single",
     topic: "Network Load Balancer",
-    difficulty: "medium",
     stem: "A team needs to load balance non-HTTP traffic, specifically a custom protocol running directly over TCP, with the lowest possible latency. Which Elastic Load Balancing type is designed for connection-level TCP traffic at high performance?",
     options: [
       { id: "a", text: "Network Load Balancer" },
@@ -791,14 +724,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Network Load Balancer"],
   },
   {
     id: "d3-scale-35",
     domain: 3,
     type: "multi",
     topic: "EC2 Auto Scaling",
-    difficulty: "medium",
     stem: "Which TWO statements about Amazon EC2 Auto Scaling are correct? (Choose two.)",
     options: [
       { id: "a", text: "It replaces instances that fail health checks to keep the desired capacity." },
@@ -815,14 +746,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d3-scale-36",
     domain: 3,
     type: "single",
     topic: "Choosing a load balancer",
-    difficulty: "hard",
     stem: "An organization wants a single Application Load Balancer to serve traffic for several teams, routing by both URL path and host header, while each team's service scales independently behind its own target group. Why does attaching each target group to its own Auto Scaling group help?",
     options: [
       { id: "a", text: "Each service scales on its own demand using target group metrics." },
@@ -838,14 +767,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Application Load Balancer", "EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-06",
     domain: 3,
     type: "single",
     topic: "AWS Auto Scaling",
-    difficulty: "easy",
     stem: "Which AWS service automatically adds and removes EC2 capacity by launching instances as demand on an application rises and terminating them as demand falls?",
     options: [
       { id: "a", text: "Amazon EC2 Auto Scaling" },
@@ -861,14 +788,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2", "EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-07",
     domain: 3,
     type: "single",
     topic: "EC2 Auto Scaling capacity settings",
-    difficulty: "medium",
     stem: "When configuring an Auto Scaling group, a team sets a number that the group is kept at under normal conditions, while never dropping below a floor or rising above a ceiling. What is the value the group is kept at called?",
     options: [
       { id: "a", text: "The desired capacity" },
@@ -884,14 +809,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-11",
     domain: 3,
     type: "single",
     topic: "EC2 Auto Scaling health",
-    difficulty: "medium",
     stem: "An Auto Scaling group is configured for a web tier. One instance stops responding to health checks. What does Amazon EC2 Auto Scaling do to keep the group at its desired capacity?",
     options: [
       { id: "a", text: "It detects the unhealthy instance, terminates it, and launches a replacement instance." },
@@ -907,14 +830,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-12",
     domain: 3,
     type: "single",
     topic: "Scaling direction",
-    difficulty: "easy",
     stem: "In Auto Scaling terminology, what does it mean to scale in?",
     options: [
       { id: "a", text: "Removing instances as demand drops." },
@@ -930,14 +851,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-13",
     domain: 3,
     type: "single",
     topic: "AWS Auto Scaling service",
-    difficulty: "medium",
     stem: "A company wants one place to manage how capacity rises and falls for Amazon EC2, Amazon DynamoDB, and other resources, keeping performance steady at the lowest cost. Which AWS service is designed for this?",
     options: [
       { id: "a", text: "AWS Auto Scaling" },
@@ -959,7 +878,6 @@ export const domain3ScalingElb: Question[] = [
     domain: 3,
     type: "single",
     topic: "EC2 Auto Scaling and Availability Zones",
-    difficulty: "hard",
     stem: "An Auto Scaling group spans multiple Availability Zones. One Availability Zone becomes unavailable. According to AWS, what does EC2 Auto Scaling do to compensate?",
     options: [
       { id: "a", text: "It can launch replacement instances in another zone." },
@@ -975,14 +893,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-22",
     domain: 3,
     type: "single",
     topic: "EC2 Auto Scaling cost",
-    difficulty: "easy",
     stem: "How much extra does AWS charge to use the Amazon EC2 Auto Scaling feature itself?",
     options: [
       { id: "a", text: "None; you pay only for the resources you use." },
@@ -998,14 +914,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-25",
     domain: 3,
     type: "single",
     topic: "Dynamic scaling",
-    difficulty: "medium",
     stem: "A team wants its Auto Scaling group to grow when average CPU climbs and shrink when it drops, based on a CloudWatch metric. Which feature of EC2 Auto Scaling does this?",
     options: [
       { id: "a", text: "Dynamic scaling policies" },
@@ -1021,14 +935,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling", "CloudWatch"],
   },
   {
     id: "d1-elast-26",
     domain: 3,
     type: "multi",
     topic: "EC2 Auto Scaling benefits",
-    difficulty: "hard",
     stem: "AWS lists several benefits of adding Amazon EC2 Auto Scaling to an application architecture. Which TWO of the following are among them? (Choose two.)",
     options: [
       { id: "a", text: "Unhealthy instances are replaced" },
@@ -1045,14 +957,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-30",
     domain: 3,
     type: "single",
     topic: "AWS Auto Scaling goal",
-    difficulty: "medium",
     stem: "What does AWS state as the goal of AWS Auto Scaling when it adjusts capacity for your applications?",
     options: [
       { id: "a", text: "To keep performance steady at the lowest cost." },
@@ -1074,7 +984,6 @@ export const domain3ScalingElb: Question[] = [
     domain: 3,
     type: "multi",
     topic: "EC2 Auto Scaling capacity settings",
-    difficulty: "medium",
     stem: "Which TWO values do you set on an Auto Scaling group to bound how many instances it may run? (Choose two.)",
     options: [
       { id: "a", text: "Minimum capacity" },
@@ -1091,14 +1000,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-elast-36",
     domain: 3,
     type: "multi",
     topic: "AWS Auto Scaling service",
-    difficulty: "hard",
     stem: "AWS Auto Scaling can manage scaling for resources beyond EC2 instances. Which TWO of the following are resources AWS Auto Scaling can scale? (Choose two.)",
     options: [
       { id: "a", text: "Amazon ECS tasks" },
@@ -1115,14 +1022,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://aws.amazon.com/autoscaling/",
     },
     lastVerified: "2026-10-03",
-    services: ["ECS", "DynamoDB"],
   },
   {
     id: "d1-resil-11",
     domain: 3,
     type: "multi",
     topic: "Elastic Load Balancing",
-    difficulty: "easy",
     stem: "A company puts a load balancer in front of a group of identical servers. According to AWS, which TWO things does distributing traffic across multiple resources this way do for the application? (Choose two.)",
     options: [
       { id: "a", text: "It increases the availability of the application." },
@@ -1139,14 +1044,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Elastic Load Balancing"],
   },
   {
     id: "d1-resil-12",
     domain: 3,
     type: "single",
     topic: "Elastic Load Balancing",
-    difficulty: "medium",
     stem: "One server behind an Elastic Load Balancer stops responding to its health check. What does the load balancer do, and how does that support resilience?",
     options: [
       { id: "a", text: "It stops sending requests to the unhealthy target and routes traffic only to healthy targets." },
@@ -1162,14 +1065,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Load Balancing"],
   },
   {
     id: "d1-resil-13",
     domain: 3,
     type: "single",
     topic: "Auto Scaling and fault tolerance",
-    difficulty: "medium",
     stem: "A web tier runs on Amazon EC2 instances in an Auto Scaling group. One instance becomes unhealthy. What does Amazon EC2 Auto Scaling do that improves fault tolerance?",
     options: [
       { id: "a", text: "It terminates the unhealthy instance and launches a new one." },
@@ -1185,14 +1086,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-resil-34",
     domain: 3,
     type: "multi",
     topic: "Auto Scaling benefits",
-    difficulty: "medium",
     stem: "Beyond cost management, which TWO resilience benefits does AWS attribute to adding Amazon EC2 Auto Scaling to an application? (Choose two.)",
     options: [
       { id: "a", text: "Unhealthy instances are replaced automatically" },
@@ -1209,14 +1108,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-resil-14",
     domain: 3,
     type: "single",
     topic: "Auto Scaling across zones",
-    difficulty: "medium",
     stem: "An Auto Scaling group spans several Availability Zones. According to AWS, what happens if one of those Availability Zones becomes unavailable?",
     options: [
       { id: "a", text: "New instances can be launched in another zone to compensate." },
@@ -1232,14 +1129,12 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2 Auto Scaling"],
   },
   {
     id: "d1-resil-15",
     domain: 3,
     type: "multi",
     topic: "High availability building blocks",
-    difficulty: "hard",
     stem: "An architect wants higher availability for a stateless web application within one Region. Which TWO measures align with AWS guidance for availability and fault tolerance? (Choose two.)",
     options: [
       { id: "a", text: "Distribute incoming requests across targets with Elastic Load Balancing." },
@@ -1256,6 +1151,5 @@ export const domain3ScalingElb: Question[] = [
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Elastic Load Balancing", "EC2 Auto Scaling"],
   },
 ];
