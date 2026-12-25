@@ -597,11 +597,11 @@ export const domain4CostTools: Question[] = [
     topic: "Cost allocation tags",
     stem: "AWS provides two types of cost allocation tags: AWS-generated tags and user-defined tags. Which two statements correctly describe them? (Choose two)",
     options: [
-      { id: "a", text: "The customer defines and applies user-defined tags" },
-      { id: "b", text: "AWS defines and applies AWS-generated tags" },
+      { id: "a", text: "Both kinds have to be activated before they appear in cost reports" },
+      { id: "b", text: "The aws: prefix marks a tag that AWS created" },
       { id: "c", text: "User-defined tags start with the aws: prefix" },
       { id: "d", text: "AWS-generated tags are created by AWS Support on request" },
-      { id: "e", text: "Both kinds appear in cost reports without any activation" },
+      { id: "e", text: "A user-defined tag needs approval from AWS before it can be used" },
     ],
     correct: ["a", "b"],
     explanation:
@@ -610,7 +610,7 @@ export const domain4CostTools: Question[] = [
       label: "Organizing and tracking costs using AWS cost allocation tags",
       url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d4-costtools-28",
