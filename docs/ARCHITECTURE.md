@@ -86,7 +86,7 @@ belong to a statement.
 
 ## Runs
 
-A run is a small stack of cards on one idea and takes five to eight minutes. The front of a card
+A run is a small stack of cards on one idea and takes five to nine minutes. The front of a card
 teaches one thing. The back asks for it straight away, with a question from the bank or with a sort,
 where you put a few things in the right pile. Three more questions close the run, without cards.
 
