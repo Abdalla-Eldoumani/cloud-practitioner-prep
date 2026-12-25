@@ -8,7 +8,6 @@ export const domain3OtherServices: Question[] = [
     domain: 3,
     type: "single",
     topic: "Developer tools",
-    difficulty: "easy",
     stem: "A team wants its code compiled and its unit tests run automatically on AWS, and it does not want to look after any machines for that job. Which service does this?",
     options: [
       { id: "a", text: "AWS X-Ray" },
@@ -24,14 +23,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["CodeBuild"],
   },
   {
     id: "d3-oth-02",
     domain: 3,
     type: "single",
     topic: "Developer tools",
-    difficulty: "medium",
     stem: "Each time developers change their code, a company wants the same stages to run in order: fetch the code, test it, wait for a manager to approve, and put it into production. Which service is made for this?",
     options: [
       { id: "a", text: "AWS CodePipeline" },
@@ -47,14 +44,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["CodePipeline"],
   },
   {
     id: "d3-oth-03",
     domain: 3,
     type: "multi",
     topic: "Developer tools",
-    difficulty: "hard",
     stem: "Which TWO pairings of a developer tool and its job are correct? (Choose two.)",
     options: [
       { id: "a", text: "AWS CodePipeline: store application logs" },
@@ -71,14 +66,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["CodeBuild", "X-Ray"],
   },
   {
     id: "d3-oth-04",
     domain: 3,
     type: "single",
     topic: "Business applications",
-    difficulty: "easy",
     stem: "An online shop wants to open a customer service phone line. Its staff will answer from home, and each caller should reach someone with the right skills. The shop does not want to buy phone equipment. Which service fits?",
     options: [
       { id: "a", text: "Amazon WorkSpaces" },
@@ -94,14 +87,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Amazon Connect"],
   },
   {
     id: "d3-oth-05",
     domain: 3,
     type: "single",
     topic: "Business applications",
-    difficulty: "medium",
     stem: "After every purchase, a shop needs to send the buyer an order confirmation from its own domain, with its logo and layout. Which service fits best?",
     options: [
       { id: "a", text: "Amazon SNS" },
@@ -117,14 +108,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["SES"],
   },
   {
     id: "d3-oth-06",
     domain: 3,
     type: "single",
     topic: "Business applications",
-    difficulty: "medium",
     stem: "An operations team wants a text message to reach its on-call engineers as soon as a CloudWatch alarm goes off. Which service delivers it?",
     options: [
       { id: "a", text: "Amazon SNS" },
@@ -140,14 +129,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["SNS"],
   },
   {
     id: "d3-oth-07",
     domain: 3,
     type: "single",
     topic: "End-user computing",
-    difficulty: "easy",
     stem: "A company is taking on 200 temporary staff for three months. Each of them needs a full Windows desktop, set up by the company, that they can reach from their own laptop. Which service provides this?",
     options: [
       { id: "a", text: "Amazon AppStream 2.0" },
@@ -163,14 +150,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
     },
     lastVerified: "2026-12-22",
-    services: ["WorkSpaces"],
   },
   {
     id: "d3-oth-08",
     domain: 3,
     type: "single",
     topic: "End-user computing",
-    difficulty: "medium",
     stem: "An engineering school wants students to use one demanding design program from a web browser. Nothing should be installed on their laptops, and they do not need anything else from the machine it runs on. Which service fits?",
     options: [
       { id: "a", text: "Amazon WorkSpaces" },
@@ -186,14 +171,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
     },
     lastVerified: "2026-12-22",
-    services: ["AppStream 2.0"],
   },
   {
     id: "d3-oth-09",
     domain: 3,
     type: "single",
     topic: "End-user computing",
-    difficulty: "hard",
     stem: "Contractors at a bank use their own computers and need only two internal websites. The bank wants nothing left behind on those computers and sees no reason to hand out desktops or programs. Which service is the closest fit?",
     options: [
       { id: "a", text: "AWS Client VPN" },
@@ -209,14 +192,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html",
     },
     lastVerified: "2026-12-22",
-    services: ["WorkSpaces Secure Browser"],
   },
   {
     id: "d3-oth-10",
     domain: 3,
     type: "single",
     topic: "Frontend web and mobile",
-    difficulty: "easy",
     stem: "A front-end developer has finished a web app in a Git repository. She wants it online, with user sign-in, and has no wish to set up servers. Which service is made for this?",
     options: [
       { id: "a", text: "AWS Amplify" },
@@ -232,14 +213,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Amplify"],
   },
   {
     id: "d3-oth-11",
     domain: 3,
     type: "single",
     topic: "IoT services",
-    difficulty: "easy",
     stem: "A delivery company is fitting 10,000 trucks with sensors that report location and temperature every minute. Which service lets the sensors connect to AWS securely and send in their readings?",
     options: [
       { id: "a", text: "AWS Direct Connect" },
@@ -255,14 +234,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
     },
     lastVerified: "2026-12-22",
-    services: ["IoT Core"],
   },
   {
     id: "d3-oth-12",
     domain: 3,
     type: "single",
     topic: "IoT services",
-    difficulty: "medium",
     stem: "What is AWS IoT Core used for?",
     options: [
       { id: "a", text: "Running AWS hardware inside a customer's own building" },
@@ -278,14 +255,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
     },
     lastVerified: "2026-12-22",
-    services: ["IoT Core"],
   },
   {
     id: "d3-oth-13",
     domain: 3,
     type: "multi",
     topic: "Match service to use case",
-    difficulty: "hard",
     stem: "A project team has listed what it needs. Which TWO pairings are correct? (Choose two.)",
     options: [
       { id: "a", text: "Email customers from our own domain: Amazon SQS" },
@@ -302,14 +277,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Amazon Connect", "AppStream 2.0"],
   },
   {
     id: "d3-oth-14",
     domain: 3,
     type: "single",
     topic: "Analytics services to use cases",
-    difficulty: "medium",
     stem: "An online store wants shoppers to find products by typing any words from the description. Its engineers want the same managed service to look through application logs in near real time. Which service fits?",
     options: [
       { id: "a", text: "Amazon Redshift" },
@@ -325,14 +298,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
     },
     lastVerified: "2026-12-22",
-    services: ["OpenSearch Service"],
   },
   {
     id: "d3-oth-15",
     domain: 3,
     type: "single",
     topic: "AWS Backup",
-    difficulty: "easy",
     stem: "A company keeps data in Amazon EBS, Amazon EFS, and Amazon DynamoDB. It wants to set, once, when copies of all three are taken and how long they are kept. Which service fits?",
     options: [
       { id: "a", text: "AWS Storage Gateway" },
@@ -348,14 +319,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
     },
     lastVerified: "2026-12-22",
-    services: ["AWS Backup"],
   },
   {
     id: "d3-oth-16",
     domain: 3,
     type: "single",
     topic: "AWS Backup",
-    difficulty: "medium",
     stem: "In AWS Backup, what does a backup plan set out?",
     options: [
       { id: "a", text: "When backups run and how long they are kept" },
@@ -371,14 +340,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html",
     },
     lastVerified: "2026-12-22",
-    services: ["AWS Backup"],
   },
   {
     id: "d3-oth-17",
     domain: 3,
     type: "single",
     topic: "AWS Elastic Disaster Recovery",
-    difficulty: "medium",
     stem: "A company runs its order system on servers in its own building. If the building loses power, it wants those servers running on AWS within minutes, with data that is almost up to date. Which service fits best?",
     options: [
       { id: "a", text: "AWS Backup" },
@@ -394,14 +361,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Elastic Disaster Recovery"],
   },
   {
     id: "d3-oth-18",
     domain: 3,
     type: "multi",
     topic: "AWS Backup",
-    difficulty: "hard",
     stem: "Which TWO statements about protecting data and servers on AWS are correct? (Choose two.)",
     options: [
       { id: "a", text: "AWS Backup needs a separate script for each AWS service" },
@@ -418,14 +383,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
     },
     lastVerified: "2026-12-22",
-    services: ["AWS Backup", "Elastic Disaster Recovery"],
   },
   {
     id: "d3-oth-19",
     domain: 3,
     type: "single",
     topic: "AWS Transit Gateway",
-    difficulty: "medium",
     stem: "A company has 30 VPCs and four offices, and all of them need to reach one another. It wants one central place to connect them, not a separate link for every pair. Which service provides this?",
     options: [
       { id: "a", text: "NAT gateway" },
@@ -441,14 +404,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Transit Gateway"],
   },
   {
     id: "d3-oth-20",
     domain: 3,
     type: "single",
     topic: "Database migration",
-    difficulty: "medium",
     stem: "A company is moving an Oracle database to Amazon Aurora PostgreSQL. What rewrites the table definitions so that they suit the new engine?",
     options: [
       { id: "a", text: "AWS Schema Conversion Tool" },
@@ -464,14 +425,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["SCT"],
   },
   {
     id: "d3-oth-21",
     domain: 3,
     type: "single",
     topic: "Database migration",
-    difficulty: "hard",
     stem: "A company is moving a MySQL database to Amazon RDS for MySQL and needs it to stay in use during the move. What does it need?",
     options: [
       { id: "a", text: "AWS SCT, then AWS DMS" },
@@ -487,14 +446,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["DMS"],
   },
   {
     id: "d3-oth-22",
     domain: 3,
     type: "single",
     topic: "Infrastructure as code",
-    difficulty: "medium",
     stem: "A team must set up the same environment in six Regions and rebuild it every quarter. Which way of working fits best?",
     options: [
       { id: "a", text: "Follow a written checklist in the console for each Region" },
@@ -510,14 +467,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
     lastVerified: "2026-12-22",
-    services: ["CloudFormation"],
   },
   {
     id: "d3-oth-23",
     domain: 3,
     type: "single",
     topic: "Ways to access AWS",
-    difficulty: "easy",
     stem: "An engineer wants to look at one S3 bucket and change a single setting, just this once. Which way of working makes the most sense?",
     options: [
       { id: "a", text: "A CloudFormation template" },
@@ -533,14 +488,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
     },
     lastVerified: "2026-12-22",
-    services: ["S3"],
   },
   {
     id: "d3-oth-24",
     domain: 3,
     type: "single",
     topic: "AWS Systems Manager",
-    difficulty: "medium",
     stem: "A company has 400 servers, some on AWS and some in its own building. It wants to install security patches on all of them from one place. Which service does this?",
     options: [
       { id: "a", text: "AWS Systems Manager" },
@@ -556,14 +509,12 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Systems Manager"],
   },
   {
     id: "d3-oth-25",
     domain: 3,
     type: "single",
     topic: "Service Quotas",
-    difficulty: "easy",
     stem: "A team cannot launch any more EC2 instances, because its account has reached a limit that AWS sets. Where can it see that limit and ask for a higher one?",
     options: [
       { id: "a", text: "AWS License Manager" },
@@ -579,6 +530,5 @@ export const domain3OtherServices: Question[] = [
       url: "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Service Quotas"],
   },
 ];
