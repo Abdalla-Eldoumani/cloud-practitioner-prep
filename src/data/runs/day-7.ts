@@ -126,7 +126,7 @@ export const DAY_7: Run[] = [
         },
       },
     ],
-    again: ["d2-gov-29", "d2-netsec-24", "d2-detect-06"],
+    again: ["d2-gov-29", "d2-netsec-24", "d2-match-01"],
     test: ["d3-integ-21", "d2-enc-24", "d2-iamadv-10", "d2-netsec-15", "d2-detect-07"],
   },
   {
@@ -276,6 +276,6 @@ export const DAY_7: Run[] = [
       },
     ],
     again: ["d3-net-29", "d3-db-01", "d3-integ-10"],
-    test: ["d3-aiml-06", "d4-costtools-23", "d3-storage-01", "d3-net-36", "d3-ec2-32"],
+    test: ["d3-aiml-06", "d4-costtools-23", "d3-storage-01", "d3-net-36", "d3-oth-26"],
   },
 ];
