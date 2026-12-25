@@ -114,7 +114,7 @@ export default function SetPlayer(props: Props) {
     const questions = session.steps.map((s) => bank.byId[s.ask!]);
     const answers = session.steps.map((s) => ({ questionId: s.ask!, selected: s.picked ?? [], flagged: false }));
     const seconds = Math.round((Date.now() - dealt.startedAt) / 1000);
-    recordAttempt(scoreAttempt(questions, answers, mode, seconds), domain ?? "all", []);
+    recordAttempt(scoreAttempt(questions, answers, mode, seconds), domain ?? "all");
     recordQuestionResults(
       session.steps.map((s, i) => ({
         questionId: s.ask!,
@@ -276,6 +276,7 @@ export default function SetPlayer(props: Props) {
                     key={question.id}
                     ref={reason}
                     question={question}
+                    picked={step.picked}
                     onGuess={right && mode !== "review" ? () => askAgain(question.id) : undefined}
                   >
                     {mode === "review" && (
