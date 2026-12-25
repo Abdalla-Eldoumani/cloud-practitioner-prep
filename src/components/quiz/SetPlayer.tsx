@@ -46,9 +46,10 @@ function deal({ mode, domain, count }: Props, bank: LoadedBank): Dealt | null {
 
   if (mode === "review") {
     const schedule = progress.reviewSchedule ?? {};
-    const all = [...new Set([...progress.flaggedQuestions, ...progress.incorrectQuestions])].filter(
-      (id) => bank.byId[id],
-    );
+    const listed = [...new Set([...progress.flaggedQuestions, ...progress.incorrectQuestions])];
+    // A question that has left the bank can't be answered, so it would wait here forever.
+    listed.filter((id) => !bank.byId[id]).forEach(clearMissed);
+    const all = listed.filter((id) => bank.byId[id]);
     const due = window.location.hash === "#warm-up" ? dueToday(all, schedule) : all;
     const ordered = orderReviewQueue(due, schedule);
     return made(ordered.slice(0, count), undefined, Math.max(0, ordered.length - count));
