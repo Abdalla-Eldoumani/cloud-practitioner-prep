@@ -44,11 +44,8 @@ export function markLessonComplete(slug: string, done = true): void {
 export function recordAttempt(
   result: AttemptResult,
   domain: Domain | "all",
-  missedQuestionIds: string[],
 ): void {
   const cur = loadProgress();
-  const missed = new Set(cur.incorrectQuestions);
-  for (const id of missedQuestionIds) missed.add(id);
   const attempt = {
     id: `${result.mode}-${result.finishedAt}`,
     mode: result.mode,
@@ -58,11 +55,7 @@ export function recordAttempt(
     finishedAt: result.finishedAt,
     durationSeconds: result.durationSeconds,
   };
-  commit({
-    ...cur,
-    incorrectQuestions: [...missed],
-    attempts: [attempt, ...cur.attempts].slice(0, 100),
-  });
+  commit({ ...cur, attempts: [attempt, ...cur.attempts].slice(0, 100) });
 }
 
 export interface QuestionResult {
