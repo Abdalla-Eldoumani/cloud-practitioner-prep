@@ -245,9 +245,9 @@ export const domain3: Question[] = [
     domain: 3,
     type: "multi",
     topic: "Cloud deployment models",
-    stem: "A hospital is choosing between deployment models. Which TWO statements about the on-premises (private cloud) model, in AWS terms, are correct? (Choose two.)",
+    stem: "A hospital is choosing between deployment models. Which TWO statements about the on-premises model, in AWS terms, are correct? (Choose two.)",
     options: [
-      { id: "a", text: "It runs resources on premises with virtualization tools." },
+      { id: "a", text: "AWS also calls it private cloud." },
       { id: "b", text: "It can provide dedicated resources but lacks many cloud benefits." },
       { id: "c", text: "It runs each part of the application in the AWS Cloud." },
       { id: "d", text: "It connects cloud resources with resources that are not in the cloud." },
@@ -260,6 +260,6 @@ export const domain3: Question[] = [
       label: "Types of cloud computing: deployment models",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
 ];
