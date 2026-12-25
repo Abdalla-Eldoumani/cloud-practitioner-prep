@@ -5,6 +5,7 @@
 //   lastVerified     a question without the date it was checked against AWS
 //   lesson-updated   a lesson without a date
 //   duplicate-stem   two questions in the same words
+//   repeat           two questions with the same answer and much the same words
 //   option-letter    an explanation that names an option by letter or position
 //   domain-tag       a domain that does not exist, or not the one in the file's name
 //   wrong-options    an explanation that says nothing about one of the wrong options
@@ -34,6 +35,37 @@ import type { Domain, Question } from "../src/lib/types";
 const VALID_DOMAINS: ReadonlySet<number> = new Set([1, 2, 3, 4]);
 const LESSONS_GLOB = resolveGlob("../src/content/lessons/*.mdx");
 const QUESTION_FILES_GLOB = resolveGlob("../src/data/questions/domain-*.ts");
+
+const COMMON = new Set(
+  "a an the and or for with are is be to of in on at by it its that this which what who how when where does do has have can will would should their they them your you one two choose from as not than then into each any all no so if aws amazon service services use uses using used team company option statement correct following want wants need needs".split(
+    " ",
+  ),
+);
+
+function stemWords(stem: string): Set<string> {
+  const words = stem.toLowerCase().match(/[a-z0-9]{2,}/g) ?? [];
+  return new Set(words.filter((w) => !COMMON.has(w)).map((w) => w.replace(/(?:ing|ed|es|s|ions?|ly)$/, "")));
+}
+
+function rightAnswer(q: Question): string {
+  return q.options
+    .filter((o) => q.correct.includes(o.id))
+    .map((o) => o.text.toLowerCase().replace(/\s*\([^)]*\)|\.$/g, ""))
+    .sort()
+    .join("|");
+}
+
+// Pairs that ask the same thing: one right answer, and a quarter of the words shared.
+function repeats(questions: readonly Question[]): [string, string][] {
+  const read = questions.map((q) => ({ id: q.id, answer: rightAnswer(q), words: stemWords(q.stem) }));
+  return read.flatMap((a, i) =>
+    read.slice(i + 1).flatMap((b): [string, string][] => {
+      if (a.answer !== b.answer) return [];
+      const both = a.words.intersection(b.words).size;
+      return both / (a.words.size + b.words.size - both) >= 0.25 ? [[a.id, b.id]] : [];
+    }),
+  );
+}
 
 function normalizeStem(stem: string): string {
   return stem.trim().toLowerCase().replace(/\s+/g, " ");
@@ -70,6 +102,10 @@ async function main(): Promise<void> {
     if (have < floor) {
       report.fail("floor", `domain ${d}: ${have} questions, below floor ${floor}`);
     }
+  }
+
+  for (const [a, b] of repeats(questions)) {
+    report.fail("repeat", `${a} and ${b} ask the same thing`);
   }
 
   const fileDomain = await fileDomainById();
