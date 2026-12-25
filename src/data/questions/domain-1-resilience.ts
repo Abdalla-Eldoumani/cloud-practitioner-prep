@@ -109,27 +109,6 @@ export const domain1Resilience: Question[] = [
     lastVerified: "2026-12-22",
   },
   {
-    id: "d1-resil-09",
-    domain: 1,
-    type: "single",
-    topic: "Designing for failure",
-    stem: "AWS advises replacing one large resource with multiple smaller resources and spreading requests across them. Which reliability design principle is this, and what is the benefit?",
-    options: [
-      { id: "a", text: "Scale horizontally to increase aggregate availability, avoiding a shared point of failure." },
-      { id: "b", text: "Automatically recover from failure, which repairs failures by running automation on alerts." },
-      { id: "c", text: "Stop guessing capacity, which is about right-sizing rather than splitting resources." },
-      { id: "d", text: "Manage change through automation, which is about deployment process rather than resource count." },
-    ],
-    correct: ["a"],
-    explanation:
-      "Scale horizontally to increase aggregate workload availability means replacing one large resource with multiple small ones and distributing requests so they do not share a common point of failure. Automatically recover from failure is about running automation when monitoring detects a problem, while stop guessing capacity and manage change through automation are separate principles addressing right-sizing and deployment.",
-    reference: {
-      label: "Reliability pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
-    },
-    lastVerified: "2026-12-22",
-  },
-  {
     id: "d1-resil-10",
     domain: 1,
     type: "multi",
