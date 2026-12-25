@@ -633,28 +633,6 @@ export const domain3Networking: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d3-net-30",
-    domain: 3,
-    type: "multi",
-    topic: "Amazon CloudFront",
-    stem: "Which TWO statements describe how Amazon CloudFront serves a user request? (Choose two.)",
-    options: [
-      { id: "a", text: "It delivers content from the edge location when a copy is cached there." },
-      { id: "b", text: "It gets content from the origin when no copy is cached." },
-      { id: "c", text: "It fetches a fresh copy from the origin for each request." },
-      { id: "d", text: "It sends each request to Route 53 before responding." },
-      { id: "e", text: "It carries each request to the origin over Direct Connect." },
-    ],
-    correct: ["a", "b"],
-    explanation:
-      "CloudFront answers from the edge location when it has a copy there, and gets the content from your origin when it does not. CloudFront does not refetch cached files on every request, and Route 53 and Direct Connect are unrelated to serving a CloudFront request.",
-    reference: {
-      label: "What is Amazon CloudFront?",
-      url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d3-net-31",
     domain: 3,
     type: "single",
