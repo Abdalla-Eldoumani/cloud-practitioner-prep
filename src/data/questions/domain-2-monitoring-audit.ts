@@ -42,7 +42,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "Using Amazon CloudWatch alarms",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-19",
@@ -64,7 +64,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What is Amazon CloudWatch? Collect, store, and query logs",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-20",
@@ -106,7 +106,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-22",
@@ -127,7 +127,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "CloudTrail record contents for management, data, and network activity events",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-23",
@@ -148,7 +148,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What is Amazon CloudWatch?",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-24",
@@ -170,7 +170,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-25",
@@ -192,7 +192,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What Is AWS CloudTrail? Event history",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-32",
@@ -218,7 +218,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-integ-35",
@@ -240,6 +240,6 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What is Amazon CloudWatch?",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
 ];
