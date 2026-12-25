@@ -65,4 +65,26 @@ export const domain2: Question[] = [
     },
     lastVerified: "2026-07-29",
   },
+  {
+    id: "d2-match-01",
+    domain: 2,
+    type: "multi",
+    topic: "Choosing the right service",
+    stem: "A shop is building an app and lists what it needs. Which TWO needs are next to the right service? (Choose two.)",
+    options: [
+      { id: "a", text: "Let shoppers sign in with a Google account: Amazon Cognito" },
+      { id: "b", text: "An HTTPS certificate for the website: AWS Certificate Manager" },
+      { id: "c", text: "A database password that changes every month: AWS KMS" },
+      { id: "d", text: "The audit reports on AWS's own controls: Amazon Inspector" },
+      { id: "e", text: "A warning when somebody uses a stolen access key: AWS Trusted Advisor" },
+    ],
+    correct: ["a", "b"],
+    explanation:
+      "Cognito signs people in to your app, with a password of their own or through a provider such as Google. Certificate Manager issues and renews the certificates behind HTTPS. A password that has to change belongs in Secrets Manager, because KMS keeps encryption keys. AWS's audit reports are in Artifact, while Inspector looks for known holes in your software. GuardDuty notices a stolen access key, and Trusted Advisor gives advice on your account.",
+    reference: {
+      label: "Security, identity, and compliance services",
+      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+    },
+    lastVerified: "2026-12-25",
+  },
 ];
