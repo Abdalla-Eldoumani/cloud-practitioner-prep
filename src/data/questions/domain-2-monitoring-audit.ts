@@ -49,7 +49,7 @@ export const domain2MonitoringAudit: Question[] = [
     domain: 2,
     type: "multi",
     topic: "Amazon CloudWatch",
-    stem: "A team wants to centralize, store, and search log data from AWS services and from their own application running on Amazon EC2. Which TWO statements about Amazon CloudWatch Logs are correct? (Choose two.)",
+    stem: "A team is about to send its logs to Amazon CloudWatch Logs. Which TWO statements about the service are correct? (Choose two.)",
     options: [
       { id: "a", text: "It stores logs from AWS services and from your own applications." },
       { id: "b", text: "It arranges logs in log groups and log streams that you can search." },
@@ -64,7 +64,7 @@ export const domain2MonitoringAudit: Question[] = [
       label: "What is Amazon CloudWatch? Collect, store, and query logs",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-25",
   },
   {
     id: "d3-integ-20",
