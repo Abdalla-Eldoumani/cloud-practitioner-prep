@@ -8,7 +8,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Definition of cloud computing",
-    difficulty: "easy",
     stem: "A new engineer asks for a one-sentence definition of cloud computing as AWS describes it. Which statement fits best?",
     options: [
       { id: "a", text: "The on-demand delivery of IT resources over the internet with pay-as-you-go pricing." },
@@ -30,7 +29,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Definition of cloud computing",
-    difficulty: "easy",
     stem: "A team wants to start servers without buying hardware in advance, and to be billed only for what it consumes. Which characteristic of cloud computing makes this possible?",
     options: [
       { id: "a", text: "On-demand access to resources that you pay for as you use them." },
@@ -52,7 +50,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Definition of cloud computing",
-    difficulty: "medium",
     stem: "Which phrase in the AWS definition of cloud computing describes HOW customers reach the IT resources?",
     options: [
       { id: "a", text: "Over the internet" },
@@ -74,7 +71,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Definition of cloud computing",
-    difficulty: "medium",
     stem: "Under AWS pay-as-you-go pricing, a company runs a large batch job for three hours and then shuts the resources down. Which TWO statements about how it is billed are correct? (Choose two.)",
     options: [
       { id: "a", text: "It pays only for the compute it consumed while the resources were running." },
@@ -97,7 +93,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Definition of cloud computing",
-    difficulty: "medium",
     stem: "Which TWO ideas are part of the AWS definition of cloud computing? (Choose two.)",
     options: [
       { id: "a", text: "On-demand delivery of IT resources" },
@@ -120,7 +115,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Client-server model",
-    difficulty: "easy",
     stem: "In the client-server model, a user's web browser asks for a page and a remote machine sends the page back. What role does the remote machine play?",
     options: [
       { id: "a", text: "The server, because it answers the request" },
@@ -142,7 +136,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Client-server model",
-    difficulty: "medium",
     stem: "On AWS, what is an Amazon EC2 instance, in the terms AWS uses?",
     options: [
       { id: "a", text: "A virtual server in the AWS Cloud." },
@@ -158,14 +151,12 @@ export const domain1Concepts: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-concepts-16",
     domain: 1,
     type: "single",
     topic: "Client-server model",
-    difficulty: "medium",
     stem: "A mobile app sends an HTTPS request to an application running on an EC2 instance, which processes it and returns data. Which side of the client-server model is the mobile app?",
     options: [
       { id: "a", text: "The client, which initiates the request." },
@@ -181,14 +172,12 @@ export const domain1Concepts: Question[] = [
       url: "https://aws.amazon.com/what-is/api/",
     },
     lastVerified: "2026-07-29",
-    services: ["EC2"],
   },
   {
     id: "d1-concepts-17",
     domain: 1,
     type: "multi",
     topic: "Client-server model",
-    difficulty: "hard",
     stem: "A developer interacts with AWS by submitting requests over HTTP or HTTPS, for example through the AWS SDKs or the Query API, and AWS returns a response. Which TWO statements correctly describe this interaction? (Choose two.)",
     options: [
       { id: "a", text: "It follows the client-server model." },
@@ -211,7 +200,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "easy",
     stem: "Which advantage of cloud computing describes paying only when you consume resources instead of investing heavily in data centers and servers before you know how you will use them?",
     options: [
       { id: "a", text: "Trade fixed expense for variable expense" },
@@ -233,7 +221,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "medium",
     stem: "A company used to over-buy servers to handle a yearly traffic peak, leaving them idle the rest of the year. Which cloud advantage directly addresses that waste?",
     options: [
       { id: "a", text: "Stop guessing capacity, because you can scale up and down as required." },
@@ -255,7 +242,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "medium",
     stem: "Which cloud advantage reflects the idea that aggregating usage from hundreds of thousands of customers lets a provider reach a lower variable cost than any single customer could on its own?",
     options: [
       { id: "a", text: "Benefit from massive economies of scale" },
@@ -277,7 +263,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "medium",
     stem: "An IT team spends most of its time racking, stacking, and powering servers instead of building features. Which cloud advantage promises to free them from that work?",
     options: [
       { id: "a", text: "Stop spending money running and maintaining data centers" },
@@ -299,7 +284,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "medium",
     stem: "A retailer wants to serve customers in Europe and Asia with lower latency and plans to launch in several Regions quickly. Which cloud advantage names this benefit?",
     options: [
       { id: "a", text: "Go global in minutes" },
@@ -321,7 +305,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "medium",
     stem: "Which cloud advantage captures the idea that new IT resources are only a click away, reducing the time to provide them to developers from weeks to minutes?",
     options: [
       { id: "a", text: "Increase speed and agility" },
@@ -343,7 +326,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "hard",
     stem: "AWS lists six advantages of cloud computing. Which TWO of the following are among them, as AWS names them? (Choose two.)",
     options: [
       { id: "a", text: "Stop guessing capacity" },
@@ -366,7 +348,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "easy",
     stem: "A finance lead asks how moving to the cloud changes the shape of IT spending compared with running an on-premises data center. Which statement matches AWS guidance?",
     options: [
       { id: "a", text: "It replaces upfront capital expenses with low variable costs." },
@@ -388,7 +369,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "medium",
     stem: "In a traditional on-premises model, a business must plan for and procure servers weeks or months in advance. Which TWO things does AWS say the cloud lets businesses do instead? (Choose two.)",
     options: [
       { id: "a", text: "Instantly spin up hundreds or thousands of servers in minutes." },
@@ -411,7 +391,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "hard",
     stem: "A team runs development servers that sit idle every night and weekend. AWS notes a cost advantage of cloud resources that on-premises servers do not share. Which statement reflects it?",
     options: [
       { id: "a", text: "You are not billed for instance usage while it is stopped." },
@@ -427,14 +406,12 @@ export const domain1Concepts: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-concepts-28",
     domain: 1,
     type: "multi",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "hard",
     stem: "A company compares running its own data center with moving to AWS. Which TWO statements correctly describe a tradeoff in favor of the cloud, as AWS frames it? (Choose two.)",
     options: [
       { id: "a", text: "The cloud lets you trade fixed expenses for variable expenses." },
@@ -457,7 +434,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Definition of cloud computing",
-    difficulty: "hard",
     stem: "An auditor asks who owns and maintains the network-connected hardware behind AWS application services. According to AWS, who is responsible for that hardware?",
     options: [
       { id: "a", text: "AWS owns it and keeps it running for its customers." },
@@ -479,7 +455,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Definition of cloud computing",
-    difficulty: "medium",
     stem: "A manager claims that cloud computing means buying and installing servers faster in your own building. Which TWO facts about cloud computing, as AWS describes it, show why that claim is inaccurate? (Choose two.)",
     options: [
       { id: "a", text: "Cloud computing delivers IT resources over the internet from a provider's platform." },
@@ -502,7 +477,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Client-server model",
-    difficulty: "medium",
     stem: "A team launches EC2 instances to run an application that many people will open in their browsers. In the client-server model, which part do the instances play?",
     options: [
       { id: "a", text: "The server" },
@@ -518,14 +492,12 @@ export const domain1Concepts: Question[] = [
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["EC2"],
   },
   {
     id: "d1-concepts-33",
     domain: 1,
     type: "single",
     topic: "Cloud vs on-premises tradeoffs",
-    difficulty: "easy",
     stem: "Compared with a traditional data center where you must invest in hardware before you know your needs, what does pay-as-you-go cloud pricing let a company do?",
     options: [
       { id: "a", text: "Pay only when it consumes computing resources, and only for how much it consumes." },
@@ -547,7 +519,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Global reach",
-    difficulty: "medium",
     stem: "AWS lists going global in minutes among the six advantages of cloud computing. According to AWS, what does deploying an application in multiple Regions around the world give a customer?",
     options: [
       { id: "a", text: "Lower latency for its customers at minimal cost" },
@@ -574,7 +545,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Benefits of the AWS Cloud",
-    difficulty: "hard",
     stem: "A team is writing an internal note on why the company moved to AWS. Which TWO statements match how AWS describes the cloud benefits of agility and elasticity? (Choose two.)",
     options: [
       { id: "a", text: "Agility: the team can deploy services in minutes and get from idea to implementation faster." },
@@ -602,7 +572,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Fault tolerance",
-    difficulty: "medium",
     stem: "An operations lead asks why AWS recommends running the same application in more than one Availability Zone inside a Region. Which statement gives the reason AWS states?",
     options: [
       { id: "a", text: "Zones are isolated locations, so spreading instances protects against one location failing." },
@@ -629,7 +598,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Client-server model",
-    difficulty: "easy",
     stem: "A caller sends a request to AWS through the console, the AWS CLI, or the API. What does AWS do with that request before the requested action is carried out?",
     options: [
       { id: "a", text: "It authenticates the caller, then authorizes the request by policy." },
@@ -656,7 +624,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity",
-    difficulty: "hard",
     stem: "A team turns on automatic scaling so capacity grows during traffic spikes and shrinks afterward. A colleague concludes that the workload is therefore highly available too. Which statement corrects that conclusion?",
     options: [
       { id: "a", text: "Elasticity matches capacity to demand but does not add redundancy across zones." },
@@ -683,7 +650,6 @@ export const domain1Concepts: Question[] = [
     domain: 1,
     type: "single",
     topic: "Undifferentiated heavy lifting",
-    difficulty: "medium",
     stem: "AWS says that moving to the cloud takes undifferentiated heavy lifting off your hands. Which work does that phrase mean?",
     options: [
       { id: "a", text: "Racking servers and keeping them powered." },
