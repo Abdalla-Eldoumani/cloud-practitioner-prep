@@ -228,6 +228,7 @@ export default function RunPlayer({ run, bank, clues, week, minutes, lesson }: P
                           key={question.id}
                           ref={reason}
                           question={question}
+                          picked={step.picked}
                           onGuess={right && !step.repeat ? () => askAgain(question.id) : undefined}
                         />
                       </div>
