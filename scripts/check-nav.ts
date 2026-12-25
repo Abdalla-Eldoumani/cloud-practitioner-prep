@@ -21,6 +21,7 @@ import { readFileSync } from "node:fs";
 import {
   AWS_HOSTS,
   HISTORICAL_MARKERS,
+  Reporter,
   parseUrl,
   resolveGlob,
 } from "./content-lib";
@@ -46,38 +47,6 @@ const EXAM_FACT_LITERALS = new Set<number>([
   EXAM.passingScaledScore,
   Math.round(EXAM.timeLimitSeconds / 60),
 ]);
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log(
-        "\nPASS: every command/lesson/service target resolves to a real route, the index covers every lesson and service exactly, every exam-day citation is allowlisted and non-historical, and the exam-day page sources its fact numbers from EXAM.",
-      );
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: navigation contract violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(
-      `\n${total} violation(s) across ${this.failures.size} rule(s).`,
-    );
-  }
-}
 
 // The address a page file serves. A file with a [parameter] in its name serves everything
 // under its folder.
@@ -131,7 +100,7 @@ async function loadLessons(): Promise<ShapedLesson[]> {
 }
 
 async function main(): Promise<void> {
-  const report = new Reporter();
+  const report = new Reporter("links between pages");
 
   // ---- the pages that exist ----
   const pageFiles = await globby(PAGES_GLOB);
@@ -297,8 +266,7 @@ async function main(): Promise<void> {
   console.log(
     `nav check: ${routeCount} routes, ${expectedLessonSlugs.size} lessons, ${ALL_SERVICES.length} services, ${EXAM_DAY_CITATIONS.length} citations.`,
   );
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
