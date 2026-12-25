@@ -7,7 +7,6 @@ export const domain2MonitoringAudit: Question[] = [
     domain: 2,
     type: "single",
     topic: "Amazon CloudWatch",
-    difficulty: "easy",
     stem: "An operations team wants to collect metrics such as CPU utilization, set alarms that trigger when a threshold is crossed, and view it all on dashboards in near real time. Which AWS service provides this monitoring?",
     options: [
       { id: "a", text: "Amazon CloudWatch" },
@@ -23,14 +22,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudWatch"],
   },
   {
     id: "d3-integ-18",
     domain: 2,
     type: "single",
     topic: "Amazon CloudWatch",
-    difficulty: "medium",
     stem: "A CloudWatch alarm watches a metric. What can happen when the metric stays above its threshold?",
     options: [
       { id: "a", text: "It sends a notification or triggers Auto Scaling." },
@@ -46,14 +43,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudWatch", "SNS"],
   },
   {
     id: "d3-integ-19",
     domain: 2,
     type: "multi",
     topic: "Amazon CloudWatch",
-    difficulty: "medium",
     stem: "A team wants to centralize, store, and search log data from AWS services and from their own application running on Amazon EC2. Which TWO statements about Amazon CloudWatch Logs are correct? (Choose two.)",
     options: [
       { id: "a", text: "It stores logs from AWS services and from your own applications." },
@@ -70,14 +65,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudWatch"],
   },
   {
     id: "d3-integ-20",
     domain: 2,
     type: "single",
     topic: "AWS CloudTrail",
-    difficulty: "easy",
     stem: "A security team needs a record of every action taken in the account, including who made each API call, what action was taken, and when it happened, for governance and audit. Which AWS service provides this?",
     options: [
       { id: "a", text: "AWS CloudTrail" },
@@ -93,14 +86,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudTrail"],
   },
   {
     id: "d3-integ-21",
     domain: 2,
     type: "single",
     topic: "CloudWatch vs CloudTrail",
-    difficulty: "medium",
     stem: "Which statement best distinguishes Amazon CloudWatch from AWS CloudTrail?",
     options: [
       { id: "a", text: "CloudWatch monitors performance and health; CloudTrail records API activity for audit." },
@@ -116,14 +107,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudWatch", "CloudTrail"],
   },
   {
     id: "d3-integ-22",
     domain: 2,
     type: "single",
     topic: "CloudWatch vs CloudTrail",
-    difficulty: "hard",
     stem: "An auditor asks, \"Which IAM user terminated this EC2 instance last Tuesday, and from what source IP address?\" Which AWS service answers that question?",
     options: [
       { id: "a", text: "AWS CloudTrail, because it records API calls and who made them." },
@@ -139,14 +128,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudTrail"],
   },
   {
     id: "d3-integ-23",
     domain: 2,
     type: "single",
     topic: "CloudWatch vs CloudTrail",
-    difficulty: "hard",
     stem: "A team wants to be paged when average CPU utilization on a fleet of EC2 instances stays above 80 percent for ten minutes. Which AWS service should they use to detect the condition and trigger the alert?",
     options: [
       { id: "a", text: "Amazon CloudWatch, using a metric alarm that notifies an SNS topic." },
@@ -162,14 +149,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudWatch", "SNS"],
   },
   {
     id: "d3-integ-24",
     domain: 2,
     type: "multi",
     topic: "CloudWatch vs CloudTrail",
-    difficulty: "hard",
     stem: "A company is sorting tasks between Amazon CloudWatch and AWS CloudTrail. Which TWO are correct? (Choose two.)",
     options: [
       { id: "a", text: "Use Amazon CloudWatch to graph metrics and alarm on resource performance and operational health." },
@@ -186,14 +171,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudWatch", "CloudTrail"],
   },
   {
     id: "d3-integ-25",
     domain: 2,
     type: "multi",
     topic: "AWS CloudTrail",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS CloudTrail Event history are accurate for a new AWS account? (Choose two.)",
     options: [
       { id: "a", text: "It is on from the start without any setup." },
@@ -210,14 +193,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudTrail"],
   },
   {
     id: "d3-integ-32",
     domain: 2,
     type: "single",
     topic: "Choosing a monitoring service",
-    difficulty: "medium",
     stem: "A compliance review needs the answer to \"what changed in our account and who changed it\" over the last month, while a separate operations review needs CPU and latency graphs with alarms. Which pairing of services is correct?",
     options: [
       { id: "a", text: "AWS CloudTrail for the account-activity audit, and Amazon CloudWatch for the metrics and alarms." },
@@ -238,14 +219,12 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudTrail", "CloudWatch"],
   },
   {
     id: "d3-integ-35",
     domain: 2,
     type: "multi",
     topic: "Amazon CloudWatch",
-    difficulty: "medium",
     stem: "Which TWO of the following are capabilities of Amazon CloudWatch? (Choose two.)",
     options: [
       { id: "a", text: "Collecting and tracking metrics from AWS resources and applications." },
@@ -262,6 +241,5 @@ export const domain2MonitoringAudit: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
     lastVerified: "2026-10-03",
-    services: ["CloudWatch"],
   },
 ];
