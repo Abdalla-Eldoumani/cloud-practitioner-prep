@@ -112,27 +112,6 @@ export const domain1Elasticity: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d1-elast-08",
-    domain: 1,
-    type: "single",
-    topic: "Stop guessing capacity",
-    stem: "An on-premises team keeps either buying too many servers that sit idle or running out of capacity during busy periods. Which cloud advantage directly removes this guesswork by letting them scale up and down with only a few minutes notice?",
-    options: [
-      { id: "a", text: "Stop guessing capacity" },
-      { id: "b", text: "Trade variable expense for fixed expense" },
-      { id: "c", text: "Stop spending money running and maintaining data centers" },
-      { id: "d", text: "Benefit from massive economies of scale" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Stop guessing capacity means you use as much or as little as you need and scale within minutes, so you have neither idle resources nor too few. Trading variable expense for fixed expense reverses the actual cost shift, stop spending money running and maintaining data centers is about leaving the racking and powering of servers to AWS, and massive economies of scale is about lower pay-as-you-go prices; neither of those two addresses capacity guesswork.",
-    reference: {
-      label: "Six advantages of cloud computing: stop guessing capacity",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
-  },
-  {
     id: "d1-elast-09",
     domain: 1,
     type: "multi",
@@ -369,27 +348,6 @@ export const domain1Elasticity: Question[] = [
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html",
     },
     lastVerified: "2026-12-22",
-  },
-  {
-    id: "d1-elast-28",
-    domain: 1,
-    type: "single",
-    topic: "Global reach",
-    stem: "A company wants to deploy its application closer to customers in several parts of the world to lower latency, doing so quickly and at minimal cost. Which cloud advantage describes this?",
-    options: [
-      { id: "a", text: "Go global in minutes" },
-      { id: "b", text: "Increase speed and agility" },
-      { id: "c", text: "Benefit from massive economies of scale" },
-      { id: "d", text: "Trade variable expense for fixed expense" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Go global in minutes means you can deploy an application in multiple Regions around the world with a few clicks, providing lower latency and a better experience at minimal cost. Increase speed and agility is about making new resources available in minutes rather than weeks, massive economies of scale is about lower pay-as-you-go prices, and trading variable expense for fixed expense reverses the real cost advantage; none of them is about deploying closer to customers.",
-    reference: {
-      label: "Six advantages of cloud computing: go global in minutes",
-      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-    },
-    lastVerified: "2026-07-29",
   },
   {
     id: "d1-elast-29",
