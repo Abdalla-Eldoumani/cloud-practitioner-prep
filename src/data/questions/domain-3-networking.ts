@@ -6,7 +6,6 @@ export const domain3Networking: Question[] = [
     domain: 3,
     type: "single",
     topic: "Amazon VPC fundamentals",
-    difficulty: "easy",
     stem: "A company wants to run its AWS resources inside a network that it defines and controls, isolated from other customers, resembling a network in its own data center. Which service provides this?",
     options: [
       { id: "a", text: "Amazon VPC" },
@@ -22,14 +21,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-02",
     domain: 3,
     type: "single",
     topic: "Amazon VPC fundamentals",
-    difficulty: "easy",
     stem: "When you create a VPC, you specify a range of IP addresses for it using CIDR notation. Within which netmask range must the IPv4 CIDR block for a VPC fall?",
     options: [
       { id: "a", text: "Between a /16 netmask and a /28 netmask" },
@@ -50,14 +47,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-03",
     domain: 3,
     type: "single",
     topic: "Subnets",
-    difficulty: "easy",
     stem: "An architect is dividing a VPC into smaller address ranges so resources can be placed in specific Availability Zones. What is this range of IP addresses within a VPC called?",
     options: [
       { id: "a", text: "A subnet" },
@@ -73,14 +68,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-04",
     domain: 3,
     type: "single",
     topic: "Public and private subnets",
-    difficulty: "medium",
     stem: "Two subnets sit in the same VPC. One has a route in its route table sending internet-bound traffic to an internet gateway; the other does not. How does AWS classify these subnets?",
     options: [
       { id: "a", text: "The subnet with a route to the internet gateway is public; the one without is private." },
@@ -101,14 +94,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-05",
     domain: 3,
     type: "single",
     topic: "Route tables",
-    difficulty: "easy",
     stem: "Inside a VPC, which component holds the rules that determine where network traffic from a subnet or gateway is directed?",
     options: [
       { id: "a", text: "A route table" },
@@ -124,14 +115,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-06",
     domain: 3,
     type: "single",
     topic: "Internet gateway",
-    difficulty: "easy",
     stem: "A web server runs on an EC2 instance in a public subnet and needs to send and receive traffic to and from the internet. Which VPC component allows communication between the VPC and the internet?",
     options: [
       { id: "a", text: "An internet gateway" },
@@ -152,14 +141,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-07",
     domain: 3,
     type: "single",
     topic: "NAT gateway",
-    difficulty: "medium",
     stem: "Application servers in a private subnet must download operating system patches from the internet, but they must never be reachable by connections started from the internet. Which component meets both needs?",
     options: [
       { id: "a", text: "A NAT gateway" },
@@ -175,14 +162,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC"],
   },
   {
     id: "d3-net-08",
     domain: 3,
     type: "multi",
     topic: "NAT gateway",
-    difficulty: "hard",
     stem: "A team is reviewing how a public NAT gateway works in a VPC. Which TWO statements are correct? (Choose two.)",
     options: [
       { id: "a", text: "Connections must always be initiated from within the VPC; the NAT gateway does not accept connections started from outside." },
@@ -199,14 +184,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d3-net-09",
     domain: 3,
     type: "multi",
     topic: "Amazon VPC fundamentals",
-    difficulty: "medium",
     stem: "Which TWO statements about Amazon VPC are accurate? (Choose two.)",
     options: [
       { id: "a", text: "A VPC is a logically isolated virtual network." },
@@ -223,14 +206,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d3-net-10",
     domain: 3,
     type: "single",
     topic: "VPC CIDR blocks",
-    difficulty: "medium",
     stem: "While planning a VPC's address space, an engineer wants to follow the AWS recommendation for choosing the CIDR block. Which range should they pick from?",
     options: [
       { id: "a", text: "The private range 10.0.0.0/16" },
@@ -246,14 +227,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
     },
     lastVerified: "2026-10-03",
-    services: ["VPC"],
   },
   {
     id: "d3-net-11",
     domain: 3,
     type: "single",
     topic: "AWS Direct Connect",
-    difficulty: "medium",
     stem: "A financial firm transfers large data sets to AWS every night and is frustrated by the variable performance of its internet link. It wants a dedicated private connection from its data center to AWS that delivers a more consistent network experience. Which service fits?",
     options: [
       { id: "a", text: "AWS Direct Connect" },
@@ -269,14 +248,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Direct Connect"],
   },
   {
     id: "d3-net-12",
     domain: 3,
     type: "single",
     topic: "AWS Direct Connect",
-    difficulty: "hard",
     stem: "Which statement best describes how AWS Direct Connect carries traffic between a customer site and AWS?",
     options: [
       { id: "a", text: "It uses a dedicated physical connection that bypasses the public internet." },
@@ -292,14 +269,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Direct Connect"],
   },
   {
     id: "d3-net-13",
     domain: 3,
     type: "single",
     topic: "AWS Site-to-Site VPN",
-    difficulty: "medium",
     stem: "A startup needs to connect its office network to its VPC quickly and cheaply, and an encrypted tunnel over the existing internet connection is acceptable. Which AWS service is designed for this?",
     options: [
       { id: "a", text: "AWS Site-to-Site VPN" },
@@ -315,14 +290,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Site-to-Site VPN"],
   },
   {
     id: "d3-net-14",
     domain: 3,
     type: "multi",
     topic: "AWS Site-to-Site VPN",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS Site-to-Site VPN are correct? (Choose two.)",
     options: [
       { id: "a", text: "It supports IPsec connections between a customer network and a VPC." },
@@ -339,14 +312,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Site-to-Site VPN"],
   },
   {
     id: "d3-net-15",
     domain: 3,
     type: "single",
     topic: "AWS Client VPN",
-    difficulty: "medium",
     stem: "A company's employees work from home. Each of them needs a secure connection from their own laptop to private resources in the company's VPC. Which AWS service is built for this?",
     options: [
       { id: "a", text: "AWS Client VPN" },
@@ -362,14 +333,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Client VPN"],
   },
   {
     id: "d3-net-16",
     domain: 3,
     type: "single",
     topic: "Hybrid connectivity",
-    difficulty: "hard",
     stem: "A company already runs a Direct Connect link to AWS but its security policy requires that all on-premises-to-AWS traffic be encrypted in transit. Which approach lets it keep the dedicated link while adding encryption?",
     options: [
       { id: "a", text: "Run a Site-to-Site VPN over the link." },
@@ -385,14 +354,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
     lastVerified: "2026-10-03",
-    services: ["Direct Connect", "Site-to-Site VPN"],
   },
   {
     id: "d3-net-17",
     domain: 3,
     type: "multi",
     topic: "Hybrid connectivity",
-    difficulty: "hard",
     stem: "An architect is comparing AWS Direct Connect with AWS Site-to-Site VPN for connecting a data center to AWS. Which TWO statements correctly distinguish them? (Choose two.)",
     options: [
       { id: "a", text: "Direct Connect uses a dedicated private connection and bypasses the public internet." },
@@ -409,14 +376,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Direct Connect", "Site-to-Site VPN"],
   },
   {
     id: "d3-net-18",
     domain: 3,
     type: "single",
     topic: "AWS PrivateLink and VPC endpoints",
-    difficulty: "medium",
     stem: "An application in a private subnet must call an AWS service API, but the security team forbids any path to the public internet, so no internet gateway or NAT gateway is allowed. Which approach lets the application reach the service privately?",
     options: [
       { id: "a", text: "Create a VPC endpoint for the service." },
@@ -432,14 +397,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
     },
     lastVerified: "2026-10-03",
-    services: ["PrivateLink", "VPC"],
   },
   {
     id: "d3-net-19",
     domain: 3,
     type: "single",
     topic: "AWS PrivateLink and VPC endpoints",
-    difficulty: "hard",
     stem: "A team wants private access from its VPC to Amazon S3 and Amazon DynamoDB using a route in the route table, with no AWS PrivateLink charge. Which type of VPC endpoint should they use?",
     options: [
       { id: "a", text: "A gateway endpoint" },
@@ -455,14 +418,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
     lastVerified: "2026-07-29",
-    services: ["VPC", "S3", "DynamoDB"],
   },
   {
     id: "d3-net-20",
     domain: 3,
     type: "multi",
     topic: "AWS PrivateLink and VPC endpoints",
-    difficulty: "hard",
     stem: "Which TWO statements correctly describe an interface VPC endpoint? (Choose two.)",
     options: [
       { id: "a", text: "It uses an elastic network interface with a private IP address as the entry point for traffic to a supported service." },
@@ -479,14 +440,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
     lastVerified: "2026-07-29",
-    services: ["PrivateLink", "VPC"],
   },
   {
     id: "d3-net-21",
     domain: 3,
     type: "single",
     topic: "Amazon Route 53",
-    difficulty: "easy",
     stem: "A company needs a managed service to translate its domain name into the IP addresses of its AWS resources so browsers can reach the site. Which AWS service provides this Domain Name System function?",
     options: [
       { id: "a", text: "Amazon Route 53" },
@@ -502,14 +461,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-22",
     domain: 3,
     type: "multi",
     topic: "Amazon Route 53",
-    difficulty: "medium",
     stem: "Amazon Route 53 performs three main functions in any combination. Which THREE are they? (Choose three.)",
     options: [
       { id: "a", text: "Domain registration" },
@@ -526,14 +483,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-23",
     domain: 3,
     type: "single",
     topic: "Route 53 routing policies",
-    difficulty: "hard",
     stem: "An application runs in several AWS Regions, and the company wants Route 53 to send each user to the Region that gives them the best response time. Which routing policy should it choose?",
     options: [
       { id: "a", text: "Latency routing policy" },
@@ -549,14 +504,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-24",
     domain: 3,
     type: "single",
     topic: "Route 53 routing policies",
-    difficulty: "hard",
     stem: "A company runs a primary site and a standby site and wants Route 53 to send all traffic to the primary while it is healthy, then switch to the standby only if the primary fails. Which routing policy supports this active-passive pattern?",
     options: [
       { id: "a", text: "Failover routing policy" },
@@ -572,14 +525,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-25",
     domain: 3,
     type: "single",
     topic: "Route 53 routing policies",
-    difficulty: "medium",
     stem: "A team is rolling out a new version of a service and wants to send a small, controlled share of traffic to it while most traffic still goes to the current version. Which Route 53 routing policy lets them split traffic by proportions they specify?",
     options: [
       { id: "a", text: "Weighted routing policy" },
@@ -595,14 +546,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-26",
     domain: 3,
     type: "single",
     topic: "Route 53 routing policies",
-    difficulty: "medium",
     stem: "A streaming service must comply with licensing that depends on where viewers are located, so it needs to route users to different endpoints based on the geographic location of the user. Which routing policy fits?",
     options: [
       { id: "a", text: "Geolocation routing policy" },
@@ -618,14 +567,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-27",
     domain: 3,
     type: "multi",
     topic: "Amazon Route 53",
-    difficulty: "medium",
     stem: "A company wants Route 53 to monitor the health of its web servers. Which TWO things can Route 53 health checks do? (Choose two.)",
     options: [
       { id: "a", text: "Send automated requests to a resource to see if it responds." },
@@ -642,14 +589,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Route 53"],
   },
   {
     id: "d3-net-28",
     domain: 3,
     type: "single",
     topic: "Amazon CloudFront",
-    difficulty: "easy",
     stem: "A global news site wants to speed up delivery of its images, CSS, and JavaScript to readers worldwide by serving cached copies from locations close to each reader. Which AWS service is designed for this?",
     options: [
       { id: "a", text: "Amazon CloudFront" },
@@ -665,14 +610,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFront"],
   },
   {
     id: "d3-net-29",
     domain: 3,
     type: "single",
     topic: "Amazon CloudFront",
-    difficulty: "medium",
     stem: "What are the geographically dispersed sites called where Amazon CloudFront caches copies of your content to deliver it with low latency?",
     options: [
       { id: "a", text: "Edge locations" },
@@ -688,14 +631,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFront"],
   },
   {
     id: "d3-net-30",
     domain: 3,
     type: "multi",
     topic: "Amazon CloudFront",
-    difficulty: "medium",
     stem: "Which TWO statements describe how Amazon CloudFront serves a user request? (Choose two.)",
     options: [
       { id: "a", text: "It delivers content from the edge location when a copy is cached there." },
@@ -712,14 +653,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFront"],
   },
   {
     id: "d3-net-31",
     domain: 3,
     type: "single",
     topic: "AWS Global Accelerator",
-    difficulty: "hard",
     stem: "A multiplayer game uses UDP and needs two static IP addresses that act as a fixed entry point, while routing players over the AWS global network to the nearest healthy Region for low latency and fast failover. Which service fits best?",
     options: [
       { id: "a", text: "AWS Global Accelerator" },
@@ -735,14 +674,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Global Accelerator"],
   },
   {
     id: "d3-net-32",
     domain: 3,
     type: "multi",
     topic: "AWS Global Accelerator",
-    difficulty: "medium",
     stem: "Which TWO statements about AWS Global Accelerator are correct? (Choose two.)",
     options: [
       { id: "a", text: "It gives an application static IP addresses as a fixed entry point." },
@@ -759,14 +696,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
     },
     lastVerified: "2026-07-29",
-    services: ["Global Accelerator"],
   },
   {
     id: "d3-net-33",
     domain: 3,
     type: "single",
     topic: "Content delivery and acceleration",
-    difficulty: "hard",
     stem: "An architect is deciding between Amazon CloudFront and AWS Global Accelerator. Which statement correctly captures the difference AWS describes?",
     options: [
       { id: "a", text: "CloudFront caches at the edge; Global Accelerator proxies TCP and UDP without caching." },
@@ -782,14 +717,12 @@ export const domain3Networking: Question[] = [
       url: "https://aws.amazon.com/global-accelerator/faqs/",
     },
     lastVerified: "2026-10-03",
-    services: ["Global Accelerator", "CloudFront"],
   },
   {
     id: "d3-net-34",
     domain: 3,
     type: "multi",
     topic: "Networking service selection",
-    difficulty: "hard",
     stem: "A company is matching networking services to needs. Which TWO pairings correctly match a service to a fitting scenario? (Choose two.)",
     options: [
       { id: "a", text: "Amazon CloudFront for caching static website assets close to global users" },
@@ -806,14 +739,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFront", "Direct Connect", "Route 53"],
   },
   {
     id: "d3-net-35",
     domain: 3,
     type: "multi",
     topic: "Networking service selection",
-    difficulty: "medium",
     stem: "A solutions team needs private, internet-free access from a VPC to AWS services. Which TWO statements about AWS PrivateLink and VPC endpoints are correct? (Choose two.)",
     options: [
       { id: "a", text: "Endpoint traffic stays on the AWS network, not the public internet." },
@@ -830,14 +761,12 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
     lastVerified: "2026-10-03",
-    services: ["PrivateLink", "VPC", "S3", "DynamoDB"],
   },
   {
     id: "d3-net-36",
     domain: 3,
     type: "single",
     topic: "Networking service selection",
-    difficulty: "hard",
     stem: "A retailer wants the lowest-latency delivery of its product images and pages to shoppers around the world and is willing to cache content near users. Which service most directly addresses this goal?",
     options: [
       { id: "a", text: "Amazon CloudFront" },
@@ -853,6 +782,5 @@ export const domain3Networking: Question[] = [
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
     lastVerified: "2026-07-29",
-    services: ["CloudFront"],
   },
 ];
