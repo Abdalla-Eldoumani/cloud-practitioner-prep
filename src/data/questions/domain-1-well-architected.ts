@@ -638,27 +638,6 @@ export const domain1WellArchitected: Question[] = [
     lastVerified: "2026-12-22",
   },
   {
-    id: "d1-warch-30",
-    domain: 1,
-    type: "single",
-    topic: "Cloud design principles",
-    stem: "Following the Reliability pillar, a team replaces one large server with several smaller ones behind a load balancer so that the failure of any single resource has less impact on the workload. Which reliability design principle is this?",
-    options: [
-      { id: "a", text: "Scale horizontally to increase aggregate workload availability" },
-      { id: "b", text: "Scale vertically by buying the largest possible single server" },
-      { id: "c", text: "Manage change through automation" },
-      { id: "d", text: "Automatically recover from failure" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Scaling horizontally replaces one large resource with multiple small ones and distributes requests so no single failure takes down the workload, raising aggregate availability. Buying one giant server keeps a single point of failure. Managing change through automation is about how infrastructure changes are made, and automatically recovering from failure is about monitoring business KPIs and triggering repair, so neither describes spreading the workload across smaller resources.",
-    reference: {
-      label: "Reliability pillar: design principles",
-      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html",
-    },
-    lastVerified: "2026-12-22",
-  },
-  {
     id: "d1-warch-31",
     domain: 1,
     type: "single",
@@ -829,27 +808,6 @@ export const domain1WellArchitected: Question[] = [
       url: "https://aws.amazon.com/well-architected-tool/faqs/",
     },
     lastVerified: "2026-12-22",
-  },
-  {
-    id: "d4-supportmig-18",
-    domain: 1,
-    type: "single",
-    topic: "AWS Well-Architected Tool",
-    stem: "A team wants to review a workload against AWS architectural best practices in the AWS Management Console at no cost and get a plan to improve it. Which service should they use?",
-    options: [
-      { id: "a", text: "AWS Well-Architected Tool" },
-      { id: "b", text: "AWS Trusted Advisor" },
-      { id: "c", text: "AWS Compute Optimizer" },
-      { id: "d", text: "AWS Service Catalog" },
-    ],
-    correct: ["a"],
-    explanation:
-      "The AWS Well-Architected Tool is a free console service that helps you review a workload against the Well-Architected Framework and produces an improvement plan. Trusted Advisor gives account-wide best-practice checks rather than a guided workload review, Compute Optimizer recommends resource sizing, and Service Catalog manages approved products for deployment.",
-    reference: {
-      label: "AWS Well-Architected Tool",
-      url: "https://aws.amazon.com/well-architected-tool/",
-    },
-    lastVerified: "2026-07-29",
   },
   {
     id: "d1-warch-39",
