@@ -65,7 +65,7 @@ when the site is built and passes its interactive parts only what they need, so 
 the whole question bank.
 
 Some pages draw from the whole bank: practice, the mock exam, the checkpoints, and old mistakes.
-They fetch `/questions.json`, which is about 240 KB compressed. They all use the same file, and the
+They fetch `/questions.json`, which is about 230 KB compressed. They all use the same file, and the
 browser keeps it. The search box does the same with `/search.json`.
 
 The facts about the exam, such as the number of questions, the time, the price, and the weights of
@@ -161,15 +161,32 @@ script says what it fails on. These are the ones that shape the content:
   questions.
 - `lint:distractors` plays guessing strategies over the bank, such as picking the longest option or
   the one that repeats a word from the question. It fails if one of them works.
+- `lint:content` fails when two questions have the same answer and share a quarter of their words,
+  and lists the wrong options whose reason the site can't find.
 - `check:runs` checks the cards, plays whole runs right and wrong, and looks at what the plan would
   say next.
 - `lint:links` accepts only AWS's own sites as a source. `lint:links:live` also opens every page,
   and fails one that was removed or that AWS keeps only for reference.
 
+`npm test` runs all of them but the live link check, after a build. The tests in
+`scripts/*.test.ts` cover what a check of the content can't see: a second tab, a mock somebody
+walked away from, and the sentence shown for a wrong pick.
+
+## Hosting a copy
+
+The build is static. Set `SITE_URL` to your own address, which goes into the sitemap and the
+canonical links, and change the `Sitemap:` line in `public/robots.txt` to match:
+
+```bash
+SITE_URL=https://your-domain.example npm run build
+```
+
+Upload `dist/`, or point a host at the repo with the build command `npm run build` and the output
+directory `dist/`. Vercel works with its defaults.
+
 ## Making a site for another exam
 
-1. Set `SITE_URL`, or the address in `astro.config.mjs`, and change the `Sitemap:` line in
-   `public/robots.txt` to match.
+1. Set the address, as above.
 2. Replace the content: the questions, services, and task statements in `src/data/`, the lessons in
    `src/content/lessons/`, and the runs, clues, and days in `src/data/runs/`, `clues.ts`, and
    `week.ts`.
