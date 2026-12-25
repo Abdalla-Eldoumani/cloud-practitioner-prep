@@ -26,7 +26,7 @@ export default function AnswerList({ answers, clues, taughtBy }: Props) {
             <Options question={question} order={order} picked={picked} revealed onPick={() => {}} />
             {picked.length === 0 && <p className="mt-4 font-bold">You left this one empty.</p>}
             <div className="mt-4">
-              <Why question={question}>
+              <Why question={question} picked={picked}>
                 {run && (
                   <a className="link" href={`/run/${run.slug}`}>
                     The run: {run.title}
