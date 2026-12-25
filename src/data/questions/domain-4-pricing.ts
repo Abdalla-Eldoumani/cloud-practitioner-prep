@@ -21,7 +21,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Pricing: pay-as-you-go",
       url: "https://aws.amazon.com/pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-02",
@@ -69,7 +69,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Pricing: pay less by using more",
       url: "https://aws.amazon.com/pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-04",
@@ -111,7 +111,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Pricing: pay less by using more",
       url: "https://aws.amazon.com/pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-06",
@@ -195,7 +195,7 @@ export const domain4Pricing: Question[] = [
       label: "Spot Instance interruption notices",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-10",
@@ -259,7 +259,7 @@ export const domain4Pricing: Question[] = [
       label: "Reserved Instances for Amazon EC2 overview",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-13",
@@ -344,7 +344,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 billing and purchasing options",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-17",
@@ -386,7 +386,7 @@ export const domain4Pricing: Question[] = [
       label: "Getting started with AWS Pricing Calculator",
       url: "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-19",
@@ -428,7 +428,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Free Tier FAQs",
       url: "https://aws.amazon.com/free/free-tier-faqs/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-21",
@@ -470,7 +470,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Free Tier update: up to $200 in credits",
       url: "https://aws.amazon.com/blogs/aws/aws-free-tier-update-new-customers-can-get-started-and-explore-aws-with-up-to-200-in-credits/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-25",
@@ -491,7 +491,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon S3 pricing",
       url: "https://aws.amazon.com/s3/pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-26",
@@ -512,7 +512,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Pricing models",
       url: "https://aws.amazon.com/pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d4-pricing-27",
@@ -555,7 +555,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Savings Plans",
       url: "https://aws.amazon.com/savingsplans/compute-pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-18",
@@ -576,7 +576,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 Dedicated Instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-19",
@@ -619,7 +619,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 Dedicated Hosts",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-21",
@@ -724,7 +724,7 @@ export const domain4Pricing: Question[] = [
       label: "Spot Instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-26",
@@ -788,7 +788,7 @@ export const domain4Pricing: Question[] = [
       label: "Types of Reserved Instances (offering classes)",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-29",
@@ -851,7 +851,7 @@ export const domain4Pricing: Question[] = [
       label: "Understanding how Savings Plans apply to your usage",
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-32",
@@ -872,7 +872,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 billing and purchasing options",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-33",
@@ -894,7 +894,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 billing and purchasing options",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-34",
@@ -915,7 +915,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 billing and purchasing options",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-39",
@@ -937,7 +937,7 @@ export const domain4Pricing: Question[] = [
       label: "Savings Plans types",
       url: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-40",
@@ -959,7 +959,7 @@ export const domain4Pricing: Question[] = [
       label: "Amazon EC2 Dedicated Instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d3-ec2-41",
@@ -1045,7 +1045,7 @@ export const domain4Pricing: Question[] = [
       label: "AWS Pricing overview",
       url: "https://aws.amazon.com/pricing/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-07-29",
   },
   {
     id: "d1-econ-32",
