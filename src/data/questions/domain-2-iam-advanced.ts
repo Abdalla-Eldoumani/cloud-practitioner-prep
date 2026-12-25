@@ -6,7 +6,6 @@ export const domain2IamAdvanced: Question[] = [
     domain: 2,
     type: "single",
     topic: "IAM roles",
-    difficulty: "easy",
     stem: "A solutions architect is explaining IAM roles to a new team. Which statement best describes how a role differs from an IAM user with respect to credentials?",
     options: [
       { id: "a", text: "A role gives temporary credentials to whoever assumes it." },
@@ -22,14 +21,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-02",
     domain: 2,
     type: "single",
     topic: "IAM roles",
-    difficulty: "easy",
     stem: "An application running on an Amazon EC2 instance needs to read objects from an Amazon S3 bucket. Following AWS best practices, how should the application obtain AWS credentials?",
     options: [
       { id: "a", text: "Attach an IAM role that supplies temporary credentials to the instance." },
@@ -45,14 +42,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "EC2", "S3"],
   },
   {
     id: "d2-iamadv-03",
     domain: 2,
     type: "single",
     topic: "EC2 instance profiles",
-    difficulty: "medium",
     stem: "A developer creates an IAM role and wants applications on an EC2 instance to use it. What is the purpose of an instance profile in this setup?",
     options: [
       { id: "a", text: "It is a container that passes an IAM role to the instance." },
@@ -68,14 +63,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "EC2"],
   },
   {
     id: "d2-iamadv-04",
     domain: 2,
     type: "single",
     topic: "IAM roles",
-    difficulty: "medium",
     stem: "A team running applications on EC2 with an attached IAM role asks how often they must rotate the credentials those applications use. What is the correct answer?",
     options: [
       { id: "a", text: "They do not have to, because AWS replaces them automatically." },
@@ -91,14 +84,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM", "EC2"],
   },
   {
     id: "d2-iamadv-05",
     domain: 2,
     type: "single",
     topic: "Cross-account access",
-    difficulty: "medium",
     stem: "A company maintains separate AWS accounts for development and production. An administrator wants developers in the development account to access specific resources in the production account without creating new users there. What is the primary mechanism AWS recommends?",
     options: [
       { id: "a", text: "Create a production role that development principals can assume." },
@@ -114,14 +105,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-06",
     domain: 2,
     type: "single",
     topic: "Temporary credentials",
-    difficulty: "medium",
     stem: "Which AWS service issues the temporary security credentials that back IAM roles and identity federation?",
     options: [
       { id: "a", text: "AWS Security Token Service (AWS STS)" },
@@ -137,14 +126,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM", "STS"],
   },
   {
     id: "d2-iamadv-07",
     domain: 2,
     type: "single",
     topic: "Temporary credentials",
-    difficulty: "medium",
     stem: "An auditor asks how temporary security credentials from AWS STS differ from long-term access keys in terms of lifetime. Which statement is accurate?",
     options: [
       { id: "a", text: "They last minutes to hours and cannot be reused once expired." },
@@ -160,14 +147,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "STS"],
   },
   {
     id: "d2-iamadv-08",
     domain: 2,
     type: "multi",
     topic: "IAM roles",
-    difficulty: "hard",
     stem: "Which TWO entities can assume an IAM role? (Choose two.)",
     options: [
       { id: "a", text: "An IAM user in the same or another AWS account" },
@@ -184,14 +169,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-09",
     domain: 2,
     type: "single",
     topic: "Role versus user",
-    difficulty: "medium",
     stem: "A workforce of employees needs day-to-day access to several AWS accounts, and the company already runs a corporate identity provider. According to AWS best practices, what should the company use for these human users instead of creating individual IAM users?",
     options: [
       { id: "a", text: "Federation via IAM Identity Center with temporary role credentials." },
@@ -207,14 +190,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-10",
     domain: 2,
     type: "single",
     topic: "IAM Identity Center",
-    difficulty: "easy",
     stem: "AWS IAM Identity Center was previously known by another name. What was it called before it was renamed?",
     options: [
       { id: "a", text: "AWS Single Sign-On" },
@@ -230,14 +211,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM Identity Center"],
   },
   {
     id: "d2-iamadv-11",
     domain: 2,
     type: "single",
     topic: "IAM Identity Center",
-    difficulty: "medium",
     stem: "An organization manages dozens of AWS accounts under AWS Organizations and wants one place to assign workforce users access to many accounts and to grant single sign-on to applications. Which service is purpose-built for this?",
     options: [
       { id: "a", text: "AWS IAM Identity Center" },
@@ -253,14 +232,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM Identity Center"],
   },
   {
     id: "d2-iamadv-12",
     domain: 2,
     type: "single",
     topic: "IAM Identity Center",
-    difficulty: "medium",
     stem: "A company adopting IAM Identity Center asks where its user identities can come from. Which option correctly describes the supported identity sources?",
     options: [
       { id: "a", text: "An outside identity provider, Active Directory, or its built-in directory." },
@@ -276,14 +253,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html",
     },
     lastVerified: "2026-12-22",
-    services: ["IAM Identity Center"],
   },
   {
     id: "d2-iamadv-13",
     domain: 2,
     type: "single",
     topic: "IAM Identity Center",
-    difficulty: "hard",
     stem: "In AWS IAM Identity Center, an administrator defines a collection of IAM policies once and applies it to grant workforce users a consistent level of access across several AWS accounts. What is this construct called?",
     options: [
       { id: "a", text: "A permission set" },
@@ -299,14 +274,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM Identity Center"],
   },
   {
     id: "d2-iamadv-14",
     domain: 2,
     type: "single",
     topic: "Federation",
-    difficulty: "medium",
     stem: "A developer is building a mobile app and wants users to sign in with a well-known web identity provider such as Login with Amazon, Google, or Facebook, then receive temporary AWS credentials. Which type of federation supports this?",
     options: [
       { id: "a", text: "Web identity federation via OpenID Connect" },
@@ -322,14 +295,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "STS"],
   },
   {
     id: "d2-iamadv-15",
     domain: 2,
     type: "single",
     topic: "Federation",
-    difficulty: "medium",
     stem: "An enterprise wants employees to use their existing corporate directory credentials to sign in to AWS without managing separate AWS identities. Which open standard does AWS support for this enterprise single sign-on federation?",
     options: [
       { id: "a", text: "Security Assertion Markup Language (SAML) 2.0" },
@@ -345,14 +316,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "STS"],
   },
   {
     id: "d2-iamadv-16",
     domain: 2,
     type: "single",
     topic: "Federation",
-    difficulty: "hard",
     stem: "When an external user is authenticated through a SAML or OIDC identity provider and granted access to AWS resources, what does AWS assign to that federated user to determine their permissions?",
     options: [
       { id: "a", text: "An IAM role, which provides the user with temporary credentials" },
@@ -368,14 +337,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-17",
     domain: 2,
     type: "single",
     topic: "Federation",
-    difficulty: "medium",
     stem: "A developer adding sign-up and sign-in to a web and mobile app wants a managed service that authenticates users (including social and enterprise identity providers) and then delivers temporary IAM credentials so the app can reach AWS resources. Which AWS service is designed for this?",
     options: [
       { id: "a", text: "Amazon Cognito" },
@@ -391,14 +358,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM", "Cognito"],
   },
   {
     id: "d2-iamadv-18",
     domain: 2,
     type: "single",
     topic: "Multi-factor authentication",
-    difficulty: "easy",
     stem: "What does turning on MFA change about signing in to AWS?",
     options: [
       { id: "a", text: "It asks for a code or security key as well as the password." },
@@ -414,14 +379,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-19",
     domain: 2,
     type: "multi",
     topic: "Multi-factor authentication",
-    difficulty: "medium",
     stem: "Which TWO of the following are MFA types that AWS supports for IAM? (Choose two.)",
     options: [
       { id: "a", text: "A virtual authenticator application that generates time-based one-time passwords" },
@@ -438,14 +401,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-20",
     domain: 2,
     type: "single",
     topic: "Multi-factor authentication",
-    difficulty: "medium",
     stem: "A security lead wants the strongest, phishing-resistant MFA for privileged AWS sign-ins. Which MFA type does AWS recommend for that purpose?",
     options: [
       { id: "a", text: "Passkeys and security keys based on FIDO standards" },
@@ -461,14 +422,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-21",
     domain: 2,
     type: "single",
     topic: "Multi-factor authentication",
-    difficulty: "medium",
     stem: "Someone is securing a brand-new AWS account. Which identity should get MFA first?",
     options: [
       { id: "a", text: "The root user" },
@@ -484,14 +443,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-22",
     domain: 2,
     type: "single",
     topic: "Access keys",
-    difficulty: "easy",
     stem: "A developer needs to make programmatic requests with the AWS CLI using long-term IAM user credentials. What does an access key consist of?",
     options: [
       { id: "a", text: "An ID and a secret" },
@@ -507,14 +464,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-23",
     domain: 2,
     type: "single",
     topic: "Access keys",
-    difficulty: "medium",
     stem: "When a workload can use an IAM role, what does AWS recommend regarding long-term access keys?",
     options: [
       { id: "a", text: "Prefer temporary role credentials over creating long-term access keys." },
@@ -530,14 +485,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-24",
     domain: 2,
     type: "single",
     topic: "Access keys",
-    difficulty: "hard",
     stem: "A use case genuinely requires long-term access keys for an IAM user. What does AWS recommend to keep these credentials safe over time?",
     options: [
       { id: "a", text: "Rotate them and delete the ones nobody uses." },
@@ -553,14 +506,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-25",
     domain: 2,
     type: "single",
     topic: "Access keys",
-    difficulty: "medium",
     stem: "To support rotating access keys without downtime, how many access keys can a single IAM user have at one time?",
     options: [
       { id: "a", text: "A maximum of two." },
@@ -581,14 +532,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-26",
     domain: 2,
     type: "single",
     topic: "Password policy",
-    difficulty: "medium",
     stem: "An administrator wants to require IAM users' console passwords to meet a minimum length and include specific character types. Which IAM feature configures this?",
     options: [
       { id: "a", text: "An account password policy" },
@@ -604,14 +553,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-27",
     domain: 2,
     type: "multi",
     topic: "Password policy",
-    difficulty: "hard",
     stem: "Which TWO settings can an administrator configure in a custom IAM account password policy? (Choose two.)",
     options: [
       { id: "a", text: "Require a minimum password length." },
@@ -628,14 +575,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-28",
     domain: 2,
     type: "single",
     topic: "Password policy",
-    difficulty: "hard",
     stem: "An administrator sets a custom IAM password policy. To which credential does this policy NOT apply?",
     options: [
       { id: "a", text: "The account root user's password." },
@@ -651,14 +596,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-29",
     domain: 2,
     type: "multi",
     topic: "IAM best practices",
-    difficulty: "medium",
     stem: "Which TWO of the following are AWS IAM security best practices? (Choose two.)",
     options: [
       { id: "a", text: "Require workloads to use temporary credentials through IAM roles." },
@@ -675,14 +618,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-30",
     domain: 2,
     type: "single",
     topic: "IAM best practices",
-    difficulty: "medium",
     stem: "What does the principle of least privilege mean when setting IAM permissions?",
     options: [
       { id: "a", text: "Grant the permissions a task needs and nothing more." },
@@ -698,14 +639,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-31",
     domain: 2,
     type: "single",
     topic: "Role versus user",
-    difficulty: "hard",
     stem: "A team has a legacy on-premises plugin that cannot retrieve temporary credentials through an IAM role and must authenticate to AWS programmatically. According to AWS guidance, what is an appropriate option for this specific case?",
     options: [
       { id: "a", text: "Use long-term IAM user access keys for that workload." },
@@ -721,14 +660,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-32",
     domain: 2,
     type: "single",
     topic: "Temporary credentials",
-    difficulty: "hard",
     stem: "Why are temporary security credentials generally considered more secure than embedding long-term access keys in an application?",
     options: [
       { id: "a", text: "They expire on their own, so no manual rotation or revocation." },
@@ -744,14 +681,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "STS"],
   },
   {
     id: "d2-iamadv-33",
     domain: 2,
     type: "single",
     topic: "IAM roles",
-    difficulty: "medium",
     stem: "An AWS service needs to perform actions on your resources on your behalf, and a role tied to that service appears in your account and is owned by the service. What kind of role is this?",
     options: [
       { id: "a", text: "A service-linked role" },
@@ -767,14 +702,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-34",
     domain: 2,
     type: "multi",
     topic: "Federation",
-    difficulty: "hard",
     stem: "Which TWO statements about identity federation with AWS are correct? (Choose two.)",
     options: [
       { id: "a", text: "Federation lets identities managed outside AWS access AWS resources." },
@@ -791,14 +724,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-35",
     domain: 2,
     type: "single",
     topic: "IAM Identity Center",
-    difficulty: "hard",
     stem: "A company is choosing how to manage workforce access. It runs many accounts under AWS Organizations and wants centralized sign-in, while a separate single standalone account just needs to connect one external SAML provider directly. Which pairing matches AWS guidance?",
     options: [
       { id: "a", text: "Identity Center for the multi-account workforce; SAML federation for the standalone account." },
@@ -814,14 +745,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "IAM Identity Center"],
   },
   {
     id: "d2-iamadv-36",
     domain: 2,
     type: "single",
     topic: "Role versus user",
-    difficulty: "easy",
     stem: "A new administrator asks when to use an IAM role instead of an IAM user. Which description best captures the difference?",
     options: [
       { id: "a", text: "A role is assumed for a while by whoever needs it; a user belongs to one person or application." },
@@ -837,14 +766,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-37",
     domain: 2,
     type: "multi",
     topic: "IAM roles",
-    difficulty: "medium",
     stem: "Which TWO scenarios are good reasons to use an IAM role rather than long-term IAM user access keys? (Choose two.)",
     options: [
       { id: "a", text: "Letting an app on EC2 access AWS without storing keys on the instance." },
@@ -861,14 +788,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-38",
     domain: 2,
     type: "multi",
     topic: "IAM Identity Center",
-    difficulty: "medium",
     stem: "Which TWO capabilities does AWS IAM Identity Center provide? (Choose two.)",
     options: [
       { id: "a", text: "Giving staff access to many AWS accounts from one place" },
@@ -885,14 +810,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM Identity Center"],
   },
   {
     id: "d2-iamadv-39",
     domain: 2,
     type: "multi",
     topic: "Multi-factor authentication",
-    difficulty: "hard",
     stem: "Which TWO statements about MFA in AWS are correct? (Choose two.)",
     options: [
       { id: "a", text: "MFA requires a second factor on top of sign-in credentials." },
@@ -909,14 +832,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-40",
     domain: 2,
     type: "multi",
     topic: "Access keys",
-    difficulty: "medium",
     stem: "Which TWO statements about IAM access keys are correct? (Choose two.)",
     options: [
       { id: "a", text: "Access keys are long-term credentials used to sign programmatic requests to the AWS CLI or API." },
@@ -933,14 +854,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
     },
     lastVerified: "2026-07-29",
-    services: ["IAM"],
   },
   {
     id: "d2-iamadv-41",
     domain: 2,
     type: "multi",
     topic: "Temporary credentials",
-    difficulty: "hard",
     stem: "Which TWO are advantages of temporary security credentials over long-term credentials, according to AWS? (Choose two.)",
     options: [
       { id: "a", text: "There are no long-term keys to put in an application." },
@@ -957,14 +876,12 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM", "STS"],
   },
   {
     id: "d2-iamadv-42",
     domain: 2,
     type: "multi",
     topic: "IAM best practices",
-    difficulty: "hard",
     stem: "A company is hardening a new AWS account. Which TWO actions align with AWS IAM best practices? (Choose two.)",
     options: [
       { id: "a", text: "Have people sign in through federation with temporary credentials." },
@@ -981,6 +898,5 @@ export const domain2IamAdvanced: Question[] = [
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
     lastVerified: "2026-10-03",
-    services: ["IAM"],
   },
 ];
