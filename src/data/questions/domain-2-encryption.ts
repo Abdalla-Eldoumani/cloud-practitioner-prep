@@ -649,7 +649,7 @@ export const domain2Encryption: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon RDS supports SSL/TLS connections, which encrypt data in transit between the application and the DB instance. Storage encryption protects data at rest rather than the connection, while a tight security group and a private subnet limit who can reach the database but do not encrypt the traffic itself.",
+      "Amazon RDS accepts SSL/TLS connections, which encrypt the queries while they travel between the application and the database. RDS storage encryption protects data at rest, and the team has that already. A security group decides who may reach the database and encrypts nothing. A private subnet keeps the database off the internet and encrypts nothing either.",
     reference: {
       label: "Using SSL/TLS to encrypt a connection to an RDS DB instance",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html",
