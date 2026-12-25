@@ -6,7 +6,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "easy",
     stem: "The AWS Cloud Adoption Framework (AWS CAF) organizes guidance into six perspectives. Which of the following is one of those perspectives?",
     options: [
       { id: "a", text: "Governance" },
@@ -28,7 +27,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "multi",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "medium",
     stem: "Which TWO of the following are perspectives of the AWS Cloud Adoption Framework? (Choose two.)",
     options: [
       { id: "a", text: "People" },
@@ -51,7 +49,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "hard",
     stem: "A company adopting the cloud needs to retrain staff, evolve roles, and manage the cultural change that comes with new ways of working. Which AWS Cloud Adoption Framework perspective most directly addresses these concerns?",
     options: [
       { id: "a", text: "Platform perspective" },
@@ -73,7 +70,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "easy",
     stem: "A team plans to move an application to AWS by lifting and shifting it to Amazon EC2 with little to no change to its code. Which of the 7 Rs migration strategies is this?",
     options: [
       { id: "a", text: "Refactor" },
@@ -95,7 +91,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "medium",
     stem: "During a migration assessment, a team finds an internal application that no one uses anymore and that provides no business value. Which of the 7 Rs strategies applies?",
     options: [
       { id: "a", text: "Retain" },
@@ -117,7 +112,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "medium",
     stem: "A company decides to drop its self-managed email server and adopt a software-as-a-service email product instead, rather than moving the existing server. Which of the 7 Rs strategies is this?",
     options: [
       { id: "a", text: "Rehost" },
@@ -139,7 +133,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "hard",
     stem: "Which TWO of the following are among the 7 Rs migration strategies? (Choose two.)",
     options: [
       { id: "a", text: "Replatform" },
@@ -162,7 +155,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration tooling",
-    difficulty: "medium",
     stem: "A company wants a single place to discover its existing servers, plan a migration, and track the status of each application as it moves to AWS, across whichever migration tools it uses. Which service provides this?",
     options: [
       { id: "a", text: "AWS Migration Hub" },
@@ -184,7 +176,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration tooling",
-    difficulty: "medium",
     stem: "A company wants to rehost (lift and shift) hundreds of physical and virtual servers to run as native Amazon EC2 instances, using continuous replication and an automated cutover. Which service is the primary one AWS recommends for this?",
     options: [
       { id: "a", text: "AWS Database Migration Service (AWS DMS)" },
@@ -200,14 +191,12 @@ export const domain1MigrationCaf: Question[] = [
       url: "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Application Migration Service", "EC2"],
   },
   {
     id: "d4-supportmig-29",
     domain: 1,
     type: "single",
     topic: "Migration tooling",
-    difficulty: "medium",
     stem: "A team needs to migrate an on-premises database to AWS while keeping the source database fully operational during the migration to minimize downtime. Which service is purpose-built for this?",
     options: [
       { id: "a", text: "AWS Database Migration Service" },
@@ -223,14 +212,12 @@ export const domain1MigrationCaf: Question[] = [
       url: "https://aws.amazon.com/dms/",
     },
     lastVerified: "2026-10-03",
-    services: ["DMS"],
   },
   {
     id: "d4-supportmig-32",
     domain: 1,
     type: "multi",
     topic: "Migration tooling",
-    difficulty: "hard",
     stem: "A migration team is selecting tools. Which TWO statements correctly match an AWS service to its primary migration purpose? (Choose two.)",
     options: [
       { id: "a", text: "AWS Application Migration Service rehosts servers to Amazon EC2." },
@@ -253,7 +240,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "hard",
     stem: "An organization is defining how it will identify, measure, and manage IT risk during cloud adoption, and how it will maintain compliance and decision-making oversight. Which AWS Cloud Adoption Framework perspective focuses on this?",
     options: [
       { id: "a", text: "Operations perspective" },
@@ -275,7 +261,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "multi",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "hard",
     stem: "An organization is sorting its cloud-adoption concerns into AWS Cloud Adoption Framework perspectives. Which TWO concerns map to the Operations perspective? (Choose two.)",
     options: [
       { id: "a", text: "Running, monitoring, and supporting cloud workloads to meet agreed service levels" },
@@ -298,7 +283,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "multi",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "medium",
     stem: "A team is classifying applications by migration strategy. Which TWO descriptions correctly match a strategy in the 7 Rs? (Choose two.)",
     options: [
       { id: "a", text: "Rehost is lift and shift with little or no code change." },
@@ -321,7 +305,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "medium",
     stem: "A company must move an Amazon RDS DB instance into a different VPC in another AWS account. It will not buy new hardware, rewrite the application, or change how the workload is operated, and the application keeps serving users throughout. Which of the 7 Rs describes this?",
     options: [
       { id: "a", text: "Relocate" },
@@ -348,7 +331,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration strategies (7 Rs)",
-    difficulty: "easy",
     stem: "During a portfolio review, a team finds an application that has to stay in the data center for now because a detailed risk assessment is unfinished, though the team expects to move it in a later wave. Which of the 7 Rs applies?",
     options: [
       { id: "a", text: "Retain" },
@@ -375,7 +357,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "medium",
     stem: "A CFO and a CIO want to be sure that cloud spending supports what the company is trying to achieve, and is not technology for its own sake. Which AWS Cloud Adoption Framework perspective owns that concern?",
     options: [
       { id: "a", text: "Business" },
@@ -402,7 +383,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "multi",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "hard",
     stem: "Which TWO statements correctly match an AWS Cloud Adoption Framework perspective to what AWS says it covers? (Choose two.)",
     options: [
       { id: "a", text: "Platform: building an enterprise-grade, scalable, hybrid cloud platform, modernizing existing workloads, and implementing new cloud-native solutions." },
@@ -430,7 +410,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "single",
     topic: "Migration tooling",
-    difficulty: "medium",
     stem: "A team must move an on-premises Oracle database to Amazon Aurora PostgreSQL, a different database engine. Which statement describes what AWS Database Migration Service offers for this migration?",
     options: [
       { id: "a", text: "It can convert the schema and then move the data." },
@@ -451,14 +430,12 @@ export const domain1MigrationCaf: Question[] = [
       url: "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
     },
     lastVerified: "2026-10-03",
-    services: ["DMS"],
   },
   {
     id: "d1-mig-20",
     domain: 1,
     type: "single",
     topic: "Migration tooling",
-    difficulty: "easy",
     stem: "Before agreeing to a move, a finance director wants to see what the company's current servers would cost to run on AWS. Which service builds that business case?",
     options: [
       { id: "a", text: "AWS Budgets" },
@@ -474,14 +451,12 @@ export const domain1MigrationCaf: Question[] = [
       url: "https://aws.amazon.com/migration-evaluator/",
     },
     lastVerified: "2026-12-22",
-    services: ["Migration Evaluator"],
   },
   {
     id: "d1-mig-21",
     domain: 1,
     type: "single",
     topic: "Migration tooling",
-    difficulty: "medium",
     stem: "A company planning a migration has no reliable list of its servers, or of which ones depend on each other. Which service collects this information from its data center?",
     options: [
       { id: "a", text: "AWS Config" },
@@ -497,14 +472,12 @@ export const domain1MigrationCaf: Question[] = [
       url: "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
     },
     lastVerified: "2026-12-22",
-    services: ["Application Discovery Service"],
   },
   {
     id: "d1-mig-22",
     domain: 1,
     type: "single",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "medium",
     stem: "AWS links the Cloud Adoption Framework to a set of business outcomes. Which of these is one of them?",
     options: [
       { id: "a", text: "Improved environmental, social, and governance (ESG) performance" },
@@ -526,7 +499,6 @@ export const domain1MigrationCaf: Question[] = [
     domain: 1,
     type: "multi",
     topic: "AWS Cloud Adoption Framework",
-    difficulty: "medium",
     stem: "Which TWO are business outcomes that AWS links to the Cloud Adoption Framework? (Choose two.)",
     options: [
       { id: "a", text: "Free technical support" },
