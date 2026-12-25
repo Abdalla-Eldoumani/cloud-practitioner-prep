@@ -165,7 +165,7 @@ export const DAY_5: Run[] = [
       },
     ],
     again: ["d1-resil-17", "d3-db-18", "d3-oth-21"],
-    test: ["d3-db-16", "d1-mig-05", "d3-db-34", "d1-resil-35", "d3-rds-01"],
+    test: ["d3-db-41", "d1-mig-05", "d3-db-34", "d1-resil-35", "d3-rds-01"],
   },
   {
     slug: "passing-messages",
@@ -423,8 +423,8 @@ export const DAY_5: Run[] = [
         },
       },
     ],
-    again: ["d3-aiml-12", "d3-aiml-36", "d3-aiml-16"],
-    test: ["d3-aiml-30", "d3-aiml-14", "d4-costtools-20", "d3-aiml-27", "d3-aiml-02"],
+    again: ["d3-aiml-38", "d3-aiml-36", "d3-aiml-16"],
+    test: ["d3-aiml-30", "d3-aiml-39", "d4-costtools-20", "d3-aiml-27", "d3-aiml-02"],
   },
   {
     slug: "ways-to-drive-aws",
