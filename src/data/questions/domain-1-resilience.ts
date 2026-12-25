@@ -199,4 +199,25 @@ export const domain1Resilience: Question[] = [
     },
     lastVerified: "2026-12-22",
   },
+  {
+    id: "d1-resil-40",
+    domain: 1,
+    type: "single",
+    topic: "Resiliency",
+    stem: "AWS says the reliability of a workload depends most of all on its resilience. Which of these websites is showing resilience?",
+    options: [
+      { id: "a", text: "One that loses a server and starts a new one by itself" },
+      { id: "b", text: "One that answers every visitor in under half a second" },
+      { id: "c", text: "One that costs less this month than it did last month" },
+      { id: "d", text: "One that asks every visitor for a password and a code" },
+    ],
+    correct: ["a"],
+    explanation:
+      "Resilience is how well a workload recovers from trouble and finds the capacity it needs, and replacing a lost server by itself is an example. Answering in half a second is performance efficiency. Costing less than last month is cost optimization. Asking for a password and a code is security.",
+    reference: {
+      label: "Reliability pillar",
+      url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+    },
+    lastVerified: "2026-12-25",
+  },
 ];
