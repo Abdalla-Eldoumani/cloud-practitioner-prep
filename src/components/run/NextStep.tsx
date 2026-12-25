@@ -8,12 +8,14 @@ const REST_AFTER = 4;
 interface Props {
   week: readonly WeekCard[];
   progress: ProgressState;
+  // Takes the main button when something else should come before the next step.
+  first?: { href: string; label: string };
   // Shown beside the main button.
   children?: React.ReactNode;
 }
 
 // What to do now that something is finished, and a word about rest when it is due.
-export default function NextStep({ week, progress, children }: Props) {
+export default function NextStep({ week, progress, first, children }: Props) {
   const next = nextUp(week, progress);
   const row = inARow(progress.runs);
   const left = week.filter((s) => s.kind !== "mock").length - finishedKeys(week, progress).size;
@@ -41,13 +43,18 @@ export default function NextStep({ week, progress, children }: Props) {
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
-        <a href={href} className="btn btn-primary">
+        {first && (
+          <a href={first.href} className="btn btn-primary">
+            {first.label}
+          </a>
+        )}
+        <a href={href} className={`btn ${first ? "btn-quiet" : "btn-primary"}`}>
           {label}
         </a>
         {children}
       </div>
       <p className="t-small mt-3 text-ink-2">
-        {about} {left > 0 && next.kind !== "finished" && `${left} short ones left in the week.`}
+        {!first && about} {left > 0 && next.kind !== "finished" && `${left} short ones left in the week.`}
       </p>
     </div>
   );
