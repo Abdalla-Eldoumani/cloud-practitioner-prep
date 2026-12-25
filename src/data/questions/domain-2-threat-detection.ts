@@ -69,27 +69,6 @@ export const domain2ThreatDetection: Question[] = [
     lastVerified: "2026-07-29",
   },
   {
-    id: "d2-detect-06",
-    domain: 2,
-    type: "single",
-    topic: "AWS Security Hub",
-    stem: "A security team uses GuardDuty, Inspector, and Macie and is tired of logging into each console separately. They want a single place that collects and prioritizes findings from all of them and checks the account against security best practices. Which service provides this?",
-    options: [
-      { id: "a", text: "AWS Security Hub CSPM" },
-      { id: "b", text: "Amazon Detective" },
-      { id: "c", text: "Amazon CloudWatch" },
-      { id: "d", text: "AWS Config" },
-    ],
-    correct: ["a"],
-    explanation:
-      "Security Hub CSPM collects and prioritizes findings from services such as GuardDuty, Inspector, and Macie, and checks the account against security standards. Detective investigates the root cause of findings, CloudWatch handles metrics and logs broadly, and AWS Config tracks resource configuration, not finding aggregation. The exam guide lists this service as AWS Security Hub.",
-    reference: {
-      label: "AWS Security Hub CSPM User Guide: introduction",
-      url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
-    },
-    lastVerified: "2026-10-03",
-  },
-  {
     id: "d2-detect-07",
     domain: 2,
     type: "single",
