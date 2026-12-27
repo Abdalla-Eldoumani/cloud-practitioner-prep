@@ -22,7 +22,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Artifact?",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-02",
@@ -44,7 +44,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Artifact?",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-03",
@@ -65,7 +65,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Managing agreements in AWS Artifact",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-04",
@@ -86,7 +86,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "AWS Compliance Programs",
       url: "https://aws.amazon.com/compliance/programs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-05",
@@ -108,7 +108,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "AWS Compliance Programs",
       url: "https://aws.amazon.com/compliance/programs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-06",
@@ -129,7 +129,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "AWS Cloud Compliance",
       url: "https://aws.amazon.com/compliance/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-07",
@@ -150,7 +150,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-08",
@@ -171,7 +171,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-09",
@@ -192,7 +192,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-10",
@@ -218,7 +218,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-11",
@@ -239,7 +239,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-12",
@@ -261,7 +261,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-13",
@@ -282,7 +282,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-14",
@@ -304,7 +304,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-15",
@@ -325,7 +325,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-18",
@@ -346,7 +346,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-19",
@@ -367,7 +367,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Service control policies (SCPs)",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-20",
@@ -388,7 +388,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Service control policies (SCPs)",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-21",
@@ -410,7 +410,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Service control policies (SCPs)",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-22",
@@ -431,7 +431,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Service control policies (SCPs)",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-23",
@@ -452,7 +452,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-24",
@@ -473,7 +473,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Control Tower?",
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-25",
@@ -494,7 +494,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Control Tower?",
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-26",
@@ -515,7 +515,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Control Tower?",
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-27",
@@ -536,7 +536,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Control Tower?",
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-28",
@@ -557,7 +557,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-29",
@@ -579,7 +579,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-30",
@@ -600,7 +600,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What is AWS Artifact?",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-31",
@@ -621,7 +621,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-32",
@@ -642,7 +642,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-34",
@@ -663,7 +663,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Managing agreements in AWS Artifact",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-35",
@@ -685,7 +685,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "What Is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-36",
@@ -706,7 +706,7 @@ export const domain2GovernanceCompliance: Question[] = [
       label: "Service control policies (SCPs)",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-gov-40",
