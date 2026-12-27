@@ -39,7 +39,7 @@ export const migrationTransfer: ServiceEntry[] = [
       label: "AWS Transform MGN (formerly AWS Application Migration Service)",
       url: "https://aws.amazon.com/application-migration-service/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
     aliases: [
       "Application Migration Service",
       "MGN",
@@ -64,7 +64,7 @@ export const migrationTransfer: ServiceEntry[] = [
       label: "What is AWS Database Migration Service?",
       url: "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "DMS",
       "Database Migration Service",
@@ -86,7 +86,7 @@ export const migrationTransfer: ServiceEntry[] = [
       label: "Migration Evaluator",
       url: "https://aws.amazon.com/migration-evaluator/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Migration Evaluator",
       "business case",
@@ -131,7 +131,7 @@ export const migrationTransfer: ServiceEntry[] = [
       label: "What is the AWS Schema Conversion Tool?",
       url: "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "SCT",
       "Schema Conversion Tool",
