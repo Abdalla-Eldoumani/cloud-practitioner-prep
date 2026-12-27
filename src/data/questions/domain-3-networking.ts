@@ -85,7 +85,7 @@ export const domain3Networking: Question[] = [
     distractorRationales: {
       b: "This reverses the rule; a route to the internet gateway makes a subnet public, not private.",
       c: "Sharing a VPC does not make both subnets public; the one with no internet-gateway route is private.",
-      d: "Subnet type comes from routing, not CIDR block size, so the size does not classify it.",
+      d: "A security group decides which traffic reaches an instance. The route table decides the type of the subnet, and one of these two has a route to an internet gateway.",
     },
     explanation:
       "A subnet is public when its route table sends internet-bound traffic to an internet gateway, and private when it does not, so the two labels are not the other way around. Being in the same VPC does not make subnets alike, and a security group controls which traffic reaches an instance but does not change the type of a subnet.",
@@ -689,7 +689,7 @@ export const domain3Networking: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "CloudFront caches HTTP and HTTPS content at edge locations. Global Accelerator caches nothing and carries TCP and UDP traffic over the AWS global network. It is wrong to say CloudFront proxies UDP gaming traffic while Global Accelerator caches images and videos, because that swaps their roles. CloudFront also delivers dynamic content such as API acceleration, so it does not serve only static files. Registering domain names is Route 53, not Global Accelerator, and the static anycast IP addresses come from Global Accelerator, not CloudFront.",
+      "CloudFront caches HTTP and HTTPS content at edge locations. Global Accelerator caches nothing and carries TCP and UDP traffic over the AWS global network. It is wrong to say CloudFront proxies UDP gaming traffic while Global Accelerator caches images and videos, because that swaps their roles. CloudFront also delivers dynamic content such as API acceleration, so it does not serve only static files. Registering domain names is Route 53, not Global Accelerator, and it is Global Accelerator that always comes with static IP addresses, while CloudFront has them only on request.",
     reference: {
       label: "AWS Global Accelerator FAQs",
       url: "https://aws.amazon.com/global-accelerator/faqs/",
