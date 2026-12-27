@@ -546,7 +546,7 @@ export const domain3OtherServices: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "CloudFront keeps copies at edge locations around the world, so a film starts from somewhere near the viewer. FSx has file systems made for Windows. The disk an instance starts from is Amazon EBS, while S3 keeps files by name. AWS Budgets sends the warning, and Cost Explorer shows what you have already spent. Amazon Transcribe writes subtitles from speech, and Comprehend works out what a text means.",
+      "CloudFront keeps copies at edge locations around the world, so a film starts from somewhere near the viewer. FSx has file systems made for Windows. The disk an instance starts from is normally an Amazon EBS volume, while S3 keeps files by name. AWS Budgets sends the warning, and Cost Explorer only shows you the spending. Amazon Transcribe writes subtitles from speech, and Comprehend works out what a text means.",
     reference: {
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
