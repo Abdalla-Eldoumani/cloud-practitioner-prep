@@ -100,7 +100,7 @@ export const domain1MigrationCaf: Question[] = [
     ],
     correct: ["b"],
     explanation:
-      "Retire means decommissioning an application that is no longer needed, which removes cost and effort from the migration. Retain keeps an application in its current environment for now, replatform makes a few cloud optimizations without re-architecting, and relocate moves infrastructure such as VMware workloads to AWS without changing the applications.",
+      "Retire means decommissioning an application that is no longer needed, which removes cost and effort from the migration. Retain keeps an application in its current environment for now, replatform makes a few cloud optimizations without re-architecting, and relocate moves many servers at once to a cloud version of the platform they already run on, without changing the applications.",
     reference: {
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
@@ -293,7 +293,7 @@ export const domain1MigrationCaf: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Rehost is lift and shift with little or no code change, and replatform makes a few cloud optimizations (lift, tinker, and shift) without re-architecting. Retire decommissions an unneeded application (not keep it), refactor re-architects with cloud-native services (repurchase is the SaaS swap), and relocate moves infrastructure such as VMware workloads to AWS (not decommission).",
+      "Rehost is lift and shift with little or no code change, and replatform makes a few cloud optimizations (lift, tinker, and shift) without re-architecting. Retire decommissions an unneeded application (not keep it), refactor re-architects with cloud-native services (repurchase is the SaaS swap), and relocate moves many servers at once to a cloud version of the platform they already run on (not decommission).",
     reference: {
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
@@ -420,7 +420,7 @@ export const domain1MigrationCaf: Question[] = [
     correct: ["a"],
     distractorRationales: {
       b: "AWS states that DMS supports fully heterogeneous migrations between the supported engines, so an identical engine is not required.",
-      c: "Shipping a physical device is the AWS Snow Family, not a database migration service.",
+      c: "AWS DMS copies the data over the network. No device is shipped.",
       d: "AWS DMS can replicate ongoing changes to keep source and target in sync, so the source does not have to go offline for the whole migration.",
     },
     explanation:
