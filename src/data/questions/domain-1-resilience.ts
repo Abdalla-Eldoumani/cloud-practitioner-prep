@@ -64,7 +64,7 @@ export const domain1Resilience: Question[] = [
       label: "AWS Well-Architected Framework: Reliability pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-07",
@@ -218,6 +218,6 @@ export const domain1Resilience: Question[] = [
       label: "Reliability pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
 ];
