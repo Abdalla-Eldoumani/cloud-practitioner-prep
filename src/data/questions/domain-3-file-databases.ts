@@ -149,7 +149,7 @@ export const domain3FileDatabases: Question[] = [
     distractorRationales: {
       b: "This reverses the operating systems; EFS serves Linux over NFS and FSx for Windows File Server serves Windows over SMB.",
       c: "Neither is object storage; both are file systems, not services that store data as objects in buckets.",
-      d: "FSx for Windows File Server is accessed over SMB, not NFS, and its file shares are shared by many compute instances, so sharing is not unique to EFS.",
+      d: "Many instances can use one EFS file system at the same time, and many can share an FSx one too, so that is not the difference between them.",
     },
     explanation:
       "Amazon EFS shares files between Linux servers over NFS, and Amazon FSx for Windows File Server does it for Windows over SMB. Neither one stores objects in buckets, which is what Amazon S3 does, or blocks on a volume, which is what Amazon EBS does. Many instances can use an EFS file system at the same time, not one.",
@@ -814,11 +814,11 @@ export const domain3FileDatabases: Question[] = [
       { id: "a", text: "Amazon EBS for the single instance's volume, and Amazon EFS for the shared file system" },
       { id: "b", text: "Amazon EFS for the single instance's volume, and Amazon EBS for the shared file system" },
       { id: "c", text: "Amazon S3 for the single instance's volume, and Amazon EFS for the shared file system" },
-      { id: "d", text: "Amazon EBS for the single instance's volume, and Amazon S3 for the shared file system" },
+      { id: "d", text: "Amazon EBS for the single instance's volume, and an instance store for the shared file system" },
     ],
     correct: ["a"],
     explanation:
-      "Amazon EBS gives one instance a volume to use like a local drive, and many Linux instances can mount an Amazon EFS file system at the same time. The reverse does not work, because EFS is a shared file system and a standard EBS volume belongs to one instance. Amazon S3 stores objects that applications read and write through an API, so it is neither a drive for an instance nor a file system to mount.",
+      "Amazon EBS gives one instance a volume to use like a local drive, and many Linux instances can mount an Amazon EFS file system at the same time. The reverse does not work, because EFS is a shared file system and a standard EBS volume belongs to one instance. Amazon S3 stores objects that applications read and write through an API, so it is not a drive that an instance can format. An instance store is temporary disk space on the host of one instance, so the rest of the fleet cannot mount it.",
     reference: {
       label: "What is Amazon Elastic Block Store?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
