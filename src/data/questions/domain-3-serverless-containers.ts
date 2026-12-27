@@ -115,7 +115,7 @@ export const domain3ServerlessContainers: Question[] = [
     stem: "An architect is listing AWS services that can trigger a Lambda function. Which TWO of the following can invoke a Lambda function in response to an event? (Choose two.)",
     options: [
       { id: "a", text: "Amazon API Gateway, when it receives an HTTP request" },
-      { id: "b", text: "Amazon EventBridge, on a schedule defined by a rule" },
+      { id: "b", text: "Amazon EventBridge, on a schedule you set" },
       { id: "c", text: "Amazon Route 53, by resolving a DNS name" },
       { id: "d", text: "Amazon EFS, when a new file is written to a file system" },
       { id: "e", text: "Amazon EBS, when data is written to a volume" },
@@ -157,7 +157,7 @@ export const domain3ServerlessContainers: Question[] = [
     topic: "AWS Lambda",
     stem: "A team is documenting ways a Lambda function can be invoked. Which TWO of the following can cause a Lambda function to run? (Choose two.)",
     options: [
-      { id: "a", text: "An Amazon EventBridge rule that fires on a schedule" },
+      { id: "a", text: "A schedule set up in Amazon EventBridge" },
       { id: "b", text: "An object uploaded to an Amazon S3 bucket" },
       { id: "c", text: "Amazon CloudFront caching a static file at an edge location" },
       { id: "d", text: "AWS Trusted Advisor producing a best-practice check" },
@@ -165,7 +165,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Lambda is event-driven: an EventBridge scheduled rule and an Amazon S3 object event are both documented triggers that run a function. CloudFront caching, a Trusted Advisor check, and an EBS volume attach are not Lambda event sources.",
+      "Lambda is event-driven: an EventBridge schedule and an Amazon S3 object event are both documented triggers that run a function. CloudFront caching, a Trusted Advisor check, and an EBS volume attach are not Lambda event sources.",
     reference: {
       label: "Creating event-driven architectures with Lambda",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
@@ -208,7 +208,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Serverless removes server management and provides built-in scaling and high availability handled by the service. The tradeoff is less control: you do not get operating-system-level access to the host. Lambda also bills per request and duration rather than a fixed fee, and each invocation has a 15-minute limit rather than running for as long as needed with no timeout.",
+      "Serverless removes server management and provides built-in scaling and high availability handled by the service. The tradeoff is less control: you do not get operating-system-level access to the host. Lambda also bills per request and duration rather than a fixed fee, and a standard function runs for at most 30 minutes at a time rather than for as long as needed with no timeout.",
     reference: {
       label: "What is AWS Lambda: How Lambda works",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
@@ -220,7 +220,7 @@ export const domain3ServerlessContainers: Question[] = [
     domain: 3,
     type: "single",
     topic: "Serverless concept",
-    stem: "A team needs deep, operating-system-level control of the host running their application, including custom kernel settings. Why is a fully serverless service such as AWS Lambda a poor fit for that specific need?",
+    stem: "A team needs deep, operating-system-level control of the host running their application, including custom kernel settings. Why is an AWS Lambda function a poor fit for that specific need?",
     options: [
       { id: "a", text: "AWS runs the operating system, and customers have no access to it." },
       { id: "b", text: "AWS changes the kernel, but only through an AWS Support request." },
@@ -229,7 +229,7 @@ export const domain3ServerlessContainers: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "The tradeoff of serverless is reduced control: because AWS provisions and maintains the servers and operating system, you cannot tune host-level or kernel settings, and no AWS Support request changes that. Lambda is not limited to API Gateway invocations, since services such as Amazon S3 and EventBridge also trigger it, and serverless is not always more expensive than every alternative since cost depends on usage.",
+      "The tradeoff of serverless is reduced control: AWS provisions and maintains the servers and operating system that a Lambda function runs on, so you cannot tune host-level or kernel settings, and no AWS Support request changes that. Lambda is not limited to API Gateway invocations, since services such as Amazon S3 and EventBridge also trigger it, and serverless is not always more expensive than every alternative since cost depends on usage.",
     reference: {
       label: "What is AWS Lambda: How Lambda works",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
