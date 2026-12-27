@@ -22,7 +22,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-02",
@@ -43,7 +43,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-03",
@@ -64,7 +64,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-04",
@@ -86,7 +86,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-05",
@@ -107,7 +107,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Differences between Amazon SQS, Amazon MQ, and Amazon SNS",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-06",
@@ -128,7 +128,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Application integration: the Fanout scenario in Amazon SNS",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-07",
@@ -150,7 +150,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Differences between Amazon SQS, Amazon MQ, and Amazon SNS",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-08",
@@ -171,7 +171,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Amazon SQS queue types",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-09",
@@ -192,7 +192,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "Amazon SQS queue types",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-10",
@@ -213,7 +213,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-11",
@@ -234,7 +234,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What Is Amazon EventBridge?",
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-12",
@@ -255,7 +255,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What Is Amazon EventBridge?",
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-13",
@@ -276,7 +276,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-14",
@@ -298,7 +298,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-15",
@@ -319,7 +319,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon API Gateway?",
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-16",
@@ -341,7 +341,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon API Gateway?",
       url: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-28",
@@ -362,7 +362,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is AWS X-Ray?",
       url: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-29",
@@ -384,7 +384,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is AWS X-Ray?",
       url: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-30",
@@ -405,7 +405,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-31",
@@ -426,7 +426,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What Is Amazon EventBridge?",
       url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-33",
@@ -447,7 +447,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon SNS?",
       url: "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-34",
@@ -469,7 +469,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Step Functions?",
       url: "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-36",
@@ -491,7 +491,7 @@ export const domain3IntegrationMonitoring: Question[] = [
       label: "What is Amazon Simple Queue Service?",
       url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-31",
