@@ -15,7 +15,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Comprehend?",
       url: "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Comprehend",
       "natural language processing",
@@ -43,7 +43,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Lex?",
       url: "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Lex",
       "chatbot",
@@ -65,7 +65,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Polly?",
       url: "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Polly",
       "text to speech",
@@ -83,12 +83,12 @@ export const machineLearning: ServiceEntry[] = [
     purpose:
       "A generative AI assistant, in two products. Amazon Q Business answers from a company's own content, and Amazon Q Developer helps with building and operating software.",
     whenToUse:
-      "Use it when you want a finished assistant. AWS closed Amazon Q Business to new customers on July 31, 2026 and points them to Amazon Quick, but Amazon Q is still on the exam's in-scope list.",
+      "Use it when you want a finished assistant. AWS closed Amazon Q Business to new customers at the end of July 2026 and points them to Amazon Quick, but Amazon Q is still on the exam's in-scope list.",
     reference: {
       label: "Amazon Q",
       url: "https://aws.amazon.com/q/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Q",
       "generative AI assistant",
@@ -115,7 +115,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Rekognition?",
       url: "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Rekognition",
       "image analysis",
@@ -138,7 +138,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon SageMaker AI?",
       url: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "SageMaker",
       "SageMaker AI",
@@ -166,7 +166,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Textract?",
       url: "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Textract",
       "extract text from documents",
@@ -188,7 +188,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Transcribe?",
       url: "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Transcribe",
       "speech to text",
@@ -209,7 +209,7 @@ export const machineLearning: ServiceEntry[] = [
       label: "What is Amazon Translate?",
       url: "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Translate",
       "language translation",
