@@ -684,16 +684,16 @@ export const domain1WellArchitected: Question[] = [
     domain: 1,
     type: "single",
     topic: "Cloud design principles",
-    stem: "A long-running job processes a large dataset sequentially on one worker. To finish faster, the team splits the dataset and runs many workers at once, then combines the results. Which cloud design principle does this apply?",
+    stem: "A long-running job processes a large dataset sequentially on one worker. To finish faster, the team splits the dataset and runs many workers at once, then combines the results. Which approach is this?",
     options: [
-      { id: "a", text: "Think parallel" },
+      { id: "a", text: "Go parallel" },
       { id: "b", text: "Scale vertically to a larger instance type" },
       { id: "c", text: "Go global in minutes" },
       { id: "d", text: "Stop guessing your capacity needs" },
     ],
     correct: ["a"],
     explanation:
-      "Thinking parallel means splitting work into pieces that run at the same time on many resources, as AWS Batch array jobs do. Scaling vertically to a larger instance type still runs the job on one worker, going global in minutes is about deploying in multiple Regions for lower latency, and stopping guessing capacity is about matching capacity to demand, so none of them splits the work to run at once.",
+      "Going parallel means splitting work into pieces that run at the same time on many resources, as AWS Batch array jobs do. Scaling vertically to a larger instance type still runs the job on one worker, going global in minutes is about deploying in multiple Regions for lower latency, and stopping guessing capacity is about matching capacity to demand, so none of them splits the work to run at once.",
     reference: {
       label: "AWS Batch array jobs",
       url: "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html",
