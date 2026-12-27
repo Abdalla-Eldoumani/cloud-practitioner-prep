@@ -216,7 +216,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Trusted Advisor check reference",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-11",
@@ -238,7 +238,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Trusted Advisor check reference",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-12",
@@ -280,7 +280,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Trusted Advisor check reference",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-14",
@@ -301,7 +301,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS re:Post",
       url: "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-15",
@@ -322,7 +322,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Marketplace",
       url: "https://aws.amazon.com/marketplace/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-16",
@@ -343,7 +343,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Partner Network",
       url: "https://aws.amazon.com/partners/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-17",
@@ -364,7 +364,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Whitepapers & Guides",
       url: "https://aws.amazon.com/whitepapers/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-19",
@@ -386,7 +386,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS re:Post",
       url: "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-33",
@@ -429,7 +429,7 @@ export const domain4SupportMigration: Question[] = [
       label: "What is AWS Health?",
       url: "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-integ-27",
@@ -450,7 +450,7 @@ export const domain4SupportMigration: Question[] = [
       label: "AWS Health Dashboard: Service health and Your account health",
       url: "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-res-01",
