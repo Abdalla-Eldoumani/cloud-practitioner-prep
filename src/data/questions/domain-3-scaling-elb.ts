@@ -20,7 +20,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-02",
@@ -41,7 +41,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-03",
@@ -62,7 +62,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-04",
@@ -83,7 +83,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-05",
@@ -104,7 +104,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-06",
@@ -125,7 +125,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-07",
@@ -147,7 +147,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling? (Balancing capacity across Availability Zones)",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-08",
@@ -168,7 +168,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling? (Pricing)",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-09",
@@ -190,7 +190,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling? (Scalability)",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-10",
@@ -211,7 +211,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Choose your scaling method",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-11",
@@ -232,7 +232,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Dynamic scaling for Amazon EC2 Auto Scaling",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-12",
@@ -254,7 +254,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Dynamic scaling for Amazon EC2 Auto Scaling",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-13",
@@ -275,7 +275,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Predictive scaling for Amazon EC2 Auto Scaling",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-14",
@@ -296,7 +296,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Predictive scaling for Amazon EC2 Auto Scaling",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-15",
@@ -317,7 +317,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Choose your scaling method",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-16",
@@ -339,7 +339,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Related services)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-17",
@@ -360,7 +360,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Related services)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-18",
@@ -382,7 +382,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer?",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-19",
@@ -404,7 +404,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer?",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-20",
@@ -425,7 +425,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Overview)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-21",
@@ -446,7 +446,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Path conditions)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-22",
@@ -467,7 +467,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Host conditions)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-23",
@@ -488,7 +488,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is a Network Load Balancer? (Overview)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-24",
@@ -509,7 +509,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is a Network Load Balancer? (Overview)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-25",
@@ -531,7 +531,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is a Network Load Balancer? (Benefits)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-26",
@@ -552,7 +552,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is a Gateway Load Balancer? (Overview)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-27",
@@ -573,7 +573,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is a Gateway Load Balancer? (Overview)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-29",
@@ -595,7 +595,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Elastic Load Balancing features",
       url: "https://aws.amazon.com/elasticloadbalancing/features/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-30",
@@ -616,7 +616,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer?",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-31",
@@ -638,7 +638,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Benefits)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-32",
@@ -659,7 +659,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling? (Custom health checks)",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-33",
@@ -681,7 +681,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Choose your scaling method",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-34",
@@ -702,7 +702,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is a Network Load Balancer? (Overview)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-35",
@@ -724,7 +724,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-scale-36",
@@ -745,7 +745,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is an Application Load Balancer? (Benefits)",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-07",
@@ -766,7 +766,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-11",
@@ -787,7 +787,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-12",
@@ -808,7 +808,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Auto Scaling benefits for application architecture",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-13",
@@ -829,7 +829,7 @@ export const domain3ScalingElb: Question[] = [
       label: "AWS Auto Scaling",
       url: "https://aws.amazon.com/autoscaling/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-19",
@@ -850,7 +850,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Auto Scaling benefits: better fault tolerance",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-25",
@@ -871,7 +871,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-26",
@@ -893,7 +893,7 @@ export const domain3ScalingElb: Question[] = [
       label: "Auto Scaling benefits for application architecture",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-30",
@@ -914,7 +914,7 @@ export const domain3ScalingElb: Question[] = [
       label: "AWS Auto Scaling",
       url: "https://aws.amazon.com/autoscaling/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-35",
@@ -936,7 +936,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Amazon EC2 Auto Scaling?",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-36",
@@ -958,7 +958,7 @@ export const domain3ScalingElb: Question[] = [
       label: "AWS Auto Scaling",
       url: "https://aws.amazon.com/autoscaling/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-11",
@@ -980,7 +980,7 @@ export const domain3ScalingElb: Question[] = [
       label: "What is Elastic Load Balancing?",
       url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-15",
@@ -1002,6 +1002,6 @@ export const domain3ScalingElb: Question[] = [
       label: "Amazon EC2 Auto Scaling benefits",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
