@@ -15,7 +15,7 @@ export const database: ServiceEntry[] = [
       label: "What is Amazon Aurora?",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Aurora",
       "relational database",
@@ -37,7 +37,7 @@ export const database: ServiceEntry[] = [
       label: "What is Amazon DocumentDB?",
       url: "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "DocumentDB",
       "document database",
@@ -60,7 +60,7 @@ export const database: ServiceEntry[] = [
       label: "What is Amazon DynamoDB?",
       url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "DynamoDB",
       "NoSQL",
@@ -84,7 +84,7 @@ export const database: ServiceEntry[] = [
       label: "What is Amazon ElastiCache?",
       url: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "ElastiCache",
       "in-memory cache",
@@ -116,7 +116,7 @@ export const database: ServiceEntry[] = [
       label: "What is Amazon Neptune?",
       url: "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: ["Neptune", "graph database", "connected data"],
     relatedTerms: ["graph database", "relationships", "graph", "connected data"],
   },
@@ -134,7 +134,7 @@ export const database: ServiceEntry[] = [
       label: "What is Amazon RDS?",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "RDS",
       "Relational Database Service",
