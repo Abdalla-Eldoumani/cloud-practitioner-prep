@@ -20,7 +20,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-02",
@@ -41,7 +41,7 @@ export const domain3Global: Question[] = [
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-03",
@@ -67,7 +67,7 @@ export const domain3Global: Question[] = [
       label: "AWS Global Infrastructure: Regions and Availability Zones",
       url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-04",
@@ -88,7 +88,7 @@ export const domain3Global: Question[] = [
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-05",
@@ -110,7 +110,7 @@ export const domain3Global: Question[] = [
       label: "AWS Global Infrastructure: Regions and Availability Zones",
       url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-06",
@@ -131,7 +131,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-09",
@@ -153,7 +153,7 @@ export const domain3Global: Question[] = [
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-10",
@@ -174,7 +174,7 @@ export const domain3Global: Question[] = [
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-11",
@@ -195,7 +195,7 @@ export const domain3Global: Question[] = [
       label: "AWS Local Zones User Guide: What is AWS Local Zones?",
       url: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-13",
@@ -216,7 +216,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-14",
@@ -237,7 +237,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-15",
@@ -259,7 +259,7 @@ export const domain3Global: Question[] = [
       label: "AWS Architecture Blog: What to consider when selecting a Region for your workloads",
       url: "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-16",
@@ -280,7 +280,7 @@ export const domain3Global: Question[] = [
       label: "AWS Global Infrastructure Guide: AWS Regions",
       url: "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-17",
@@ -301,7 +301,7 @@ export const domain3Global: Question[] = [
       label: "AWS Architecture Blog: What to consider when selecting a Region for your workloads",
       url: "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-18",
@@ -322,7 +322,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-19",
@@ -344,7 +344,7 @@ export const domain3Global: Question[] = [
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-20",
@@ -365,7 +365,7 @@ export const domain3Global: Question[] = [
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-21",
@@ -386,7 +386,7 @@ export const domain3Global: Question[] = [
       label: "AWS Local Zones User Guide: How AWS Local Zones work",
       url: "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-22",
@@ -408,7 +408,7 @@ export const domain3Global: Question[] = [
       label: "AWS Local Zones User Guide: What is AWS Local Zones?",
       url: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-23",
@@ -429,7 +429,7 @@ export const domain3Global: Question[] = [
       label: "AWS Global Infrastructure: Regions and Availability Zones",
       url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-24",
@@ -450,7 +450,7 @@ export const domain3Global: Question[] = [
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-25",
@@ -476,7 +476,7 @@ export const domain3Global: Question[] = [
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-26",
@@ -497,7 +497,7 @@ export const domain3Global: Question[] = [
       label: "AWS Architecture Blog: What to consider when selecting a Region for your workloads",
       url: "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-28",
@@ -519,7 +519,7 @@ export const domain3Global: Question[] = [
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-29",
@@ -541,7 +541,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-30",
@@ -562,7 +562,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-31",
@@ -583,7 +583,7 @@ export const domain3Global: Question[] = [
       label: "AWS Overview: Global infrastructure",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-32",
@@ -604,7 +604,7 @@ export const domain3Global: Question[] = [
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-33",
@@ -626,7 +626,7 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-34",
@@ -647,7 +647,7 @@ export const domain3Global: Question[] = [
       label: "Amazon CloudFront Developer Guide: What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-global-36",
@@ -669,7 +669,7 @@ export const domain3Global: Question[] = [
       label: "AWS Global Infrastructure Guide: AWS Regions",
       url: "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-01",
@@ -690,7 +690,7 @@ export const domain3Global: Question[] = [
       label: "Amazon EC2 Regions and Availability Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-04",
@@ -711,7 +711,7 @@ export const domain3Global: Question[] = [
       label: "AWS global infrastructure overview",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-18",
@@ -753,7 +753,7 @@ export const domain3Global: Question[] = [
       label: "Amazon EC2 Regions and Availability Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-20",
@@ -774,7 +774,7 @@ export const domain3Global: Question[] = [
       label: "Amazon EC2 Regions and Availability Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-21",
@@ -859,7 +859,7 @@ export const domain3Global: Question[] = [
       label: "Disaster recovery options in the cloud",
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-25",
@@ -906,7 +906,7 @@ export const domain3Global: Question[] = [
       label: "Disaster recovery options in the cloud",
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-27",
@@ -948,7 +948,7 @@ export const domain3Global: Question[] = [
       label: "Disaster recovery options in the cloud",
       url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-33",
@@ -969,7 +969,7 @@ export const domain3Global: Question[] = [
       label: "Multi-AZ DB instance deployments for Amazon RDS",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-36",
@@ -991,7 +991,7 @@ export const domain3Global: Question[] = [
       label: "Amazon EC2 Regions and Availability Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-37",
@@ -1056,7 +1056,7 @@ export const domain3Global: Question[] = [
       label: "Auto Scaling benefits: distribute instances across Availability Zones",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-32",
@@ -1077,7 +1077,7 @@ export const domain3Global: Question[] = [
       label: "High availability for Amazon Aurora",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-37",
@@ -1099,7 +1099,7 @@ export const domain3Global: Question[] = [
       label: "Auto Scaling benefits for application architecture",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-global-37",
@@ -1125,7 +1125,7 @@ export const domain3Global: Question[] = [
       label: "AWS Global Infrastructure: Regions and Availability Zones",
       url: "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-global-38",
@@ -1146,7 +1146,7 @@ export const domain3Global: Question[] = [
       label: "AWS Data Privacy FAQ",
       url: "https://aws.amazon.com/compliance/data-privacy-faq/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-global-39",
@@ -1168,6 +1168,6 @@ export const domain3Global: Question[] = [
       label: "AWS Documentation: Enable or disable AWS Regions in your account",
       url: "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
