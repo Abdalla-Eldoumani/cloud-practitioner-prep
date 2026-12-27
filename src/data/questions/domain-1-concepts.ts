@@ -22,7 +22,7 @@ export const domain1Concepts: Question[] = [
       label: "What is cloud computing?",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-02",
@@ -43,7 +43,7 @@ export const domain1Concepts: Question[] = [
       label: "What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-03",
@@ -64,7 +64,7 @@ export const domain1Concepts: Question[] = [
       label: "What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-04",
@@ -86,7 +86,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-05",
@@ -108,7 +108,7 @@ export const domain1Concepts: Question[] = [
       label: "What is cloud computing?",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-14",
@@ -129,7 +129,7 @@ export const domain1Concepts: Question[] = [
       label: "What is an API?",
       url: "https://aws.amazon.com/what-is/api/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-15",
@@ -150,7 +150,7 @@ export const domain1Concepts: Question[] = [
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-16",
@@ -171,7 +171,7 @@ export const domain1Concepts: Question[] = [
       label: "What is an API?",
       url: "https://aws.amazon.com/what-is/api/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-17",
@@ -193,7 +193,7 @@ export const domain1Concepts: Question[] = [
       label: "What is an API?",
       url: "https://aws.amazon.com/what-is/api/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-18",
@@ -214,7 +214,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-41",
@@ -235,7 +235,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-24",
@@ -257,7 +257,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-25",
@@ -278,7 +278,7 @@ export const domain1Concepts: Question[] = [
       label: "Overview of Amazon Web Services: introduction",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-26",
@@ -300,7 +300,7 @@ export const domain1Concepts: Question[] = [
       label: "Overview of Amazon Web Services: introduction",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-27",
@@ -321,7 +321,7 @@ export const domain1Concepts: Question[] = [
       label: "Amazon EC2 instance state changes: billing by instance state",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-28",
@@ -343,7 +343,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-29",
@@ -364,7 +364,7 @@ export const domain1Concepts: Question[] = [
       label: "What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-31",
@@ -386,7 +386,7 @@ export const domain1Concepts: Question[] = [
       label: "Overview of Amazon Web Services: What is cloud computing?",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-32",
@@ -407,7 +407,7 @@ export const domain1Concepts: Question[] = [
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-33",
@@ -428,7 +428,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-34",
@@ -454,7 +454,7 @@ export const domain1Concepts: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-35",
@@ -481,7 +481,7 @@ export const domain1Concepts: Question[] = [
       label: "What is cloud computing? Benefits of cloud computing",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-36",
@@ -507,7 +507,7 @@ export const domain1Concepts: Question[] = [
       label: "Amazon EC2: Regions and Zones",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-37",
@@ -533,7 +533,7 @@ export const domain1Concepts: Question[] = [
       label: "How IAM works: authentication and authorization",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/intro-structure.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-concepts-38",
