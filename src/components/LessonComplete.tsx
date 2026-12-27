@@ -1,8 +1,12 @@
+import { useEffect, useState } from "react";
 import { useStore } from "@nanostores/react";
 import { $progress, markLessonComplete } from "@/lib/store";
 
 export default function LessonComplete({ slug }: { slug: string }) {
-  const read = useStore($progress).completedLessons.includes(slug);
+  // The server can't know what you have read, so the first render says not yet.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const read = useStore($progress).completedLessons.includes(slug) && mounted;
   return (
     <button
       type="button"
