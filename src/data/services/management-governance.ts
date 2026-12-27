@@ -17,7 +17,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Auto Scaling?",
       url: "https://aws.amazon.com/autoscaling/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Auto Scaling",
       "automatic scaling",
@@ -40,7 +40,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS CloudFormation?",
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "CloudFormation",
       "infrastructure as code",
@@ -68,7 +68,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS CloudTrail?",
       url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "CloudTrail",
       "API audit log",
@@ -93,7 +93,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is Amazon CloudWatch?",
       url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "CloudWatch",
       "monitoring",
@@ -118,7 +118,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Compute Optimizer?",
       url: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Compute Optimizer",
       "right-sizing",
@@ -142,7 +142,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Config?",
       url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Config",
       "resource configuration history",
@@ -172,7 +172,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Control Tower?",
       url: "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Control Tower",
       "landing zone",
@@ -197,7 +197,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "Getting started with your AWS Health Dashboard",
       url: "https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Health Dashboard",
       "service health",
@@ -221,7 +221,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS License Manager?",
       url: "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "License Manager",
       "software licenses",
@@ -242,7 +242,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "AWS Management Console",
       url: "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Management Console",
       "console",
@@ -264,7 +264,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Organizations?",
       url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Organizations",
       "multi-account management",
@@ -294,7 +294,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is Service Catalog?",
       url: "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Service Catalog",
       "approved products",
@@ -316,7 +316,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is Service Quotas?",
       url: "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Service Quotas",
       "service limits",
@@ -339,7 +339,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Systems Manager?",
       url: "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Systems Manager",
       "SSM",
@@ -363,7 +363,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "AWS Trusted Advisor",
       url: "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Trusted Advisor",
       "best-practice checks",
@@ -392,7 +392,7 @@ export const managementGovernance: ServiceEntry[] = [
       label: "What is AWS Well-Architected Tool?",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
     aliases: [
       "Well-Architected Tool",
       "architecture review",
