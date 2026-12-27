@@ -20,7 +20,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Cloud Adoption Framework",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-21",
@@ -42,7 +42,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Cloud Adoption Framework",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-22",
@@ -63,7 +63,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Cloud Adoption Framework",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-23",
@@ -84,7 +84,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-24",
@@ -105,7 +105,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-25",
@@ -126,7 +126,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-26",
@@ -148,7 +148,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-27",
@@ -211,7 +211,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Database Migration Service",
       url: "https://aws.amazon.com/dms/",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-32",
@@ -254,7 +254,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Cloud Adoption Framework",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-35",
@@ -276,7 +276,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Cloud Adoption Framework",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/operations-perspective.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d4-supportmig-36",
@@ -298,7 +298,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-01",
@@ -324,7 +324,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-02",
@@ -350,7 +350,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "Migration strategies (the 7 Rs)",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-03",
@@ -376,7 +376,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS CAF: Business perspective",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/business-perspective.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-04",
@@ -403,7 +403,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS CAF: foundational capabilities and the six perspectives",
       url: "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-05",
@@ -429,7 +429,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "What is AWS Database Migration Service?",
       url: "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-20",
@@ -535,7 +535,7 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Prescriptive Guidance: migration strategies",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-mig-25",
@@ -556,6 +556,6 @@ export const domain1MigrationCaf: Question[] = [
       label: "AWS Prescriptive Guidance: migration strategies",
       url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
 ];
