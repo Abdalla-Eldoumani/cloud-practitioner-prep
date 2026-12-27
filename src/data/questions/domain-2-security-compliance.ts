@@ -76,11 +76,11 @@ export const domain2: Question[] = [
       { id: "b", text: "An HTTPS certificate for the website: AWS Certificate Manager" },
       { id: "c", text: "A database password that changes every month: AWS KMS" },
       { id: "d", text: "The audit reports on AWS's own controls: Amazon Inspector" },
-      { id: "e", text: "A warning when somebody uses a stolen access key: AWS Trusted Advisor" },
+      { id: "e", text: "A warning when somebody uses a stolen access key: AWS Shield" },
     ],
     correct: ["a", "b"],
     explanation:
-      "Cognito signs people in to your app, with a password of their own or through a provider such as Google. Certificate Manager issues and renews the certificates behind HTTPS. A password that has to change belongs in Secrets Manager, because KMS keeps encryption keys. AWS's audit reports are in Artifact, while Inspector looks for known holes in your software. GuardDuty notices a stolen access key, and Trusted Advisor gives advice on your account.",
+      "Cognito signs people in to your app, with a password of their own or through a provider such as Google. Certificate Manager issues and renews the certificates behind HTTPS. A password that has to change belongs in Secrets Manager, because KMS keeps encryption keys. AWS's audit reports are in Artifact, while Inspector looks for known holes in your software. GuardDuty notices when a stolen access key is used, and Shield protects your app from DDoS attacks.",
     reference: {
       label: "Security, identity, and compliance services",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
