@@ -228,8 +228,8 @@ export const domain4CostTools: Question[] = [
     ],
     correct: ["b"],
     distractorRationales: {
-      a: "AWS Budgets can also publish to an Amazon SNS topic, so notifications are not limited to email.",
-      c: "Budgets sends alerts to email and SNS topics, not to CloudWatch Logs.",
+      a: "Email is right, but Budgets does not write its alerts to CloudWatch Logs. The other place it can send them is an Amazon SNS topic.",
+      c: "Budgets sends alerts to email addresses and SNS topics. It does not send them to an SQS queue itself, and AWS Config records how resources are set up.",
       d: "CloudTrail records API activity; it is not a Budgets notification target.",
     },
     explanation:
