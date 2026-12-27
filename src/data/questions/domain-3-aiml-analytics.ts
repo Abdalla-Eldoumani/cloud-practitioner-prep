@@ -21,7 +21,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is Amazon SageMaker AI?",
       url: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-02",
@@ -43,7 +43,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Rekognition",
       url: "https://aws.amazon.com/rekognition/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-03",
@@ -64,7 +64,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Comprehend",
       url: "https://aws.amazon.com/comprehend/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-04",
@@ -85,7 +85,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Polly",
       url: "https://aws.amazon.com/polly/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-05",
@@ -106,7 +106,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Transcribe",
       url: "https://aws.amazon.com/transcribe/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-06",
@@ -127,7 +127,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Translate",
       url: "https://aws.amazon.com/translate/",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-07",
@@ -148,7 +148,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Lex",
       url: "https://aws.amazon.com/lex/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-08",
@@ -169,7 +169,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Textract",
       url: "https://aws.amazon.com/textract/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-09",
@@ -190,7 +190,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Bedrock",
       url: "https://aws.amazon.com/bedrock/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-10",
@@ -211,7 +211,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Q",
       url: "https://aws.amazon.com/q/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-11",
@@ -254,7 +254,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Q",
       url: "https://aws.amazon.com/q/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-38",
@@ -275,7 +275,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Data discovery and cataloging in AWS Glue",
       url: "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-13",
@@ -297,7 +297,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "AWS Glue",
       url: "https://aws.amazon.com/glue/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-39",
@@ -318,7 +318,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is Amazon EMR?",
       url: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-15",
@@ -339,7 +339,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Kinesis",
       url: "https://aws.amazon.com/kinesis/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-36",
@@ -361,7 +361,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Kinesis",
       url: "https://aws.amazon.com/kinesis/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-16",
@@ -382,7 +382,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is AWS Quick?",
       url: "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
     },
-    lastVerified: "2026-12-22",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-17",
@@ -404,7 +404,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon EMR",
       url: "https://aws.amazon.com/emr/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-18",
@@ -425,7 +425,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is CloudFormation?",
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-19",
@@ -446,7 +446,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is CloudFormation?",
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-20",
@@ -467,7 +467,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is the AWS CDK?",
       url: "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-21",
@@ -488,7 +488,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is the AWS Management Console?",
       url: "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-22",
@@ -509,7 +509,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "AWS Command Line Interface (AWS CLI)",
       url: "https://aws.amazon.com/cli/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-23",
@@ -536,7 +536,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "AWS SDKs and Tools Reference Guide overview",
       url: "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-24",
@@ -557,7 +557,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Rekognition",
       url: "https://aws.amazon.com/rekognition/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-25",
@@ -583,7 +583,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Transcribe",
       url: "https://aws.amazon.com/transcribe/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-26",
@@ -604,7 +604,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Athena",
       url: "https://aws.amazon.com/athena/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-27",
@@ -625,7 +625,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Bedrock",
       url: "https://aws.amazon.com/bedrock/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-28",
@@ -646,7 +646,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Redshift",
       url: "https://aws.amazon.com/redshift/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-29",
@@ -668,7 +668,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Polly",
       url: "https://aws.amazon.com/polly/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-30",
@@ -690,7 +690,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Kinesis",
       url: "https://aws.amazon.com/kinesis/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-31",
@@ -712,7 +712,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is the AWS Management Console?",
       url: "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-32",
@@ -734,7 +734,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "CloudFormation template format",
       url: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-formats.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-33",
@@ -755,7 +755,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Bedrock",
       url: "https://aws.amazon.com/bedrock/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-34",
@@ -776,7 +776,7 @@ export const domain3AimlAnalytics: Question[] = [
       label: "Amazon Textract",
       url: "https://aws.amazon.com/textract/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-aiml-35",
@@ -797,6 +797,6 @@ export const domain3AimlAnalytics: Question[] = [
       label: "What is the AWS CDK?",
       url: "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
