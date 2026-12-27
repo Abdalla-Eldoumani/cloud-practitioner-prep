@@ -20,7 +20,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is AWS Lambda: How Lambda works",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-03",
@@ -41,7 +41,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is AWS Lambda",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-04",
@@ -63,7 +63,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Lambda Pricing",
       url: "https://aws.amazon.com/lambda/pricing/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-05",
@@ -105,7 +105,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Creating event-driven architectures with Lambda",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-07",
@@ -127,7 +127,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Creating event-driven architectures with Lambda",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-08",
@@ -148,7 +148,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Lambda Pricing",
       url: "https://aws.amazon.com/lambda/pricing/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-09",
@@ -170,7 +170,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Creating event-driven architectures with Lambda",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-10",
@@ -191,7 +191,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Lambda",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-11",
@@ -213,7 +213,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is AWS Lambda: How Lambda works",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-12",
@@ -234,7 +234,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is AWS Lambda: How Lambda works",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-13",
@@ -255,7 +255,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Amazon ECS",
       url: "https://aws.amazon.com/ecs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-14",
@@ -277,7 +277,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Amazon ECS",
       url: "https://aws.amazon.com/ecs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-15",
@@ -298,7 +298,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Amazon ECS",
       url: "https://aws.amazon.com/ecs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-16",
@@ -319,7 +319,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is Amazon EKS",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-17",
@@ -340,7 +340,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is Amazon EKS: Kubernetes compatibility and support",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-18",
@@ -366,7 +366,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "What is Amazon EKS",
       url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-19",
@@ -387,7 +387,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Fargate",
       url: "https://aws.amazon.com/fargate/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-20",
@@ -409,7 +409,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Fargate",
       url: "https://aws.amazon.com/fargate/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-21",
@@ -430,7 +430,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Fargate",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-22",
@@ -452,7 +452,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Fargate",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-23",
@@ -473,7 +473,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Fargate",
       url: "https://aws.amazon.com/fargate/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-24",
@@ -494,7 +494,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Amazon ECR",
       url: "https://aws.amazon.com/ecr/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-25",
@@ -515,7 +515,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Architect your solution for Amazon ECS",
       url: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-configuration.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-26",
@@ -536,7 +536,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Elastic Beanstalk",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-27",
@@ -558,7 +558,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Elastic Beanstalk",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-28",
@@ -579,7 +579,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Elastic Beanstalk",
       url: "https://aws.amazon.com/elasticbeanstalk/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-30",
@@ -601,7 +601,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Batch",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-31",
@@ -622,7 +622,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: Amazon Lightsail",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-32",
@@ -643,7 +643,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "Amazon Lightsail",
       url: "https://aws.amazon.com/lightsail/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-33",
@@ -665,7 +665,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Outposts",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-34",
@@ -686,7 +686,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Outposts",
       url: "https://aws.amazon.com/outposts/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-35",
@@ -728,7 +728,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Elastic Beanstalk",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-37",
@@ -750,7 +750,7 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: Compute services",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-compute-38",
@@ -771,6 +771,6 @@ export const domain3ServerlessContainers: Question[] = [
       label: "AWS Overview: AWS Batch",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
