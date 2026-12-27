@@ -41,7 +41,7 @@ export const domain1Elasticity: Question[] = [
       label: "Six advantages of cloud computing: increase speed and agility",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-03",
@@ -109,7 +109,7 @@ export const domain1Elasticity: Question[] = [
       label: "Amazon EC2 instance type changes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-09",
@@ -152,7 +152,7 @@ export const domain1Elasticity: Question[] = [
       label: "Auto Scaling benefits: better cost management",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-15",
@@ -215,7 +215,7 @@ export const domain1Elasticity: Question[] = [
       label: "Six advantages of cloud computing: increase speed and agility",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-18",
@@ -236,7 +236,7 @@ export const domain1Elasticity: Question[] = [
       label: "What is Amazon S3?",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-20",
@@ -279,7 +279,7 @@ export const domain1Elasticity: Question[] = [
       label: "Six advantages of cloud computing: stop guessing capacity",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-23",
@@ -305,7 +305,7 @@ export const domain1Elasticity: Question[] = [
       label: "AWS Well-Architected Framework: definitions",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
     },
-    lastVerified: "2026-12-22",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-24",
@@ -433,7 +433,7 @@ export const domain1Elasticity: Question[] = [
       label: "Six advantages of cloud computing: increase speed and agility",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-38",
@@ -477,7 +477,7 @@ export const domain1Elasticity: Question[] = [
       label: "Six advantages of cloud computing: stop guessing capacity",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-elast-40",
