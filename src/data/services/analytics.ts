@@ -125,12 +125,12 @@ export const analytics: ServiceEntry[] = [
     purpose:
       "Explores business data and builds interactive dashboards. The exam guide called it Amazon QuickSight until October 2026, and the dashboard part is now named Quick Sight.",
     whenToUse:
-      "Use it when people across a company want to see their data in charts and reports.",
+      "Use it when people across a company want to see their data in charts and reports. AWS renamed it AWS Quick in November 2026, but the exam guide still says Amazon Quick.",
     reference: {
-      label: "Quick Sight, the dashboard part of Amazon Quick",
+      label: "Quick Sight, the dashboard part of AWS Quick",
       url: "https://docs.aws.amazon.com/quick/latest/userguide/quick-bi.html",
     },
-    lastVerified: "2026-12-22",
+    lastVerified: "2026-12-27",
     aliases: [
       "Amazon QuickSight",
       "QuickSight",
