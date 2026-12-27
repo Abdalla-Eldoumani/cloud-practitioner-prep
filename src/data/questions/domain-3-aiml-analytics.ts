@@ -179,13 +179,13 @@ export const domain3AimlAnalytics: Question[] = [
     stem: "A development team wants to build a generative AI application and needs access to foundation models from several leading AI providers through a single managed service, with no infrastructure to manage. Which AWS service provides this?",
     options: [
       { id: "a", text: "Amazon Bedrock" },
-      { id: "b", text: "Amazon SageMaker Ground Truth" },
+      { id: "b", text: "Amazon Textract" },
       { id: "c", text: "Amazon Comprehend" },
       { id: "d", text: "Amazon Rekognition" },
     ],
     correct: ["a"],
     explanation:
-      "Amazon Bedrock is a fully managed service that provides access to foundation models from leading AI companies through a single platform for building generative AI applications, with no infrastructure to manage. SageMaker Ground Truth labels training data, while Comprehend and Rekognition are task-specific AI services, not foundation-model platforms.",
+      "Amazon Bedrock is a fully managed service that provides access to foundation models from leading AI companies through a single platform for building generative AI applications, with no infrastructure to manage. Textract reads scanned documents, Comprehend finds meaning in text, and Rekognition recognizes what is in images, so each does one kind of task and none of them gives you foundation models to build on.",
     reference: {
       label: "Amazon Bedrock",
       url: "https://aws.amazon.com/bedrock/",
@@ -249,7 +249,7 @@ export const domain3AimlAnalytics: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "Amazon Q Developer helps with building and operating software, such as writing and debugging code, and Amazon Q Business answers questions from a company's own documents and systems. Questions about HR documents are therefore a job for Amazon Q Business and not Amazon Q Developer. Amazon Q Developer is the one that troubleshoots AWS resources and debugs application code, not Amazon Q Business.",
+      "Amazon Q Developer helps with building and operating software, such as writing and debugging code, and Amazon Q Business answers questions from a company's own documents and systems. Questions about HR documents are therefore a job for Amazon Q Business and not Amazon Q Developer. Amazon Q Developer is the one that troubleshoots AWS resources and debugs application code, not Amazon Q Business. Amazon Q Business no longer accepts new customers, but Amazon Q is still on the exam's in-scope list.",
     reference: {
       label: "Amazon Q",
       url: "https://aws.amazon.com/q/",
@@ -377,9 +377,9 @@ export const domain3AimlAnalytics: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Amazon Quick is the AWS service for exploring business data and building interactive dashboards. Its dashboard part, Quick Sight, was called Amazon QuickSight until 2025, and older practice material still uses that name. Athena queries data with SQL, Glue prepares and moves data, and Kinesis handles streaming data, so none of them is the reporting tool.",
+      "Amazon Quick is the AWS service for exploring business data and building interactive dashboards. Its dashboard part, Quick Sight, was called Amazon QuickSight until 2025, and older practice material still uses that name. AWS renamed the service AWS Quick in November 2026, but the exam guide still says Amazon Quick. Athena queries data with SQL, Glue prepares and moves data, and Kinesis handles streaming data, so none of them is the reporting tool.",
     reference: {
-      label: "What is Amazon Quick?",
+      label: "What is AWS Quick?",
       url: "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
     },
     lastVerified: "2026-12-22",
@@ -453,16 +453,16 @@ export const domain3AimlAnalytics: Question[] = [
     domain: 3,
     type: "single",
     topic: "Infrastructure as code",
-    stem: "A developer wants to describe infrastructure in TypeScript, with loops and reusable pieces, and have AWS CloudFormation create it. Which AWS tool does this?",
+    stem: "A team wants to describe infrastructure in TypeScript, with loops and reusable pieces, and have AWS CloudFormation create it. Which AWS tool does this?",
     options: [
       { id: "a", text: "AWS Cloud Development Kit (AWS CDK)" },
-      { id: "b", text: "AWS Infrastructure Composer" },
+      { id: "b", text: "AWS CodePipeline" },
       { id: "c", text: "AWS CodeDeploy" },
       { id: "d", text: "AWS Serverless Application Model (AWS SAM)" },
     ],
     correct: ["a"],
     explanation:
-      "The AWS Cloud Development Kit lets you define cloud infrastructure in general-purpose programming languages such as TypeScript and Python and provisions it through AWS CloudFormation. Infrastructure Composer is a visual designer that drags and connects resources to generate CloudFormation templates, CodeDeploy automates deployments, and AWS SAM declares resources in templates that extend CloudFormation, so none let you define infrastructure in a programming language that compiles to CloudFormation.",
+      "The AWS Cloud Development Kit lets you define cloud infrastructure in general-purpose programming languages such as TypeScript and Python and provisions it through AWS CloudFormation. CodePipeline runs the stages of a software release, CodeDeploy automates deployments, and AWS SAM declares resources in templates that extend CloudFormation, so none let you define infrastructure in a programming language that compiles to CloudFormation.",
     reference: {
       label: "What is the AWS CDK?",
       url: "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
