@@ -21,7 +21,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon Elastic Block Store?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-02",
@@ -42,7 +42,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon S3? How Amazon S3 works",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-03",
@@ -63,7 +63,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-04",
@@ -85,7 +85,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon S3? How Amazon S3 works",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-05",
@@ -106,7 +106,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon Elastic Block Store?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-06",
@@ -148,7 +148,7 @@ export const domain3Storage: Question[] = [
       label: "Amazon EBS snapshots",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-08",
@@ -169,7 +169,7 @@ export const domain3Storage: Question[] = [
       label: "Amazon EBS snapshots",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-09",
@@ -212,7 +212,7 @@ export const domain3Storage: Question[] = [
       label: "Amazon EBS volume types",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-11",
@@ -233,7 +233,7 @@ export const domain3Storage: Question[] = [
       label: "Amazon EBS volume types: Hard disk drive (HDD) volumes",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-12",
@@ -276,7 +276,7 @@ export const domain3Storage: Question[] = [
       label: "Instance store temporary block storage for EC2 instances",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-14",
@@ -297,7 +297,7 @@ export const domain3Storage: Question[] = [
       label: "Data persistence for Amazon EC2 instance store volumes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-15",
@@ -319,7 +319,7 @@ export const domain3Storage: Question[] = [
       label: "Data persistence for Amazon EC2 instance store volumes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-16",
@@ -341,7 +341,7 @@ export const domain3Storage: Question[] = [
       label: "Data persistence for Amazon EC2 instance store volumes",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-17",
@@ -362,7 +362,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon S3? Buckets",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-18",
@@ -383,7 +383,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon S3? Keys",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-19",
@@ -405,7 +405,7 @@ export const domain3Storage: Question[] = [
       label: "Data protection in Amazon S3",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-20",
@@ -426,7 +426,7 @@ export const domain3Storage: Question[] = [
       label: "What is Amazon S3? Regions",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-21",
@@ -448,7 +448,7 @@ export const domain3Storage: Question[] = [
       label: "Uploading objects (unlimited number of objects in a bucket)",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-26",
@@ -469,7 +469,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-27",
@@ -491,7 +491,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-28",
@@ -512,7 +512,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-29",
@@ -533,7 +533,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-30",
@@ -554,7 +554,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-31",
@@ -575,7 +575,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-32",
@@ -596,7 +596,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-33",
@@ -618,7 +618,7 @@ export const domain3Storage: Question[] = [
       label: "Understanding and managing Amazon S3 storage classes",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-34",
@@ -639,7 +639,7 @@ export const domain3Storage: Question[] = [
       label: "Managing the lifecycle of objects",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-35",
@@ -661,7 +661,7 @@ export const domain3Storage: Question[] = [
       label: "Managing the lifecycle of objects: Transition and Expiration actions",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-36",
@@ -682,7 +682,7 @@ export const domain3Storage: Question[] = [
       label: "Managing the lifecycle of objects: Expiration actions",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-storage-37",
@@ -703,7 +703,7 @@ export const domain3Storage: Question[] = [
       label: "Managing the lifecycle of objects: complete lifecycle",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-resil-29",
@@ -724,6 +724,6 @@ export const domain3Storage: Question[] = [
       label: "Data protection in Amazon S3",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
