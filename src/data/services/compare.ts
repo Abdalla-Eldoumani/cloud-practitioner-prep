@@ -5,7 +5,7 @@ import type { CompareGroup } from "../../lib/types";
 //
 // Security groups and network ACLs are compared too. They are features of a VPC and not
 // services, so their table is written out in catalog.astro.
-const VERIFIED = "2026-07-29";
+const VERIFIED = "2026-12-27";
 
 export const COMPARE_GROUPS: CompareGroup[] = [
   {
@@ -419,9 +419,9 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         axis: "Watch out for",
         cells: {
           "amazon-s3":
-            "It is object storage over an API; you do not mount it as a regular disk.",
+            "It is object storage over an API, not a disk for a server.",
           "amazon-ebs":
-            "A volume lives in one Availability Zone and normally attaches to one instance; sharing it needs Multi-Attach on io1/io2 volumes.",
+            "By default a volume lives in one Availability Zone and attaches to one instance; sharing it needs a Provisioned IOPS volume with Multi-Attach.",
           "amazon-efs":
             "It is for shared files. A disk for one instance is EBS, and whole objects go in S3.",
         },
