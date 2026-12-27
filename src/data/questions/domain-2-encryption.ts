@@ -272,11 +272,11 @@ export const domain2Encryption: Question[] = [
       { id: "a", text: "Only when it is created; it cannot be turned on for an existing instance." },
       { id: "b", text: "Only during the weekly maintenance window, when AWS applies the change." },
       { id: "c", text: "At any time, by toggling a setting on the running instance with no other steps." },
-      { id: "d", text: "By creating an encrypted read replica of the unencrypted instance." },
+      { id: "d", text: "After it is created, by adding a Multi-AZ standby to the instance." },
     ],
     correct: ["a"],
     explanation:
-      "You can encrypt an Amazon RDS DB instance only when you create it, not after it already exists as an unencrypted instance. Waiting for a maintenance window does not add encryption, there is no in-place toggle on a running unencrypted instance, and you cannot have an encrypted read replica of an unencrypted DB instance; instead you snapshot the instance and restore from an encrypted copy of that snapshot.",
+      "You choose encryption when you create an Amazon RDS DB instance, and you cannot turn it on for one that already exists. Waiting for a maintenance window does not add it, there is no setting to toggle on a running instance, and a Multi-AZ standby is there for failover and changes nothing about encryption. To encrypt an unencrypted database you make a new instance from it, for example by restoring a snapshot with encryption on, or by creating an encrypted read replica in the same Region and promoting it.",
     reference: {
       label: "Encrypting Amazon RDS resources",
       url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
