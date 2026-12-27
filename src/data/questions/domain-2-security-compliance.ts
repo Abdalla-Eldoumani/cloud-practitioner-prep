@@ -20,7 +20,7 @@ export const domain2: Question[] = [
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-guardduty-01",
@@ -41,7 +41,7 @@ export const domain2: Question[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-iam-bestpractice-multi-01",
@@ -63,7 +63,7 @@ export const domain2: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-match-01",
@@ -85,6 +85,6 @@ export const domain2: Question[] = [
       label: "Security, identity, and compliance services",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
 ];
