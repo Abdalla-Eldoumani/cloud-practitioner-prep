@@ -15,7 +15,7 @@ export const businessApplications: ServiceEntry[] = [
       label: "What is Connect Customer?",
       url: "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Connect",
       "Amazon Connect Customer",
@@ -39,7 +39,7 @@ export const businessApplications: ServiceEntry[] = [
       label: "What is Amazon SES?",
       url: "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "SES",
       "Simple Email Service",
