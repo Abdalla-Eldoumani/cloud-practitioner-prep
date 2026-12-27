@@ -71,8 +71,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   bank and fails if one of them works.
 - 915 questions, down from 961. 57 asked what another one already asked, and 11 new ones are in.
   `lint:content` fails when two questions have the same answer and much the same words.
-- The date on a question is the day somebody opened its AWS page. For 431 questions that is July,
-  because October only changed their wording.
+- The date on a question is the last day it was compared with its AWS page. For 764 questions that
+  is December 27, 2026, and for the other 151 it is December 22.
 - The length of a run counts the questions you miss and see again. Most days come out above an hour.
 - A checkpoint with fewer than nine right names the run with the most misses first, and three at
   most.
@@ -82,6 +82,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Two questions counted something as wrong that AWS has since made possible: an encrypted read
+  replica of an unencrypted RDS database, and a shared file system on top of an S3 bucket.
+- One explanation still gave Lambda 15 minutes. AWS Infrastructure Composer, which AWS retired, and
+  SageMaker Ground Truth, which takes no new customers, are no longer among the wrong answers.
 - With the site open in two tabs, the second one wrote over what the first had saved.
 - A mock exam you walked away from put every question you never saw on the list of mistakes.
 - A mistake on a question that has since left the bank kept the home page on "First, 3 you missed".
