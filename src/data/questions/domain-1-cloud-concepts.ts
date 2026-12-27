@@ -20,7 +20,7 @@ export const domain1: Question[] = [
       label: "Cloud computing benefits - elasticity",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-capex-opex-01",
@@ -41,7 +41,7 @@ export const domain1: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-benefits-multi-01",
@@ -63,6 +63,6 @@ export const domain1: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
