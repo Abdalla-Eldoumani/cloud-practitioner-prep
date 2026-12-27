@@ -551,6 +551,6 @@ export const domain3OtherServices: Question[] = [
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
 ];
