@@ -20,7 +20,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Well-Architected Framework",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-02",
@@ -128,7 +128,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Operational excellence pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-07",
@@ -149,7 +149,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Security pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-08",
@@ -170,7 +170,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Reliability pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-09",
@@ -191,7 +191,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-10",
@@ -212,7 +212,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Cost optimization pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-11",
@@ -233,7 +233,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Sustainability pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-12",
@@ -254,7 +254,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Reliability pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-13",
@@ -276,7 +276,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Security pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-14",
@@ -297,7 +297,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Cost optimization pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-15",
@@ -318,7 +318,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-16",
@@ -339,7 +339,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Operational excellence pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-16b",
@@ -361,7 +361,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-17",
@@ -382,7 +382,7 @@ export const domain1WellArchitected: Question[] = [
       label: "Sustainability pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-18",
@@ -467,7 +467,7 @@ export const domain1WellArchitected: Question[] = [
       label: "What is AWS Well-Architected Tool?",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-22",
@@ -698,7 +698,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Batch array jobs",
       url: "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-34",
@@ -860,7 +860,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Well-Architected Framework: Security pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-41",
@@ -886,7 +886,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Well-Architected Framework: Operational excellence",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-42",
@@ -938,7 +938,7 @@ export const domain1WellArchitected: Question[] = [
       label: "AWS Well-Architected Framework: Cost optimization",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-warch-44",
@@ -959,6 +959,6 @@ export const domain1WellArchitected: Question[] = [
       label: "Performance efficiency pillar",
       url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
     },
-    lastVerified: "2026-12-25",
+    lastVerified: "2026-12-27",
   },
 ];
