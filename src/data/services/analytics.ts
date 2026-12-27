@@ -15,7 +15,7 @@ export const analytics: ServiceEntry[] = [
       label: "What is Amazon Athena?",
       url: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Athena",
       "query S3 with SQL",
@@ -38,7 +38,7 @@ export const analytics: ServiceEntry[] = [
       label: "What is Amazon EMR?",
       url: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "EMR",
       "big data",
@@ -62,7 +62,7 @@ export const analytics: ServiceEntry[] = [
       label: "What is AWS Glue?",
       url: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Glue",
       "ETL",
@@ -85,7 +85,7 @@ export const analytics: ServiceEntry[] = [
       label: "What is Amazon Kinesis Data Streams?",
       url: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Kinesis",
       "streaming data",
@@ -107,7 +107,7 @@ export const analytics: ServiceEntry[] = [
       label: "What is Amazon OpenSearch Service?",
       url: "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "OpenSearch",
       "search and log analytics",
@@ -162,7 +162,7 @@ export const analytics: ServiceEntry[] = [
       label: "What is Amazon Redshift?",
       url: "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Redshift",
       "data warehouse",
