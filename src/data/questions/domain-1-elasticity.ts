@@ -147,7 +147,7 @@ export const domain1Elasticity: Question[] = [
     ],
     correct: ["a"],
     explanation:
-      "Because you pay for the EC2 instances you use, Auto Scaling saves money by launching instances when they are needed and terminating them when they are not. On-Demand pricing is per instance-hour consumed for each instance, so removing some instances does not lower the hourly rate of the ones still running, there is no automatic overnight discount, and running instances are billed whether or not they are idle.",
+      "Because you pay for the EC2 instances you use, Auto Scaling saves money by launching instances when they are needed and terminating them when they are not. Each On-Demand instance is billed for the time it runs, so removing some instances does not lower the hourly rate of the ones still running, there is no automatic overnight discount, and running instances are billed whether or not they are idle.",
     reference: {
       label: "Auto Scaling benefits: better cost management",
       url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
@@ -296,8 +296,8 @@ export const domain1Elasticity: Question[] = [
     correct: ["a"],
     distractorRationales: {
       b: "This swaps the definitions; horizontal scaling adds more resources and vertical scaling enlarges one resource, not the reverse.",
-      c: "Horizontal scaling can be automated; an Auto Scaling group adds and removes instances for you, so the claim that it cannot be automated is wrong.",
-      d: "Spreading requests across multiple smaller resources already avoids a common point of failure without a second Region; only vertical scaling keeps one.",
+      c: "Spreading the work over many machines does avoid a single point of failure, but the name for it is horizontal scaling. Vertical scaling makes one machine bigger.",
+      d: "The name is right, but horizontal scaling can be automated. An Auto Scaling group adds and removes instances for you.",
     },
     explanation:
       "The first approach, one growing machine, is vertical scaling, and the workload still depends on that one machine. The second approach, many machines, is horizontal scaling. It avoids that single point of failure, and it can be automated with EC2 Auto Scaling. The other statements swap the two names or claim that horizontal scaling cannot be automated.",
