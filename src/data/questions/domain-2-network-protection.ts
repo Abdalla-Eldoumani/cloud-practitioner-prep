@@ -20,7 +20,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control traffic to your AWS resources using security groups",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-02",
@@ -41,7 +41,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control traffic to your AWS resources using security groups",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-03",
@@ -62,7 +62,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-04",
@@ -84,7 +84,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control subnet traffic with network access control lists",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-05",
@@ -105,7 +105,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control subnet traffic with network access control lists",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-06",
@@ -132,7 +132,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-07",
@@ -153,7 +153,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-08",
@@ -174,7 +174,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-09",
@@ -200,7 +200,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-10",
@@ -221,7 +221,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Compare security groups and network ACLs",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-11",
@@ -243,7 +243,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control subnet traffic with network access control lists",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-12",
@@ -264,7 +264,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Infrastructure security in Amazon VPC",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-13",
@@ -285,7 +285,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-14",
@@ -306,7 +306,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-15",
@@ -328,7 +328,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-16",
@@ -350,7 +350,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-17",
@@ -371,7 +371,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-18",
@@ -392,7 +392,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "How AWS Shield and Shield Advanced work",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-19",
@@ -414,7 +414,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "How AWS Shield and Shield Advanced work",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-20",
@@ -435,7 +435,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "AWS Shield Advanced capabilities and options",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-21",
@@ -456,7 +456,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "AWS Shield features",
       url: "https://aws.amazon.com/shield/features/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-22",
@@ -478,7 +478,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "AWS Shield features",
       url: "https://aws.amazon.com/shield/features/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-24",
@@ -499,7 +499,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "How AWS Shield and Shield Advanced work",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-25",
@@ -520,7 +520,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-27",
@@ -542,7 +542,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-30",
@@ -563,7 +563,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-31",
@@ -585,7 +585,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What is AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-34",
@@ -606,7 +606,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control subnet traffic with network access control lists",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-35",
@@ -628,7 +628,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control traffic to your AWS resources using security groups",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-37",
@@ -649,7 +649,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-38",
@@ -670,7 +670,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-39",
@@ -697,7 +697,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "AWS Shield features",
       url: "https://aws.amazon.com/shield/features/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-40",
@@ -718,7 +718,7 @@ export const domain2NetworkProtection: Question[] = [
       label: "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-netsec-41",
@@ -744,6 +744,6 @@ export const domain2NetworkProtection: Question[] = [
       label: "Control traffic to your AWS resources using security groups",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
