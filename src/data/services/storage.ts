@@ -14,7 +14,7 @@ export const storage: ServiceEntry[] = [
       label: "What is AWS Backup?",
       url: "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: ["Backup", "centralized backup", "backup policy"],
     relatedTerms: ["backup", "restore", "data protection", "retention"],
   },
@@ -25,14 +25,14 @@ export const storage: ServiceEntry[] = [
     domain: 3,
     category: "Storage",
     purpose:
-      "Block storage: disks for EC2 instances. A volume attaches to one instance at a time, except io1 and io2 volumes with Multi-Attach.",
+      "Block storage: disks for EC2 instances. A volume attaches to one instance at a time, except a Provisioned IOPS volume with Multi-Attach.",
     whenToUse:
       "Use it for a boot disk, a database, or anything else on an instance that needs a disk of its own.",
     reference: {
       label: "What is Amazon EBS?",
       url: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "EBS",
       "Elastic Block Store",
@@ -57,7 +57,7 @@ export const storage: ServiceEntry[] = [
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "EFS",
       "Elastic File System",
@@ -82,7 +82,7 @@ export const storage: ServiceEntry[] = [
       label: "What is AWS Elastic Disaster Recovery?",
       url: "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Elastic Disaster Recovery",
       "AWS DRS",
@@ -106,7 +106,7 @@ export const storage: ServiceEntry[] = [
       label: "Amazon FSx",
       url: "https://aws.amazon.com/fsx/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "FSx",
       "managed file system",
@@ -130,7 +130,7 @@ export const storage: ServiceEntry[] = [
       label: "What is Amazon S3?",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "S3",
       "Simple Storage Service",
@@ -154,7 +154,7 @@ export const storage: ServiceEntry[] = [
       label: "Understanding S3 Glacier storage classes for long-term data storage",
       url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "S3 Glacier",
       "Glacier",
@@ -178,7 +178,7 @@ export const storage: ServiceEntry[] = [
       label: "What is AWS Storage Gateway?",
       url: "https://aws.amazon.com/storagegateway/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Storage Gateway",
       "hybrid storage",

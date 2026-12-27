@@ -15,7 +15,7 @@ export const serverless: ServiceEntry[] = [
       label: "AWS Fargate",
       url: "https://aws.amazon.com/fargate/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Fargate",
       "serverless containers",
@@ -38,7 +38,7 @@ export const serverless: ServiceEntry[] = [
       label: "What is AWS Lambda?",
       url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: ["Lambda", "functions", "serverless functions", "function as a service"],
     relatedTerms: ["serverless", "event-driven", "function", "trigger"],
     relatedServices: ["amazon-ec2", "aws-fargate"],

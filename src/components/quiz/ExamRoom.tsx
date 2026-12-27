@@ -12,7 +12,7 @@ import {
 import { orderedOptions } from "@/lib/options";
 import type { WeekCard } from "@/lib/plan";
 import { togglePick } from "@/lib/run";
-import { isAnswerCorrect, scoreAttempt } from "@/lib/scoring";
+import { markAnswered, scoreAttempt } from "@/lib/scoring";
 import { $progress, noteAnswers, recordAttempt, recordMockSeen, recordQuestionResults } from "@/lib/store";
 import type { AttemptResult } from "@/lib/types";
 import { Options, Stage, StageBar, Stem } from "@/components/run/parts";
@@ -50,17 +50,12 @@ export default function ExamRoom({ week }: { week: WeekCard[] }) {
         selected: last.answers[q.id] ?? [],
         flagged: last.flags.includes(q.id),
       }));
-      const graded = questions.map((q) => ({
-        questionId: q.id,
-        topic: q.topic,
-        domain: q.domain,
-        correct: isAnswerCorrect(q, last.answers[q.id] ?? []),
-      }));
+      const marked = markAnswered(questions, last.answers);
       const result = scoreAttempt(questions, answers, "exam", seconds);
       clearSavedExam();
-      recordAttempt(result, "all", []);
-      recordQuestionResults(graded);
-      noteAnswers(graded);
+      recordAttempt(result, "all");
+      recordQuestionResults(marked);
+      noteAnswers(marked);
       recordMockSeen(last.questionIds);
       setExam(null);
       setListOpen(false);

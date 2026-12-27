@@ -82,7 +82,7 @@ export const DAY_1: Run[] = [
         ask: "d1-concepts-27",
       },
     ],
-    again: ["d1-concepts-07", "d1-concepts-03", "d1-concepts-10"],
+    again: ["d1-concepts-07", "d1-concepts-03", "d1-concepts-40"],
     test: ["d1-concepts-05", "d1-concepts-08", "d1-concepts-12", "d1-concepts-16", "d1-concepts-30"],
   },
   {
@@ -175,7 +175,7 @@ export const DAY_1: Run[] = [
       },
     ],
     again: ["d1-econ-15", "d1-econ-30", "d1-econ-21"],
-    test: ["d1-econ-27", "d1-concepts-24", "d1-concepts-21", "d1-concepts-28", "d1-elast-17"],
+    test: ["d1-econ-27", "d1-concepts-24", "d1-concepts-41", "d1-concepts-28", "d1-elast-17"],
   },
   {
     slug: "what-moving-saves",

@@ -14,8 +14,8 @@ npm install
 npm run dev
 ```
 
-Before you open a pull request, run `npm run check` for the types and the check for what you
-changed:
+Before you open a pull request, run `npm test`. It builds the site, checks the types, and runs
+every check that needs no network. While you work, the check for what you changed is quicker:
 
 | You changed | Run |
 | --- | --- |
@@ -25,7 +25,7 @@ changed:
 | A service | `npm run lint:catalog` |
 | A link to an AWS page | `npm run lint:links:live`, which opens every page |
 
-CI runs these and the rest of the checks on every push.
+CI runs `npm test` and the live link check on every push.
 
 ## Rules for content
 
@@ -34,6 +34,8 @@ CI runs these and the rest of the checks on every push.
 - Check every AWS fact against the AWS documentation while you write it, and link the page.
 - Say why the right answer is right and why each wrong one is wrong. Name an option by what it says
   and never by its letter, because the options are shuffled every time.
+- Give each wrong option words of its own in the explanation. When somebody picks it, the site looks
+  for the sentence with those words and shows it. `lint:content` lists the ones it can't find.
 - Make the wrong answers believable, and don't let the right one stand out by its length or its
   wording. `lint:distractors` tests this.
 - Scores are plain percentages. Never show one as an AWS scaled score.
@@ -49,7 +51,8 @@ CI runs these and the rest of the checks on every push.
 3. A `single` question has one right answer. A `multi` question has two or more.
 4. Pick a `topic` that `src/data/blueprint.ts` lists under that domain. If you need a new one, add
    it there as well.
-5. Set `lastVerified` to the day you checked the facts.
+5. Set `lastVerified` to the day you opened the AWS page and checked the facts. Leave it alone when
+   you only change the wording, because the site shows it.
 
 ## Changing a run
 

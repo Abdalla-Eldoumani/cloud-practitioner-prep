@@ -14,6 +14,7 @@ export { normalizeTopic };
 
 export const $progress = atom<ProgressState>(loadProgress());
 
+// Every change starts from what is stored, because another tab may have saved since this page loaded.
 function commit(next: ProgressState): void {
   $progress.set(next);
   saveProgress(next);
@@ -33,7 +34,7 @@ export function startOver(): void {
 }
 
 export function markLessonComplete(slug: string, done = true): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const set = new Set(cur.completedLessons);
   if (done) set.add(slug);
   else set.delete(slug);
@@ -43,11 +44,8 @@ export function markLessonComplete(slug: string, done = true): void {
 export function recordAttempt(
   result: AttemptResult,
   domain: Domain | "all",
-  missedQuestionIds: string[],
 ): void {
-  const cur = $progress.get();
-  const missed = new Set(cur.incorrectQuestions);
-  for (const id of missedQuestionIds) missed.add(id);
+  const cur = loadProgress();
   const attempt = {
     id: `${result.mode}-${result.finishedAt}`,
     mode: result.mode,
@@ -57,11 +55,7 @@ export function recordAttempt(
     finishedAt: result.finishedAt,
     durationSeconds: result.durationSeconds,
   };
-  commit({
-    ...cur,
-    incorrectQuestions: [...missed],
-    attempts: [attempt, ...cur.attempts].slice(0, 100),
-  });
+  commit({ ...cur, attempts: [attempt, ...cur.attempts].slice(0, 100) });
 }
 
 export interface QuestionResult {
@@ -73,7 +67,7 @@ export interface QuestionResult {
 
 export function recordQuestionResults(results: QuestionResult[]): void {
   if (results.length === 0) return;
-  const cur = $progress.get();
+  const cur = loadProgress();
   const topicStats = { ...cur.topicStats };
   const now = Date.now();
 
@@ -95,7 +89,7 @@ export function setFlashcardStatus(
   cardId: string,
   status: "known" | "learning",
 ): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const known = new Set(cur.flashcards.known);
   const learning = new Set(cur.flashcards.learning);
   if (status === "known") {
@@ -116,7 +110,7 @@ export function setFlashcardStatus(
 // Only a finished mock counts. The questions of one you walked away from stay fresh.
 export function recordMockSeen(questionIds: string[]): void {
   if (questionIds.length === 0) return;
-  const cur = $progress.get();
+  const cur = loadProgress();
   commit({ ...cur, mockSeen: countSeen(cur.mockSeen, questionIds) });
 }
 
@@ -131,13 +125,13 @@ function countSeen(
 
 // Keep an unfinished run, so closing the tab costs nothing.
 export function saveRun(key: string, open: RunSession): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const runs = cur.runs ?? {};
   commit({ ...cur, runs: { ...runs, [key]: { ...runs[key], open } } });
 }
 
 export function dropRun(key: string): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const { open: _open, ...rest } = cur.runs?.[key] ?? {};
   commit({ ...cur, runs: { ...cur.runs, [key]: rest } });
 }
@@ -149,7 +143,7 @@ export function finishRun(
   score: { right: number; total: number },
   questionIds: readonly string[],
 ): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   commit({
     ...cur,
     runs: { ...cur.runs, [key]: { ...score, doneAt: Date.now() } },
@@ -162,7 +156,7 @@ export function finishRun(
 // This leaves topicStats alone on purpose: an answer given seconds after reading
 // the card says nothing about exam day, and readiness is computed from topicStats.
 export function noteAnswers(results: readonly { questionId: string; correct: boolean }[]): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const missed = new Set(cur.incorrectQuestions);
   const flagged = new Set(cur.flaggedQuestions);
   const schedule = { ...(cur.reviewSchedule ?? {}) };
@@ -190,7 +184,7 @@ export function noteAnswers(results: readonly { questionId: string; correct: boo
 
 // For an answer that was right by luck: queue the question for another day.
 export function askAgain(questionId: string): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const flagged = new Set(cur.flaggedQuestions).add(questionId);
   commit({
     ...cur,
@@ -202,7 +196,7 @@ export function askAgain(questionId: string): void {
 // A question can be on both lists, and it has to leave both to leave the review. Its
 // schedule goes too, or saved progress would grow forever.
 export function clearMissed(questionId: string): void {
-  const cur = $progress.get();
+  const cur = loadProgress();
   const reviewSchedule = { ...(cur.reviewSchedule ?? {}) };
   delete reviewSchedule[questionId];
   commit({

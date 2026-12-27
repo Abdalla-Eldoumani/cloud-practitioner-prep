@@ -42,14 +42,21 @@ import {
 } from "../src/lib/run";
 import { normalizeTopic } from "../src/lib/topics";
 import type { ProgressState, Question, Run, RunSession } from "../src/lib/types";
-import { AWS_HOSTS, HISTORICAL_MARKERS, loadServices, parseUrl, serviceNamePattern } from "./content-lib";
+import {
+  AWS_HOSTS,
+  HISTORICAL_MARKERS,
+  Reporter,
+  loadServices,
+  parseUrl,
+  serviceNamePattern,
+} from "./content-lib";
 
 const FRONT_WORDS = 60;
-const RUN_MINUTES = 8;
+const RUN_MINUTES = 9;
 
-const problems = new Map<string, string[]>();
+const report = new Reporter("the week");
 function expect(ok: boolean, rule: string, detail: string): void {
-  if (!ok) problems.set(rule, [...(problems.get(rule) ?? []), detail]);
+  if (!ok) report.fail(rule, detail);
 }
 
 const bank: Record<string, Question> = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
@@ -385,20 +392,9 @@ for (const id of usedBy.keys()) {
   expect(rest !== "", "explanation", `${id} never gets to the wrong options`);
 }
 
-if (problems.size > 0) {
-  const total = [...problems.values()].flat().length;
-  console.error("FAIL: the runs have problems.");
-  for (const [rule, details] of problems) {
-    console.error(`  [${rule}] ${details.length}`);
-    for (const d of details.slice(0, 30)) console.error(`      - ${d}`);
-    if (details.length > 30) console.error(`      ... and ${details.length - 30} more`);
-  }
-  console.error(`${total} problem(s).`);
-  process.exit(1);
-}
-
 const minutes = ALL_RUNS.map((r) => runMinutes(r, bank));
 console.log(
-  `PASS: ${ALL_RUNS.length} runs, ${Math.min(...minutes)} to ${Math.max(...minutes)} minutes each, ` +
+  `${ALL_RUNS.length} runs, ${Math.min(...minutes)} to ${Math.max(...minutes)} minutes each, ` +
     `${ALL_RUNS.reduce((n, r) => n + r.cards.length, 0)} cards, ${usedBy.size} questions, every service on a card.`,
 );
+report.finish();

@@ -24,62 +24,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Also checks the types. The offline check at the end reads the result.
-      - name: Build
-        run: npm run build
-
-      - name: Shuffle uniformity
-        run: npm run lint:shuffle
-
-      - name: Content lints
-        run: npm run lint:content
-
-      - name: Distractor length lint
-        run: npm run lint:distractors
-
-      - name: Catalog lint
-        run: npm run lint:catalog
-        env:
-          CATALOG_COMPLETE: "1"
-
-      - name: Coverage lint
-        run: npm run lint:coverage
+      # The build, the types, and every check that needs no network.
+      - name: Test
+        run: npm test
 
       # A page that moved needs its new address in the content. A network failure
       # only needs another run.
       - name: Link check (live)
         run: npm run lint:links:live
         timeout-minutes: 20
-
-      - name: Mock exam checks
-        run: npm run check:mock
-
-      - name: Progress migration checks
-        run: npm run check:migration
-
-      - name: Run checks
-        run: npm run check:runs
-
-      - name: Review schedule checks
-        run: npm run check:review
-
-      - name: Readiness checks
-        run: npm run check:readiness
-
-      - name: Progress import/export checks
-        run: npm run check:progress-io
-
-      - name: Drill checks
-        run: npm run check:drill
-
-      - name: Deck checks
-        run: npm run check:deck
-
-      - name: Diagram checks
-        run: npm run check:diagrams
-
-      - name: Navigation checks
-        run: npm run check:nav
-
-      - name: PWA build contract
-        run: npm run check:pwa

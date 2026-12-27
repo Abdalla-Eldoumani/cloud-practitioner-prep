@@ -19,7 +19,7 @@ import { $progress, askAgain, clearMissed, noteAnswers, recordAttempt, recordQue
 import type { Domain, QuizMode, RunSession } from "@/lib/types";
 import AnswerList from "@/components/run/AnswerList";
 import NextStep from "@/components/run/NextStep";
-import { Options, Stage, StageBar, Stem, Waiting, Why, bringUp, type Mark } from "@/components/run/parts";
+import { NotSaved, Options, Stage, StageBar, Stem, Waiting, Why, bringUp, type Mark } from "@/components/run/parts";
 
 // A set of questions with an answer after each one: practice in one domain or all
 // of them, your weak spots, or your old mistakes.
@@ -46,9 +46,10 @@ function deal({ mode, domain, count }: Props, bank: LoadedBank): Dealt | null {
 
   if (mode === "review") {
     const schedule = progress.reviewSchedule ?? {};
-    const all = [...new Set([...progress.flaggedQuestions, ...progress.incorrectQuestions])].filter(
-      (id) => bank.byId[id],
-    );
+    const listed = [...new Set([...progress.flaggedQuestions, ...progress.incorrectQuestions])];
+    // A question that has left the bank can't be answered, so it would wait here forever.
+    listed.filter((id) => !bank.byId[id]).forEach(clearMissed);
+    const all = listed.filter((id) => bank.byId[id]);
     const due = window.location.hash === "#warm-up" ? dueToday(all, schedule) : all;
     const ordered = orderReviewQueue(due, schedule);
     return made(ordered.slice(0, count), undefined, Math.max(0, ordered.length - count));
@@ -114,7 +115,7 @@ export default function SetPlayer(props: Props) {
     const questions = session.steps.map((s) => bank.byId[s.ask!]);
     const answers = session.steps.map((s) => ({ questionId: s.ask!, selected: s.picked ?? [], flagged: false }));
     const seconds = Math.round((Date.now() - dealt.startedAt) / 1000);
-    recordAttempt(scoreAttempt(questions, answers, mode, seconds), domain ?? "all", []);
+    recordAttempt(scoreAttempt(questions, answers, mode, seconds), domain ?? "all");
     recordQuestionResults(
       session.steps.map((s, i) => ({
         questionId: s.ask!,
@@ -213,13 +214,16 @@ export default function SetPlayer(props: Props) {
                   </a>
                 </NextStep>
               ) : (
-                <div className="mt-6 flex flex-wrap gap-x-2 gap-y-3">
-                  <button type="button" onClick={again} className="btn btn-primary">
-                    {count} more
-                  </button>
-                  <a href="/" className="btn btn-quiet">
-                    Back to the week
-                  </a>
+                <div className="mt-6">
+                  <NotSaved />
+                  <div className="flex flex-wrap gap-x-2 gap-y-3">
+                    <button type="button" onClick={again} className="btn btn-primary">
+                      {count} more
+                    </button>
+                    <a href="/" className="btn btn-quiet">
+                      Back to the week
+                    </a>
+                  </div>
                 </div>
               )}
             </div>
@@ -276,6 +280,7 @@ export default function SetPlayer(props: Props) {
                     key={question.id}
                     ref={reason}
                     question={question}
+                    picked={step.picked}
                     onGuess={right && mode !== "review" ? () => askAgain(question.id) : undefined}
                   >
                     {mode === "review" && (

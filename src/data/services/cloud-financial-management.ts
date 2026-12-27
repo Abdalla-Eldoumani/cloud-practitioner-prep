@@ -14,7 +14,7 @@ export const cloudFinancialManagement: ServiceEntry[] = [
       label: "Managing your costs with AWS Budgets",
       url: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Budgets",
       "cost alerts",
@@ -36,7 +36,7 @@ export const cloudFinancialManagement: ServiceEntry[] = [
       label: "What are AWS Cost and Usage Reports?",
       url: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "CUR",
       "Cost and Usage Report",
@@ -59,7 +59,7 @@ export const cloudFinancialManagement: ServiceEntry[] = [
       label: "Analyzing your costs and usage with AWS Cost Explorer",
       url: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Cost Explorer",
       "cost analysis",
@@ -81,7 +81,7 @@ export const cloudFinancialManagement: ServiceEntry[] = [
       label: "What is AWS Marketplace?",
       url: "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Marketplace",
       "third-party software",

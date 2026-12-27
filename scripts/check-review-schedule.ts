@@ -22,36 +22,9 @@ import {
 } from "../src/lib/review";
 import { $progress, askAgain, noteAnswers } from "../src/lib/store";
 import type { ReviewEntry } from "../src/lib/types";
+import { Reporter } from "./content-lib";
 
 const NOW = 1_700_000_000_000;
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log("\nPASS: a correct review promotes (capped at MAX_BOX), a wrong review resets to box 0 due now, the queue orders due -> box -> lastReviewed, no id is ever lost, and a question leaves the list after three good days.");
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: review-schedule behavior violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(`\n${total} violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
 
 function sameMembers(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) return false;
@@ -64,7 +37,7 @@ function sameMembers(a: readonly string[], b: readonly string[]): boolean {
 }
 
 function main(): void {
-  const report = new Reporter();
+  const report = new Reporter("review schedule");
 
   // ---- promote ----
   const first = nextEntry(undefined, true, NOW);
@@ -116,11 +89,7 @@ function main(): void {
     // due with `soon`, seen longer ago
     soonOld: { box: 0, due: NOW + 1_000, lastReviewed: NOW - 5_000 },
   };
-  const ordered = orderReviewQueue(
-    ["later", "soon", "overdue", "soonHighBox", "soonOld"],
-    schedule,
-    NOW,
-  );
+  const ordered = orderReviewQueue(["later", "soon", "overdue", "soonHighBox", "soonOld"], schedule);
   const expected = ["overdue", "soonOld", "soon", "soonHighBox", "later"];
   if (ordered.join(",") !== expected.join(",")) {
     report.fail("due-first", `expected [${expected.join(", ")}], got [${ordered.join(", ")}]`);
@@ -129,14 +98,14 @@ function main(): void {
   // ---- never-lose-id ----
   // `fresh` was never scheduled. It counts as the most overdue.
   const ids = ["overdue", "fresh", "soon", "later"];
-  const withFresh = orderReviewQueue(ids, schedule, NOW);
+  const withFresh = orderReviewQueue(ids, schedule);
   if (!sameMembers(ids, withFresh)) {
     report.fail("never-lose-id", `ordering must be a permutation of the input; input [${ids.join(", ")}], got [${withFresh.join(", ")}]`);
   }
   if (withFresh[0] !== "fresh") {
     report.fail("never-lose-id", `a never-scheduled id (due 0) should sort first as most overdue, got [${withFresh.join(", ")}]`);
   }
-  if (orderReviewQueue([], schedule, NOW).length !== 0) {
+  if (orderReviewQueue([], schedule).length !== 0) {
     report.fail("never-lose-id", `an empty id list should order to an empty queue`);
   }
 
@@ -175,8 +144,7 @@ function main(): void {
   Date.now = realNow;
 
   console.log(`Review schedule: exercised nextEntry / orderReviewQueue / MAX_BOX (=${MAX_BOX}) against a fixed clock.`);
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();

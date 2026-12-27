@@ -29,9 +29,7 @@ export function nextEntry(
 export function orderReviewQueue(
   ids: readonly string[],
   schedule: Record<string, ReviewEntry>,
-  now = Date.now(),
 ): string[] {
-  void now;
   return [...ids].sort((a, b) => {
     const ea = schedule[a];
     const eb = schedule[b];

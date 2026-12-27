@@ -9,6 +9,5 @@
 
 ## Before you send it
 
-- [ ] `npm run build` passes, and so does the check for what you changed
-      ([docs/CONTRIBUTING.md](../docs/CONTRIBUTING.md) lists them).
+- [ ] `npm test` passes.
 - [ ] There is nothing unrelated in here.

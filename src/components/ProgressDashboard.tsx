@@ -4,7 +4,6 @@ import { WEEK } from "@/data/week";
 import { domainName } from "@/lib/constants";
 import { DRILL_MIN_SEEN } from "@/lib/exam";
 import { finishedKeys, type WeekCard } from "@/lib/plan";
-import { storageAvailable } from "@/lib/progress";
 import { EXAM_READY_PERCENT, MIN_DOMAIN_SAMPLE, computeReadiness } from "@/lib/readiness";
 import { mockTrend } from "@/lib/scoring";
 import { $progress } from "@/lib/store";
@@ -56,11 +55,6 @@ export default function ProgressDashboard({ week, topics }: Props) {
 
   return (
     <>
-      {!storageAvailable() && (
-        <p className="mb-6 rounded-card bg-flag-fill px-4 py-3">
-          This browser does not let the site save anything, so your progress is gone when you close the page.
-        </p>
-      )}
       <p className="t-lead max-w-[42rem]">{verdict(mocks, readiness.overallReady, done.size)}</p>
       <NextStep week={week} progress={progress} />
 

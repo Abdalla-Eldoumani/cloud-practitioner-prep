@@ -83,10 +83,10 @@ export default function Home({ week }: { week: WeekCard[] }) {
           ) : (
             <div>
               <h1 className="t-display max-w-[16ch]">
-                Pass AWS Cloud Practitioner in a week, a few minutes at a time.
+                Pass AWS Cloud Practitioner in a week.
               </h1>
               <p className="t-lead mt-5 max-w-[34rem]">
-                My attention span is fried, so this comes in runs of eight minutes or less. Read a card, flip it,
+                My attention span is fried, so this comes in runs of nine minutes or less. Read a card, flip it,
                 answer one question. Then the next card.
               </p>
               <p className="mt-2 text-ink-2">Abdalla, who is sitting this exam too</p>
@@ -101,8 +101,8 @@ export default function Home({ week }: { week: WeekCard[] }) {
         {!started && (
           <p className="mt-2 max-w-[44rem] text-ink-2">
             {week.filter((s) => s.kind === "run").length} short runs, a checkpoint at the end of a day, and three full
-            mock exams. Most days take about an hour. Days 5 and 7 have the mock exams in them, so keep three hours
-            free for those. Do everything in order, or start with the day you need.
+            mock exams. Most days take an hour to an hour and a half. Days 5 and 7 have the mock exams in them, so
+            keep three and a half hours free for those. Do everything in order, or start with the day you need.
           </p>
         )}
         {WEEK.map((d) => (

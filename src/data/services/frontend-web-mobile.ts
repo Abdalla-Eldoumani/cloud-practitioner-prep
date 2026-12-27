@@ -14,7 +14,7 @@ export const frontendWebMobile: ServiceEntry[] = [
       label: "Welcome to AWS Amplify Hosting",
       url: "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Amplify",
       "full-stack",

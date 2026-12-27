@@ -25,15 +25,10 @@ import { globby } from "globby";
 import matter from "gray-matter";
 import { basename } from "node:path";
 import { readFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { OPTION_LETTER_RE } from "./content-lib";
+import { pathToFileURL } from "node:url";
+import { OPTION_LETTER_RE, Reporter, resolveGlob } from "./content-lib";
 import { serviceById } from "../src/data/services/index";
 import type { KnowledgeCheckDatum } from "../src/components/diagrams/KnowledgeCheck";
-
-// globby wants forward slashes, on Windows too.
-function resolveGlob(relative: string): string {
-  return fileURLToPath(new URL(relative, import.meta.url)).replace(/\\/g, "/");
-}
 
 const DIAGRAMS_GLOB = resolveGlob("../src/components/diagrams/*Diagram.tsx");
 const LESSONS_DIR = resolveGlob("../src/content/lessons");
@@ -42,38 +37,6 @@ interface DiagramMeta {
   lessonSlug?: unknown;
   check?: unknown;
   serviceIds?: unknown;
-}
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log(
-        "\nPASS: every diagram module exports a valid meta, is embedded in its lesson with an accessible name, uses tokens only, and carries an internally consistent knowledge-check.",
-      );
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: diagram contract violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(
-      `\n${total} violation(s) across ${this.failures.size} rule(s).`,
-    );
-  }
 }
 
 // Three or six hex digits after a #, so that an anchor like #callout-1 does not count.
@@ -128,17 +91,11 @@ function checkKey(report: Reporter, name: string, check: unknown): void {
 }
 
 async function main(): Promise<void> {
-  const report = new Reporter();
+  const report = new Reporter("diagrams");
 
   const moduleFiles = await globby(DIAGRAMS_GLOB);
 
-  if (moduleFiles.length === 0) {
-    console.log(
-      "Diagram contract: no diagram modules yet (glob src/components/diagrams/*Diagram.tsx is empty); every rule is vacuous.",
-    );
-    report.print();
-    process.exit(0);
-  }
+  if (moduleFiles.length === 0) report.fail("discover", `nothing matches ${DIAGRAMS_GLOB}`);
 
   for (const file of moduleFiles) {
     const name = basename(file, ".tsx");
@@ -258,8 +215,7 @@ async function main(): Promise<void> {
   console.log(
     `Diagram contract: discovered ${moduleFiles.length} diagram module(s); asserted discover / embed / accessible-name / no-raw-hex / key-consistency / service-labels-resolve.`,
   );
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();

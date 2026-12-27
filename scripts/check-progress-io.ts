@@ -12,34 +12,7 @@
 import { exportProgress, importProgress } from "../src/lib/progress-io";
 import { defaultProgress } from "../src/lib/progress";
 import type { ProgressState } from "../src/lib/types";
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log("\nPASS: progress export/import round-trips losslessly (including reviewSchedule), untrusted/corrupt input is rejected without throwing, and a v1 blob upgrades to version 2.");
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: progress export/import violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(`\n${total} violation(s) across ${this.failures.size} rule(s).`);
-  }
-}
+import { Reporter } from "./content-lib";
 
 // Compares plain JSON, whatever order the keys are in.
 function deepEqual(a: unknown, b: unknown): boolean {
@@ -64,7 +37,7 @@ function deepEqual(a: unknown, b: unknown): boolean {
 }
 
 function main(): void {
-  const report = new Reporter();
+  const report = new Reporter("progress files");
 
   // ---- round-trip ----
   // Between them the two examples have something in every field.
@@ -184,8 +157,7 @@ function main(): void {
   }
 
   console.log("Progress export/import: exercised exportProgress / importProgress against round-trip, untrusted, and v1 blobs.");
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();

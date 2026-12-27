@@ -18,12 +18,11 @@ import { globby } from "globby";
 import matter from "gray-matter";
 import { readFileSync } from "node:fs";
 import { basename, extname } from "node:path";
-import { fileURLToPath } from "node:url";
 import { TASK_STATEMENTS } from "../src/data/blueprint";
 import { ALL_SERVICES } from "../src/data/services/index";
 import { ALL_QUESTIONS } from "../src/data/questions/index";
 import { normalizeTopic } from "../src/lib/topics";
-import { serviceNamePattern } from "./content-lib";
+import { Reporter, resolveGlob, serviceNamePattern } from "./content-lib";
 
 // In the order of the exam guide.
 const EXPECTED_IDS: readonly string[] = [
@@ -58,62 +57,11 @@ const CROSS_DOMAIN_LESSONS: ReadonlySet<string> = new Set<string>([
   "4.3:monitoring-cloudwatch-cloudtrail",
 ]);
 
-// globby wants forward slashes, on Windows too.
-function resolveGlob(relative: string): string {
-  return fileURLToPath(new URL(relative, import.meta.url)).replace(/\\/g, "/");
-}
-
 // The files src/content.config.ts loads.
 const LESSONS_GLOB = [
   resolveGlob("../src/content/lessons/**/*.{md,mdx}"),
   `!${resolveGlob("../src/content/lessons/**/[A-Z]*")}`,
 ];
-
-class Reporter {
-  private failures = new Map<string, string[]>();
-  private notes: string[] = [];
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  note(detail: string): void {
-    this.notes.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    const full = !!process.env.LINT_FULL;
-
-    if (this.notes.length > 0) {
-      console.log("\nNotes (informational, non-blocking):");
-      for (const n of this.notes) console.log(`  - ${n}`);
-    }
-
-    if (this.failures.size === 0) {
-      console.log("\nPASS: every statement and every in-scope service has a lesson and a question.");
-      return;
-    }
-
-    let total = 0;
-    console.error("\nFAIL: hard coverage rule violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      const cap = full ? items.length : 50;
-      for (const d of items.slice(0, cap)) console.error(`      - ${d}`);
-      if (items.length > cap)
-        console.error(`      ... and ${items.length - cap} more`);
-    }
-    console.error(
-      `\n${total} hard violation(s) across ${this.failures.size} rule(s).`,
-    );
-  }
-}
 
 // The domain each lesson says it belongs to.
 async function loadLessons(): Promise<Map<string, number>> {
@@ -134,7 +82,7 @@ async function loadLessonProse(): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const report = new Reporter();
+  const report = new Reporter("exam guide coverage");
 
   const lessons = await loadLessons();
   const topicKeysInDomain = new Map<number, Set<string>>([
@@ -272,8 +220,7 @@ async function main(): Promise<void> {
     `Coverage lint: ${TASK_STATEMENTS.length} statements, ${EXPECTED_IDS.length} expected (manifest), ${lessons.size} lesson slugs, ${ALL_QUESTIONS.length} questions.`,
   );
 
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();

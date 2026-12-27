@@ -15,7 +15,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is IAM?",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "IAM",
       "Identity and Access Management",
@@ -46,7 +46,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is IAM Identity Center?",
       url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "IAM Identity Center",
       "single sign-on",
@@ -75,7 +75,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is Amazon Cognito?",
       url: "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Cognito",
       "user sign-in",
@@ -103,7 +103,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS KMS?",
       url: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "KMS",
       "Key Management Service",
@@ -132,7 +132,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS CloudHSM?",
       url: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "CloudHSM",
       "hardware security module",
@@ -160,7 +160,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS Secrets Manager?",
       url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Secrets Manager",
       "secrets",
@@ -187,7 +187,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS Certificate Manager?",
       url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "ACM",
       "Certificate Manager",
@@ -215,7 +215,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS Directory Service?",
       url: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Directory Service",
       "Managed Microsoft AD",
@@ -242,7 +242,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS RAM?",
       url: "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "RAM",
       "Resource Access Manager",
@@ -270,7 +270,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "GuardDuty",
       "threat detection",
@@ -299,7 +299,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is Amazon Inspector?",
       url: "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Inspector",
       "vulnerability scanning",
@@ -328,7 +328,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is Amazon Macie?",
       url: "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Macie",
       "data discovery",
@@ -356,7 +356,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is Amazon Detective?",
       url: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Detective",
       "investigation",
@@ -384,7 +384,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "How AWS Shield and Shield Advanced work",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Shield",
       "DDoS protection",
@@ -413,7 +413,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS WAF?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "WAF",
       "web application firewall",
@@ -442,7 +442,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS Firewall Manager?",
       url: "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Firewall Manager",
       "central firewall management",
@@ -470,7 +470,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What are Security Hub and Security Hub CSPM?",
       url: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Security Hub",
       "Security Hub CSPM",
@@ -499,7 +499,7 @@ export const securityIdentityCompliance: ServiceEntry[] = [
       label: "What is AWS Artifact?",
       url: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
     aliases: [
       "Artifact",
       "compliance reports",

@@ -6,7 +6,6 @@ export const domain2: Question[] = [
     domain: 2,
     type: "single",
     topic: "Shared Responsibility Model",
-    difficulty: "medium",
     stem: "A company runs an application on Amazon EC2 instances. Under the AWS Shared Responsibility Model, which task is the company's responsibility?",
     options: [
       { id: "a", text: "Maintaining the physical security of the data centers" },
@@ -21,15 +20,13 @@ export const domain2: Question[] = [
       label: "AWS Shared Responsibility Model",
       url: "https://aws.amazon.com/compliance/shared-responsibility-model/",
     },
-    lastVerified: "2026-07-29",
-    services: ["EC2"],
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-guardduty-01",
     domain: 2,
     type: "single",
     topic: "Threat detection",
-    difficulty: "medium",
     stem: "A security team wants continuous, intelligent threat detection that analyzes VPC flow logs, DNS logs, and AWS CloudTrail events to flag unusual or malicious activity. Which service is purpose-built for this?",
     options: [
       { id: "a", text: "Amazon GuardDuty" },
@@ -44,15 +41,13 @@ export const domain2: Question[] = [
       label: "What is Amazon GuardDuty?",
       url: "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     },
-    lastVerified: "2026-07-29",
-    services: ["GuardDuty"],
+    lastVerified: "2026-12-27",
   },
   {
     id: "d2-iam-bestpractice-multi-01",
     domain: 2,
     type: "multi",
     topic: "Identity and access management",
-    difficulty: "medium",
     stem: "Which TWO actions follow AWS access-management best practices for a new account? (Choose two.)",
     options: [
       { id: "a", text: "Enable multi-factor authentication on the root user." },
@@ -68,7 +63,28 @@ export const domain2: Question[] = [
       label: "Security best practices in IAM",
       url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
     },
-    lastVerified: "2026-10-03",
-    services: ["IAM"],
+    lastVerified: "2026-12-27",
+  },
+  {
+    id: "d2-match-01",
+    domain: 2,
+    type: "multi",
+    topic: "Choosing the right service",
+    stem: "A shop is building an app and lists what it needs. Which TWO needs are next to the right service? (Choose two.)",
+    options: [
+      { id: "a", text: "Let shoppers sign in with a Google account: Amazon Cognito" },
+      { id: "b", text: "An HTTPS certificate for the website: AWS Certificate Manager" },
+      { id: "c", text: "A database password that changes every month: AWS KMS" },
+      { id: "d", text: "The audit reports on AWS's own controls: Amazon Inspector" },
+      { id: "e", text: "A warning when somebody uses a stolen access key: AWS Shield" },
+    ],
+    correct: ["a", "b"],
+    explanation:
+      "Cognito signs people in to your app, with a password of their own or through a provider such as Google. Certificate Manager issues and renews the certificates behind HTTPS. A password that has to change belongs in Secrets Manager, because KMS keeps encryption keys. AWS's audit reports are in Artifact, while Inspector looks for known holes in your software. GuardDuty notices when a stolen access key is used, and Shield protects your app from DDoS attacks.",
+    reference: {
+      label: "Security, identity, and compliance services",
+      url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+    },
+    lastVerified: "2026-12-27",
   },
 ];

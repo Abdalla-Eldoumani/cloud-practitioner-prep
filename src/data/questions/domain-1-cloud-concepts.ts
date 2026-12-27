@@ -6,7 +6,6 @@ export const domain1: Question[] = [
     domain: 1,
     type: "single",
     topic: "Elasticity and scaling",
-    difficulty: "easy",
     stem: "An online store sees heavy traffic for a few weeks around the holidays and very light traffic the rest of the year. Which AWS Cloud benefit lets it add capacity for the rush and remove it afterward so it pays only for what it uses?",
     options: [
       { id: "a", text: "Elasticity" },
@@ -21,15 +20,13 @@ export const domain1: Question[] = [
       label: "Cloud computing benefits - elasticity",
       url: "https://aws.amazon.com/what-is-cloud-computing/",
     },
-    lastVerified: "2026-07-29",
-    services: ["EC2 Auto Scaling"],
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-capex-opex-01",
     domain: 1,
     type: "single",
     topic: "Cloud economics",
-    difficulty: "easy",
     stem: "Which statement best describes a financial benefit of moving from an on-premises data center to the AWS Cloud?",
     options: [
       { id: "a", text: "It replaces variable operating expense with a large fixed capital expense." },
@@ -44,14 +41,13 @@ export const domain1: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d1-benefits-multi-01",
     domain: 1,
     type: "multi",
     topic: "Benefits of the AWS Cloud",
-    difficulty: "medium",
     stem: "Which TWO outcomes are direct benefits of adopting the AWS Cloud as described by AWS? (Choose two.)",
     options: [
       { id: "a", text: "You can deploy to Regions near your users within minutes to reduce latency." },
@@ -67,6 +63,6 @@ export const domain1: Question[] = [
       label: "Six advantages of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];

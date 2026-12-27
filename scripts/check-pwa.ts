@@ -20,12 +20,7 @@
 
 import { globby } from "globby";
 import { existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-
-// globby wants forward slashes, on Windows too.
-function resolveGlob(relative: string): string {
-  return fileURLToPath(new URL(relative, import.meta.url)).replace(/\\/g, "/");
-}
+import { Reporter, resolveGlob } from "./content-lib";
 
 const DIST_ROOT = resolveGlob("../dist");
 const DIST_INDEX = `${DIST_ROOT}/index.html`;
@@ -57,38 +52,6 @@ interface Manifest {
   icons?: unknown;
 }
 
-class Reporter {
-  private failures = new Map<string, string[]>();
-
-  fail(rule: string, detail: string): void {
-    if (!this.failures.has(rule)) this.failures.set(rule, []);
-    this.failures.get(rule)!.push(detail);
-  }
-
-  hasFailures(): boolean {
-    return this.failures.size > 0;
-  }
-
-  print(): void {
-    if (this.failures.size === 0) {
-      console.log(
-        "\nPASS: the build is installable (valid manifest + icons on disk), offline-capable (the service worker precache covers the HTML, the island JS, the CSS, and the fonts), and prompt-mode updatable (the lifecycle config + the mounted reload prompt).",
-      );
-      return;
-    }
-    let total = 0;
-    console.error("\nFAIL: PWA build-contract violations:");
-    for (const [rule, items] of this.failures) {
-      total += items.length;
-      console.error(`  [${rule}] ${items.length}`);
-      for (const d of items) console.error(`      - ${d}`);
-    }
-    console.error(
-      `\n${total} violation(s) across ${this.failures.size} rule(s).`,
-    );
-  }
-}
-
 // The list is written into sw.js or a file next to it, as { url, revision } pairs.
 function precacheUrls(sources: string[]): string[] {
   const urls: string[] = [];
@@ -102,7 +65,7 @@ function precacheUrls(sources: string[]): string[] {
 }
 
 async function main(): Promise<void> {
-  const report = new Reporter();
+  const report = new Reporter("offline copy");
 
   // ---- dist-present ----
   const webmanifests = await globby(MANIFEST_WEBMANIFEST_GLOB);
@@ -114,8 +77,7 @@ async function main(): Promise<void> {
       "dist-present",
       "dist/ is missing or empty. Run `npm run build` first.",
     );
-    report.print();
-    process.exit(1);
+    report.finish();
   }
 
   // ---- manifest-valid ----
@@ -367,8 +329,7 @@ async function main(): Promise<void> {
   console.log(
     `pwa check: manifest "${manifestName}", ${icons.length} icon(s), precache ${precacheCount} entries, registerType prompt, island mounted.`,
   );
-  report.print();
-  process.exit(report.hasFailures() ? 1 : 0);
+  report.finish();
 }
 
 main();
