@@ -159,11 +159,11 @@ export const domain3: Question[] = [
       { id: "a", text: "Cloud" },
       { id: "b", text: "Hybrid" },
       { id: "c", text: "On-premises" },
-      { id: "d", text: "Private cloud" },
+      { id: "d", text: "Software as a Service" },
     ],
     correct: ["a"],
     explanation:
-      "This is a cloud deployment, because every part of the system runs in the cloud. AWS counts systems that were moved there as well as ones that were built there. Hybrid would need something outside the cloud that is still connected to it. On-premises, which AWS also calls private cloud, would mean the system runs on the company's own machines.",
+      "This is a cloud deployment, because every part of the system runs in the cloud. AWS counts systems that were moved there as well as ones that were built there. Hybrid would need something outside the cloud that is still connected to it. On-premises, which AWS also calls private cloud, would mean the system runs on the company's own machines. Software as a Service is a finished product that somebody else runs for you, and this company wrote its own.",
     reference: {
       label: "Types of cloud computing",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
