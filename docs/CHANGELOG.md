@@ -3,7 +3,7 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.0.0] - 2026-12-27
 
 ### Added
 
@@ -247,7 +247,7 @@ A redesign of the whole site.
   questions with explanations and documentation links, a full timed mock exam, a
   review queue, progress tracking in the browser, and light and dark themes.
 
-[Unreleased]: https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/compare/v2.3.1...HEAD
+[3.0.0]: https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/compare/v2.3.1...v3.0.0
 [2.3.1]: https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/releases/tag/v2.3.1
 [2.3.0]: https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/releases/tag/v2.3.0
 [2.2.0]: https://github.com/Abdalla-Eldoumani/cloud-practitioner-prep/releases/tag/v2.2.0
