@@ -58,7 +58,7 @@ export const domain3Storage: Question[] = [
     ],
     correct: ["d"],
     explanation:
-      "File storage presents a shared file system that multiple clients mount and access concurrently over a file protocol. Object storage is reached through an API by key rather than mounted as a file system, a single block volume is generally attached to one instance, and instance store is temporary local disk.",
+      "File storage presents a shared file system that multiple clients mount and access concurrently over a file protocol. Object storage keeps whole objects that applications ask for by key through an API, a single block volume is generally attached to one instance, and instance store is temporary local disk.",
     reference: {
       label: "What is Amazon Elastic File System?",
       url: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
