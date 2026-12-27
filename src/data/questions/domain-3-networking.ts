@@ -20,7 +20,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon VPC?",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-02",
@@ -46,7 +46,7 @@ export const domain3Networking: Question[] = [
       label: "VPC CIDR blocks",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-03",
@@ -67,7 +67,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon VPC?",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-04",
@@ -93,7 +93,7 @@ export const domain3Networking: Question[] = [
       label: "Enable internet access for a VPC using an internet gateway",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-05",
@@ -114,7 +114,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon VPC?",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-06",
@@ -140,7 +140,7 @@ export const domain3Networking: Question[] = [
       label: "Enable internet access for a VPC using an internet gateway",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-07",
@@ -161,7 +161,7 @@ export const domain3Networking: Question[] = [
       label: "NAT gateways",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-08",
@@ -183,7 +183,7 @@ export const domain3Networking: Question[] = [
       label: "NAT gateways",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-09",
@@ -205,7 +205,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon VPC?",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-10",
@@ -226,7 +226,7 @@ export const domain3Networking: Question[] = [
       label: "VPC CIDR blocks",
       url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-11",
@@ -247,7 +247,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Direct Connect",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-12",
@@ -268,7 +268,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Direct Connect",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-13",
@@ -289,7 +289,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS Site-to-Site VPN?",
       url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-14",
@@ -311,7 +311,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS Site-to-Site VPN?",
       url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-15",
@@ -332,7 +332,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS Client VPN?",
       url: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-16",
@@ -353,7 +353,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Direct Connect",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-17",
@@ -375,7 +375,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Direct Connect",
       url: "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-18",
@@ -396,7 +396,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS PrivateLink?",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-19",
@@ -417,7 +417,7 @@ export const domain3Networking: Question[] = [
       label: "AWS PrivateLink concepts",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-20",
@@ -439,7 +439,7 @@ export const domain3Networking: Question[] = [
       label: "AWS PrivateLink concepts",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-21",
@@ -460,7 +460,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon Route 53?",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-22",
@@ -482,7 +482,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon Route 53?",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-23",
@@ -503,7 +503,7 @@ export const domain3Networking: Question[] = [
       label: "Choosing a routing policy",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-24",
@@ -524,7 +524,7 @@ export const domain3Networking: Question[] = [
       label: "Choosing a routing policy",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-25",
@@ -545,7 +545,7 @@ export const domain3Networking: Question[] = [
       label: "Choosing a routing policy",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-26",
@@ -566,7 +566,7 @@ export const domain3Networking: Question[] = [
       label: "Choosing a routing policy",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-27",
@@ -588,7 +588,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon Route 53?",
       url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-28",
@@ -609,7 +609,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-29",
@@ -630,7 +630,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-31",
@@ -651,7 +651,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS Global Accelerator?",
       url: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-32",
@@ -673,7 +673,7 @@ export const domain3Networking: Question[] = [
       label: "What is AWS Global Accelerator?",
       url: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-33",
@@ -694,7 +694,7 @@ export const domain3Networking: Question[] = [
       label: "AWS Global Accelerator FAQs",
       url: "https://aws.amazon.com/global-accelerator/faqs/",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-34",
@@ -716,7 +716,7 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-35",
@@ -738,7 +738,7 @@ export const domain3Networking: Question[] = [
       label: "AWS PrivateLink concepts",
       url: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
   {
     id: "d3-net-36",
@@ -759,6 +759,6 @@ export const domain3Networking: Question[] = [
       label: "What is Amazon CloudFront?",
       url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     },
-    lastVerified: "2026-07-29",
+    lastVerified: "2026-12-27",
   },
 ];
