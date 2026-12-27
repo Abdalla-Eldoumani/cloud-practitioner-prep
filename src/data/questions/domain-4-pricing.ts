@@ -59,8 +59,8 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a"],
     distractorRationales: {
-      b: "AWS states that data transfer in is free of charge across services, not only for uploads into Amazon S3.",
-      c: "Inbound transfer is free whether or not the account is on the Free Tier; the rule does not end with the free period.",
+      b: "It is the other way around. Data coming in from the internet is generally free, and data going out to it is charged.",
+      c: "The two directions do not cost the same. Data coming in from the internet is generally free, and only the data going out is charged.",
       d: "No transfer charge is folded into storage: inbound transfer is simply free, and storage is billed separately per gigabyte stored.",
     },
     explanation:
@@ -787,7 +787,7 @@ export const domain4Pricing: Question[] = [
     ],
     correct: ["a", "b"],
     explanation:
-      "On-Demand and Spot are both ways to buy EC2 capacity, along with Savings Plans, Reserved Instances, Dedicated Hosts, and Capacity Reservations. Prepaid Hardware Instances, Lifetime License Instances, and Trial-Only Instances are not EC2 options.",
+      "On-Demand and Spot are both ways to buy EC2 capacity, along with Savings Plans, Reserved Instances, Dedicated Hosts, and Capacity Reservations. Prepaid Hardware, Spare Host Instances, and Shared Savings Instances are made-up names that AWS does not sell.",
     reference: {
       label: "What is Amazon EC2?",
       url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
